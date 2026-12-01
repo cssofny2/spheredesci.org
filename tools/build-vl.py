@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "vl-repo.json"
 REPO_URL = "https://github.com/cssofny2/sphere-control-room-v2"
 LAB_URL = "https://lab.spheredesci.org"
-UPDATED = "2026-10-09"
+UPDATED = "2026-11-24"
 
 _spec = importlib.util.spec_from_file_location("bd", ROOT / "tools" / "build-directory.py")
 bd = importlib.util.module_from_spec(_spec)
@@ -216,14 +216,15 @@ def build():
 
     body = f'''
 <div class="vl-hero"><img src="/assets/vl/vl-banner.svg" width="1200" height="360" alt="Illustration of a cutaway copper sphere on a scan grid in a vacuum chamber, with a laser beam" decoding="async">
-<div class="vl-hero-copy"><p>SPHEREVL is the visual lab brand of Project S.P.H.E.R.E. Its first experience, the <strong>S.P.H.E.R.E. Control Room</strong>, is a browser-based metrology laboratory simulator: a thermal-vacuum chamber, a Rubidium frequency reference, a vector network analyzer, a laser Doppler vibrometer and a scan planner you can operate, break and troubleshoot.</p>
+<div class="vl-hero-copy"><p>SPHEREVL is the visual lab brand of Project S.P.H.E.R.E. Its first experience, the <strong>S.P.H.E.R.E. Control Room</strong>, is a <strong>Level&nbsp;0 educational simulator</strong> &mdash; a browser-based metrology laboratory trainer with a conceptual thermal-vacuum chamber, Rubidium frequency reference, vector network analyzer, laser Doppler vibrometer, and scan planner you can operate, break, and troubleshoot.</p>
 <p><a class="vl-btn" href="{LAB_URL}">Launch the Control Room</a> <a class="vl-btn alt" href="#gallery">See it first</a> <a class="vl-btn alt" href="{REPO_URL}">View source on GitHub</a></p></div></div>
-<aside class="vl-callout"><strong>Educational simulation, not physical measurements.</strong> Modeled results are not scientific validation and are not evidence for or against the locational-variable hypothesis. No physical equipment is connected.</aside>
+<aside class="vl-callout"><strong>Level 0 Educational Simulation &mdash; Not a Validated Digital Twin or Physical Measurement.</strong> Under the <a href="/whitepaper/#10-digital-twin-vvuq-capability-ladder-ai-governance-firewall">Whitepaper v2.0 VVUQ capability ladder</a> (Levels&nbsp;0&ndash;4), SPHEREVL is strictly <strong>Level&nbsp;0</strong>: modeled outputs are illustrative only, are not scientific validation, and are not evidence for or against the locational-variable hypothesis. No physical equipment is connected, and the public source repository does not yet carry an open-source license file (so public visibility does not by itself grant reuse rights).</aside>
 
 <section id="snapshot"><h2>Repository at a glance</h2>
 <p>Facts below are read from the public repository <a href="{REPO_URL}">{snap["repo"]}</a> at <code>main</code> commit <code>{snap["head_short"]}</code> ({human(snap["head_date"])}). Live figures such as stars, forks and open issues change continuously and are therefore shown on GitHub rather than copied here.</p>
 <div class="vl-stats">{stats}</div>
 <table class="vl-table"><caption class="sr-only">Technology and delivery facts</caption><tbody>{stack}
+<tr><th scope=row>Capability level</th><td><strong>Level&nbsp;0 &mdash; Educational Simulator</strong> (not calibrated to physical hardware; not a validated digital twin).</td></tr>
 <tr><th scope=row>Commit authors</th><td>{authors}. {snap["claude_coauthored"]} of {snap["commit_total"]} commits (maintenance work on October 8) carry a Claude co-author trailer.</td></tr>
 <tr><th scope=row>Tracked files</th><td>{snap["tracked_files"]} files excluding the lockfile; about {loc["all"]:,} lines in total, of which the active v3 simulator is {loc["app_v3"]:,}, the retained earlier simulator {loc["app_legacy"]:,} (not imported by the entry point), domain and simulation modules {loc["src_other"]:,}, and test scripts {loc["tests"]:,}.</td></tr></tbody></table>
 <p class="vl-stamp">Data snapshot: {human(snap["head_date"])} head, reviewed <time datetime="{UPDATED}">{human(UPDATED)}</time>.</p></section>

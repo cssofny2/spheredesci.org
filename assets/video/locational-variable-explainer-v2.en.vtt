@@ -17,37 +17,38 @@ resting on a pristine isolation table.
 
 4
 00:00:14.000 --> 00:00:19.664
-We start by recording the sphere's baseline acoustic
-and electromagnetic resonance at position A,
+We start by recording the sphere's baseline mechanical
+resonance at position A (with VNA checks kept diagnostic),
 
 5
 00:00:19.664 --> 00:00:22.000
-using a highly sensitive scanning laser.
+using a non-contact laser Doppler vibrometer.
 
 6
 00:00:22.000 --> 00:00:27.000
-Then, we move the sphere to the exact opposite end
-of the table and measure it again.
+Then, we move the sphere to Position B
+and measure it again against a stationary reference.
 
 7
 00:00:27.000 --> 00:00:32.069
-But to prevent fake results, the setup must be
-flawlessly isolated from all thermal,
+To control false positives, the setup bounds and logs
+thermal, seismic, gas, and electromagnetic confounders.
 
 8
 00:00:32.069 --> 00:00:34.000
-seismic, and radio interference.
+(No enclosure is perfectly isolated.)
 
 9
 00:00:34.000 --> 00:00:41.000
-If our instruments detect a reproducible frequency
-shift above 230 kHz between the two spots,
+In the tested resonance band (e.g., >230 kHz compact or
+3-4 in shell modes), a reproducible contrast Δf between A and B
 
 10
 00:00:41.000 --> 00:00:44.467
-it indicates that physical location is an intrinsic,
+would be a position-associated residual requiring artifact
+checks, fresh confirmation, and independent replication—
 
 11
 00:00:44.467 --> 00:00:48.000
-measurable property encoded inside the matter
-itself.
+not proof of an encoded property or mechanism.
+(Pre-results explainer; no measurements yet.)

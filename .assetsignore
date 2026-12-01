@@ -9,6 +9,8 @@ wrangler.toml
 .assetsignore
 .zenodo.json
 .gitignore
+CITATION.cff
+docs
 README.md
 LICENSE
 tools
