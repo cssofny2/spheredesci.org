@@ -109,21 +109,27 @@ The stiffness term outweighs the expansion term by a factor of about ten to twen
 
 ## What that means in the proposed test band
 
-The <a href="/whitepaper/">project whitepaper</a> describes a test band above 230 kHz and already estimates a fractional thermal coefficient on the order of 10⁻⁴ per kelvin. The derivation above is consistent with that estimate and shows where it comes from. At 230 kHz, the derived range corresponds to roughly 15 to 38 Hz per kelvin, or about 0.015 to 0.04 Hz for a 1 mK change.
+The <a href="/whitepaper/">Whitepaper v2.0</a> adopts a nominal copper fractional thermal sensitivity near −10⁻⁴ K⁻¹ (literature span roughly −0.7 to −1.7 × 10⁻⁴ K⁻¹), corresponding to roughly 15 to 38 Hz/K (~23 Hz/K or ~100 ppb per mK nominal at 230 kHz, and ~2.1 Hz/K at 21 kHz for a 3–4 inch shell). These are unmeasured planning estimates requiring artifact- and mode-specific quadratic calibration (`ln f_i(T) = a_i + β_i(T − T_0) + q_i(T − T_0)²`).
 
-That is why the whitepaper sets a proposed thermal target of ±0.001 K and calls for measuring artifact temperature relative to the enclosure, spatial gradients, and settling after movement. A temperature difference of a few millikelvin between the two positions would produce a frequency difference comparable to the small effects a careful location test would try to resolve.
+That is why enclosure control (even at ±1 mK) does **not** automatically guarantee part-per-billion residual uncertainty: a few millikelvin differential gradient between Positions A and B can produce a frequency contrast comparable to the small residuals a controlled location test seeks to resolve.
 
 <WarningBox title="Interpretation">
-A frequency difference that tracks position is not evidence of a location effect unless the temperature of the artifact itself, not only the room or enclosure, is shown to be the same at both positions within the stated uncertainty.
+A frequency difference that tracks position is not evidence of a location effect unless the temperature of the artifact itself, not only the room or enclosure, is shown to be characterized and accounted for at both positions within the stated uncertainty.
 </WarningBox>
 
 ## Why relocation is a thermal event
 
 Moving a sphere changes its heat exchange. It may be touched by a gripper or fixture, rest against a mount at a different temperature, sit closer to a heat source, or see a different radiative environment. Each of those can leave it slightly warmer or cooler than its surroundings after the move, and the frequency will drift until it settles.
 
-How long settling takes depends strongly on the environment. As an illustration only, consider a solid copper sphere of 4.6 mm radius, the whitepaper's design estimate for a breathing mode near 230 kHz, with a heat capacity of about 1.4 J/K. In still air, with a convective coefficient of 5 to 10 W/(m²·K), its thermal time constant is roughly 9 to 18 minutes. In vacuum, where polished copper loses heat mainly by weak radiation, the radiative time constant alone stretches to several hours. Conduction through the mount would usually shorten that, but it also makes the mount's own temperature part of the measurement. Reducing an initial 0.1 K offset to 1 mK takes about 4.6 time constants.
+How long settling takes depends strongly on geometry and environment. Separating three distinct copper geometries avoids mixing solid-sphere and hollow-shell figures:
 
-Two practical consequences follow. Settling criteria should be defined in advance rather than chosen after looking at the data, and vacuum operation, which the whitepaper proposes for other reasons, changes the thermal timescale enough that it needs its own qualification.
+- **Compact hollow 9.2 mm OD shell (0.3 mm wall, registered LOC-1 baseline):** mass ≈ 0.67 g, heat capacity ≈ 0.26 J/K, thin-shell breathing mode ≈ 218–229 kHz. In still air (`h ≈ 5–10 W/(m²·K)`), its convective time constant is roughly 1.7–3.4 minutes; in vacuum, radiative settling stretches to roughly an hour or more without mount conduction.
+- **Solid 9.2 mm diameter (4.6 mm radius) copper sphere (for comparison only):** mass ≈ 3.6 g, heat capacity ≈ 1.4 J/K, breathing mode near ~450 kHz (not 230 kHz), with a still-air convective time constant of roughly 9–18 minutes and multi-hour radiative settling in vacuum.
+- **Motivating 3–4 inch (76.2–101.6 mm) hollow copper shell:** mass roughly 250–800 g depending on wall thickness, breathing mode ≈ 20–28 kHz (low-kHz flexural modes), with substantially larger heat capacity and longer settling times that must be qualified directly.
+
+Conduction through the mount shortens thermal settling, but also couples the mount's own temperature into the measurement. Reducing an initial 0.1 K offset to 1 mK takes about 4.6 time constants.
+
+Two practical consequences follow. Settling criteria must be defined by measurable qualification-frozen environmental and signal stability thresholds (never elapsed time alone or "frequency stopped changing"), and vacuum operation requires its own thermal qualification.
 
 ## Design responses worth considering
 

@@ -18,7 +18,7 @@ keywords:
   - local Lorentz invariance experiment
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-10-27
-updatedDate: 2026-10-27
+updatedDate: 2026-11-24
 status: proposed
 canonicalUrl: https://spheredesci.org/research/lorentz-violation-loop-corrections-resonance-sensitivity/
 relatedArticles:
@@ -33,7 +33,7 @@ citations:
     url: https://arxiv.org/abs/2504.15608
 faqs:
   - question: "Does the SPHERE experiment test Lorentz invariance directly?"
-    answer: "No. The proposed LOC-1 measurement compares resonant frequencies between copper spheres at different geographic locations. The hypothesis motivating that comparison comes from the Bashar framework, which is not a validated physics theory. This page discusses Lorentz invariance as context for understanding resonance-based experiments in physics, not as a claim about what SPHERE measures or finds."
+    answer: "No. Registered Protocol LOC-1 compares a single moved hollow copper sphere between two fixed positions (0.40 m apart inside one controlled enclosure) against a stationary reference sphere; multi-site replication belongs to a later phase. The motivating hypothesis comes from the Bashar framework, which is not a validated physics theory. This page discusses Lorentz invariance strictly as precision-metrology context."
   - question: "What is the Standard Model Extension (SME)?"
     answer: "The SME is a theoretical framework developed by Colladay and Kostelecký that systematically catalogues all possible Lorentz- and CPT-violating terms that could be added to the Standard Model of particle physics. It provides a consistent language for comparing limits set by different experiments."
 ---
@@ -58,13 +58,13 @@ The mechanism is analogous to how a small calibration error in one part of a mea
 
 The paper illustrates a broader point: a resonance measurement that is precise enough to constrain a frequency shift at the 10⁻⁸ level is sensitive enough to participate in fundamental physics tests. That sensitivity requires careful characterization of every mundane source of frequency drift — temperature, mounting, coupling geometry — so that any remaining signal can be attributed to the phenomenon under study rather than to instrument noise.
 
-SPHERE's proposed protocol approaches this from the opposite direction: it takes a specific hypothesis from the Bashar framework — that resonant frequency in a copper sphere depends on geographic location — and asks whether that hypothesis can be falsified with a controlled, blinded measurement. The LOC-1 protocol, described at the <a href="/protocol/">project protocol page</a> and archived at OSF, specifies the controls designed to rule out the most plausible environmental explanations before any comparison is interpreted.
+SPHERE's registered <a href="/protocol/">LOC-1 protocol</a> (live on OSF) approaches this from a theory-neutral experimental angle: inspired by a source hypothesis from the Bashar framework, it tests whether moving a single hollow copper sphere between two fixed positions (0.40 m apart inside one controlled enclosure) produces a reproducible differential resonance residual relative to a stationary reference sphere once environmental confounders are controlled. Multi-site comparisons belong to Phase 2 / independent replication, not Phase 1 LOC-1.
 
 The connection to Lorentz invariance is not direct: SPHERE does not propose to test the SME or any specific Lorentz-violating term. But the design challenge is shared. Both types of experiment require distinguishing a small, systematic frequency difference from a large background of mundane environmental effects. The techniques developed in precision tests of Lorentz invariance — thermal isolation, vibration decoupling, independent calibration chains — are directly relevant to the <a href="/research/">measurement design questions</a> SPHERE faces.
 
 ## Open questions about sensitivity
 
-The Kepuladze analysis places the sensitivity threshold for loop-induced effects at 10⁻⁸ to 10⁻⁹. SPHERE's proposed measurement precision is far lower: the LOC-1 protocol targets fractional frequency resolution adequate to test the Bashar hypothesis, not to probe quantum gravity. The relevant question for SPHERE is not whether a sub-part-per-billion effect is detectable, but whether any frequency difference at all — at any level above instrument noise — is present and reproducible between spatially separated spheres.
+The Kepuladze analysis places the sensitivity threshold for loop-induced effects at 10⁻⁸ to 10⁻⁹. SPHERE's proposed measurement precision is governed by laboratory thermal and mechanical noise floors rather than quantum-gravity scales. The relevant question for LOC-1 is whether any reproducible position-associated residual exceeds qualification-verified uncertainty between the two controlled positions in the enclosure.
 
 That is a much lower bar technically, but a much harder question experimentally, because the dominant uncertainty sources at the kHz scale are thermal and mechanical rather than quantum. The <a href="/research/">SPHERE research documentation</a> addresses those sources in detail.
 

@@ -1,6 +1,6 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.5.0",
+  "current_version": "1.6.0",
   "released": "2026-11-24",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
@@ -9,6 +9,39 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.0",
+      "date": "2026-11-24",
+      "title": "Whitepaper v2.0, metrology reconciliation, expanded glossary & entity separation",
+      "scope": "Whitepaper, Metrology & Governance",
+      "summary": "Publishes SPHERE-WP-001 Version 2.0 with five technical diagrams and Markdown export, reconciles technical parameters and budget tiers across the site, expands the metrology glossary to 22 terms, and enforces strict entity and domain separation.",
+      "changes": [
+        {
+          "type": "content",
+          "text": "Published SPHERE-WP-001 Version 2.0 on /whitepaper/ with five custom SVG metrology diagrams, Draft Amendment LOC-1A appendix, 34-entry verified primary bibliography, and a downloadable Markdown archive (assets/whitepaper/SPHERE-WP-001-v2.0.md). Does not silently amend the immutable OSF Protocol LOC-1 baseline.",
+          "href": "/whitepaper/",
+          "link_label": "Whitepaper v2.0"
+        },
+        {
+          "type": "content",
+          "text": "Expanded the metrology and governance glossary from 8 to 22 terms (adding LOC-1, ANT-B-01, VNA, LDV, EMAT, FRF, MAC, GUM, TOST equivalence testing, estimand, qualification/confirmation/replication, digital twin, FAIR principles, and preregistration).",
+          "href": "/glossary/",
+          "link_label": "Glossary"
+        },
+        {
+          "type": "fixed",
+          "text": "Corrected homepage Figure 1 and explainer captions (>230 kHz test band vs differential shift, theory-neutral residual framing, 4-layer synchronization), reconciled motivating 3–4 in vs compact 9.2 mm copper sphere geometries, standardized copper thermal coefficients, and corrected 2025 primary citations.",
+          "href": "/#science",
+          "link_label": "Homepage scientific figures"
+        },
+        {
+          "type": "changed",
+          "text": "Enforced strict domain and entity separation for SPHERE Research, LLC: added the Operator & Conflict-of-Interest Disclosure section on /about/, removed unrelated commercial metadata from research schema and footers, marked /projects/ noindex for off-domain migration, and aligned SPHEREVL as a Level 0 educational simulator.",
+          "href": "/about/#entity-separation",
+          "link_label": "Entity separation disclosure"
+        }
+      ]
+    },
     {
       "version": "1.5.0",
       "date": "2026-11-24",
@@ -132,7 +165,7 @@
         },
         {
           "type": "content",
-          "text": "Expanded twelve /learn/ guides to 1,200+ words each and added SPHERE Research, LLC entity metadata across the site.",
+          "text": "Expanded ten of twelve foundational /learn/ guides to 1,200+ words each (with the remaining two guides kept concise) and added SPHERE Research, LLC entity metadata across the site.",
           "href": "/learn/",
           "link_label": "Learn library"
         }

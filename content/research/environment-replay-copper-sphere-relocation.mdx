@@ -78,7 +78,7 @@ faqs:
 The registered <a href="/protocol/">LOC-1 protocol</a> asks whether moving the same hollow copper sphere between fixed positions produces a repeatable resonance difference once measured conditions are controlled. A natural follow-up question is whether any such difference belongs to the place itself or to the environment the place delivers to the sphere: vibration, magnetic field, temperature and pressure. This note sets out a proposed way to answer that by recording at one location and replaying that environment at another.
 
 <ResearchNote title="Scope">
-This is a proposal-stage engineering note. No experiment described here has been run, and nothing here amends the OSF registration of LOC-1. Frequencies are analytical estimates; thresholds are engineering proposals. SPHEREVL figures are from an educational simulation, not measurements or scientific validation. An <a href="https://claude.site/public/artifacts/de53d992-2868-4814-a5fa-c5383aba330d/embed">extended report version</a> of this note is also available.
+This is a proposal-stage Phase 2 engineering note. No experiment described here has been run, and nothing here amends the immutable OSF registration of LOC-1. Frequencies are analytical estimates; thresholds are engineering proposals. SPHEREVL figures are from a Level 0 educational simulation, not physical measurements or scientific validation.
 </ResearchNote>
 
 ## Two different signals
@@ -121,8 +121,8 @@ For copper's resistivity, electromagnetic skin depth is about 8.4 mm at 60 Hz an
 Install the sphere on its standard mount in a passive thermal enclosure and wait until artifact temperature drift falls below about 10 mK per hour. The project's <a href="/research/temperature-coefficient-copper-sphere-resonance/">temperature analysis</a> estimates roughly 15–38 Hz per kelvin at 230 kHz, so tens of millikelvin already matter.
 </ExperimentStep>
 
-<ExperimentStep number="2" title="Common timebase">
-Lock every instrument to one reference, such as a GPS-disciplined oscillator or rubidium standard, and timestamp every channel in UTC.
+<ExperimentStep number="2" title="Four-layer synchronization">
+A common 10 MHz reference alone does not synchronize acquisition. Implement all four layers: (1) a common 10 MHz frequency reference (e.g., GPSDO or rubidium standard such as SRS FS725/PRS10) with lock/holdover status logged, (2) derived aligned sample clocks across digitizers, (3) shared hardware start triggers and deterministic UTC timestamps, and (4) measured cable, analog front-end, and filter delays.
 </ExperimentStep>
 
 <ExperimentStep number="3" title="Environment channels">

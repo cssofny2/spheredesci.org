@@ -43,7 +43,6 @@ Allow: /research/
 Allow: /whitepaper/
 Allow: /protocol/
 Allow: /about/
-Allow: /projects/
 Disallow: /api/
 Disallow: /admin/
 Disallow: /404.html

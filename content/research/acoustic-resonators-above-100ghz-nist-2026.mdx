@@ -1,8 +1,8 @@
 ---
 title: "NIST High-Frequency Acoustic Resonators and Precision Measurement"
 seoTitle: "NIST 100 GHz Acoustic Resonators | Project S.P.H.E.R.E."
-description: "A 2026 NIST-led study on acoustic resonators above 100 GHz demonstrates a stacking approach that dramatically improves figure of merit — with implications for any experiment that depends on resonant frequency as a primary observable."
-seoDescription: "A 2026 NIST-led study stacks acoustic resonators above 100 GHz to raise figure of merit, with lessons for experiments built on resonant frequency."
+description: "A 2025 NIST-led study on acoustic resonators above 100 GHz demonstrates a stacked thin-film approach that raises figure of merit — examined here strictly for design-methodology lessons, not transferable to macroscopic copper shells."
+seoDescription: "A 2025 NIST-led study stacks thin-film acoustic resonators above 100 GHz; reviewed for design methodology without transferring GHz specs to copper shells."
 slug: acoustic-resonators-above-100ghz-nist-2026
 category: Instrumentation
 tags:
@@ -18,46 +18,50 @@ keywords:
   - NIST frequency metrology
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-10-27
-updatedDate: 2026-10-27
+updatedDate: 2026-11-24
 status: proposed
 canonicalUrl: https://spheredesci.org/research/acoustic-resonators-above-100ghz-nist-2026/
 relatedArticles:
   - uncertainty-budget-for-resonance
   - frequency-measurement-error-budget
 citations:
-  - id: kramer2026
+  - id: kramer2025
     type: external
-    title: "Acoustic resonators above 100 GHz"
+    title: "Acoustic resonators above 100 GHz (Applied Physics Letters 127, 012204)"
     authors: Kramer, Bosworth, Matto, Jungwirth, Barrera, Bergmann, Cho, Chulukhadze, Goorsky, Orloff, Lu
-    year: 2026
-    url: https://arxiv.org/abs/2502.03632
+    year: 2025
+    url: https://doi.org/10.1063/5.0275691
 faqs:
   - question: "Does SPHERE use piezoelectric resonators?"
-    answer: "No. SPHERE's proposed design uses copper spheres as mechanical resonators, not piezoelectric materials. The NIST work is relevant as a study in precision resonance design principles, not as a specification for SPHERE's apparatus."
+    answer: "No. SPHERE's proposed design uses macroscopic hollow copper spheres as mechanical resonators, not thin-film piezoelectric materials. GHz thin-film resonator metrics cannot be transferred to macroscopic copper shells."
   - question: "Is this page reporting a measurement?"
-    answer: "No. Project S.P.H.E.R.E. is at the proposal stage. This page discusses a published external study and what it suggests for resonance experiment design."
+    answer: "No. Project S.P.H.E.R.E. is at the readiness and proposal stage. This page discusses a published external 2025 study and what design-discipline principles apply to resonance experiments."
 ---
 
-A research team at the National Institute of Standards and Technology (NIST) and the University of Texas at Austin has demonstrated acoustic resonators operating above 100 GHz, achieving a figure of merit roughly an order of magnitude better than prior piezoelectric devices in that frequency range. <Citation id="kramer2026" /> The approach — stacking three lithium niobate layers with alternating crystal orientations — strengthens electromechanical coupling for higher-order vibration modes without sacrificing quality factor. The result shows that careful structural design can circumvent what had been treated as a fundamental trade-off in high-frequency resonance work.
+<ResearchNote title="Correction note (2026-11-24)">
+This article's original URL slug (<code>acoustic-resonators-above-100ghz-nist-2026</code>) is preserved to avoid breaking inbound links, but the cited NIST-led study by Kramer et al. was published in **2025** in *Applied Physics Letters* 127, 012204 (`10.1063/5.0275691`; arXiv:2502.03632). The text below has also been updated to reconcile SPHERE's compact 9.2 mm (~218–229 kHz) and motivating 3–4 inch (~20–28 kHz breathing / low-kHz flexural) copper shells and to state explicitly that GHz thin-film piezoelectric resonator claims do not transfer to macroscopic copper shells.
+</ResearchNote>
+
+A research team at the National Institute of Standards and Technology (NIST) and the University of Texas at Austin demonstrated thin-film acoustic resonators operating above 100 GHz in 2025, achieving a figure of merit roughly an order of magnitude better than prior piezoelectric devices in that frequency range. <Citation id="kramer2025" /> The approach — stacking three lithium niobate layers with alternating crystal orientations — strengthens electromechanical coupling for higher-order vibration modes without sacrificing quality factor. The result shows that careful structural design can circumvent what had been treated as a fundamental trade-off in thin-film high-frequency resonance work.
 
 ## Why quality factor and coupling together matter
 
 In any resonance measurement, two quantities shape what is detectable: quality factor (Q) and coupling efficiency. Q describes how sharply defined a resonant peak is — a high-Q resonator produces a narrow, stable frequency signature that is easier to track over time and easier to distinguish from environmental drift. Coupling efficiency describes how much of the drive energy actually excites the resonant mode of interest, rather than being lost to adjacent modes or the measurement chain.
 
-The NIST approach improves both simultaneously by exploiting constructive interference between stacked layers. <Citation id="kramer2026" /> The physical insight is that the interaction between layers can be engineered to reinforce the target mode without requiring thinner individual layers (which would lower Q through surface losses). This is a structural solution to what had previously been attacked through materials selection alone.
+The NIST approach improves both simultaneously by exploiting constructive interference between stacked layers. <Citation id="kramer2025" /> The physical insight is that the interaction between layers can be engineered to reinforce the target mode without requiring thinner individual layers (which would lower Q through surface losses). This is a structural solution to what had previously been attacked through materials selection alone.
 
-## Relevance to the SPHERE measurement design
+## Relevance — and strict limits — for the SPHERE measurement design
 
-SPHERE proposes to measure resonant frequency in copper spheres as its primary observable, using a combination of Laser Doppler Vibrometry and a Vector Network Analyzer. The proposed experiment is described in the <a href="/protocol/">LOC-1 protocol at OSF</a> and the <a href="https://doi.org/10.5281/zenodo.23583932">project whitepaper on Zenodo</a>.
+SPHERE proposes to measure mechanical resonant frequency in hollow copper spheres using non-contact Laser Doppler Vibrometry (LDV) as primary readout, with Vector Network Analyzer (VNA) checks kept strictly diagnostic. The registered Phase 1 baseline is documented in the <a href="/protocol/">LOC-1 protocol on OSF</a> and <a href="/whitepaper/">Technical Whitepaper v2.0</a> (superseding archived v1.0 at <a href="https://doi.org/10.5281/zenodo.23583932">Zenodo DOI 10.5281/zenodo.23583932</a>).
 
-Copper spheres at the size and mass proposed by SPHERE resonate in the low-kHz range — well below 100 GHz — so the NIST fabrication technique is not directly applicable. What is applicable is the design principle: that mode-selective coupling and Q preservation are achievable goals when the resonator geometry is engineered with that objective in mind. For SPHERE, the analogous design question is how mounting geometry, excitation positioning, and sphere surface finish interact to favor the target breathing mode over spurious rocking and bending modes.
+Macroscopic hollow copper shells operate orders of magnitude below 100 GHz: the registered compact 9.2 mm baseline has a breathing mode near ~218–229 kHz (hypothesis-inherited `>230 kHz` test band, not a physical threshold), while the motivating 3–4 inch (76.2–101.6 mm) shell has a ~20–28 kHz breathing mode and low-kHz flexural modes. **Performance metrics, Q factors, and fabrication claims from GHz / >100 GHz thin-film piezoelectric resonators cannot be transferred to macroscopic copper shells.**
 
-The NIST study suggests that treating the resonator's geometry as an active design parameter — rather than accepting trade-offs as given — is a productive framing. That framing applies equally well at kHz as at GHz scales.
+What is applicable strictly at the methodological level is design discipline: explicitly modeling mode shapes, mounting geometry, excitation positioning, and surface finish via finite-element modeling and experimental modal survey before locking the confirmatory mode.
 
-## Open questions for low-frequency sphere resonance
+## Open questions for macroscopic sphere resonance
 
-The NIST result is achieved with precisely fabricated thin-film stacks in controlled cleanroom conditions. SPHERE's proposed apparatus uses macroscopic copper spheres in a lab setting, where surface finish, thermal gradients, and mounting compliance introduce different error sources.
+The 2025 NIST result is achieved with microfabricated thin-film lithium niobate stacks in cleanroom conditions. SPHERE's proposed apparatus uses macroscopic hollow copper spheres in a laboratory enclosure, where thermal sensitivity (~−10⁻⁴ K⁻¹), gas loading, weld-seam asymmetry, and mounting compliance dominate the uncertainty budget.
 
-The <a href="/research/">SPHERE research documentation</a> discusses the dominant uncertainty contributors for that configuration: temperature-driven frequency drift, mounting stiffness variation, and changes in the coupling between the sphere and the measurement transducer. Each of these would need to be characterized and bounded before any frequency comparison between differently-located spheres could be interpreted. The NIST approach of systematic structural optimization provides a useful model for how to approach that characterization — beginning with the theoretical coupling geometry and working backward to the physical constraints.
+The <a href="/research/">SPHERE research documentation</a> discusses those dominant uncertainty contributors in detail. Each must be characterized and bounded through pre-confirmatory qualification before any differential frequency comparison between positions can be interpreted.
 
-Project S.P.H.E.R.E. is at the proposal stage. No measurements or results are claimed here.
+Project S.P.H.E.R.E. is at the readiness and proposal stage. No measurements or results are claimed here.
