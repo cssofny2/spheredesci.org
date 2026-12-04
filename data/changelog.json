@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.0",
-  "released": "2026-11-24",
+  "current_version": "1.6.1",
+  "released": "2026-12-03",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,27 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.1",
+      "date": "2026-12-03",
+      "title": "RF isolation, LC matching & telemetry reference and Whitepaper Appendices C & D",
+      "scope": "Engineering Reference & Whitepaper",
+      "summary": "Adds a dedicated RF galvanic isolation, L-network LC impedance matching, optional TVAC viewport, HDF5 telemetry schema, and diagnostic PyVISA SCPI reference page alongside Whitepaper v2.0 Appendices C and D.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added /resources/rf-isolation-and-telemetry/ featuring a single-point star grounding schematic, interactive L-network LC matching calculator, optional TVAC optical viewport architecture, proposed HDF5 archival schema, and diagnostic PyVISA SCPI sweeper script.",
+          "href": "/resources/rf-isolation-and-telemetry/",
+          "link_label": "RF isolation & telemetry reference"
+        },
+        {
+          "type": "content",
+          "text": "Added Appendix C (galvanic RF isolation, exact L-network LC matching equations, optional TVAC optical viewport architecture, and OFHC C10100 reference constants) and Appendix D (proposed HDF5 telemetry container schema and diagnostic SCPI reference) to Whitepaper v2.0.",
+          "href": "/whitepaper/#appendix-c-galvanic-rf-isolation-lc-impedance-matching-thermal-vacuum-reference-architecture",
+          "link_label": "Whitepaper Appendices C & D"
+        }
+      ]
+    },
     {
       "version": "1.6.0",
       "date": "2026-11-24",
