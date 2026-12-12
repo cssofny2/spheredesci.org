@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://spheredesci.org/</loc>
     <lastmod>2026-12-12</lastmod>
@@ -972,5 +972,9 @@
       <image:loc>https://spheredesci.org/assets/diagrams/control-matrix-overview.svg</image:loc>
       <image:caption>Seventeen-row adversarial control matrix organized by confounder domain and binding failure action</image:caption>
     </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/video/locational-variable/</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
