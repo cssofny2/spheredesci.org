@@ -35,6 +35,10 @@ User-agent: CCBot
 User-agent: Applebot-Extended
 User-agent: Meta-ExternalAgent
 User-agent: Bytespider
+Allow: /$
+Allow: /llms.txt
+Allow: /rss.xml
+Allow: /sitemap.xml
 Allow: /learn/
 Allow: /knowledge/
 Allow: /glossary/
@@ -43,6 +47,14 @@ Allow: /research/
 Allow: /whitepaper/
 Allow: /protocol/
 Allow: /about/
+Allow: /resources/
+Allow: /charter/
+Allow: /transparency/
+Allow: /updates/
+Allow: /changelog/
+Allow: /vl/
+Allow: /collaborate/
+Allow: /newsletter/
 Disallow: /api/
 Disallow: /admin/
 Disallow: /404.html

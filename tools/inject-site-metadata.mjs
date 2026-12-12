@@ -19,6 +19,16 @@ export const HREFLANG = ["en", "x-default"];
 const HREFLANG_RE = /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang=)[^>]*>/gi;
 const CANONICAL_RE = /<link\b[^>]*rel=["']canonical["'][^>]*>/i;
 
+const ROBOTS_RE = /<meta\b[^>]*name=["']robots["'][^>]*>/i;
+const ROBOTS_TAG = '<meta name="robots" content="index, follow, max-image-preview:large">';
+
+export function applyRobots(html) {
+  if (ROBOTS_RE.test(html)) return html;
+  const descTag = html.match(/<meta\b[^>]*name=["']description["'][^>]*>/i)?.[0];
+  if (descTag) return html.replace(descTag, `${descTag}\n${ROBOTS_TAG}`);
+  return html.replace(/<\/head>/i, `${ROBOTS_TAG}</head>`);
+}
+
 export function applyHreflang(html) {
   const stripped = html.replace(HREFLANG_RE, "");
   const canonicalTag = stripped.match(CANONICAL_RE)?.[0];
@@ -90,7 +100,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for await (const file of walk(ROOT)) {
     const before = await readFile(file, "utf8");
     if (!/<\/head>/i.test(before)) continue;
-    const after = applySameAs(applyHreflang(applyFeedLink(before)), sameAs);
+    const after = applySameAs(applyHreflang(applyFeedLink(applyRobots(before))), sameAs);
     if (after !== before) { await writeFile(file, after); changed++; }
   }
   console.log(`Site metadata applied; ${changed} page(s) updated.`);

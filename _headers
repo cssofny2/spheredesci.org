@@ -22,8 +22,14 @@
 /research/tag/*
   X-Robots-Tag: noindex, follow
 
-/research/authors/
-  X-Robots-Tag: noindex, follow
-
 /research/authors/*
   X-Robots-Tag: noindex, follow
+
+/assets/whitepaper/*.md
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8
+  Link: <https://spheredesci.org/whitepaper/>; rel="canonical"
+
+/llms.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=utf-8

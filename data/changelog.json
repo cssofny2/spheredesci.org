@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.1",
-  "released": "2026-12-03",
+  "current_version": "1.6.2",
+  "released": "2026-12-12",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,33 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.2",
+      "date": "2026-12-12",
+      "title": "Technical SEO audit remediation, automated XML sitemap, self-hosted fonts & llms.txt",
+      "scope": "Platform, SEO & Accessibility",
+      "summary": "Resolves all Screaming Frog audit findings, switches whitepaper Markdown exports and llms.txt to UTF-8 plain text, replaces third-party 403 references and CDN Tailwind/font calls, cleans up glossary and changelog heading hierarchy, and introduces automated sitemap generation.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Added /llms.txt, default robots meta injection, automated sitemap generation with exact lastmod and verified main-content images, and expanded AI crawler permissions in robots.txt.",
+          "href": "/llms.txt",
+          "link_label": "llms.txt"
+        },
+        {
+          "type": "fixed",
+          "text": "Rebuilt /resources/equipment/ onto the site stylesheet without external CDN Tailwind, replaced broken 403 vendor/standard citations with HTTP 200 sources, self-hosted fonts across templates, and resolved duplicate X-Robots-Tag and content-type headers.",
+          "href": "/resources/equipment/",
+          "link_label": "Equipment procurement plan"
+        },
+        {
+          "type": "improved",
+          "text": "Aligned page dateModified metadata with visible content, expanded thin glossary and knowledge entries with keyword metadata, added FAQPage schema on / and /research/record-replay-resonance/, and normalized footer/aside headings.",
+          "href": "/glossary/",
+          "link_label": "Glossary"
+        }
+      ]
+    },
     {
       "version": "1.6.1",
       "date": "2026-12-03",

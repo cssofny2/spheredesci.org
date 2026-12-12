@@ -8,7 +8,7 @@ Run from the repository root after editing data (logo SVGs come from tools/make-
 
 Vote data (ballots, comments, remixes) lives in the Cloudflare D1 database behind /api/vote/*, never in these files.
 """
-import importlib.util, json, re, sys
+import importlib.util, json, re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -117,18 +117,7 @@ def worker_projects(projects, items_by):
 
 
 def sitemap(projects, images_by, counts):
-    p = ROOT / "sitemap.xml"
-    x = p.read_text(encoding="utf-8")
-    if "xmlns:image=" not in x:
-        x = x.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/image/1.1" ', 1)
-    x = re.sub(r"\s*<url>\s*<loc>https://spheredesci\.org/vote/.*?</url>\s*", "", x, flags=re.S)
-    entries = f'<url><loc>{SITE}/vote/</loc><lastmod>{projects[0]["added"]}</lastmod></url>\n'
-    for pr in projects:
-        imgs = "".join(f"<image:image><image:loc>{esc(u)}</image:loc><image:title>{esc(t)}</image:title><image:caption>{esc(c)}</image:caption></image:image>" for u, t, c in images_by[pr["slug"]])
-        entries += f'<url><loc>{SITE}/vote/{pr["slug"]}/</loc><lastmod>{pr["added"]}</lastmod>{imgs}</url>\n'
-    x = x.replace("</urlset>", entries + "</urlset>")
-    p.write_text(x, encoding="utf-8")
-    print("updated sitemap.xml")
+    subprocess.run(["node", str(ROOT / "tools/build-sitemap.mjs")], check=True)
 
 
 def main():

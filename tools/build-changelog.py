@@ -166,7 +166,7 @@ def build_changelog_page(data: dict) -> str:
     )
 
     release_items = "".join(
-        render_release_item(r, is_latest=(i == 0), heading_tag="h2", include_id=True)
+        render_release_item(r, is_latest=(i == 0), heading_tag="h3", include_id=True)
         for i, r in enumerate(releases)
     )
 

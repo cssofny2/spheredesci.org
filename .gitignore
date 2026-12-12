@@ -14,3 +14,7 @@ __pycache__/
 Thumbs.db
 .env
 .env.*
+/research/archive/
+/research/authors/
+/research/category/
+/research/tag/

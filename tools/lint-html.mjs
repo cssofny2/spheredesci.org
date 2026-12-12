@@ -103,6 +103,23 @@ export function lintPage(html, rel) {
   if (h1s !== 1) errors.push(`${rel}: expected exactly one <h1>, found ${h1s}`);
   if (!/<html\b[^>]*\slang=/i.test(html)) errors.push(`${rel}: <html> is missing a lang attribute`);
   if (!/<title>\s*\S[\s\S]*?<\/title>/i.test(html)) errors.push(`${rel}: missing or empty <title>`);
+  if (/cdn\.tailwindcss\.com/i.test(html) && !rel.startsWith("projects/panton/")) {
+    errors.push(`${rel}: external Tailwind CDN script is forbidden`);
+  }
+  if (/&amp;(?:rsquo|lsquo|ldquo|rdquo|ndash|mdash|nbsp|middot|#\d+|#x[0-9a-f]+);/i.test(body)) {
+    errors.push(`${rel}: double-escaped HTML entity in page text`);
+  }
+  const mainMatch = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+  if (mainMatch) {
+    let prev = 0;
+    for (const m of mainMatch[1].matchAll(/<h([1-6])\b/gi)) {
+      const level = Number(m[1]);
+      if (prev && level > prev + 1) {
+        errors.push(`${rel}: skipped heading level h${prev} -> h${level} inside <main>`);
+      }
+      prev = level;
+    }
+  }
   const desc = html.match(/<meta\b[^>]*name=["']description["'][^>]*>/i)?.[0];
   if (!desc || !(attr(desc, "content") || "").trim()) errors.push(`${rel}: missing or empty meta description`);
   if (!/<link\b[^>]*rel=["']canonical["'][^>]*>/i.test(html)) errors.push(`${rel}: missing canonical link`);
@@ -136,10 +153,19 @@ export function lintPage(html, rel) {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const errors = [];
+  const seenTitles = new Map();
   let pages = 0;
   for await (const file of walk(ROOT)) {
     const rel = path.relative(ROOT, file).split(path.sep).join("/");
-    errors.push(...lintPage(await readFile(file, "utf8"), rel));
+    const html = await readFile(file, "utf8");
+    errors.push(...lintPage(html, rel));
+    if (rel !== "404.html" && rel !== "panton.html" && !rel.startsWith("projects/panton/")) {
+      const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.replace(/\s+/g, " ").trim().toLowerCase();
+      if (title) {
+        if (seenTitles.has(title)) errors.push(`${rel}: duplicate <title> also used by ${seenTitles.get(title)}`);
+        else seenTitles.set(title, rel);
+      }
+    }
     pages++;
   }
   if (errors.length) {

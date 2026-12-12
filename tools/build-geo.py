@@ -77,10 +77,17 @@ def set_faq_schema(page_html, node, url):
         graph = data.get("@graph")
         if graph is None:
             return m.group(0)
-        graph[:] = [n for n in graph if n.get("@type") != "FAQPage"]
         node_out = dict(node)
         node_out["@id"] = url + "#faq"
-        graph.append(node_out)
+        indices = [i for i, n in enumerate(graph) if n.get("@type") == "FAQPage"]
+        if len(indices) == 1 and graph[indices[0]] == node_out:
+            return m.group(0)
+        if indices:
+            first_idx = indices[0]
+            graph[:] = [n for i, n in enumerate(graph) if i == first_idx or n.get("@type") != "FAQPage"]
+            graph[first_idx] = node_out
+        else:
+            graph.append(node_out)
         return m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + m.group(3)
 
     return LD_RE.sub(repl, page_html, count=1)

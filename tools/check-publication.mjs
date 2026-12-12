@@ -127,4 +127,55 @@ for (const record of index.filter((item) => item.kind === "research")) {
   if (!rss.includes(`<guid isPermaLink="true">${SITE}${record.url}</guid>`)) fail(`${record.url}: missing RSS feed item.`);
 }
 
+const { readdir } = await import("node:fs/promises");
+const SKIP_SITEMAP_DIRS = new Set(["node_modules", ".git", ".github", ".wrangler", "tools", "data", "content", "worker", "migrations", "docs", "admin", "projects", "analytics"]);
+const isValidIsoDate = (val) => /^\d{4}-\d{2}-\d{2}$/.test(val) && Number.isFinite(Date.parse(`${val}T00:00:00Z`)) && new Date(`${val}T00:00:00Z`).toISOString().slice(0, 10) === val;
+
+for (const block of sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+  const inner = block[1];
+  const loc = htmlText(inner.match(/<loc>([\s\S]*?)<\/loc>/)?.[1] || "");
+  const lastmod = inner.match(/<lastmod>([\s\S]*?)<\/lastmod>/)?.[1]?.trim() || "";
+  if (!loc.startsWith(`${SITE}/`)) fail(`Sitemap URL has unexpected origin: ${loc}`);
+  if (!isValidIsoDate(lastmod)) fail(`Sitemap entry ${loc} has invalid <lastmod>: "${lastmod}"`);
+  const relPath = loc === `${SITE}/` ? "index.html" : `${loc.slice(SITE.length + 1)}index.html`;
+  let html;
+  try {
+    html = await readFile(path.join(ROOT, relPath), "utf8");
+  } catch {
+    fail(`Sitemap entry ${loc} points to missing file: ${relPath}`);
+  }
+  if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) fail(`Sitemap entry ${loc} is marked noindex.`);
+  for (const imgMatch of inner.matchAll(/<image:loc>([\s\S]*?)<\/image:loc>/g)) {
+    const imgLoc = htmlText(imgMatch[1]);
+    if (imgLoc.includes("?")) fail(`Sitemap image URL must not contain query strings: ${imgLoc}`);
+    if (!imgLoc.startsWith(`${SITE}/`)) fail(`Sitemap image URL must be on-site: ${imgLoc}`);
+    try {
+      await access(path.join(ROOT, decodeURIComponent(imgLoc.slice(SITE.length + 1))));
+    } catch {
+      fail(`Sitemap image file does not exist on disk: ${imgLoc}`);
+    }
+  }
+}
+
+async function walkPublicHtml(dir) {
+  const out = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!SKIP_SITEMAP_DIRS.has(entry.name) && !entry.name.startsWith(".")) out.push(...await walkPublicHtml(full));
+    } else if (entry.name.endsWith(".html") && entry.name !== "panton.html" && entry.name !== "404.html") {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+for (const file of await walkPublicHtml(ROOT)) {
+  const html = await readFile(file, "utf8");
+  if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) continue;
+  const rel = path.relative(ROOT, file).split(path.sep).join("/");
+  const expectedUrl = rel === "index.html" ? `${SITE}/` : `${SITE}/${rel.slice(0, -"index.html".length)}`;
+  if (!sitemapSet.has(expectedUrl)) fail(`Indexable page missing from sitemap.xml: ${expectedUrl}`);
+}
+
 console.log(`Publication checks passed: ${index.length} indexed pages, ${sitemapUrls.length} sitemap URLs, and ${index.filter((item) => item.kind === "research").length} RSS entries.`);

@@ -26,6 +26,7 @@ a.publication-tag:hover{border-color:var(--signal);color:var(--signal)}
 .publication-catalog>h2{font-size:1.8rem;color:var(--ink);margin-bottom:.5rem}
 .publication-catalog>p{max-width:68ch;color:#c3ccd7;line-height:1.7}
 .publication-reading-layout{display:grid;grid-template-columns:minmax(13rem,220px) minmax(0,1fr);align-items:start;gap:3rem}
+.publication-reading-layout:not(:has(>.publication-toc)){grid-template-columns:minmax(0,1fr)}
 .publication-toc{position:sticky;top:6rem;max-height:calc(100vh - 7rem);overflow:auto;border-left:1px solid var(--line);padding:0 0 0 1rem}
 .publication-toc h2{margin:0 0 .8rem;color:var(--ink);font-size:.9rem}
 .publication-toc ol{list-style:none;margin:0;padding:0}
