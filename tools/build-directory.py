@@ -266,10 +266,11 @@ def build_newsletter():
              '<label>Email address to remove<input type="email" name="email" autocomplete="email" required maxlength="200"></label>'
              '<label>Reason (optional)<input type="text" name="reason" maxlength="300"></label>'
              '<button class="review-btn" type="submit">Opt out</button></form>')
+    latest_frag = re.sub(r"<(/?)h2(\b[^>]*)>", r"<\1h4\2>", frag(latest))
     body = ('<div id="nl-status" class="note" role="status" aria-live="polite" hidden></div>'
             '<h2 id="latest">Latest issue</h2>'
             f'<div class="issue-card"><p class="issue-meta">Issue {latest["number"]} &middot; <time datetime="{latest["date"]}">{human(latest["date"])}</time></p>'
-            f'<h3><a href="/newsletter/{latest["slug"]}/">{esc(latest["title"])}</a></h3>{frag(latest)}</div>'
+            f'<h3><a href="/newsletter/{latest["slug"]}/">{esc(latest["title"])}</a></h3>{latest_frag}</div>'
             '<h2 id="archive">Archive</h2><p>Every issue stays on this site as a permanent reference. Newer issues appear first.</p>'
             f'<ul class="issue-list">{archive}</ul>'
             '<h2 id="subscribe">Subscribe</h2><p id="sub-h" class="sr-only">Subscribe form</p>'

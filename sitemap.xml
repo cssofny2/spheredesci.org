@@ -5,7 +5,7 @@
     <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://spheredesci.org/assets/vl/vl-banner.svg</image:loc>
-      <image:caption>SPHEREVL — Level 0 educational resonance simulator for Project S.P.H.E.R.E. (not measurements or validation)</image:caption>
+      <image:caption>SPHEREVL Level 0 educational resonance simulator banner (not real measurements)</image:caption>
     </image:image>
   </url>
   <url>
@@ -54,7 +54,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ant-b-01/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/atomic-clock/</loc>
@@ -66,11 +66,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/digital-twin/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/emat/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/estimand/</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/fair-principles/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/frf/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/gum/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/interferometry/</loc>
@@ -110,11 +110,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/preregistration/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/qualification-confirmation-replication/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quantum-field-theory/</loc>
@@ -138,7 +138,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vna/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/</loc>
@@ -154,19 +154,19 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/interferometry/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -178,11 +178,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/learn/blinding-in-physics-experiments/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/can-sound-change-resonant-frequency/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/digital-twin-simulation-in-physics/</loc>
@@ -198,7 +198,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/learn/impulse-response-sine-sweep-deconvolution/</loc>
-    <lastmod>2026-10-16</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/laser-doppler-vibrometry-basics/</loc>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/learn/what-is-desci/</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/what-is-resonant-frequency/</loc>
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/acoustic-resonators-above-100ghz-nist-2026/</loc>
@@ -294,7 +294,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/environment-replay-copper-sphere-relocation/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/frequency-measurement-error-budget/</loc>
@@ -350,7 +350,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/resources/rf-isolation-and-telemetry/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/resources/synchronized-resonance-measurement-hardware/</loc>

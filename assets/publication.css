@@ -42,7 +42,8 @@ a.publication-tag:hover{border-color:var(--signal);color:var(--signal)}
 .publication-body code{font-size:.88em}
 .publication-body img{max-width:100%;height:auto}
 .publication-references,.publication-related,.publication-faq{margin:2.5rem 0;padding-top:1rem;border-top:1px solid var(--line)}
-.publication-references h2,.publication-related h2,.publication-faq h2{font-size:1.3rem}
+.publication-references h2,.publication-related h2,.publication-related-heading,.publication-faq h2{font-size:1.3rem;font-weight:700;color:var(--ink);margin:0 0 .85rem}
+.publication-related-subheading{font-size:1.05rem;font-weight:600;color:var(--ink);margin:1.25rem 0 .6rem}
 .publication-references li,.publication-related li{margin:.8rem 0}
 .publication-references a{color:var(--accent)}
 .publication-related ul{padding-left:1.2rem}
