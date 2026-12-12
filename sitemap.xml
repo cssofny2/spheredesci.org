@@ -369,6 +369,10 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/video/locational-variable/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/vl/</loc>
     <lastmod>2026-11-24</lastmod>
     <image:image>
@@ -972,9 +976,5 @@
       <image:loc>https://spheredesci.org/assets/diagrams/control-matrix-overview.svg</image:loc>
       <image:caption>Seventeen-row adversarial control matrix organized by confounder domain and binding failure action</image:caption>
     </image:image>
-  </url>
-  <url>
-    <loc>https://spheredesci.org/video/locational-variable/</loc>
-    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>
