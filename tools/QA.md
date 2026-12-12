@@ -130,3 +130,10 @@ submitted during QA because it would send an external email.
 - Verify the chronological list renders cleanly without JavaScript, that the Newest/Oldest order toggle and change-type filter chips work when JavaScript is enabled, and that no horizontal overflow occurs at 390 px mobile or 1440 px desktop.
 - Keep the notice distinguishing website release versions from the registered Protocol LOC-1 record on OSF and the archived Zenodo whitepaper.
 
+## Added 2026-12-12: SEO remediation, automated sitemap, plain-text exports & `llms.txt`
+
+- `sitemap.xml` is generated deterministically by `node tools/build-sitemap.mjs` (integrated into `npm run build` and `python3 tools/build-vote.py`). Never hand-edit `sitemap.xml`. `tools/check-publication.mjs` verifies that every sitemap URL resolves to an existing indexable page with valid `<lastmod>`, every indexable public HTML file appears in `sitemap.xml`, and every local `<image:loc>` resolves on disk without query parameters.
+- `node tools/lint-html.mjs` rejects `cdn.tailwindcss.com`, double-escaped entities (`&amp;rsquo;`, etc.), skipped `<main>` heading levels, and duplicate `<title>` tags across public routes.
+- Verify Cloudflare preview/production response headers return `Content-Type: text/plain; charset=utf-8` (and canonical `Link` header) for `/assets/whitepaper/SPHERE-WP-001-v2.0.md` and `/llms.txt`, and only a single `X-Robots-Tag: noindex, follow` on `/research/authors/`.
+- Confirm `resources/equipment/index.html` renders cleanly without external CDN Tailwind or external Google Fonts, and that all external citations return HTTP 200.
+

@@ -3,6 +3,7 @@
   "pages": {
     "/": {
       "anchor": "after_p",
+      "faqs_from_page": true,
       "summary_title": "Key facts",
       "summary": [
         "<strong>What:</strong> Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is a staged experimental research program subjecting unconventional, source-inspired hypotheses to conventional metrology, uncertainty analysis, controls, preregistration, and independent replication.",
@@ -53,6 +54,9 @@
         "Nothing in the research journal amends the immutable registered <a href=\"/protocol/\">Protocol LOC-1</a> on OSF.",
         "Project S.P.H.E.R.E. is at the pre-results readiness stage; hypotheses are not findings."
       ]
+    },
+    "/research/record-replay-resonance/": {
+      "faqs_from_page": true
     },
     "/whitepaper/": {
       "anchor": "after_h1",

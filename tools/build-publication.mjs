@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { breadcrumbHtml } from "./lib/breadcrumbs.mjs";
 import { loadRelatedProperties, relatedLinksHtml, relatedResearch } from "./lib/related-links.mjs";
+import { buildSitemap } from "./build-sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://spheredesci.org";
@@ -39,7 +40,21 @@ const dateLabel = (value) => new Intl.DateTimeFormat("en", { dateStyle: "long", 
 const isIsoDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(`${value}T00:00:00Z`)) && new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value;
 const absolute = (route) => `${SITE}${route.endsWith("/") ? route : `${route}/`}`;
 const toJsonLd = (value) => JSON.stringify(value).replaceAll("<", "\\u003c");
-const decodeHtml = (value = "") => value.replace(/&quot;/g, '"').replace(/&#39;|&apos;|&#x27;/gi, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&amp;/g, "&");
+const decodeHtml = (value = "") => value
+  .replace(/&quot;/g, '"')
+  .replace(/&#39;|&apos;|&#x27;/gi, "'")
+  .replace(/&rsquo;/gi, "\u2019")
+  .replace(/&lsquo;/gi, "\u2018")
+  .replace(/&ldquo;/gi, "\u201c")
+  .replace(/&rdquo;/gi, "\u201d")
+  .replace(/&ndash;/gi, "\u2013")
+  .replace(/&mdash;/gi, "\u2014")
+  .replace(/&nbsp;/gi, " ")
+  .replace(/&middot;/gi, "\u00b7")
+  .replace(/&lt;/g, "<")
+  .replace(/&gt;/g, ">")
+  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+  .replace(/&amp;/g, "&");
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const template = await readFile(path.join(ROOT, "research", "index.html"), "utf8");
@@ -450,6 +465,7 @@ function pageHead({ title, description, url, type = "website", schema, noindex =
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}">
 <meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${e(image)}">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
 <link href="/assets/site.css" rel="stylesheet"><link href="/assets/publication.css" rel="stylesheet">
 <script type="application/ld+json">${toJsonLd(schema)}</script>`;
 }
@@ -560,7 +576,7 @@ function renderedArticle(record, allRecords) {
     const profile = authorProfiles.find((item) => item.name === name);
     return `<a href="/research/authors/${e(profile?.slug || slugify(name))}/">${e(name)}</a>`;
   }).join(", ");
-  const authorPanel = record.authors.map((name) => {
+  const authorPanel = record.kind === "glossary" ? "" : record.authors.map((name) => {
     const profile = authorProfiles.find((item) => item.name === name);
     return `<section class="author-panel" aria-label="About the author"><h2>About ${e(name)}</h2><p>${e(profile?.bio || "Author biography has not been provided yet.")}</p><a href="/research/authors/${e(profile?.slug || slugify(name))}/">View author profile and articles</a></section>`;
   }).join("");
@@ -573,13 +589,14 @@ function renderedArticle(record, allRecords) {
   const faqs = record.faqs || [];
   const image = record.featuredImage ? `<figure class="publication-hero"><img src="${e(record.featuredImage)}" alt="${e(record.featuredImageAlt)}" loading="lazy" decoding="async"></figure>` : "";
   const disclaimer = record.kind === "research" ? `<aside class="research-disclaimer" aria-label="Research status notice"><strong>Research status:</strong> Project S.P.H.E.R.E. is at proposal stage. This page presents a hypothesis, plan, or method—not a measurement result or scientific validation.</aside>` : "";
-  const share = `<nav class="publication-share" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absolute(record.url))}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(record.title)}&body=${encodeURIComponent(absolute(record.url))}">Email</a><a href="https://bsky.app/intent/compose?text=${encodeURIComponent(`${record.title} ${absolute(record.url)}`)}" target="_blank" rel="noopener noreferrer">Bluesky</a></nav>`;
+  const share = `<nav class="publication-share" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(absolute(record.url))}" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(record.title)}&body=${encodeURIComponent(absolute(record.url))}">Email</a><a href="https://bsky.app/intent/compose?text=${encodeURIComponent(`${record.title} ${absolute(record.url)}`)}" target="_blank" rel="noopener noreferrer nofollow">Bluesky</a></nav>`;
   const revisionEntries = Array.isArray(record.revisions) && record.revisions.length
     ? record.revisions
     : [{ date: record.published, note: record.updated === record.published ? "Initial publication; no separate revision note supplied." : "Initial publication." },
       ...(record.updated !== record.published ? [{ date: record.updated, note: "Last updated; details not itemized." }] : [])];
   const revisions = `<details class="revision-history"><summary>Revision history</summary><ol>${revisionEntries.map((item) => `<li><time datetime="${e(item.date)}">${e(item.date)}</time>${item.note ? ` — ${e(item.note)}` : ""}</li>`).join("")}</ol></details>`;
-  const exploreLinks = relatedLinksHtml({ research: relatedResearch(record, allRecords), config: relatedConfig });
+  const relatedUrls = new Set(related.map((item) => item.url));
+  const exploreLinks = relatedLinksHtml({ research: relatedResearch(record, allRecords).filter((item) => !relatedUrls.has(item.url)), config: relatedConfig });
   const content = `${breadcrumbHtml(breadcrumbs)}
 <article class="publication-article"><header class="publication-header">${image}<p class="publication-category">${categoryLink}</p><h1 class="page-title">${e(record.title)}</h1><p class="page-lede">${e(record.description)}</p>${meta}<div class="publication-tags">${tags}</div>${share}</header>
 ${disclaimer}<div class="publication-reading-layout">${tocMarkup(record.headings)}<div class="article-body publication-body">${record.bodyHtml}${faqMarkup(faqs)}${references}${revisions}${authorPanel}${knowledgeSection}${relatedSection}${relatedTermsSection}${exploreLinks}${previousNext}</div></div></article>`;
@@ -675,7 +692,7 @@ function authorPage(profile) {
 function taxonomyPage({ title, route, records, description }) {
   const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(title)}</h1><p class="page-lede">${e(description)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
   const seoTitle = title.startsWith("Research tagged ")
-    ? `${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
+    ? `Tag: ${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
     : `${title} | Research | Project S.P.H.E.R.E.`;
   return pageShell({ title: seoTitle, description, url: route, content, schema: indexSchema(title, description, route, records), noindex: true });
 }
@@ -764,7 +781,10 @@ async function readLegacyResearch(generatedSlugs) {
     const plainText = words(decodeHtml(stripHtmlTags(article)));
     const readTime = Math.max(1, Math.ceil(plainText.split(/\s+/).filter(Boolean).length / 200));
     const explicitRelated = [...article.matchAll(/<a href="\/research\/([a-z0-9-]+)\/">/gi)].map((match) => match[1]).filter((slug) => slug !== entry.name);
-    const headings = [...article.matchAll(/<h([2-4])[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h\1>/gi)].map((match) => ({ level: Number(match[1]), id: match[2], title: decodeHtml(stripHtmlTags(match[3], "").trim()) }));
+    const headings = [...article.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*>\s*<h([2-4])(?![^>]*\bid=)[^>]*>([\s\S]*?)<\/h\2>|<h([2-4])[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/h\4>/gi)]
+      .map((match) => match[1]
+        ? { level: Number(match[2]), id: match[1], title: decodeHtml(stripHtmlTags(match[3], "").trim()) }
+        : { level: Number(match[4]), id: match[5], title: decodeHtml(stripHtmlTags(match[6], "").trim()) });
     pages.push({
       kind: "research", slug: entry.name, url: `/research/${entry.name}/`, title, description,
       published, updated, category, tags: [], author: "Project S.P.H.E.R.E.", authors: ["Project S.P.H.E.R.E."],
@@ -832,9 +852,11 @@ async function updateLegacyPages(legacy, records) {
     if (!html.includes('class="research-disclaimer"')) {
       html = html.replace(/(<p class="page-meta">[\s\S]*?<\/p>)/i, '$1<aside class="research-disclaimer" aria-label="Research status notice"><strong>Research status:</strong> Project S.P.H.E.R.E. is at proposal stage. This page presents a hypothesis, plan, or method—not a measurement result or scientific validation.</aside>');
     }
-    if (!html.includes('class="publication-share"')) {
-      const url = absolute(record.url);
-      const share = `<nav class="publication-share" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(record.title)}&body=${encodeURIComponent(url)}">Email</a><a href="https://bsky.app/intent/compose?text=${encodeURIComponent(`${record.title} ${url}`)}" target="_blank" rel="noopener noreferrer">Bluesky</a></nav>`;
+    const url = absolute(record.url);
+    const share = `<nav class="publication-share" aria-label="Share this article"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a><a href="mailto:?subject=${encodeURIComponent(record.title)}&body=${encodeURIComponent(url)}">Email</a><a href="https://bsky.app/intent/compose?text=${encodeURIComponent(`${record.title} ${url}`)}" target="_blank" rel="noopener noreferrer nofollow">Bluesky</a></nav>`;
+    if (/<nav class="publication-share"[\s\S]*?<\/nav>/i.test(html)) {
+      html = html.replace(/<nav class="publication-share"[\s\S]*?<\/nav>/i, share);
+    } else {
       html = html.replace(/(<p class="page-meta">[\s\S]*?<\/p>)/i, `$1${share}`);
     }
     if (!html.includes('class="author-panel"')) {
@@ -849,8 +871,9 @@ async function updateLegacyPages(legacy, records) {
       html = html.replace("</article>", `${block}</article>`);
     }
     const toc = record.headings.length ? `<nav class="article-aside publication-toc" aria-label="Table of contents"><details open><summary>On this page</summary><ol>${record.headings.map((heading) => `<li class="toc-level-${heading.level}"><a href="#${e(heading.id)}">${e(heading.title)}</a></li>`).join("")}</ol></details></nav>` : "";
-    const oldToc = /<aside class="[^"]*\barticle-aside\b[^"]*\bpublication-toc\b"[\s\S]*?<\/aside>/i;
+    const oldToc = /<(?:aside|nav) class="[^"]*\barticle-aside\b[^"]*\bpublication-toc\b"[\s\S]*?<\/(?:aside|nav)>/i;
     if (oldToc.test(html)) html = html.replace(oldToc, toc);
+    if (!html.includes('href="/assets/publication.css"')) html = html.replace("</head>", '<link href="/assets/publication.css" rel="stylesheet"></head>');
     if (!html.includes('src="/assets/analytics.js"')) html = html.replace("</head>", '<script src="/assets/analytics.js" defer></script></head>');
     if (!html.includes('src="/assets/publication-article.js"')) html = html.replace("</head>", '<script src="/assets/publication-article.js" defer></script></head>');
     await mkdir(path.dirname(record.file), { recursive: true });
@@ -862,46 +885,6 @@ function rssFeed(records) {
   const items = records.filter((record) => record.kind === "research").sort((a, b) => b.updated.localeCompare(a.updated)).map((record) => `<item><title>${xml(record.title)}</title><link>${xml(absolute(record.url))}</link><guid isPermaLink="true">${xml(absolute(record.url))}</guid><description>${xml(record.description)}</description><pubDate>${new Date(`${record.updated}T00:00:00Z`).toUTCString()}</pubDate><category>${xml(record.category)}</category></item>`).join("");
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel><title>Project S.P.H.E.R.E. Research</title><link>${SITE}/research/</link><description>Proposal-stage research and methods from Project S.P.H.E.R.E. Hypotheses are not findings.</description><language>en</language><lastBuildDate>${new Date(`${TODAY}T00:00:00Z`).toUTCString()}</lastBuildDate>${items}</channel></rss>\n`;
-}
-
-function updateSitemap(urls, dateByUrl = new Map()) {
-  return readFile(path.join(ROOT, "sitemap.xml"), "utf8").then(async (current) => {
-    const allowed = new Set(urls.map((url) => absolute(url)));
-    const prefixes = ["/research/", "/knowledge/", "/glossary/"];
-    const dropExact = new Set([`${SITE}/projects/`]);
-    const known = new Set();
-    let updated = current.replace(/<url>[\s\S]*?<\/url>[ \t]*\r?\n?/g, (full) => {
-      const loc = decodeHtml(full.match(/<loc>([\s\S]*?)<\/loc>/)?.[1] || "");
-      if (dropExact.has(loc)) return "";
-      if (prefixes.some((prefix) => loc.startsWith(`${SITE}${prefix}`)) && !allowed.has(loc)) return "";
-      known.add(loc);
-      if (allowed.has(loc)) {
-        const targetDate = dateByUrl.get(loc) || TODAY;
-        if (/<lastmod>[\s\S]*?<\/lastmod>/.test(full)) {
-          const existing = full.match(/<lastmod>([\s\S]*?)<\/lastmod>/)?.[1]?.trim() || "";
-          if (targetDate > existing) {
-            return full.replace(/<lastmod>[\s\S]*?<\/lastmod>/, `<lastmod>${targetDate}</lastmod>`);
-          }
-          return full;
-        }
-        return full.replace("</url>", `<lastmod>${targetDate}</lastmod></url>`);
-      }
-      return full;
-    });
-    const additions = urls
-      .filter((url) => !known.has(absolute(url)))
-      .map((url) => {
-        const abs = absolute(url);
-        const date = dateByUrl.get(abs) || TODAY;
-        return `<url><loc>${xml(abs)}</loc><lastmod>${date}</lastmod></url>`;
-      });
-    const end = updated.lastIndexOf("</urlset>");
-    if (end < 0) throw new Error("sitemap.xml does not contain a closing </urlset>.");
-    const prefix = updated.slice(0, end);
-    const suffix = updated.slice(end);
-    const joiner = additions.length ? `${prefix.endsWith("\n") ? "" : "\n"}${additions.join("\n")}\n` : "";
-    await writeFile(path.join(ROOT, "sitemap.xml"), `${prefix}${joiner}${suffix}`);
-  });
 }
 
 function safeJson(value) {
@@ -1084,21 +1067,6 @@ await writeFile(path.join(ROOT, "assets", "publication-search.json"), safeJson(a
 }))));
 await writeFile(path.join(ROOT, "rss.xml"), rssFeed(researchRecords));
 await updateLegacyPages(legacy, allSearchRecords);
-const sitemapDates = new Map([
-  ...allSearchRecords.map((record) => [absolute(record.url), record.updated]),
-  [absolute("/research/"), TODAY],
-  [absolute("/knowledge/"), TODAY],
-  [absolute("/glossary/"), TODAY],
-  [absolute("/search/"), TODAY],
-]);
-await updateSitemap([
-  "/", "/updates/", "/changelog/", "/privacy/", "/search/",
-  "/research/",
-  ...researchContent.map((record) => record.url),
-  ...legacy.map((record) => record.url),
-  ...knowledgeContent.map((record) => record.url),
-  ...glossaryRecords.map((record) => record.url),
-  "/knowledge/", "/glossary/",
-], sitemapDates);
+await buildSitemap();
 
 console.log(`Built publication: ${researchRecords.length} research pages, ${knowledgeRecords.length} knowledge pages, ${glossaryRecords.length} glossary terms, ${categoryRoutes.size} categories, ${tagRoutes.size} tags, ${authorProfiles.length} authors.`);

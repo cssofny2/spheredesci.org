@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Synchronize <nav class="site-nav">...</nav> across all static HTML pages from tools/nav_spec.py.
+"""Synchronize navigation, shared footer, and self-hosted font preload across static HTML pages.
 
-Preserves all page metadata, scripts, main content, and footers untouched while
-setting the exact active route and section indicator for each page.
+Preserves all page metadata, scripts, and main content while keeping shared chrome
+and font loading consistent with tools/nav_spec.py.
 """
 from __future__ import annotations
 
@@ -13,11 +13,20 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 
-from nav_spec import nav_key_for_relpath, render_nav  # noqa: E402
+from nav_spec import FOOTER_HTML, nav_key_for_relpath, render_nav  # noqa: E402
 
 SKIP_DIRS = {"node_modules", ".git", ".github", ".wrangler", "tools", "data", "content", "worker", "migrations", "docs"}
 SKIP_FILES = {"panton.html"}
 NAV_RE = re.compile(r'<nav class="site-nav"[\s\S]*?</nav>')
+FOOTER_RE = re.compile(r'<footer class="site-footer">[\s\S]*?</footer>')
+FONT_LINK_RE = re.compile(
+    r'(?:<link\s+rel="preconnect"\s+href="https://fonts\.g(?:oogleapis|static)\.com"[^>]*>\s*)+'
+    r'(?:<link[^>]+href="https://fonts\.googleapis\.com/css2\?[^"]+"[^>]*>\s*)?'
+    r'|<link[^>]+href="https://fonts\.googleapis\.com/css2\?[^"]+"[^>]*>\s*',
+    re.IGNORECASE,
+)
+FONT_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>'
+SITE_CSS_RE = re.compile(r'(<link[^>]+href="/assets/(?:tailwind|site)\.css"[^>]*>)')
 
 
 def main() -> int:
@@ -27,15 +36,24 @@ def main() -> int:
         if any(part in SKIP_DIRS for part in rel.parts) or rel.name in SKIP_FILES or rel.parts[:2] == ("projects", "panton"):
             continue
         html = path.read_text(encoding="utf-8")
-        if '<nav class="site-nav"' not in html:
-            continue
-        key = nav_key_for_relpath(rel.as_posix())
-        new_nav = render_nav(key, include_skip=False)
-        new_html, count = NAV_RE.subn(lambda _: new_nav, html, count=1)
-        if count and new_html != html:
+        new_html = html
+
+        if '<nav class="site-nav"' in new_html:
+            key = nav_key_for_relpath(rel.as_posix())
+            new_nav = render_nav(key, include_skip=False)
+            new_html, _ = NAV_RE.subn(lambda _: new_nav, new_html, count=1)
+
+        if '<footer class="site-footer">' in new_html:
+            new_html, _ = FOOTER_RE.subn(lambda _: FOOTER_HTML, new_html, count=1)
+
+        new_html = FONT_LINK_RE.sub("", new_html)
+        if "/assets/site.css" in new_html and '/assets/fonts/inter-latin.woff2' not in new_html:
+            new_html, _ = SITE_CSS_RE.subn(lambda m: f"{FONT_PRELOAD}\n{m.group(1)}", new_html, count=1)
+
+        if new_html != html:
             path.write_text(new_html, encoding="utf-8", newline="\n")
             updated += 1
-    print(f"Synced navigation across {updated} HTML file(s).")
+    print(f"Synced chrome & fonts across {updated} HTML file(s).")
     return 0
 
 

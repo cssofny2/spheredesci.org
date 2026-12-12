@@ -88,3 +88,19 @@ test("analytics and vote endpoints return 403 instead of 500 on malformed Origin
   }
 });
 
+test("worker.fetch normalizes Content-Type and canonical Link headers for whitepaper Markdown and llms.txt", async () => {
+  const mockEnv = {
+    ASSETS: {
+      fetch: async () => new Response("# Whitepaper", { status: 200, headers: { "content-type": "text/markdown" } }),
+    },
+  };
+  const mdRes = await worker.fetch(new Request("https://spheredesci.org/assets/whitepaper/SPHERE-WP-001-v2.0.md"), mockEnv);
+  assert.equal(mdRes.status, 200);
+  assert.equal(mdRes.headers.get("content-type"), "text/plain; charset=utf-8");
+  assert.equal(mdRes.headers.get("link"), '<https://spheredesci.org/whitepaper/>; rel="canonical"');
+
+  const llmsRes = await worker.fetch(new Request("https://spheredesci.org/llms.txt"), mockEnv);
+  assert.equal(llmsRes.status, 200);
+  assert.equal(llmsRes.headers.get("content-type"), "text/plain; charset=utf-8");
+});
+

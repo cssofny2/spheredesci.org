@@ -37,7 +37,9 @@
 | **Tier 6** | Educational Explainers (`/learn/`) & Level 0 Simulator (`SPHEREVL`) | Educational outreach only; never scientific measurements or validation |
 | **Tier 7** | Superseded Historical Drafts (`v1.0` Zenodo archive, internal `v1.6`, `$400k` staffing table) | Preserved for historical audit transparency only |
 
-<figure class="article-fig"><img src="/assets/diagrams/document-authority-hierarchy.svg" alt="Seven-tier Project S.P.H.E.R.E. document and evidence precedence hierarchy" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 1. Project S.P.H.E.R.E. document authority hierarchy distinguishing immutable OSF preregistration, technical specifications, draft amendments, and Level 0 educational simulation.</figcaption></figure>
+![Seven-tier Project S.P.H.E.R.E. document and evidence precedence hierarchy](https://spheredesci.org/assets/diagrams/document-authority-hierarchy.svg)
+
+*Figure 1. Project S.P.H.E.R.E. document authority hierarchy distinguishing immutable OSF preregistration, technical specifications, draft amendments, and Level 0 educational simulation.*
 
 ## 2. Verbatim Scientific Positioning & Evidence Gates
 
@@ -49,7 +51,9 @@
 
 No scientific claim advances without clearing sequential, documented gates: **(1)** Hypothesis operationalization → **(2)** Analytical & FEM modal modeling → **(3)** Experimental modal survey → **(4)** Thermal, timing & Allan deviation qualification → **(5)** Independent 3-reviewer sign-off (≥2 metrology/physics reviewers + 1 distinct statistician) → **(6)** Pre-confirmatory OSF lock (`LOC-1` / filed `LOC-1A`) → **(7)** Blinded pilot stress-test (never pooled into confirmation) → **(8)** Fresh blinded confirmatory execution → **(9)** Frozen deterministic pipeline execution → **(10)** Adversarial artifact-challenge matrix → **(11)** Open archival release (raw data + code + deviations within 60 days) → **(12)** Independent external laboratory replication.
 
-<figure class="article-fig"><img src="/assets/diagrams/stage-gates-qualification-replication.svg" alt="Stage gates separating qualification, blinded pilot, fresh confirmation, and independent replication" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 2. Strict stage separation across qualification, blinded pilot, fresh confirmation, and independent external replication.</figcaption></figure>
+![Stage gates separating qualification, blinded pilot, fresh confirmation, and independent replication](https://spheredesci.org/assets/diagrams/stage-gates-qualification-replication.svg)
+
+*Figure 2. Strict stage separation across qualification, blinded pilot, fresh confirmation, and independent external replication.*
 
 ## 3. Motivating Experimental Base & Scope Quarantine
 
@@ -100,7 +104,9 @@ z_{p} = \ln\!\left(\frac{\hat{f}_{T,p}}{\hat{f}_{R,p}}\right), \qquad \Delta_{\t
 
 Raw frequencies `\hat{f}_{T,p}` and `\hat{f}_{R,p}` are always archived alongside ratios so single-channel anomalies cannot hide inside a quotient. The block-adjusted primary linear model estimates position contrast `\theta` while controlling for block fixed effects, order/carryover terms, and (in the designated environmental-adjustment model) measured differential temperature `\Delta T_p` and barometric/humidity covariates.
 
-<figure class="article-fig"><img src="/assets/diagrams/raw-to-inference-pipeline.svg" alt="Eight-stage raw-to-inference deterministic data and blinding pipeline" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 3. Deterministic 8-stage raw-to-inference pipeline from time-stamped LDV acquisition through frozen modal estimation, blind verification, and public archival release.</figcaption></figure>
+![Eight-stage raw-to-inference deterministic data and blinding pipeline](https://spheredesci.org/assets/diagrams/raw-to-inference-pipeline.svg)
+
+*Figure 3. Deterministic 8-stage raw-to-inference pipeline from time-stamped LDV acquisition through frozen modal estimation, blind verification, and public archival release.*
 
 ## 6. Operational Placement, Settling, Thermal Model & Mode Identity
 
@@ -132,7 +138,9 @@ LNE-CNAM measurements on spherical copper shells (`hal-01511297`) documented up 
 - **Calibration & scanning limits:** `ISO 16063-41:2011` covers laser vibrometer calibration only from `0.4 Hz` to `50 kHz`. Sequential scanning LDVs cannot serve as simultaneous multi-object comparators. Hardware procurement follows a 5-stage uncertainty-driven gate (indicative vendor models such as Polytec LDV, Keysight E5080B, SRS FS725/PRS10, and NI PXIe DAQ are illustrative examples only; see Appendix B and [`/resources/equipment/`](/resources/equipment/)).
 - **Four-layer synchronization architecture:** Sharing a 10 MHz rubidium or GPSDO reference does **not** by itself synchronize acquisition. Complete timing requires: **(1)** common 10 MHz reference with continuous lock/holdover logging, **(2)** derived simultaneous sample clocks, **(3)** shared hardware start triggers and deterministic UTC timestamps, and **(4)** measured cable, analog front-end, and digital filter delays.
 
-<figure class="article-fig"><img src="/assets/diagrams/loc1-apparatus-schematic.svg" alt="Protocol LOC-1 differential dual-sphere optical vibrometry and 4-layer synchronization schematic" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 4. Protocol LOC-1 differential dual-sphere apparatus schematic showing non-contact LDV primary readout, VNA diagnostic boundary, thermal/EM telemetry, and 4-layer timing.</figcaption></figure>
+![Protocol LOC-1 differential dual-sphere optical vibrometry and 4-layer synchronization schematic](https://spheredesci.org/assets/diagrams/loc1-apparatus-schematic.svg)
+
+*Figure 4. Protocol LOC-1 differential dual-sphere apparatus schematic showing non-contact LDV primary readout, VNA diagnostic boundary, thermal/EM telemetry, and 4-layer timing.*
 
 ### GUM Uncertainty Model (34 Contributions) & Allan Deviation
 
@@ -185,7 +193,9 @@ Confirmatory acquisition halts automatically and requires full requalification (
 | 16 | Blinding integrity & key-custody audit | Pre-unblinding | Cryptographic hash & zero leak | 100% pass | Disqualify confirmatory claim; label exploratory |
 | 17 | Synthetic-data null & injection pipeline check | Pre-registration lock | False-positive rate & power | FPR `\le \alpha`, power `\ge` target | Patch & refreeze pipeline prior to unblinding |
 
-<figure class="article-fig"><img src="/assets/diagrams/control-matrix-overview.svg" alt="Seventeen-row adversarial control matrix organized by confounder domain and binding failure action" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 5. Overview of the 17 scheduled adversarial controls and binding failure actions governing Protocol LOC-1A.</figcaption></figure>
+![Seventeen-row adversarial control matrix organized by confounder domain and binding failure action](https://spheredesci.org/assets/diagrams/control-matrix-overview.svg)
+
+*Figure 5. Overview of the 17 scheduled adversarial controls and binding failure actions governing Protocol LOC-1A.*
 
 ## 9. Phase 2 Extensions & Independent Track `ANT-B-01`
 
@@ -347,7 +357,7 @@ Diagnostic VNA fixture checks (e.g., verifying `S_{11}` return loss and L-networ
 5. **JCGM GUM-6:2020** — *Guide to the expression of uncertainty in measurement — Part 6: Developing and using measurement models*. [`https://doi.org/10.59161/JCGMGUM-6-2020`](https://doi.org/10.59161/JCGMGUM-6-2020)
 6. **JCGM 100:2008/Amd.1:2026** — *Amendment 1: Non-linearity in measurement models* (BIPM catalog-verified; clause verification pending independent metrologist review). [`https://www.bipm.org/en/committees/jc/jcgm/publications`](https://www.bipm.org/en/committees/jc/jcgm/publications)
 7. **Riley, W. J. (2008)** — *Handbook of Frequency Stability Analysis*, NIST Special Publication 1065. [`https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf`](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf)
-8. **ISO 16063-41:2011** — *Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers* (scope 0.4 Hz–50 kHz). [`https://www.iso.org/standard/40381.html`](https://www.iso.org/standard/40381.html)
+8. **ISO 16063-41:2011** — *Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers* (scope 0.4 Hz–50 kHz; iTeh Standards preview). [`https://cdn.standards.iteh.ai/samples/40381/8d5e16a050cb42c783fb9039735479de/ISO-16063-41-2011.pdf`](https://cdn.standards.iteh.ai/samples/40381/8d5e16a050cb42c783fb9039735479de/ISO-16063-41-2011.pdf)
 9. **Lamb, H. (1882)** — *On the Vibrations of a Spherical Shell*, Proc. London Math. Soc. s1-14(1), 50–56. [`https://doi.org/10.1112/plms/s1-14.1.50`](https://doi.org/10.1112/plms/s1-14.1.50)
 10. **Ledbetter, H. M. & Naimon, E. R. (1974)** — *Elastic Properties of Metals and Alloys. II. Copper*, J. Phys. Chem. Ref. Data 3, 897. [`https://doi.org/10.1063/1.3253150`](https://doi.org/10.1063/1.3253150)
 11. **Overton, W. C. Jr. & Gaffney, J. (1955)** — *Temperature Variation of the Elastic Constants of Cubic Elements. I. Copper*, Phys. Rev. 98, 969. [`https://doi.org/10.1103/PhysRev.98.969`](https://doi.org/10.1103/PhysRev.98.969)

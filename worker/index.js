@@ -443,7 +443,21 @@ export default {
       }
     }
     if (url.pathname.startsWith("/api/")) return fail(404, "Not found.");
-    if (env?.ASSETS) return env.ASSETS.fetch(req);
+    if (env?.ASSETS) {
+      const res = await env.ASSETS.fetch(req);
+      if (res.ok && url.pathname.startsWith("/assets/whitepaper/") && url.pathname.endsWith(".md")) {
+        const headers = new Headers(res.headers);
+        headers.set("content-type", "text/plain; charset=utf-8");
+        headers.set("link", '<https://spheredesci.org/whitepaper/>; rel="canonical"');
+        return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      }
+      if (res.ok && url.pathname === "/llms.txt") {
+        const headers = new Headers(res.headers);
+        headers.set("content-type", "text/plain; charset=utf-8");
+        return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+      }
+      return res;
+    }
     return fail(404, "Not found.");
   },
 };

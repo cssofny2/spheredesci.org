@@ -36,6 +36,5 @@ MIGRATION_REPORT.md
 .lighthouserc.json
 .gitattributes
 .claude
-pagespeed-fixes.patch
 SPHERE-ADDRESS-STANDARD.md
 SECURITY.md

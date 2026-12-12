@@ -1,0 +1,41 @@
+# Project S.P.H.E.R.E.
+
+> **Spatial Positioning Harmonic Empirical Resonance Experiment** (`spheredesci.org`), operated by **SPHERE Research, LLC** (Rochester, NY). A staged, open, theory-neutral experimental research program testing whether moving a thin-walled hollow copper sphere between two controlled locations shifts its mechanical resonance frequency once environmental confounders are accounted for.
+
+## Research Integrity & Status
+
+- **Current stage:** Pre-results readiness and pre-confirmatory qualification stage (`$0` external funds raised; no physical measurements collected yet).
+- **Authoritative Phase 1 baseline:** [Protocol LOC-1 on OSF](https://osf.io/5b6mj/overview) (registered 2026-10-23, live and immutable). Proposed metrology refinements in Draft Amendment LOC-1A or Phase 2 pages do not silently amend the registered LOC-1 protocol.
+- **Controlled technical specification:** [SPHERE-WP-001 Version 2.0](https://spheredesci.org/whitepaper/) ([Markdown archive](https://spheredesci.org/assets/whitepaper/SPHERE-WP-001-v2.0.md)), superseding Version 1.0 archived at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
+- **SPHEREVL simulation boundary:** [SPHEREVL](https://spheredesci.org/vl/) (`https://lab.spheredesci.org`) is strictly a **Level 0 educational simulation**, not physical measurement data or scientific validation.
+- **Framing:** Claims are hypotheses, plans, and error budgets—never results. There are no tokens, coins, DAOs, or equity offerings. Careers are proposal-stage outlines, not active job offers.
+
+## Core Experiment & Specification
+
+- [Home](https://spheredesci.org/): Plain-language overview, readiness roadmap, FAQ, and expression-of-interest form.
+- [Protocol LOC-1](https://spheredesci.org/protocol/): Registered dual-sphere Phase 1 differential resonance design, endpoints, and OSF record.
+- [Synchronized Four-Object Measurement Proposal](https://spheredesci.org/protocol/synchronized-four-object-frequency-measurement/): Proposed Phase 2 simultaneous readout and shared timebase extension.
+- [Technical Whitepaper v2.0](https://spheredesci.org/whitepaper/): Full metrology, GUM uncertainty analysis, 17-row control matrix, Draft Amendment LOC-1A, independent Track ANT-B-01, and Appendices A–D.
+- [Whitepaper v2.0 Markdown Source](https://spheredesci.org/assets/whitepaper/SPHERE-WP-001-v2.0.md): Plain-text Markdown export of SPHERE-WP-001 v2.0.
+- [Resources & Hardware](https://spheredesci.org/resources/): Apparatus design, copper sphere manufacturing specs, equipment procurement plan, and RF telemetry guides.
+- [Equipment Procurement & Utilization Plan](https://spheredesci.org/resources/equipment/): Six-category instrument planning stack (LDV, VNA, RF shielding, thermal chambers, optical tables, calibrators) under staged readiness procurement.
+- [Hollow Copper Sphere Specification](https://spheredesci.org/resources/hollow-copper-sphere/): Purity, tolerances, manufacturing flow, and baseline vs. motivating-scale geometry comparison.
+- [RF Isolation, LC Matching & Telemetry Reference](https://spheredesci.org/resources/rf-isolation-and-telemetry/): Galvanic isolation, L-network matching, TVAC viewport architecture, HDF5 schema, and diagnostic SCPI reference.
+- [Visual Lab (SPHEREVL)](https://spheredesci.org/vl/): Documentation, architecture, and limitations of the Level 0 educational simulator.
+
+## Research Library & Reference
+
+- [Research Journal](https://spheredesci.org/research/): Proposal-stage technical articles, thermal sensitivity analyses, record-and-replay designs, and blind analysis protocols.
+- [Knowledge Base](https://spheredesci.org/knowledge/): Concept guides on metrology, resonance, interferometry, atomic clocks, vacuum chambers, QFT, and DeSci.
+- [Glossary](https://spheredesci.org/glossary/): 22 canonical metrology, statistical, and governance definitions (including LOC-1, GUM, TOST, LDV, EMAT, VNA, MAC, FRF, Estimand, and FAIR).
+- [Learning Guides](https://spheredesci.org/learn/): Accessible explainers on resonant frequency, sphere modes, laser vibrometry, sine-sweep deconvolution, Q factor, blinding, and open science.
+- [Search Archive](https://spheredesci.org/search/): Search across research articles, knowledge concepts, and glossary definitions.
+
+## Governance, Accountability & Feeds
+
+- [About S.P.H.E.R.E.](https://spheredesci.org/about/): Program mission, operator disclosure (`SPHERE Research, LLC`), and entity separation policy.
+- [Budget & Transparency](https://spheredesci.org/transparency/): Staged first-year readiness plan, safeguards, and $0 raised disclosure.
+- [Research Charter](https://spheredesci.org/charter/): Stage gates, blinding, adversarial controls, and null-result publication commitments.
+- [Questions & Answers (FAQ)](https://spheredesci.org/faq/): Direct answers on hypotheses, controls, null outcomes, and funding.
+- [Project Updates](https://spheredesci.org/updates/) & [Site Changelog](https://spheredesci.org/changelog/): Chronological project milestones and website release versions.
+- [XML Sitemap](https://spheredesci.org/sitemap.xml) & [Research RSS Feed](https://spheredesci.org/rss.xml): Complete machine-readable page index and research feed.

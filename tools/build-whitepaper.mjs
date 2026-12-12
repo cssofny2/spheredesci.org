@@ -32,14 +32,22 @@ const slug = s => stripTags(s.toLowerCase()).replace(/&amp;/g, '').replace(/[^a-
 let src = fs.readFileSync(SRC, 'utf8');
 const body = src.slice(src.indexOf('# Project S.P.H.E.R.E.'));
 const fm = {};
-for (const m of src.matchAll(/^(title|description|version|date|status|subtitle): "(.*)"$/gm)) fm[m[1]] = m[2];
+for (const m of src.matchAll(/^(title|description|version|date|updated|status|subtitle): "(.*)"$/gm)) fm[m[1]] = m[2];
 
 const noPrivate = body.replace(/[ \t]*\[pplxfilegitgateway[^\]]*\]\(https:\/\/pplxfilegitgateway[^)]*\)/g, '');
 const cleaned = noPrivate.replace(/[ \t]*(\[\d+\])+(?=[\s.,;:)<|]|$)/gm, "");
 
-// Write clean standalone Markdown export for archival & download.
+// Write clean standalone Markdown export for archival & download (pure Markdown, no raw HTML figure tags).
+const mdExport = cleaned.replace(
+  /<figure\b[^>]*>\s*<img\b[^>]*\bsrc="([^"]+)"[^>]*\balt="([^"]*)"[^>]*>\s*(?:<figcaption>([\s\S]*?)<\/figcaption>\s*)?<\/figure>/gi,
+  (_, src, alt, caption) => {
+    const absSrc = src.startsWith('/') ? `https://spheredesci.org${src}` : src;
+    const cap = caption ? `\n\n*${caption.trim()}*` : '';
+    return `![${alt}](${absSrc})${cap}`;
+  },
+);
 fs.mkdirSync('assets/whitepaper', { recursive: true });
-fs.writeFileSync(MD_OUT, cleaned.replace(/\r\n/g, '\n'));
+fs.writeFileSync(MD_OUT, mdExport.replace(/\r\n/g, '\n'));
 
 const renderer = new marked.Renderer();
 renderer.code = (code, lang) => lang === 'math'
@@ -93,10 +101,11 @@ const printStyles = `<style>
   th, td { overflow-wrap: anywhere; }
 }
 </style>`;
+const updated = fm.updated || fm.date || '2026-12-03';
 const ld = {'@context': 'https://schema.org', '@graph': [
   {'@type': 'WebSite', '@id': 'https://spheredesci.org/#website', url: 'https://spheredesci.org/', name: 'Project S.P.H.E.R.E.'},
-  {'@type': 'WebPage', '@id': URL + '#webpage', url: URL, name: title, description: desc, isPartOf: {'@id': 'https://spheredesci.org/#website'}, inLanguage: 'en', dateModified: fm.date || '2026-11-24'},
-  {'@type': 'ScholarlyArticle', '@id': URL + '#article', headline: 'Project S.P.H.E.R.E. Whitepaper (SPHERE-WP-001 v2.0): Open Resonance Metrology, Experimental Controls, and Accountable Research Infrastructure', description: desc, url: URL, mainEntityOfPage: [{'@id': URL + '#webpage'}, 'https://doi.org/10.5281/zenodo.23583932'], inLanguage: 'en', version: fm.version || '2.0', datePublished: '2026-10-22', dateModified: fm.date || '2026-11-24', identifier: 'SPHERE-WP-001-v2.0', sameAs: ['https://doi.org/10.5281/zenodo.23583932'], citation: ['https://osf.io/5b6mj/overview'], author: {'@type': 'Person', '@id': 'https://michaelpgoodman.com/#person', name: 'Michael P. Goodman', url: 'https://michaelpgoodman.com/', sameAs: 'https://orcid.org/0009-0008-3796-5857', affiliation: {'@id': 'https://spheredesci.org/#organization'}}, publisher: {'@type': 'Organization', '@id': 'https://spheredesci.org/#organization', name: 'Project S.P.H.E.R.E.', legalName: 'SPHERE Research, LLC', url: 'https://spheredesci.org/'}, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/'},
+  {'@type': 'WebPage', '@id': URL + '#webpage', url: URL, name: title, description: desc, isPartOf: {'@id': 'https://spheredesci.org/#website'}, inLanguage: 'en', dateModified: updated},
+  {'@type': 'ScholarlyArticle', '@id': URL + '#article', headline: 'Project S.P.H.E.R.E. Whitepaper (SPHERE-WP-001 v2.0): Open Resonance Metrology, Experimental Controls, and Accountable Research Infrastructure', description: desc, url: URL, mainEntityOfPage: [{'@id': URL + '#webpage'}, 'https://doi.org/10.5281/zenodo.23583932'], inLanguage: 'en', version: fm.version || '2.0', datePublished: '2026-10-22', dateModified: updated, identifier: 'SPHERE-WP-001-v2.0', sameAs: ['https://doi.org/10.5281/zenodo.23583932'], citation: ['https://osf.io/5b6mj/overview'], author: {'@type': 'Person', '@id': 'https://michaelpgoodman.com/#person', name: 'Michael P. Goodman', url: 'https://michaelpgoodman.com/', sameAs: 'https://orcid.org/0009-0008-3796-5857', affiliation: {'@id': 'https://spheredesci.org/#organization'}}, publisher: {'@type': 'Organization', '@id': 'https://spheredesci.org/#organization', name: 'Project S.P.H.E.R.E.', legalName: 'SPHERE Research, LLC', url: 'https://spheredesci.org/'}, isAccessibleForFree: true, license: 'https://creativecommons.org/licenses/by/4.0/'},
   {'@type': 'BreadcrumbList', itemListElement: [{'@type': 'ListItem', position: 1, name: 'Home', item: 'https://spheredesci.org/'}, {'@type': 'ListItem', position: 2, name: 'Whitepaper', item: URL}]}
 ]};
 let head = pre
@@ -116,7 +125,7 @@ let head = pre
   .replace(/<link rel="related" href="https:\/\/(?:osf\.io|doi\.org)\/[^>]*>/g, '')
   .replace('</head>', `${citationMeta}\n${printStyles}\n</head>`);
 
-const aside = `<aside class="article-aside" aria-label="On this page"><h2>On this page</h2>${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</aside>`;
+const aside = `<aside class="article-aside" aria-label="On this page"><p class="aside-title">On this page</p>${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</aside>`;
 const page = `${head}<main id="main-content" class="content-shell">
 <div class="breadcrumbs"><a href="/">Home</a> / Whitepaper</div>
 <div class="eyebrow">Research / Whitepaper · SPHERE-WP-001 v2.0</div><h1 class="page-title">Open resonance metrology, experimental controls, and accountable infrastructure.</h1>${academicByline}${publicationActions}

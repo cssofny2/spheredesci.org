@@ -3,7 +3,7 @@ import test from "node:test";
 import { breadcrumbs } from "../lib/breadcrumbs.mjs";
 import { relatedLinksHtml, relatedResearch } from "../lib/related-links.mjs";
 import { lintPage } from "../lint-html.mjs";
-import { applyHreflang } from "../inject-site-metadata.mjs";
+import { applyHreflang, applyRobots } from "../inject-site-metadata.mjs";
 
 const page = (body, head = "") => `<!doctype html><html lang="en"><head><title>T</title><meta name="description" content="d"><link rel="canonical" href="https://spheredesci.org/x/"><link rel="alternate" hreflang="en" href="https://spheredesci.org/x/"><link rel="alternate" hreflang="x-default" href="https://spheredesci.org/x/">${head}</head><body>${body}</body></html>`;
 
@@ -78,4 +78,12 @@ test("lint flags missing or mismatched hreflang on indexable pages", () => {
   const wrong = bare('<link rel="alternate" hreflang="en" href="https://spheredesci.org/y/"><link rel="alternate" hreflang="x-default" href="https://spheredesci.org/x/">');
   assert.match(lintPage(wrong, "x/index.html").join("\n"), /hreflang="en" href must match/);
   assert.deepEqual(lintPage(bare('<meta name="robots" content="noindex">'), "404.html"), []);
+});
+
+test("applyRobots adds default robots tag when absent and preserves existing directives", () => {
+  const injected = applyRobots(bare());
+  assert.match(injected, /<meta name="robots" content="index, follow, max-image-preview:large">/);
+  assert.equal(applyRobots(injected), injected);
+  const kept = bare('<meta name="robots" content="noindex,follow">');
+  assert.equal(applyRobots(kept), kept);
 });

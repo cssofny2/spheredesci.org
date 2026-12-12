@@ -79,8 +79,7 @@ def page(path, title, desc, h1, lede, body, toc, *, eyebrow, parent, navkey, upd
 <meta property="og:url" content="{url}"><meta property="og:image" content="{img}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
 <link href="/assets/tailwind.css" rel="stylesheet"><link href="/assets/site.css" rel="stylesheet">
 <script src="/assets/site.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>{nav(navkey)}<main id="main-content" class="content-shell">
@@ -88,7 +87,7 @@ def page(path, title, desc, h1, lede, body, toc, *, eyebrow, parent, navkey, upd
 <div class="eyebrow">{esc(eyebrow)}</div><h1 class="page-title">{esc(h1)}</h1>
 <p class="page-lede">{lede}</p><p class="page-meta">{meta}</p>
 <div class="article-layout"><article class="article-body">{body}</article>
-<aside class="article-aside" aria-label="On this page"><h2>On this page</h2>{aside}</aside></div></main>{FOOTER}{extra_script}</body></html>
+<aside class="article-aside" aria-label="On this page"><p class="aside-title">On this page</p>{aside}</aside></div></main>{FOOTER}{extra_script}</body></html>
 '''
 
 
@@ -268,7 +267,7 @@ def build_newsletter():
              '<label>Reason (optional)<input type="text" name="reason" maxlength="300"></label>'
              '<button class="review-btn" type="submit">Opt out</button></form>')
     body = ('<div id="nl-status" class="note" role="status" aria-live="polite" hidden></div>'
-            f'<h2 id="latest">Latest issue {tag("New", latest["date"])}</h2>'
+            '<h2 id="latest">Latest issue</h2>'
             f'<div class="issue-card"><p class="issue-meta">Issue {latest["number"]} &middot; <time datetime="{latest["date"]}">{human(latest["date"])}</time></p>'
             f'<h3><a href="/newsletter/{latest["slug"]}/">{esc(latest["title"])}</a></h3>{frag(latest)}</div>'
             '<h2 id="archive">Archive</h2><p>Every issue stays on this site as a permanent reference. Newer issues appear first.</p>'
@@ -287,7 +286,7 @@ def build_newsletter():
               'optout:"Your opt-out request was sent. A copy was emailed to you."},s=document.getElementById("nl-status");'
               'for(var k in m){if(p.get(k)==="1"){s.textContent=m[k];s.hidden=false;}}})();</script>')
     write("/newsletter/", page("/newsletter/", "Newsletter: subscribe, opt out, read issues",
-        "Subscribe to or opt out of the S.P.H.E.R.E. newsletter, read the latest issue and browse the full archive.",
+        "Subscribe to or opt out of the Project S.P.H.E.R.E. email newsletter, read the latest issue, and browse the complete permanent issue archive.",
         "The newsletter, with every issue kept.",
         "Read the latest issue, browse the archive, subscribe, or opt out at any time.",
         body, toc, eyebrow="Connect / Newsletter", parent=[], navkey="newsletter", updated=d["updated"], extra_script=script, crumb="Newsletter"))
