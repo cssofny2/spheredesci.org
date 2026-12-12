@@ -128,7 +128,7 @@ let head = pre
 const aside = `<aside class="article-aside" aria-label="On this page"><p class="aside-title">On this page</p>${toc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</aside>`;
 const page = `${head}<main id="main-content" class="content-shell">
 <div class="breadcrumbs"><a href="/">Home</a> / Whitepaper</div>
-<div class="eyebrow">Research / Whitepaper · SPHERE-WP-001 v2.0</div><h1 class="page-title">Open resonance metrology, experimental controls, and accountable infrastructure.</h1>${academicByline}${publicationActions}
+<div class="eyebrow">Research / Whitepaper · SPHERE-WP-001 v2.0</div><h1 class="page-title">Open resonance metrology, controls, and research infrastructure.</h1>${academicByline}${publicationActions}
 <div class="whitepaper-meta">${meta}</div>
 <div class="article-layout"><article class="article-body">${main}</article>${aside}</div>
 </main>${post}`;

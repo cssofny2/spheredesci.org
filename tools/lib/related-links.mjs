@@ -31,5 +31,5 @@ export function relatedLinksHtml({ research = [], config }) {
     const rel = isNofollow ? "noopener nofollow" : "noopener";
     return `<li><a href="${esc(p.url)}" rel="${rel}">${esc(p.title)}</a> <span>${esc(p.description)}</span></li>`;
   }).join("");
-  return `<aside class="publication-related" aria-labelledby="explore-title"><h2 id="explore-title">Explore the project</h2><ul>${internal}</ul><h3>Associated properties</h3><ul>${external}</ul></aside>`;
+  return `<aside class="publication-related" aria-labelledby="explore-title"><p class="publication-related-heading" id="explore-title">Explore the project</p><ul>${internal}</ul><p class="publication-related-subheading">Associated properties</p><ul>${external}</ul></aside>`;
 }

@@ -1,6 +1,6 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.2",
+  "current_version": "1.6.3",
   "released": "2026-12-12",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
@@ -9,6 +9,33 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.3",
+      "date": "2026-12-12",
+      "title": "Screaming Frog SEO polish, heading hierarchy, search anchor text & glossary readability",
+      "scope": "SEO, Accessibility & Content Hygiene",
+      "summary": "Resolves all Screaming Frog low/medium SEO opportunity items, restores clean class attributes on static TOC asides, adds screen-reader anchor text on search links, eliminates duplicate H1/H2 headings and long metadata/alt text, and expands thin glossary content.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Added screen-reader anchor text (Search site) inside header search links across desktop and mobile navigation and removed backslash-escaped class attributes on static TOC asides.",
+          "href": "/search/",
+          "link_label": "Search archive"
+        },
+        {
+          "type": "improved",
+          "text": "Differentiated H1/title pairs across Knowledge Base and Learn explainers, replaced duplicate GEO Key facts and related-section H2s with styled paragraphs, demoted embedded newsletter headings, and shortened overlong H1/H2/meta descriptions and hero banner alt text.",
+          "href": "/updates/",
+          "link_label": "Project updates"
+        },
+        {
+          "type": "improved",
+          "text": "Added unique per-term definition H2s across glossary pages, expanded /glossary/vacuum-chamber/ beyond 200 words, and rewrote dense glossary entries into shorter sentences.",
+          "href": "/glossary/vacuum-chamber/",
+          "link_label": "Vacuum chamber glossary"
+        }
+      ]
+    },
     {
       "version": "1.6.2",
       "date": "2026-12-12",

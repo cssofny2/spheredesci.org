@@ -35,7 +35,7 @@ def plain(fragment):
 
 def summary_block(title, bullets):
     items = "".join("<li>%s</li>" % b for b in bullets)
-    return ('<!--geo-summary:start--><aside class="geo-summary" aria-label="%s"><h2>%s</h2><ul>%s</ul></aside><!--geo-summary:end-->'
+    return ('<!--geo-summary:start--><aside class="geo-summary" aria-label="%s"><p class="geo-summary-title">%s</p><ul>%s</ul></aside><!--geo-summary:end-->'
             % (esc(title), esc(title), items))
 
 

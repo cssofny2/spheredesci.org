@@ -582,9 +582,9 @@ function renderedArticle(record, allRecords) {
   }).join("");
   const meta = `<p class="publication-byline">${authorMarkup} <span aria-hidden="true">·</span> Published <time datetime="${e(record.published)}">${dateLabel(record.published)}</time> <span aria-hidden="true">·</span> Updated <time datetime="${e(record.updated)}">${dateLabel(record.updated)}</time> <span aria-hidden="true">·</span> ${record.readTime} min read <span aria-hidden="true">·</span> ${record.citations.length} ${record.citations.length === 1 ? "reference" : "references"} <span aria-hidden="true">·</span> <span class="research-status">${e(record.status === "published" ? "Published" : "Proposal stage")}</span></p>`;
   const references = record.citationListRendered ? "" : citationsMarkup(record.citations);
-  const relatedSection = related.length ? `<section class="publication-related" aria-labelledby="related-title"><h2 id="related-title">Related articles</h2><ul>${related.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
-  const relatedTermsSection = relatedTerms.length ? `<section class="publication-related" aria-labelledby="related-terms-title"><h2 id="related-terms-title">Related terms</h2><ul>${relatedTerms.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
-  const knowledgeSection = knowledge.length ? `<section class="publication-related" aria-labelledby="concepts-title"><h2 id="concepts-title">Related concepts</h2><ul>${knowledge.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a></li>`).join("")}</ul></section>` : "";
+  const relatedSection = related.length ? `<section class="publication-related" aria-labelledby="related-title"><p class="publication-related-heading" id="related-title">Related articles</p><ul>${related.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
+  const relatedTermsSection = relatedTerms.length ? `<section class="publication-related" aria-labelledby="related-terms-title"><p class="publication-related-heading" id="related-terms-title">Related terms</p><ul>${relatedTerms.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
+  const knowledgeSection = knowledge.length ? `<section class="publication-related" aria-labelledby="concepts-title"><p class="publication-related-heading" id="concepts-title">Related concepts</p><ul>${knowledge.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a></li>`).join("")}</ul></section>` : "";
   const previousNext = newer || older ? `<nav class="publication-article-nav" aria-label="Article navigation">${older ? `<a rel="prev" href="${e(older.url)}"><span>Previous article</span>${e(older.title)}</a>` : "<span></span>"}${newer ? `<a rel="next" href="${e(newer.url)}"><span>Next article</span>${e(newer.title)}</a>` : ""}</nav>` : "";
   const faqs = record.faqs || [];
   const image = record.featuredImage ? `<figure class="publication-hero"><img src="${e(record.featuredImage)}" alt="${e(record.featuredImageAlt)}" loading="lazy" decoding="async"></figure>` : "";
@@ -597,9 +597,18 @@ function renderedArticle(record, allRecords) {
   const revisions = `<details class="revision-history"><summary>Revision history</summary><ol>${revisionEntries.map((item) => `<li><time datetime="${e(item.date)}">${e(item.date)}</time>${item.note ? ` — ${e(item.note)}` : ""}</li>`).join("")}</ol></details>`;
   const relatedUrls = new Set(related.map((item) => item.url));
   const exploreLinks = relatedLinksHtml({ research: relatedResearch(record, allRecords).filter((item) => !relatedUrls.has(item.url)), config: relatedConfig });
+  const glossaryHeading = record.kind === "glossary"
+    ? (() => {
+        const paren = record.title.match(/\(([A-Z0-9-]{2,12})\)\s*$/)?.[1];
+        const base = record.title.replace(/\s*\([^)]+\)\s*$/, "").trim();
+        const label = paren && base.length > 26 ? paren : base;
+        const text = label.length > 36 ? `${label}: overview` : `${label}: definition and scope`;
+        return `<h2 id="definition">${e(text)}</h2>`;
+      })()
+    : "";
   const content = `${breadcrumbHtml(breadcrumbs)}
-<article class="publication-article"><header class="publication-header">${image}<p class="publication-category">${categoryLink}</p><h1 class="page-title">${e(record.title)}</h1><p class="page-lede">${e(record.description)}</p>${meta}<div class="publication-tags">${tags}</div>${share}</header>
-${disclaimer}<div class="publication-reading-layout">${tocMarkup(record.headings)}<div class="article-body publication-body">${record.bodyHtml}${faqMarkup(faqs)}${references}${revisions}${authorPanel}${knowledgeSection}${relatedSection}${relatedTermsSection}${exploreLinks}${previousNext}</div></div></article>`;
+<article class="publication-article"><header class="publication-header">${image}<p class="publication-category">${categoryLink}</p><h1 class="page-title">${e(record.h1 || record.title)}</h1><p class="page-lede">${e(record.description)}</p>${meta}<div class="publication-tags">${tags}</div>${share}</header>
+${disclaimer}<div class="publication-reading-layout">${tocMarkup(record.headings)}<div class="article-body publication-body">${glossaryHeading}${record.bodyHtml}${faqMarkup(faqs)}${references}${revisions}${authorPanel}${knowledgeSection}${relatedSection}${relatedTermsSection}${exploreLinks}${previousNext}</div></div></article>`;
   const schema = schemaFor(record, breadcrumbs, faqs);
   const baseTitle = record.kind === "glossary"
     ? `${record.title} | Glossary | S.P.H.E.R.E.`
@@ -803,8 +812,8 @@ function legacyArticleNavigation(record, records) {
   const position = research.findIndex((item) => item.url === record.url);
   const newer = position > 0 ? research[position - 1] : null;
   const older = position >= 0 && position + 1 < research.length ? research[position + 1] : null;
-  const links = related.length ? `<section class="publication-related" aria-labelledby="related-articles"><h2 id="related-articles">Related articles</h2><ul>${related.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
-  const concepts = knowledge.length ? `<section class="publication-related" aria-labelledby="related-concepts"><h2 id="related-concepts">Related concepts</h2><ul>${knowledge.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a></li>`).join("")}</ul></section>` : "";
+  const links = related.length ? `<section class="publication-related" aria-labelledby="related-articles"><p class="publication-related-heading" id="related-articles">Related articles</p><ul>${related.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a><p>${e(item.description)}</p></li>`).join("")}</ul></section>` : "";
+  const concepts = knowledge.length ? `<section class="publication-related" aria-labelledby="related-concepts"><p class="publication-related-heading" id="related-concepts">Related concepts</p><ul>${knowledge.map((item) => `<li><a href="${e(item.url)}">${e(item.title)}</a></li>`).join("")}</ul></section>` : "";
   const navBlock = newer || older ? `<nav class="publication-article-nav" aria-label="Article navigation">${older ? `<a rel="prev" href="${e(older.url)}"><span>Previous article</span>${e(older.title)}</a>` : "<span></span>"}${newer ? `<a rel="next" href="${e(newer.url)}"><span>Next article</span>${e(newer.title)}</a>` : ""}</nav>` : "";
   return `<!-- PUBLICATION_NAV_START -->${concepts}${links}${navBlock}<!-- PUBLICATION_NAV_END -->`;
 }

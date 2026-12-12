@@ -109,6 +109,24 @@ export function lintPage(html, rel) {
   if (/&amp;(?:rsquo|lsquo|ldquo|rdquo|ndash|mdash|nbsp|middot|#\d+|#x[0-9a-f]+);/i.test(body)) {
     errors.push(`${rel}: double-escaped HTML entity in page text`);
   }
+  if (/<[a-z][^>]*\\"/i.test(body)) {
+    errors.push(`${rel}: backslash-escaped quote inside HTML tag`);
+  }
+  if (!rel.startsWith("projects/panton/")) {
+    for (const linkMatch of body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)) {
+      const attrs = linkMatch[1];
+      const inner = linkMatch[2];
+      const href = (attr(`<a ${attrs}>`, "href") || "").trim();
+      if (!href || /^(?:mailto:|tel:|javascript:|#)/i.test(href)) continue;
+      if (/^https?:\/\//i.test(href) && !href.startsWith("https://spheredesci.org")) continue;
+      if (href.startsWith("//")) continue;
+      const text = inner.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
+      const imgAlt = [...inner.matchAll(/<img\b[^>]*>/gi)].map((m) => (attr(m[0], "alt") || "").trim()).find(Boolean) || "";
+      if (!text && !imgAlt) {
+        errors.push(`${rel}: internal link to "${href}" has no anchor text or image alt text`);
+      }
+    }
+  }
   const mainMatch = body.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   if (mainMatch) {
     let prev = 0;
@@ -154,6 +172,7 @@ export function lintPage(html, rel) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const errors = [];
   const seenTitles = new Map();
+  const seenH1s = new Map();
   let pages = 0;
   for await (const file of walk(ROOT)) {
     const rel = path.relative(ROOT, file).split(path.sep).join("/");
@@ -164,6 +183,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (title) {
         if (seenTitles.has(title)) errors.push(`${rel}: duplicate <title> also used by ${seenTitles.get(title)}`);
         else seenTitles.set(title, rel);
+      }
+      const isNoindex = /<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html);
+      if (!isNoindex) {
+        const h1 = stripNonContent(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
+          ?.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/gi, " ")
+          .replace(/\s+/g, " ").trim().toLowerCase();
+        if (h1) {
+          if (seenH1s.has(h1)) errors.push(`${rel}: duplicate <h1> also used by ${seenH1s.get(h1)}`);
+          else seenH1s.set(h1, rel);
+        }
       }
     }
     pages++;
