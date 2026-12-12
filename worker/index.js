@@ -409,6 +409,9 @@ export default {
     if (isLabHostname(url.hostname)) {
       return Response.redirect(LAB_TARGET, 302);
     }
+    if (url.pathname === "/demo" || url.pathname === "/demo/") {
+      return Response.redirect(new URL("/vl/", url.origin), 301);
+    }
     if (url.pathname.startsWith(MEDIA_PREFIX)) return serveMedia(req, env);
     if (url.pathname === "/api/analytics/event") {
       try {
