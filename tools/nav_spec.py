@@ -63,6 +63,13 @@ NAV_SECTIONS = [
                 "icon": "ni-research",
             },
             {
+                "key": "research-library",
+                "href": "/research/library/",
+                "label": "Research Library",
+                "desc": "227-entry source catalogue, searchable by track",
+                "icon": "ni-sec-library",
+            },
+            {
                 "key": "knowledge",
                 "href": "/knowledge/",
                 "label": "Knowledge base",
@@ -240,6 +247,8 @@ def nav_key_for_relpath(relpath: str) -> str | None:
     norm = relpath.replace("\\", "/").lstrip("./")
     if norm == "index.html":
         return "home"
+    if norm == "research/library/index.html" or norm.startswith("research/library/"):
+        return "research-library"
     top = norm.split("/", 1)[0]
     if top == "community":
         return "collaborate"
@@ -352,7 +361,7 @@ def render_nav(current: str | None = None, include_skip: bool = True) -> str:
 FOOTER_HTML = '''<footer class="site-footer"><div class="footer-inner"><div class="footer-grid">
 <div><p class="footer-name">Project S.P.H.E.R.E.</p><p>Spatial Positioning Harmonic Empirical Resonance Experiment</p>
 <p>Staged, open experimental research program.<br>Protocol LOC-1 registered on OSF; pre-results.</p><p>Operated by SPHERE Research, LLC &middot; Founded by Michael P. Goodman</p></div>
-<div><h3>Experiment &amp; Library</h3><a href="/protocol/">Protocol LOC-1</a><a href="/whitepaper/">Whitepaper (v2.0)</a><a href="/resources/">Resources &amp; hardware</a><a href="/vl/">Visual Lab (SPHEREVL)</a><a href="/research/">Research journal</a><a href="/knowledge/">Knowledge base</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a></div>
+<div><h3>Experiment &amp; Library</h3><a href="/protocol/">Protocol LOC-1</a><a href="/whitepaper/">Whitepaper (v2.0)</a><a href="/resources/">Resources &amp; hardware</a><a href="/vl/">Visual Lab (SPHEREVL)</a><a href="/research/">Research journal</a><a href="/research/library/">Research Library</a><a href="/knowledge/">Knowledge base</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a></div>
 <div><h3>Governance</h3><a href="/about/">About S.P.H.E.R.E.</a><a href="/transparency/">Budget &amp; transparency</a><a href="/charter/">Research charter</a><a href="/updates/">Project updates</a><a href="/changelog/">Site changelog</a><a href="/faq/">Questions &amp; answers</a><a href="/privacy/">Privacy notice</a><a href="https://github.com/cssofny2/spheredesci.org" rel="noopener noreferrer">GitHub repository</a></div>
 <div><h3>Community</h3><a href="/collaborate/">Collaborate</a><a href="/vote/">Community votes</a><a href="/calendar/">Calendar</a><a href="/newsletter/">Newsletter</a><a href="/directory/">Directory</a><a href="/careers/">Careers</a><a href="/links/">Links &amp; profiles</a><a href="/search/">Search archive</a></div>
 </div><p>Hypotheses are not findings. A position-associated residual is not a mechanism, and resonance is not energy generation. Contributions do not purchase equity, tokens, royalties, or a financial return.</p>
