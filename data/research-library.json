@@ -1,12 +1,12 @@
 {
  "generated": "2026-12-14",
- "count": 230,
+ "count": 227,
  "source": "SPHERE Research, LLC LOC-1 research library catalogue (catalogue.json, 230 deduped entries)",
  "tracks": {
   "metrology": 57,
-  "methods": 57,
+  "methods": 55,
   "theory": 58,
-  "open": 58
+  "open": 57
  },
  "entries": [
   {
@@ -1180,7 +1180,7 @@
    "type": "database",
    "license": "unknown",
    "summary": "Curve fits 4-300 K for OFHC copper thermal conductivity, specific heat and expansion coefficient (10^-6/K), revised 02/03/2010, fit errors ~5% above 50 K for expansion.",
-   "relevance_loc1": "Authoritative copper α(T) for LOC-1 thermal correction; room-T α~16.5e-6/K implies Δf/f≈-16.5 ppm/°C from expansion alone (before modulus temperature dependence).",
+   "relevance_loc1": "Authoritative copper α(T) for LOC-1 thermal correction; room-T α~16.5e-6/K contributes about +8 ppm/K (+½α) to an elastic sphere resonance, while modulus softening dominates at order -1e-4/K.",
    "key_methods_values": "Expansion fit 4-300 K; α~16.5 ppm/K near 293 K (secondary tables)",
    "tags": [
     "copper",
@@ -1857,7 +1857,7 @@
    "license": "open access (NIST/PMC)",
    "summary": "Propagates temperature and thermal-expansion-coefficient uncertainties into length measurements away from the 20 C reference temperature, with material tables.",
    "relevance_loc1": "Provides copper expansion values and the uncertainty treatment for LOC-1 dimensional/thermal corrections.",
-   "key_methods_values": "NIST standard reference copper CTE 16.64 ppm/C, uncertainty 0.18% (0.03 ppm/C); other copper 16.56 ppm/C; reference temperature 20 C. Derived LOC-1 estimate: uniform scaling gives fractional Delta-f/f about -alpha*Delta-T, so 0.01 K is about 0.17 ppm.",
+   "key_methods_values": "NIST standard reference copper CTE 16.64 ppm/C, uncertainty 0.18% (0.03 ppm/C); other copper 16.56 ppm/C; reference temperature 20 C. Elastic-sphere expansion term is +½α ≈ +8 ppm/K; modulus softening dominates the total.",
    "tags": [
     "thermal-drift",
     "thermal-expansion",
@@ -1910,48 +1910,6 @@
    "track": "methods",
    "rights_class": "clear",
    "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
-  },
-  {
-   "id": "LOC1-LIB-091",
-   "title": "Statistics of Atomic Frequency Standards",
-   "authors": "David W. Allan",
-   "date": "1966-02",
-   "venue": "Proceedings of the IEEE 54(2):221-230",
-   "doi_or_url": "10.1109/PROC.1966.4634",
-   "type": "journal article",
-   "license": "unknown - publisher version",
-   "summary": "Foundational treatment of frequency stability statistics for atomic standards, introducing the variance measures now called Allan variance/deviation.",
-   "relevance_loc1": "LOC-1 must characterise Delta-f noise vs averaging time with Allan deviation to choose block length and detect drift/flicker floors.",
-   "key_methods_values": "Fractional deviations as low as 5 x 10^-14 in cited comparisons.",
-   "tags": [
-    "frequency-stability",
-    "allan-deviation",
-    "statistics"
-   ],
-   "track": "methods",
-   "rights_class": "permission",
-   "permission_status": "Permission not requested (not sent); link and original summary only. Do not reproduce full text or media."
-  },
-  {
-   "id": "LOC1-LIB-092",
-   "title": "Handbook of Frequency Stability Analysis",
-   "authors": "W. J. Riley; David A. Howe (ed./contributor)",
-   "date": "2008-07",
-   "venue": "NIST Special Publication 1065",
-   "doi_or_url": "https://www.nist.gov/publications/handbook-frequency-stability-analysis",
-   "type": "NIST handbook",
-   "license": "open access (NIST)",
-   "summary": "Practical handbook on Allan variance and related estimators, noise types, preprocessing, and reporting of frequency-stability measurements.",
-   "relevance_loc1": "Working reference for LOC-1 frequency time-series analysis, dead-time and preprocessing choices, frozen before unblinding.",
-   "key_methods_values": "136 pages; covers Allan/Hadamard variances, flicker and white noise identification, reporting.",
-   "tags": [
-    "frequency-stability",
-    "allan-deviation",
-    "handbook"
-   ],
-   "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
   },
   {
    "id": "LOC1-LIB-093",
@@ -3649,28 +3607,6 @@
     "CPT"
    ],
    "track": "theory",
-   "rights_class": "permission",
-   "permission_status": "Permission not requested (not sent); link and original summary only. Do not reproduce full text or media."
-  },
-  {
-   "id": "LOC1-LIB-173",
-   "title": "Estimating the reproducibility of psychological science",
-   "authors": "Open Science Collaboration",
-   "date": "2015-08-28",
-   "venue": "Science 349(6251), aac4716",
-   "doi_or_url": "https://doi.org/10.1126/science.aac4716",
-   "type": "journal article / large replication project",
-   "license": "Copyrighted / license not verified as open — link + original summary only; do not copy text, figures, audio, or video.",
-   "summary": "Coordinated replication of 100 psychology studies found far fewer significant results and smaller effects than in the originals.",
-   "relevance_loc1": "Baseline evidence for why LOC-1 needs a preregistered protocol, locked analysis, and independent replication rather than a single positive run.",
-   "key_methods_values": "100 studies; 97% original significant vs 36% replication significant; mean original r approx. 0.403, replication r approx. 0.197; replication effects about half original magnitude.",
-   "tags": [
-    "replication",
-    "open science",
-    "effect size",
-    "LOC-1 protocol"
-   ],
-   "track": "open",
    "rights_class": "permission",
    "permission_status": "Permission not requested (not sent); link and original summary only. Do not reproduce full text or media."
   },
