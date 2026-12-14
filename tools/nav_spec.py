@@ -247,6 +247,8 @@ def nav_key_for_relpath(relpath: str) -> str | None:
     norm = relpath.replace("\\", "/").lstrip("./")
     if norm == "index.html":
         return "home"
+    if norm == "research/library/index.html" or norm.startswith("research/library/"):
+        return "research-library"
     top = norm.split("/", 1)[0]
     if top == "community":
         return "collaborate"
