@@ -702,17 +702,21 @@ function authorPage(profile) {
 // claims. Archive and category pages are indexable; tag pages stay noindex.
 const CATEGORY_INTROS = {
   "Commentary": "Commentary and position pieces from Project S.P.H.E.R.E. on resonance research, measurement practice, and open science. Views are the authors'; hypotheses are not findings.",
-  "Experimental protocols": "Experimental protocols for Project S.P.H.E.R.E., including registered designs, controls, blinding, and analysis plans. Protocols describe planned work; no project measurement results are reported here.",
+  "Experimental Protocols": "Experimental protocols for Project S.P.H.E.R.E., including registered designs, controls, blinding, and analysis plans. Protocols describe planned work; no project measurement results are reported here.",
   "Instrumentation": "Instrumentation notes for Project S.P.H.E.R.E.: sensors, readout chains, calibration, and the hardware choices behind the resonance measurements. Proposal-stage; no measurement results are reported here.",
   "Measurement methods": "Measurement methods for Project S.P.H.E.R.E.: how signals are acquired, calibrated, and checked so a claimed effect can be separated from drift and artefacts. Hypotheses are not findings.",
   "Metrology": "Metrology articles from Project S.P.H.E.R.E. on traceability, calibration, and the measurement chain behind frequency and resonance work. Proposal-stage; no measurement results are reported here.",
-  "Open-science governance": "Open-science governance for Project S.P.H.E.R.E.: preregistration, open data and code, funding transparency, and how independent research stays auditable. Hypotheses are not findings.",
+  "Open-Science Governance": "Open-science governance for Project S.P.H.E.R.E.: preregistration, open data and code, funding transparency, and how independent research stays auditable. Hypotheses are not findings.",
   "Reference frames": "Reference-frame articles from Project S.P.H.E.R.E.: coordinate choices, Earth-rotation effects, and the frame dependence of precision resonance measurements. Proposal-stage; no results are reported here.",
   "Request for expert comment": "Requests for expert comment from Project S.P.H.E.R.E.: open questions put to specialists, with the assumptions and failure modes stated for scrutiny. Hypotheses are not findings.",
   "Test design": "Test-design articles for Project S.P.H.E.R.E.: controls, randomisation, blinding, and the design choices that decide whether an experiment can falsify its own hypothesis.",
-  "Theoretical physics": "Theoretical-physics background for Project S.P.H.E.R.E.: the models and symmetry frameworks the resonance programme is designed against. Theory is not evidence; no results are reported here.",
+  "Theoretical Physics": "Theoretical-physics background for Project S.P.H.E.R.E.: the models and symmetry frameworks the resonance programme is designed against. Theory is not evidence; no results are reported here.",
   "Uncertainty": "Uncertainty analysis for Project S.P.H.E.R.E.: error budgets, propagation, and the dominant terms that set the floor for any resonance claim. Proposal-stage; no measurement results are reported here.",
 };
+
+const categoryIntro = (category) =>
+  CATEGORY_INTROS[category] ||
+  Object.entries(CATEGORY_INTROS).find(([name]) => name.toLowerCase() === category.toLowerCase())?.[1];
 
 function taxonomyPage({ title, route, records, description, intro, heading, noindex = true }) {
   const lede = intro || description;
@@ -1044,8 +1048,8 @@ for (const [slug, group] of categoryRoutes) {
     title: group.category,
     route,
     records: group.records,
-    description: CATEGORY_INTROS[group.category] || `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
-    intro: CATEGORY_INTROS[group.category],
+    description: categoryIntro(group.category) || `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
+    intro: categoryIntro(group.category),
     heading: `${group.category} research`,
     noindex: false,
   }));
