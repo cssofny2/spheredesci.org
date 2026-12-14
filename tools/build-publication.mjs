@@ -714,9 +714,9 @@ const CATEGORY_INTROS = {
   "Uncertainty": "Uncertainty analysis for Project S.P.H.E.R.E.: error budgets, propagation, and the dominant terms that set the floor for any resonance claim. Proposal-stage; no measurement results are reported here.",
 };
 
-function taxonomyPage({ title, route, records, description, intro, noindex = true }) {
+function taxonomyPage({ title, route, records, description, intro, heading, noindex = true }) {
   const lede = intro || description;
-  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(title)}</h1><p class="page-lede">${e(lede)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
+  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(heading || title)}</h1><p class="page-lede">${e(lede)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
   const seoTitle = title.startsWith("Research tagged ")
     ? `Tag: ${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
     : `${title} | Research | Project S.P.H.E.R.E.`;
@@ -1046,6 +1046,7 @@ for (const [slug, group] of categoryRoutes) {
     records: group.records,
     description: CATEGORY_INTROS[group.category] || `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
     intro: CATEGORY_INTROS[group.category],
+    heading: `${group.category} research`,
     noindex: false,
   }));
 }
