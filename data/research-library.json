@@ -1242,7 +1242,7 @@
    "venue": "PHYSTAT2003 proceedings; arXiv:physics/0312102",
    "doi_or_url": "https://arxiv.org/abs/physics/0312102",
    "type": "conference paper / arXiv",
-   "license": "open access via arXiv",
+   "license": "arXiv assumed non-exclusive distribution (1991-2003) — no reuse licence (verified 2026-12-14)",
    "summary": "Distinguishes kinds of blind analysis and argues experimenter bias, though hard to quantify, can be comparable to statistical uncertainty if analysts tune on the answer.",
    "relevance_loc1": "Justifies blinding even for a small LOC-1 team: knowing which run is A vs B can shift handling, stopping, and bug-hunting in ways no uncertainty budget can later repair.",
    "key_methods_values": "Three kinds of blind analysis; bias can be order of statistical uncertainty (author claim).",
@@ -1251,8 +1251,8 @@
     "experimenter-bias"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-060",
@@ -1282,7 +1282,7 @@
    "venue": "arXiv:2310.11469",
    "doi_or_url": "10.48550/arXiv.2310.11469",
    "type": "arXiv preprint",
-   "license": "open access via arXiv",
+   "license": "arXiv non-exclusive distribution 1.0 — no reuse licence (verified 2026-12-14)",
    "summary": "Case study of cryptographic blinding with fine-grained, stepwise unblinding and multi-party consensus so no single person can unblind or leak the result.",
    "relevance_loc1": "Best model for LOC-1 key custody: hashed A/B/sham labels, two-of-three unblinding, staged reveal (data quality first, Delta-f last).",
    "key_methods_values": "Cryptographic blinding; stepwise unblinding; two-of-three consensus; no single point of failure.",
@@ -1293,8 +1293,8 @@
     "precision-measurement"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-062",
@@ -1304,7 +1304,7 @@
    "venue": "Statistics workshop proceedings (Durham IPPP)",
    "doi_or_url": "https://www.ippp.dur.ac.uk/Workshops/02/statistics/proceedings/harrison.pdf",
    "type": "conference proceedings paper",
-   "license": "open access PDF at URL",
+   "license": "No licence stated — all rights reserved (verified 2026-12-14)",
    "summary": "Explains subconscious bias: analysts search harder for bugs when a result disagrees with expectation, creating an unquantifiable systematic.",
    "relevance_loc1": "Names the exact LOC-1 failure mode to pre-empt: extra scrutiny only when Delta-f is non-zero. Pre-register identical checks for null and non-null outcomes.",
    "key_methods_values": "Motivation and practical blinding schemes; qualitative.",
@@ -1313,8 +1313,8 @@
     "experimenter-bias"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-063",
@@ -1324,7 +1324,7 @@
    "venue": "PhyStat-DM conference slides (CERN Indico)",
    "doi_or_url": "https://indico.cern.ch/event/769726/contributions/3465912/attachments/1888350/3113844/Loer_DMBlinding_split43.pdf",
    "type": "conference slides",
-   "license": "open access PDF at URL",
+   "license": "No licence stated — all rights reserved (verified 2026-12-14)",
    "summary": "Surveys data division/prescaling, signal-box, hidden-parameter, salting with fake events, and hiding strategies used in rare-event searches.",
    "relevance_loc1": "Salting analogue: inject known fake frequency offsets into LOC-1 blinded data to verify the pipeline recovers them before real unblinding.",
    "key_methods_values": "Prescaling example about 25% open data; box, hidden parameter, salting, hiding.",
@@ -1334,8 +1334,8 @@
     "dark-matter"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-064",
@@ -1345,7 +1345,7 @@
    "venue": "Particles 7(3):647-652",
    "doi_or_url": "10.3390/particles7030037",
    "type": "journal article",
-   "license": "open access (MDPI; verified on publisher page 2026-12-14)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Classifies blinding into types from classic signal-box with well-modelled backgrounds to effectively unblinded searches, and warns traditional blinding fails when backgrounds are poorly understood.",
    "relevance_loc1": "LOC-1 backgrounds (thermal, vibration, EMI, acoustic) are poorly modelled at readiness stage, so claim only the blinding level actually achieved; do not overstate rigor.",
    "key_methods_values": "Types A-D; Type A requires background prediction/control region at signal-region precision.",
@@ -1355,8 +1355,8 @@
     "limitations"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-065",
@@ -1366,7 +1366,7 @@
    "venue": "Physical Review D 98:043526",
    "doi_or_url": "10.1103/PhysRevD.98.043526",
    "type": "journal article",
-   "license": "open access version available (per UCL record)",
+   "license": "No CC licence — APS copyright, bronze free-to-read (verified 2026-12-14)",
    "summary": "Large cosmology analysis carried out blind to the true result, with an extensive suite of systematics checks passed during the blinded phase and independent pipelines.",
    "relevance_loc1": "Shows the readiness pattern LOC-1 should copy at small scale: systematics/null tests must pass while blind, not be invented after seeing Delta-f.",
    "key_methods_values": "1321 deg2; blinded bulk analysis; independent shape/photo-z/likelihood pipelines; 20 nuisance parameters marginalised.",
@@ -1377,8 +1377,8 @@
     "null-tests"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-066",
@@ -1388,7 +1388,7 @@
    "venue": "Journal of Cosmology and Astroparticle Physics 01:128",
    "doi_or_url": "10.1088/1475-7516/2025/01/128",
    "type": "journal article",
-   "license": "open access, CC BY 4.0 (per publisher PDF)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Implements and validates catalog-level blinding: redshift shifts blind BAO/RSD signals and weights blind primordial non-Gaussianity, tailored to each observable.",
    "relevance_loc1": "Catalog-level analogue: blind LOC-1 at the run-table level (position labels and timestamps transformed) rather than only hiding a final number.",
    "key_methods_values": "arXiv:2404.07282; observable-specific blinding transformations, validated before unblinding.",
@@ -1399,7 +1399,7 @@
    ],
    "track": "methods",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-067",
@@ -1452,7 +1452,7 @@
    "venue": "Cochrane Database of Systematic Reviews 2010(1):CD003974",
    "doi_or_url": "10.1002/14651858.CD003974.pub3",
    "type": "systematic review",
-   "license": "Cochrane; PMC version available - verify licence",
+   "license": "No CC licence — Cochrane/Wiley copyright, free PMC copy (verified 2026-12-14)",
    "summary": "Meta-analysis of placebo vs no-treatment trials finds small average effects, larger for patient-reported than observer-reported outcomes.",
    "relevance_loc1": "Supports an objective, instrument-read Delta-f endpoint and sham controls, rather than relying on operator judgement of resonance quality.",
    "key_methods_values": "202 trials with outcome data, 60 conditions; binary RR 0.93 (0.88-0.99); continuous SMD -0.23 (-0.28 to -0.17).",
@@ -1462,8 +1462,8 @@
     "meta-analysis"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-070",
@@ -1536,7 +1536,7 @@
    "venue": "PLoS Medicine 7(3):e1000251",
    "doi_or_url": "10.1371/journal.pmed.1000251",
    "type": "reporting guideline",
-   "license": "open access (PLoS)",
+   "license": "CC BY (article unversioned; Crossref CC BY 4.0) (verified 2026-12-14)",
    "summary": "25-item checklist for randomised trials including allocation concealment, who was blinded and how, and similarity of interventions.",
    "relevance_loc1": "Adapt as LOC-1 reporting checklist: sequence generation, concealment of A/B order, sham similarity, flow of runs/exclusions.",
    "key_methods_values": "25 items; item 11a who blinded/how, 11b similarity of interventions.",
@@ -1546,8 +1546,8 @@
     "randomisation"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-074",
@@ -1557,7 +1557,7 @@
    "venue": "Epidemiology 21(3):383-388",
    "doi_or_url": "10.1097/EDE.0b013e3181d61eeb",
    "type": "journal article (methods)",
-   "license": "unknown - publisher version; PMC version may exist",
+   "license": "No licence — publisher copyright, author manuscript in PMC (verified 2026-12-14)",
    "summary": "Negative-control exposures/outcomes repeat the analysis under conditions expected to be null; a non-null result vetoes a claim of no bias.",
    "relevance_loc1": "Formal rationale for LOC-1 A-A, B-B, no-move and sham-move controls interleaved with A-B: any sham Delta-f comparable to A-B invalidates interpretation.",
    "key_methods_values": "Conceptual/methods paper; negative controls detect, not remove, confounding.",
@@ -1567,8 +1567,8 @@
     "confounding"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-075",
@@ -1599,7 +1599,7 @@
    "venue": "PLoS ONE 3(4):e1923",
    "doi_or_url": "10.1371/journal.pone.0001923",
    "type": "journal article",
-   "license": "open access, CC BY (per article)",
+   "license": "CC BY (article unversioned; Crossref CC BY 4.0) (verified 2026-12-14)",
    "summary": "Automated switching between real and sham stimulation without moving the coil, validated by modelling, search-coil and perceptual discrimination tests.",
    "relevance_loc1": "Design ideal for LOC-1: switch A/B/sham state electronically/mechanically without reconfiguring cables or handling cues between conditions.",
    "key_methods_values": "Trial-by-trial double-blind switching; sham failed to activate muscle potentials; discrimination poor.",
@@ -1610,7 +1610,7 @@
    ],
    "track": "methods",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-077",
@@ -1620,7 +1620,7 @@
    "venue": "Frontiers in Psychology 6:210",
    "doi_or_url": "10.3389/fpsyg.2015.00210",
    "type": "journal article (perspective)",
-   "license": "open access (Frontiers/PMC)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Argues sham controls alone cannot prove specificity, because sensory side effects are not unspecific; sham should complement other control strategies.",
    "relevance_loc1": "LOC-1 needs converging controls (sham + negative controls + environmental vetoes + injections), not a single sham condition carrying the whole claim.",
    "key_methods_values": "Conceptual critique; auditory/somatosensory cues discussed.",
@@ -1630,8 +1630,8 @@
     "controls"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-078",
@@ -1662,7 +1662,7 @@
    "venue": "arXiv:1901.09666",
    "doi_or_url": "https://arxiv.org/abs/1901.09666",
    "type": "arXiv preprint",
-   "license": "open access via arXiv",
+   "license": "arXiv non-exclusive distribution 1.0 — no reuse licence; IOP VoR standard licence (verified 2026-12-14)",
    "summary": "Tabletop six-axis passive isolation (springs/pendula) with voice-coil active damping of resonances, designed for LIGO optics in vacuum.",
    "relevance_loc1": "Reference design if LOC-1 needs a damped platform; note resonance damping matters because undamped isolation amplifies motion near its modes.",
    "key_methods_values": "25 dB isolation at 10 Hz, 65 dB at 100 Hz; suspension modes about 2.5 Hz; damped Q about 20 (from harvest notes).",
@@ -1672,8 +1672,8 @@
     "LIGO"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-080",
@@ -1683,7 +1683,7 @@
    "venue": "Sensors 24(8):2395",
    "doi_or_url": "10.3390/s24082395",
    "type": "journal article",
-   "license": "open access (MDPI)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Transportable atomic gravimeter using constraint-structured active vibration isolation to reduce ground vibration without precise matching adjustments.",
    "relevance_loc1": "Field-instrument example: isolation must survive moving/repositioning, directly relevant when LOC-1 hardware is moved 0.40 m between positions.",
    "key_methods_values": "Sensitivity 20.5 microGal/sqrt(Hz) in lab (10.8 at seismologic station in harvest notes); passive resonance about 0.5 Hz.",
@@ -1693,8 +1693,8 @@
     "field-instrument"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-081",
@@ -1704,7 +1704,7 @@
    "venue": "Classical and Quantum Gravity 38(14):145001",
    "doi_or_url": "10.1088/1361-6382/ac011a",
    "type": "journal article",
-   "license": "arXiv version open access (arXiv:2101.09935)",
+   "license": "VoR IOP standard terms; accepted manuscript CC BY-NC-ND 4.0; arXiv non-exclusive distribution (verified 2026-12-14)",
    "summary": "Describes environmental monitoring (seismic, acoustic, electromagnetic, magnetic) used to find and mitigate noise couplings and to validate gravitational-wave events across three observing runs.",
    "relevance_loc1": "Template for LOC-1 environmental channels and vetoes: synchronised temperature, accelerometer, magnetometer/EMI and microphone logs with pre-registered veto thresholds.",
    "key_methods_values": "32-page review/methods paper; ambient environmental contribution kept below detector background in O1-O3.",
@@ -1716,8 +1716,8 @@
     "vetoes"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "restricted",
+   "permission_status": "Restricted version only: VoR IOP standard terms; accepted manuscript CC BY-NC-ND 4.0; arXiv non-exclusive distribution. Version of record requires permission."
   },
   {
    "id": "LOC1-LIB-082",
@@ -1727,7 +1727,7 @@
    "venue": "Journal of Instrumentation 12:P12013",
    "doi_or_url": "10.1088/1748-0221/12/12/P12013",
    "type": "journal article",
-   "license": "arXiv version open access (arXiv:1710.05614)",
+   "license": "No CC licence — IOP/Sissa copyright; arXiv non-exclusive distribution (verified 2026-12-14)",
    "summary": "Design and measured performance of a Faraday room; seams, apertures and feedthroughs dominate leakage at high frequency, so panel joining was simulation-optimised.",
    "relevance_loc1": "If LOC-1 uses shielding, seams/cable penetrations - not sheet material - will set performance; measure shielding in situ at mains and RF frequencies.",
    "key_methods_values": "Attenuation factor 15-20 at 50 Hz, about 1000 above 1 kHz to about 100 MHz.",
@@ -1737,8 +1737,8 @@
     "shielding"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-083",
@@ -1748,7 +1748,7 @@
    "venue": "IEEE Transactions on Instrumentation and Measurement 72:6007309",
    "doi_or_url": "10.1109/TIM.2023.3293540",
    "type": "journal article",
-   "license": "CC BY 4.0 (per harvest notes); arXiv:2210.15612 open",
+   "license": "CC BY 4.0 (VoR); arXiv copy CC BY-NC-SA 4.0 — reuse from VoR (verified 2026-12-14)",
    "summary": "Four nested mumetal cylinders with internal active coils; geometry optimised to maximise shielding while keeping Johnson noise low.",
    "relevance_loc1": "Quantifies what benchtop magnetic shielding can and cannot do if LOC-1 position change alters coupling to ambient field gradients.",
    "key_methods_values": "Passive axial shielding (1.0 +/- 0.1) x 10^6 at 0.2 Hz; Johnson noise <15 fT/sqrt(Hz); active null 1.68 nT to 0.23 nT (harvest notes).",
@@ -1759,7 +1759,7 @@
    ],
    "track": "methods",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-084",
@@ -1769,7 +1769,7 @@
    "venue": "New Journal of Physics 27:105004",
    "doi_or_url": "10.1088/1367-2630/ae0ea7",
    "type": "journal article",
-   "license": "open access (IOP); arXiv:2503.21725",
+   "license": "CC BY 4.0 (VoR); arXiv copy non-exclusive distribution (verified 2026-12-14)",
    "summary": "Low-noise environment for an electron EDM beam experiment combining electrodes, vacuum chamber and multi-layer mu-metal shield; imperfect joints cause directional asymmetry.",
    "relevance_loc1": "Caution that shielding asymmetry can itself create a position-dependent field - a confound that changes between LOC-1 positions A and B.",
    "key_methods_values": "Shielding >10^6 one radial direction, >10^5 other; noise <40 fT/sqrt(Hz) at >=1 Hz (harvest notes); E-field 20 kV/cm class operation.",
@@ -1779,8 +1779,8 @@
     "fundamental-physics"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-085",
@@ -1854,7 +1854,7 @@
    "venue": "Journal of Research of the National Institute of Standards and Technology 99(1):31-39",
    "doi_or_url": "10.6028/jres.099.004",
    "type": "journal article",
-   "license": "open access (NIST/PMC)",
+   "license": "Public domain (U.S. Government/NIST) (verified 2026-12-14)",
    "summary": "Propagates temperature and thermal-expansion-coefficient uncertainties into length measurements away from the 20 C reference temperature, with material tables.",
    "relevance_loc1": "Provides copper expansion values and the uncertainty treatment for LOC-1 dimensional/thermal corrections.",
    "key_methods_values": "NIST standard reference copper CTE 16.64 ppm/C, uncertainty 0.18% (0.03 ppm/C); other copper 16.56 ppm/C; reference temperature 20 C. Elastic-sphere expansion term is +½α ≈ +8 ppm/K; modulus softening dominates the total.",
@@ -1865,8 +1865,8 @@
     "uncertainty"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "U.S. public domain (NIST/U.S. Government); reuse permitted, NIST credit requested (not a licence condition). Material marked copyrighted / separately credited excluded."
   },
   {
    "id": "LOC1-LIB-089",
@@ -1876,7 +1876,7 @@
    "venue": "Journal of Applied Physics 121:014102",
    "doi_or_url": "10.1063/1.4973676",
    "type": "journal article",
-   "license": "unknown - publisher version; repository copy found",
+   "license": "No CC licence — AIP copyright; arXiv non-exclusive distribution (verified 2026-12-14)",
    "summary": "Models and measures temperature coefficient of frequency for microwave Bragg resonators; optimised design cuts sensitivity several-fold without compensation.",
    "relevance_loc1": "Shows resonator TCF is a design parameter to measure for the LOC-1 sphere (ppm/K), not assume from bulk copper alone.",
    "key_methods_values": "Optimised sensitivity about 12 ppm/K at 295 K; 2-4x less than whispering-gallery resonators (about 50-70 ppm/K).",
@@ -1886,8 +1886,8 @@
     "temperature-coefficient"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-090",
@@ -1897,7 +1897,7 @@
    "venue": "Review of Scientific Instruments 94:035112",
    "doi_or_url": "10.1063/5.0136857",
    "type": "journal article",
-   "license": "open access, CC BY 4.0 (per article)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Copper microwave resonator with superconducting coating used as a pressure standard; frequency resolution and thermometry dominate the uncertainty budget.",
    "relevance_loc1": "Metrology-grade example of a copper resonator where thermometry, not readout noise, limits inference - mirror for LOC-1 budgeting.",
    "key_methods_values": "Frequency resolution about 0.3 Hz at 5.2 GHz; overall standard uncertainty about 0.04%; operation 5-9 K, 500 Pa-20 kPa.",
@@ -1909,7 +1909,7 @@
    ],
    "track": "methods",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-093",
@@ -1962,7 +1962,7 @@
    "venue": "JCGM 101:2008",
    "doi_or_url": "10.59161/JCGM101-2008",
    "type": "standard / guide",
-   "license": "free PDF from BIPM/OIML/ISO",
+   "license": "Free PDF, © JCGM all rights reserved — no open licence (verified 2026-12-14)",
    "summary": "Propagates full probability distributions through a measurement model by Monte Carlo, for nonlinear models or non-normal inputs.",
    "relevance_loc1": "Use when LOC-1 Delta-f uncertainty is non-Gaussian or inputs (temperature, position) are correlated; validate analytic GUM result against Monte Carlo.",
    "key_methods_values": "Monte Carlo propagation of distributions; coverage intervals from output distribution.",
@@ -1973,8 +1973,8 @@
     "standard"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-096",
@@ -1984,7 +1984,7 @@
    "venue": "JCGM 200:2012",
    "doi_or_url": "https://www.bipm.org/documents/20126/2071204/JCGM_200_2012.pdf",
    "type": "standard / vocabulary",
-   "license": "free PDF from BIPM (URL as cited in search result; verify before redistribution)",
+   "license": "Free PDF, © JCGM all rights reserved — no open licence (verified 2026-12-14)",
    "summary": "Defines measurand, measurement uncertainty, repeatability, reproducibility, calibration, traceability and related terms.",
    "relevance_loc1": "Fixes LOC-1 vocabulary: define the measurand (Delta-f between positions under stated conditions) before data taking.",
    "key_methods_values": "About 150 concepts; measurand = quantity intended to be measured (2.3); uncertainty definition 2.26/3.9 in editions.",
@@ -1995,8 +1995,8 @@
     "standard"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-097",
@@ -2006,7 +2006,7 @@
    "venue": "NIST Technical Note 1297",
    "doi_or_url": "10.6028/NIST.tn.1297",
    "type": "NIST technical note",
-   "license": "open access (NIST)",
+   "license": "Public domain (U.S. Government/NIST TN 1297) (verified 2026-12-14)",
    "summary": "Practical NIST adaptation of GUM uncertainty evaluation and expression for measurement results.",
    "relevance_loc1": "Worked, lab-scale template for the LOC-1 uncertainty table and reporting format.",
    "key_methods_values": "Supersedes Jan 1993 edition; GUM-consistent Type A/B treatment.",
@@ -2016,8 +2016,8 @@
     "metrology"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "U.S. public domain (NIST/U.S. Government); reuse permitted, NIST credit requested (not a licence condition). Material marked copyrighted / separately credited excluded."
   },
   {
    "id": "LOC1-LIB-098",
@@ -2027,7 +2027,7 @@
    "venue": "EURACHEM/CITAC Guide CG 4, Third Edition (QUAM:2012.P1)",
    "doi_or_url": "https://www.eurachem.org/index.php/publications/guides/quam",
    "type": "guide",
-   "license": "free PDF from EURACHEM (verified on EURACHEM page 2026-12-14); ISBN 978-0-948926-30-3",
+   "license": "Free download, © EURACHEM/CITAC — no open licence (verified 2026-12-14)",
    "summary": "Step-by-step uncertainty estimation from specification of measurand through source identification, quantification and combination, with worked examples and Monte Carlo guidance.",
    "relevance_loc1": "Best practical checklist for building the LOC-1 cause-and-effect (fishbone) uncertainty model, including near-zero Delta-f expression.",
    "key_methods_values": "Four-step process; guidance on uncertainty near zero, Monte Carlo, validation data; consistent with ISO/IEC 17025:2005 (as stated).",
@@ -2037,8 +2037,8 @@
     "worked-examples"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-099",
@@ -2048,7 +2048,7 @@
    "venue": "Proceedings of the National Academy of Sciences 115(11):2600-2606",
    "doi_or_url": "10.1073/pnas.1708274114",
    "type": "journal article",
-   "license": "open access via PMC (verify licence); OSF preprint 10.31219/osf.io/2dxu5",
+   "license": "VoR standard PNAS licence (not CC); OSF preprint CC0 1.0 (verified 2026-12-14)",
    "summary": "Preregistration separates prediction from postdiction by defining questions, design and analysis before observing outcomes.",
    "relevance_loc1": "LOC-1 readiness deliverable: timestamped preregistration (hypothesis Delta-f=0, equivalence bound, exclusions, vetoes) before any unblinded run.",
    "key_methods_values": "Conceptual/methods paper; preregistration does not forbid exploratory analysis if labelled.",
@@ -2058,8 +2058,8 @@
     "open-science"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "restricted",
+   "permission_status": "Restricted version only: VoR standard PNAS licence (not CC); OSF preprint CC0 1.0. Version of record requires permission."
   },
   {
    "id": "LOC1-LIB-100",
@@ -2069,7 +2069,7 @@
    "venue": "Cortex 49(3):609-610",
    "doi_or_url": "10.1016/j.cortex.2012.12.016",
    "type": "journal editorial",
-   "license": "author version open via Cardiff ORCA",
+   "license": "No CC licence — Elsevier VoR; green author manuscript, rights retained (verified 2026-12-14)",
    "summary": "Introduces Registered Reports: peer review of question, methods, analysis pipeline and power before data collection, with in-principle acceptance regardless of result.",
    "relevance_loc1": "Model for LOC-1 stage-1 protocol review so a null Delta-f result is publishable/reportable by design.",
    "key_methods_values": "Minimum 90% power requirement described; acceptance based on question/methods, not significance.",
@@ -2079,8 +2079,8 @@
     "publication-bias"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-101",
@@ -2090,7 +2090,7 @@
    "venue": "American Scientist 102(6):460-465",
    "doi_or_url": "10.1511/2014.111.460",
    "type": "journal article",
-   "license": "unknown - publisher version; earlier manuscript open via Columbia",
+   "license": "No CC licence — Sigma Xi copyright (verified 2026-12-14)",
    "summary": "The garden of forking paths: data-contingent analysis choices create multiplicity even when only one analysis is reported, without any p-hacking intent.",
    "relevance_loc1": "LOC-1 analysis choices (filtering, averaging, veto thresholds) must be frozen blind; every fork taken after seeing Delta-f inflates false positives.",
    "key_methods_values": "Edited version of 2013 'garden of forking paths' manuscript.",
@@ -2100,8 +2100,8 @@
     "statistics"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-102",
@@ -2111,7 +2111,7 @@
    "venue": "Social Psychological and Personality Science 8(4):355-362",
    "doi_or_url": "10.1177/1948550617697177",
    "type": "journal article (methods tutorial)",
-   "license": "open access via PMC (PMC5502906)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Two one-sided tests (TOST) against pre-specified equivalence bounds based on the smallest effect size of interest, allowing support for practical absence of an effect.",
    "relevance_loc1": "Essential for LOC-1 null Delta-f=0: p>0.05 is not evidence of no effect; pre-specify equivalence bound in Hz/ppm and test against it.",
    "key_methods_values": "TOST: reject H01 Delta<=-DeltaL and H02 Delta>=DeltaU; 90% CI inside bounds at alpha 0.05.",
@@ -2122,8 +2122,8 @@
     "statistics"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-103",
@@ -2133,7 +2133,7 @@
    "venue": "Deutsches Arzteblatt International 109(15):276-281",
    "doi_or_url": "10.3238/arztebl.2012.0276",
    "type": "journal article (methods)",
-   "license": "open access via PMC (PMC3345345; verified 2026-12-14)",
+   "license": "No CC licence — PMC courtesy copy, publisher copyright (verified 2026-12-14)",
    "summary": "Two-period crossover analysis separating treatment from period effects via randomised sequence groups, with washout to exclude carryover.",
    "relevance_loc1": "Direct design analogue for LOC-1 A/B: randomise AB vs BA sequences (and ABBA blocks), model period/drift effects, allow settling (washout) after each 0.40 m move.",
    "key_methods_values": "Within-subject differences compared between sequence groups; carryover pre-test on within-subject sums; power/efficiency formulae.",
@@ -2145,8 +2145,8 @@
     "carryover"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-104",
@@ -2177,7 +2177,7 @@
    "venue": "PLoS Medicine 2(8):e124",
    "doi_or_url": "10.1371/journal.pmed.0020124",
    "type": "journal article",
-   "license": "open access, CC Attribution",
+   "license": "CC BY (article unversioned; Crossref CC BY 4.0) (verified 2026-12-14)",
    "summary": "Positive predictive value of a finding depends on power, bias, pre-study odds, flexibility and effect size; under common conditions most positives can be false.",
    "relevance_loc1": "Frames LOC-1 risk: low prior + flexible analysis + small samples make a non-zero Delta-f likely false unless design is strict.",
    "key_methods_values": "Simulation/model paper; PPV formulae as function of bias and power.",
@@ -2189,7 +2189,7 @@
    ],
    "track": "methods",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-106",
@@ -2304,7 +2304,7 @@
    "venue": "eLife 10:e71601",
    "doi_or_url": "10.7554/eLife.71601",
    "type": "journal article",
-   "license": "open access (eLife)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Replication of 50 experiments from 23 high-profile cancer biology papers; positive effects replicated much smaller and often not at all.",
    "relevance_loc1": "Shows replication failure is not field-specific; LOC-1 needs registered protocols and full reporting of failed/sham blocks.",
    "key_methods_values": "158 effects; median replication effect 85% smaller for positive effects; 46% (51/112) met at least 3/5 success criteria.",
@@ -2314,8 +2314,8 @@
     "open-science"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-112",
@@ -2325,7 +2325,7 @@
    "venue": "Journal of High Energy Physics 10:093",
    "doi_or_url": "10.1007/JHEP10(2012)093",
    "type": "journal article",
-   "license": "open access (JHEP); arXiv:1109.4897",
+   "license": "CC BY 2.0 (VoR); arXiv copy non-exclusive distribution (verified 2026-12-14)",
    "summary": "Revised neutrino velocity measurement after two unaccounted systematic effects were found; result consistent with light speed, retracting the earlier anomaly.",
    "relevance_loc1": "Canonical hidden-systematic caution for LOC-1: timing/cable/connector faults can manufacture a precise, significant, wrong Delta-f.",
    "key_methods_values": "Early arrival (6.5 +/- 7.4 stat +8.3/-8.0 sys) ns; (v-c)/c = (2.7 +/- 3.1 stat +3.4/-3.3 sys) x 10^-6; original anomaly 60.7 ns; baseline about 730 km.",
@@ -2336,8 +2336,8 @@
     "physics"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-113",
@@ -2347,7 +2347,7 @@
    "venue": "Physical Review Letters 114:101301",
    "doi_or_url": "10.1103/PhysRevLett.114.101301",
    "type": "journal article",
-   "license": "unknown - publisher version; arXiv version open",
+   "license": "No CC licence — APS copyright; arXiv non-exclusive distribution (verified 2026-12-14)",
    "summary": "Joint analysis shows the claimed primordial B-mode signal is explained by galactic dust foreground; no significant tensor modes.",
    "relevance_loc1": "Foreground/confound analogue: an environmental channel correlated with position can mimic the signal; cross-checks with independent channels are mandatory.",
    "key_methods_values": "r_0.05 < 0.12 at 95% CL; lensing B-modes detected at 7.0 sigma; strong dust evidence.",
@@ -2358,8 +2358,8 @@
     "physics"
    ],
    "track": "methods",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-114",
@@ -2412,7 +2412,7 @@
    "venue": "Physical Review D (preprint IUHET 359, 1997)",
    "doi_or_url": "https://archive.org/stream/arxiv-hep-ph9809521/hep-ph9809521_djvu.txt",
    "type": "journal article / preprint",
-   "license": "unknown; archive copy",
+   "license": "No CC licence — APS VoR; arXiv assumed distribution licence (verified 2026-12-14)",
    "summary": "General Lorentz-violating extension of minimal SU(3)xSU(2)xU(1) model with CPT-even and CPT-odd terms, gauge invariance and observer covariance.",
    "relevance_loc1": "Defines photon/electron coefficients a copper cavity could in principle constrain; LOC-1 must map observable to such coefficients or state it does not.",
    "key_methods_values": "Particle vs observer Lorentz transformations",
@@ -2423,8 +2423,8 @@
     "theory"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-117",
@@ -2647,7 +2647,7 @@
    "venue": "Nature Communications 6, 8174",
    "doi_or_url": "10.1038/ncomms9174",
    "type": "journal article",
-   "license": "open access (marked OPEN in search result)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Copper cavities loaded with sapphire whispering-gallery resonators at 12.97 GHz, rotated 100 s period, 1 yr data; Delta nu/nu 9.2+-10.7e-19 (95% CI).",
    "relevance_loc1": "Closest copper-cavity precedent: copper is housing, sapphire is resonator; cryogenics/rotation/year data set bar LOC-1 must not overclaim.",
    "key_methods_values": "12.97 GHz; nine SME anisotropies; Berlin lat 52.4",
@@ -2658,8 +2658,8 @@
     "Lorentz"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-128",
@@ -2774,7 +2774,7 @@
    "venue": "Wikipedia review of Hughes et al. PRL 4,342 (1960) and Drever Phil Mag 6,683 (1961)",
    "doi_or_url": "https://en.wikipedia.org/wiki/Hughes%E2%80%93Drever_experiment",
    "type": "encyclopedia review",
-   "license": "CC BY-SA (Wikipedia)",
+   "license": "CC BY-SA 4.0 (Wikipedia text; media separately licensed) (verified 2026-12-14)",
    "summary": "Li-7 nuclear resonance isotropy; no splitting, anisotropy <=0.04 Hz =1e-25 GeV in summary; modern clock-anisotropy lineage.",
    "relevance_loc1": "Orientation/anisotropy null precedent; secondary source only, cite originals for publication.",
    "key_methods_values": "Delta m/m ~1e-20 to 1e-21",
@@ -2785,7 +2785,7 @@
    ],
    "track": "theory",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-134",
@@ -2942,7 +2942,7 @@
    "venue": "Physical Review Letters 129, 121102",
    "doi_or_url": "10.1103/PhysRevLett.129.121102",
    "type": "journal article",
-   "license": "open access noted in search result; arXiv:2209.15487",
+   "license": "No CC licence — APS VoR; arXiv non-exclusive distribution (green only) (verified 2026-12-14)",
    "summary": "Ti/Pt free-fall in orbit; eta(Ti,Pt)=[-1.5+-2.3(stat)+-1.5(syst)]e-15; Pt/Pt reference null.",
    "relevance_loc1": "Composition-dependent position/gravity effect bounded 1e-15; copper sphere composition alone predicts no A/B anomaly.",
    "key_methods_values": "5 months science data; drag-free satellite",
@@ -2952,8 +2952,8 @@
     "null"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-142",
@@ -2963,7 +2963,7 @@
    "venue": "Classical and Quantum Gravity 39, 204009",
    "doi_or_url": "10.1088/1361-6382/ac84be",
    "type": "journal article",
-   "license": "open access (author(s) copyright in search result)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Full analysis, 19 segments 13-198 h; eta(Ti,Pt) as above, combined 2.7e-15; same-composition reference verifies systematics.",
    "relevance_loc1": "Reference-pair / sham-control template for blinded LOC-1: identical-condition runs must return null.",
    "key_methods_values": "eta Pt,Pt statistical uncertainty 1.1e-15",
@@ -2973,8 +2973,8 @@
     "reference"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-143",
@@ -3046,7 +3046,7 @@
    "venue": "European Physical Journal D 74, 145",
    "doi_or_url": "10.1140/epjd/e2020-10132-6",
    "type": "journal article",
-   "license": "open access (Springer, in search result)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Rb/K dual-species interferometer; eta_Rb,K=-1.9e-7, sigma 3.2e-7.",
    "relevance_loc1": "Different-species control weaker than MICROSCOPE; shows method hierarchy.",
    "key_methods_values": "87Rb/39K",
@@ -3055,8 +3055,8 @@
     "atom interferometer"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-147",
@@ -3066,7 +3066,7 @@
    "venue": "Nature 559, 73-76",
    "doi_or_url": "10.1038/s41586-018-0265-1",
    "type": "journal article",
-   "license": "unknown; arXiv open access noted in summary",
+   "license": "No open licence — Nature subscription; arXiv non-exclusive distribution (verified 2026-12-14)",
    "summary": "PSR J0337+1715 triple; acceleration difference <=~3 parts in 1e6; |Delta|<2.6e-6 (95%).",
    "relevance_loc1": "Strong EP: self-gravity does not create location anomaly at tested level.",
    "key_methods_values": "1.6 d inner, 327 d outer orbit",
@@ -3076,8 +3076,8 @@
     "WEP"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-148",
@@ -3150,7 +3150,7 @@
    "venue": "Physical Review Letters (arXiv:hep-ph/0611184)",
    "doi_or_url": "https://archive.org/download/arxiv-hep-ph0611184/hep-ph0611184.pdf",
    "type": "journal article",
-   "license": "unknown; archive copy",
+   "license": "No open licence — APS VoR; arXiv assumed distribution licence (verified 2026-12-14)",
    "summary": "Separations 9.53 mm-55 um; |alpha|<=1 down to lambda=56 um (95%); extra dimension R<=44 um.",
    "relevance_loc1": "Null-test design with cancellation geometry.",
    "key_methods_values": "Missing-mass torsion pendulum",
@@ -3159,8 +3159,8 @@
     "Yukawa"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-152",
@@ -3170,7 +3170,7 @@
    "venue": "Physical Review D (arXiv:hep-ph/0405262)",
    "doi_or_url": "https://archive.org/stream/arxiv-hep-ph0405262/hep-ph0405262_djvu.txt",
    "type": "journal article",
-   "license": "unknown; archive copy",
+   "license": "No open licence — APS VoR; arXiv assumed distribution licence (verified 2026-12-14)",
    "summary": "10.77 mm-137 um; no deviation 95%; Yukawa |alpha|>1 ruled out lambda>197 um.",
    "relevance_loc1": "Historical bound chain.",
    "key_methods_values": "10-fold pendulums/attractors",
@@ -3179,8 +3179,8 @@
     "Yukawa"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-153",
@@ -3379,7 +3379,7 @@
    "venue": "Scientific Reports",
    "doi_or_url": "https://www.nature.com/articles/s41598-023-47059-y",
    "type": "journal article",
-   "license": "unknown (Scientific Reports usually open access; verify)",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Spherical Bragg resonators as microwave cavities, Q potentially >=1e6 in cited designs, source-position dependence.",
    "relevance_loc1": "Spherical cavity Q/mode engineering precedent, not location effect.",
    "key_methods_values": "10-layer SBR; modes to order 12",
@@ -3389,8 +3389,8 @@
     "microwave"
    ],
    "track": "theory",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-163",
@@ -3488,7 +3488,7 @@
    "venue": "Wikipedia review",
    "doi_or_url": "https://en.wikipedia.org/wiki/Allais_effect",
    "type": "encyclopedia review",
-   "license": "CC BY-SA (Wikipedia)",
+   "license": "CC BY-SA 4.0 (Wikipedia text; media separately licensed) (verified 2026-12-14)",
    "summary": "Alleged eclipse pendulum/gravimeter anomaly; inconsistent/ambiguous over five decades; later conventional temperature/pressure/tilt explanations.",
    "relevance_loc1": "Location/alignment anomaly precedent: environmental eclipse confounds and non-replication; secondary source.",
    "key_methods_values": "Flandern 2003: no unambiguous detections in prior 30 yr (quoted)",
@@ -3500,7 +3500,7 @@
    ],
    "track": "theory",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-168",
@@ -3764,7 +3764,7 @@
    "venue": "Scientific Data 3, 160018",
    "doi_or_url": "10.1038/sdata.2016.18",
    "type": "journal article",
-   "license": "Creative Commons license indicated on PMC version; verify exact version/terms before copying text or figures.",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Defines Findable, Accessible, Interoperable, Reusable data principles.",
    "relevance_loc1": "LOC-1 dataset design standard: persistent IDs for runs/positions, rich metadata, clear license, provenance.",
    "key_methods_values": "FAIR: persistent identifiers, rich metadata, accessible protocol, clear license, provenance, community standards.",
@@ -3774,8 +3774,8 @@
     "metadata"
    ],
    "track": "open",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-182",
@@ -3785,7 +3785,7 @@
    "venue": "Journal of the Medical Library Association 105(2), 203-206",
    "doi_or_url": "10.5195/jmla.2017.88",
    "type": "journal article / resource review",
-   "license": "Copyright 2017 Authors; PMC open access, exact CC not captured — verify before reuse. URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC5370619/",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Reviews OSF projects/components, persistent URLs, DOI/ARK, version control, permissions, and license options.",
    "relevance_loc1": "Supports choosing OSF as LOC-1 project hub with components for protocol, data, code, and materials.",
    "key_methods_values": "Public projects can receive DOI/ARK; license options include Creative Commons, MIT, Apache, GPL; contributor permissions and version control.",
@@ -3795,8 +3795,8 @@
     "DOI"
    ],
    "track": "open",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-183",
@@ -3827,7 +3827,7 @@
    "venue": "Zenodo record file / cheatsheet",
    "doi_or_url": "https://zenodo.org/records/17287918/files/PUBL_Cheatsheet15-Publishing-Zenodo-PDFA_20251007_pub.pdf",
    "type": "guide / cheatsheet",
-   "license": "Guide itself CC-BY 4.0 explicitly per search result; attribute if reused.",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Cheatsheet for publishing FAIR datasets on Zenodo with DOI, versioning, and license choice.",
    "relevance_loc1": "LOC-1 archival dataset route: reserve DOI for preregistration/manuscript, version each release, choose CC BY/CC0 deliberately.",
    "key_methods_values": "Zenodo hosted by CERN; reserve DOI; CC BY recommended for copyrighted content, CC0 for uncopyrighted; version DOI + concept DOI; GitHub integration.",
@@ -3839,7 +3839,7 @@
    ],
    "track": "open",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-185",
@@ -3891,7 +3891,7 @@
    "venue": "PLOS ONE 6(11), e26828",
    "doi_or_url": "10.1371/journal.pone.0026828",
    "type": "journal article",
-   "license": "PLOS open access; exact CC not captured in snippet — verify before copying.",
+   "license": "CC BY (article unversioned; Crossref CC BY 4.0) (verified 2026-12-14)",
    "summary": "Found reluctance to share data associated with weaker evidence and more reporting errors.",
    "relevance_loc1": "Motivates LOC-1 open data/code as credibility signal, especially for an unconventional locational claim.",
    "key_methods_values": "1,148 significant results in 49 papers; non-sharing associated with weaker evidence and more statistical reporting errors.",
@@ -3900,8 +3900,8 @@
     "reporting quality"
    ],
    "track": "open",
-   "rights_class": "open",
-   "permission_status": "Open-access version stated; link and original summary only until exact licence/version is verified. No permission request sent."
+   "rights_class": "clear",
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-188",
@@ -3911,7 +3911,7 @@
    "venue": "PLOS Biology 14(7), e1002506",
    "doi_or_url": "10.1371/journal.pbio.1002506",
    "type": "journal article / practical guide",
-   "license": "Creative Commons Attribution License explicitly per search result; attribute.",
+   "license": "CC BY 4.0 (verified 2026-12-14)",
    "summary": "Practical transparency workflow for open data, code, and publications in a measurement-heavy field.",
    "relevance_loc1": "Transferable LOC-1 workflow: raw data, processing code, environment, and materials shared as one reproducible package.",
    "key_methods_values": "Open data + open code + open publication; document acquisition and analysis choices for re-execution.",
@@ -3922,7 +3922,7 @@
    ],
    "track": "open",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "Verified open licence; reuse with attribution per licence. Third-party material separately credited excluded."
   },
   {
    "id": "LOC1-LIB-189",
@@ -4169,7 +4169,7 @@
    "venue": "Stack Overflow Blog",
    "doi_or_url": "https://stackoverflow.blog/2010/08/11/defending-attribution-required/",
    "type": "blog post / licensing guidance",
-   "license": "Stack Exchange user content CC BY-SA with version by date; attribution required. Blog itself: link + summary.",
+   "license": "No CC licence on blog post — © Stack Exchange Inc.; CC BY-SA applies to user Q&A content, not blog text (verified 2026-12-14)",
    "summary": "Explains Stack Exchange CC BY-SA attribution requirements.",
    "relevance_loc1": "Licensing authority for any future Physics Stack Exchange material in LOC-1 library; no actual Physics Stack Exchange question URL was verified in this harvest.",
    "key_methods_values": "Attribution: indicate source, hyperlink original question, show author names, hyperlink author profiles; CC BY-SA 2.5 before 2011-04-08, 3.0 from 2011-04-08 to before 2018-05-02, 4.0 on/after 2018-05-02 per search result.",
@@ -4180,8 +4180,8 @@
     "Physics Stack Exchange gap"
    ],
    "track": "open",
-   "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "rights_class": "permission",
+   "permission_status": "Permission not requested (not sent); link and original summary only. Free to read does not grant reuse."
   },
   {
    "id": "LOC1-LIB-201",
@@ -4610,7 +4610,7 @@
    "venue": "NIST",
    "doi_or_url": "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
    "type": "government reference page",
-   "license": "NIST/US government; cite with attribution.",
+   "license": "Public domain (U.S. Government/NIST; credit requested) (verified 2026-12-14)",
    "summary": "Defines measurement, measurand, GUM/VIM uncertainty, standard uncertainty, and NIST Uncertainty Machine. Verified by browser.open.",
    "relevance_loc1": "LOC-1 metrology foundation: every locational value needs measurand definition and uncertainty, not just a coordinate.",
    "key_methods_values": "GUM: uncertainty characterizes dispersion of values reasonably attributed to measurand; standard uncertainty as standard deviation; Uncertainty Machine at https://uncertainty.nist.gov .",
@@ -4622,7 +4622,7 @@
    ],
    "track": "open",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "U.S. public domain (NIST/U.S. Government); reuse permitted, NIST credit requested (not a licence condition). Material marked copyrighted / separately credited excluded."
   },
   {
    "id": "LOC1-LIB-221",
@@ -4632,7 +4632,7 @@
    "venue": "NIST Technical Note 1297",
    "doi_or_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-c-nist-technical-communications-program",
    "type": "technical note / guidance",
-   "license": "NIST/US government; cite with attribution.",
+   "license": "Public domain (U.S. Government/NIST; credit requested) (verified 2026-12-14)",
    "summary": "Guidelines for evaluating and expressing uncertainty of NIST measurement results.",
    "relevance_loc1": "LOC-1 reporting standard: report combined/expanded uncertainty with coverage factor k.",
    "key_methods_values": "Measurement result complete only with quantitative uncertainty; standard/combined/expanded uncertainty; report U with k or u_c; NIST convention commonly k=2.",
@@ -4644,7 +4644,7 @@
    ],
    "track": "open",
    "rights_class": "clear",
-   "permission_status": "Licence stated in catalogue; reuse only under that licence with attribution. No permission request sent."
+   "permission_status": "U.S. public domain (NIST/U.S. Government); reuse permitted, NIST credit requested (not a licence condition). Material marked copyrighted / separately credited excluded."
   },
   {
    "id": "LOC1-LIB-222",
