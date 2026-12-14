@@ -1,0 +1,69 @@
+---
+title: "LOC-1 confound and uncertainty register (proposed)"
+seoTitle: "LOC-1 confound register | Project S.P.H.E.R.E."
+description: "A proposed register of confounds for the registered LOC-1 resonance test: mechanism, assumed direction and timescale, proposed bounding or logging, residual risk, and the calibration test that would quantify each term. Assumptions are labelled; no values are measured yet."
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: proposed
+category: Uncertainty
+subCategory: Confound register
+tags:
+  - confounds
+  - uncertainty budget
+  - calibration
+author: Project S.P.H.E.R.E.
+related:
+  - uncertainty-budget-for-resonance
+  - frequency-measurement-error-budget
+  - loc-1-red-team-critique
+knowledge:
+  - metrology
+citations:
+  - id: gum
+    type: external
+    title: Evaluation of measurement data — Guide to the expression of uncertainty in measurement
+    authors: Joint Committee for Guides in Metrology
+    year: 2008
+    url: https://www.bipm.org/en/committees/jc/jcgm/publications
+faqs:
+  - question: "Are the directions and timescales in this register measured?"
+    answer: "No. They are labelled assumptions based on the physical mechanism, to be replaced by calibration measurements before any confirmatory claim."
+  - question: "Does this register amend Protocol LOC-1?"
+    answer: "No. It is a proposed working register for review. The registered LOC-1 plan on OSF governs confirmatory analysis unless formally amended before data inspection."
+keywords:
+  - confound register
+  - uncertainty budget
+  - GUM
+  - resonance systematics
+---
+
+A confound register is where an experiment writes down, in advance, every mundane effect that could imitate or hide the signal it is looking for. This page proposes such a register for [Protocol LOC-1](/protocol/), the registered differential test of whether moving a hollow copper sphere between two fixed positions 0.40 m apart produces a repeatable mechanical-resonance contrast against a stationary reference. Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at readiness and proposal stage: nothing in this register is a measured value.
+
+Read the table with its labels. Directions and timescales are **assumptions** derived from each mechanism, not observations. The bounding and logging column describes what the protocol overview already states or what this register proposes for review — it does not claim installed hardware. Each row ends with the calibration test that would replace the assumption with a number, in the spirit of the <Citation id="gum" /> approach to uncertainty evaluation.
+
+## The proposed register
+
+| Confound | Physical mechanism | Assumed direction / timescale | Proposed bounding or logging | Residual risk | Calibration test to quantify it |
+|---|---|---|---|---|---|
+| Temperature gradients | Thermal expansion and modulus change shift resonant frequency | Either sign; minutes to hours (assumption) | Thermal characterization in calibration; temperature logging with the data, as the protocol describes | Position-correlated temperature difference | Vary temperature deliberately in calibration and measure frequency response per artifact |
+| Mount and contact repeatability | Contact points and seating change boundary conditions | Either sign; immediate on reseating (assumption) | Mount-repeatability checks, as the protocol describes; standardized seating procedure proposed | Handling scatter larger than the effect of interest | Lift-and-replace trials at one position; quantify scatter |
+| Sphere orientation | Shape and material anisotropy make modes orientation-dependent | Either sign; immediate on rotation (assumption) | Sham rotations, as the protocol describes; randomized orientation proposed | Orientation confounded with position | Rotate in known orientations at one position and measure |
+| Handling and settling | Mechanical stress and thermal input from handling decay over time | Either sign; seconds to minutes (assumption) | Sham moves matched to real moves; fixed settling interval proposed | Readings taken before settling completes | Measure immediately after handling and after graded settling intervals |
+| Humidity | Air density and surface conditions change damping and loading | Either sign; hours to days (assumption) | Humidity logging, as the protocol describes | Unmodelled damping change between blocks | Controlled humidity steps during calibration, if an enclosure permits |
+| Pressure | Air density changes acoustic loading | Either sign; minutes to hours (assumption) | Pressure logging, as the protocol describes | Slow pressure drift correlated with block order | Correlate calibration readings with logged pressure over a wide range |
+| Magnetic field | Coupling to artifact or measurement chain | Either sign; immediate to hours (assumption) | Magnetic-field logging, as the protocol describes; shielding not claimed | Unbounded field sensitivity | Apply known field changes in calibration and measure response |
+| Vibration and seismic noise | External vibration adds noise and can bias peak estimates | Either sign; immediate (assumption) | Vibration logging, as the protocol describes; excursion limits proposed | Quiet and noisy blocks compared as if equal | Record vibration spectra during calibration; set block-exclusion thresholds in advance |
+| Acoustic noise | Sound drives the shell and the enclosure air | Either sign; immediate (assumption) | Acoustic monitoring proposed; not claimed as installed | Unlogged acoustic events | Controlled acoustic excitation during calibration |
+| Laser heating and alignment | Readout laser deposits heat; alignment changes sensitivity | Either sign; seconds to minutes (assumption) | Fixed alignment procedure and laser settings proposed | Alignment changed between positions | Vary laser power and alignment in calibration and measure response |
+| Clock and timing drift | Timing errors distort frequency estimates | Either sign; hours to days (assumption) | Shared reference and lock-status logging proposed in synchronized-measurement work | Drift shared unevenly between channels | Compare against a known frequency reference over the full run duration |
+| Cable and connector effects | Signal-chain changes add noise or offsets | Either sign; immediate on disturbance (assumption) | Fixed cabling and disturbance logging proposed | A disturbed cable masquerades as a step change | Swap and disturb cables in calibration and measure response |
+| Operator presence | Body heat, vibration, and air movement from people nearby | Either sign; minutes (assumption) | Remote or hands-off measurement intervals proposed | Operator routine correlated with condition | Measure with and without operator presence in calibration |
+| Enclosure gradients | Conditions differ between the two positions inside one enclosure | Either sign; minutes to hours (assumption) | Multiple sensor positions proposed; single-point logging is not assumed sufficient | Stable log, different local conditions | Map conditions at both positions simultaneously |
+
+## How to read the residual-risk column
+
+Residual risk is the honest part of the register. Bounding a confound is not the same as eliminating it, and logging a variable is not the same as propagating it into the uncertainty budget. A row is only closed when its calibration test has been run, its contribution has a number with an uncertainty, and that number is small compared with the smallest effect of interest — which itself is to be selected after calibration and frozen before confirmatory data collection.
+
+## What would change this register
+
+Independent reviewers are invited to add rows, dispute mechanisms, and challenge the assumed timescales through the [community design review](/community/experiment-design-review/). The [red-team critique](/research/loc-1-red-team-critique/) argues the adversarial case for several of these terms. If the register is adopted into readiness work, measured calibration values should replace the labelled assumptions row by row, with the change history published. Until then, this page is a proposal for scrutiny, not a claim that any confound is controlled.

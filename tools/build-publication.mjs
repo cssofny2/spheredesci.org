@@ -714,13 +714,271 @@ const CATEGORY_INTROS = {
   "Uncertainty": "Uncertainty analysis for Project S.P.H.E.R.E.: error budgets, propagation, and the dominant terms that set the floor for any resonance claim. Proposal-stage; no measurement results are reported here.",
 };
 
+// Expanded category scope bodies, distilled from reviewed category drafts:
+// scope, inclusion/exclusion criteria, and reader questions only. No research
+// claims, results, or unverified controls are stated here.
+const CATEGORY_BODIES = {
+  "Commentary": {
+    "paragraphs": [
+      "Commentary is where Project S.P.H.E.R.E. argues with itself in public. Articles here critically examine published work and our own registered design — rotating resonators, clock networks, environmental control in precision measurement, non-contact readout, blinding practice — and ask what each implies for Protocol LOC-1, the proposed differential test of whether moving a hollow copper sphere between two fixed positions produces a repeatable mechanical-resonance contrast.",
+      "Nothing in this category is a measurement result. SPHERE Research, LLC operates the project at readiness and proposal stage, so commentary can identify confounders, challenge assumptions, and state what would change our minds, but it cannot report findings. Where an article criticizes LOC-1 itself, that criticism is published as critique and open questions, not as an independent reviewer's verdict."
+    ],
+    "belongs": [
+      "Critical analysis of published studies relevant to resonance measurement and LOC-1 design",
+      "Analogies from related experiments, with their limits stated",
+      "Adversarial critique of the project's own protocol and assumptions",
+      "Identification of confounders and gaps in current knowledge"
+    ],
+    "excludes": [
+      "New empirical data or results from Project S.P.H.E.R.E.",
+      "Speculative mechanism claims presented as established",
+      "Testimonials, endorsements, or fundraising material"
+    ],
+    "questions": [
+      "What does related published work actually imply for LOC-1, and where does the analogy break?",
+      "How could this experiment fool itself, and what control would catch it?",
+      "Which assumptions in the registered design are weakest?"
+    ]
+  },
+  "Experimental Protocols": {
+    "paragraphs": [
+      "Experimental Protocols collects the procedures that would govern execution of Protocol LOC-1: registered design, blind analysis, control sequences, record-and-replay proposals, and data-handling rules. The project is at readiness stage, so these pages describe planned work and proposed operational detail. The registered LOC-1 plan on OSF governs confirmatory analysis; protocol articles here explain, operationalize, or propose amendments for review, and none of them silently amends the registration.",
+      "The test of a protocol article is whether an independent team could execute it and whether a skeptic could audit it. Steps are therefore written to be checkable: who holds the position key, when code is frozen, which exclusions are applied blind, and what is published afterwards."
+    ],
+    "belongs": [
+      "Registered and proposed experimental procedures, labelled as such",
+      "Blind-analysis methods and position-key custody",
+      "Control design: sham moves, rotations, reference artifacts",
+      "Data handling, exclusion, and deviation procedures"
+    ],
+    "excludes": [
+      "Measurement results or invented data",
+      "Unlabelled changes to the registered LOC-1 plan",
+      "Testimonials or endorsements"
+    ],
+    "questions": [
+      "What exactly happens, in what order, during a LOC-1 run?",
+      "How is blinding maintained and audited?",
+      "Which decisions are frozen before data collection, and which remain open?"
+    ]
+  },
+  "Instrumentation": {
+    "paragraphs": [
+      "Instrumentation covers the tools LOC-1 depends on and the trade-offs behind choosing them: non-contact laser Doppler vibrometry as the primary resonance readout, vector network analysis in a strictly diagnostic role, timing hardware, environmental sensors, and the enclosure. Articles here discuss selection criteria, calibration, synchronization, and integration — what performance a component must demonstrate, rather than brand preference.",
+      "No instrument described here is claimed as installed, qualified, or producing project data. SPHERE Research, LLC is at readiness and proposal stage; instrumentation writing is preparation for procurement and qualification decisions that reviewers can scrutinize before money is spent."
+    ],
+    "belongs": [
+      "Readout, sensor, and timing-hardware selection criteria",
+      "Calibration procedures and their reference standards",
+      "Integration and synchronization of measurement channels",
+      "Environmental monitoring instrumentation"
+    ],
+    "excludes": [
+      "Installed-hardware or performance claims without records",
+      "Measurement results",
+      "Fundraising or token and equity offers"
+    ],
+    "questions": [
+      "Why non-contact LDV, and what must it demonstrate in calibration?",
+      "What does the diagnostic VNA check, and what can it not check?",
+      "Which environmental channels are monitored, and to what standard?"
+    ]
+  },
+  "Measurement methods": {
+    "paragraphs": [
+      "Measurement Methods is about how a resonance signal is acquired, calibrated, and checked so that a claimed effect can be separated from drift and artefacts. Uncertainty budgets, differential measurement against a reference artifact, calibration chains, and environmental-variable handling live here. The registered LOC-1 question — whether moving a hollow copper sphere between two positions 0.40 m apart produces a repeatable resonance contrast — is only as answerable as these methods are honest.",
+      "Articles in this category are methods guidance and proposal-stage analysis. They equip reviewers to judge whether the planned measurement could distinguish a position-associated residual from systematic error; they do not report that any such distinction has been achieved."
+    ],
+    "belongs": [
+      "Uncertainty budgeting and propagation methods",
+      "Calibration procedures for the measurement chain",
+      "Differential measurement against reference artifacts",
+      "Methods for bounding environmental systematics"
+    ],
+    "excludes": [
+      "Invented results, measurements, or statistics",
+      "Discovery or mechanism claims",
+      "Fundraising information"
+    ],
+    "questions": [
+      "How is a frequency contrast separated from drift and mounting effects?",
+      "What belongs in the uncertainty budget, and what is still missing?",
+      "How are calibration limits propagated into the final claim?"
+    ]
+  },
+  "Metrology": {
+    "paragraphs": [
+      "Metrology articles examine the precision-measurement foundations under LOC-1: thermal drift in copper, frequency-measurement technique, traceability of standards, and the calibration evidence a resonance claim would need. A hollow copper sphere's resonant frequencies move with temperature, mounting, and mode identity, so metrology is where the size of those mundane effects is confronted before any position-associated contrast could be interpreted.",
+      "This category is proposal-stage technical background. It states what must be characterized and to what standard; it does not report characterization results for LOC-1 artifacts, because no project measurements exist yet."
+    ],
+    "belongs": [
+      "Thermal expansion and drift behaviour of copper artifacts",
+      "High-precision frequency-measurement technique",
+      "Traceability and calibration of the measurement chain",
+      "Environmental influences on mechanical resonance"
+    ],
+    "excludes": [
+      "Results or findings from the experiment itself",
+      "Speculative theory without empirical basis",
+      "Hardware marketing or installation promotion"
+    ],
+    "questions": [
+      "How large is thermal drift compared with the effect of interest?",
+      "What frequency standard anchors the measurement chain?",
+      "Which metrology terms dominate the uncertainty budget?"
+    ]
+  },
+  "Open-Science Governance": {
+    "paragraphs": [
+      "Open-Science Governance covers how Project S.P.H.E.R.E. stays auditable: preregistration, open data and code commitments, funding independence, transparent budgets, and a no-token, no-equity model. Protocol LOC-1 is registered on OSF and the whitepaper is archived on Zenodo; governance articles explain what those records do and do not establish, and how independent research avoids conflicts of interest.",
+      "SPHERE Research, LLC operates the project at readiness stage with no results to report and no payments being collected. Governance writing therefore concerns commitments, records, and decision rules — including the stated plan to publish results within 60 days of unblinding regardless of outcome — not achievements."
+    ],
+    "belongs": [
+      "Preregistration records and what they govern",
+      "Funding independence and budget transparency",
+      "Open data, code, and replication commitments",
+      "Governance policies and conflict-of-interest handling"
+    ],
+    "excludes": [
+      "Raw data or experimental results",
+      "Token, DAO, equity, or return offers",
+      "Testimonials or endorsements"
+    ],
+    "questions": [
+      "What does the OSF registration actually fix, and what can still change?",
+      "How is funding kept independent of results?",
+      "What will be published, when, and regardless of which outcome?"
+    ]
+  },
+  "Reference frames": {
+    "paragraphs": [
+      "Reference Frames examines how Earth's motion, rotation, and orientation enter precision resonance measurements — and how they do not. Coordinate choices and frame dependence are real metrology concerns: a measurement described in the laboratory frame, an Earth-fixed frame, or an inertial frame must be transformed consistently before contrasts are interpreted. Established physics does not predict that Earth's motion by itself shifts a copper sphere's resonance.",
+      "Articles here separate that legitimate frame bookkeeping from speculation. They ask which rotational and translational effects could confound LOC-1, how environmental variables are controlled while frames are discussed, and what historical resonator tests actually established. Proposal-stage throughout: no results are reported."
+    ],
+    "belongs": [
+      "Frame dependence of precision resonance measurements",
+      "Earth-rotation and orientation effects as potential confounders",
+      "Historical resonator and Lorentz-invariance tests, accurately scoped",
+      "Design choices that minimize frame-related artefacts"
+    ],
+    "excludes": [
+      "Invented results or measurements",
+      "Mechanism or discovery claims",
+      "Testimonials or endorsements"
+    ],
+    "questions": [
+      "Does Earth's motion change a copper sphere's resonance?",
+      "Which frame effects are genuine confounders for LOC-1?",
+      "What did earlier rotating-resonator tests establish, and what did they not?"
+    ]
+  },
+  "Request for expert comment": {
+    "paragraphs": [
+      "Request for Expert Comment puts open questions to qualified reviewers. Project S.P.H.E.R.E. is at readiness stage, and Protocol LOC-1 will only deserve confirmatory data collection if specialists in metrology, uncertainty analysis, and experimental design have had the chance to attack its assumptions first. Articles here state the questions, the assumptions behind them, and the failure modes we already suspect.",
+      "Reviewers are not asked to endorse the source-inspired hypothesis, any mechanism, or the project itself. A response concluding that the design is unsound is as valuable as one concluding it is ready, and both are the point of asking in public."
+    ],
+    "belongs": [
+      "Specific technical questions about design and analysis",
+      "Requests for peer review of methods and assumptions",
+      "Critiques of the proposed methodology",
+      "Recommendations on controls, blinding, and calibration"
+    ],
+    "excludes": [
+      "Speculation about implications of a positive result",
+      "Claims of results before the experiment is conducted",
+      "Endorsement or funding solicitation"
+    ],
+    "questions": [
+      "What would you change before confirmatory data collection?",
+      "Which confound is least adequately bounded?",
+      "Are the blinding, randomization, and decision criteria enforceable as written?"
+    ]
+  },
+  "Test design": {
+    "paragraphs": [
+      "Test Design covers the choices that decide whether LOC-1 can falsify its own hypothesis: A/B/A excitation-off comparisons, sham and reference controls, randomization, blinding roles, outcome rules, and failure handling. A design that cannot produce a clean bounded null or an honest inconclusive result cannot produce a meaningful candidate signal either, so these articles treat all three outcomes as design requirements.",
+      "Everything here is proposal-stage. The registered LOC-1 plan on OSF governs confirmatory work; test-design articles explain the reasoning, propose operational detail for review, and state plainly where a rule is proposed rather than adopted."
+    ],
+    "belongs": [
+      "A/B/A and excitation-off test structure",
+      "Sham, rotation, and reference control procedures",
+      "Outcome rules for bounded null, candidate signal, and inconclusive results",
+      "Failure modes, stop rules, and deviation handling"
+    ],
+    "excludes": [
+      "Invented results, measurements, or statistics",
+      "Discovery, mechanism, or teleportation claims",
+      "Testimonials or hardware-installation claims"
+    ],
+    "questions": [
+      "What would count as a real change in resonance?",
+      "How do sham controls separate position from handling?",
+      "When must the experiment pause or stop, and who decides?"
+    ]
+  },
+  "Theoretical Physics": {
+    "paragraphs": [
+      "Theoretical Physics provides the background frameworks LOC-1 is designed against: Lorentz invariance and its possible violation, the Standard-Model Extension as a bookkeeping framework for such tests, and what standard physics predicts for a moved copper sphere — namely, no position-associated resonance contrast once confounders are controlled. Theory here sets the null expectation and the language for bounding deviations; it is not evidence for an effect.",
+      "Articles distinguish established theory, test frameworks, and hypothesis. A theoretical model in which a resonance contrast could appear is a reason to design a careful test, not a reason to expect a positive result, and nothing in this category reports measurements."
+    ],
+    "belongs": [
+      "Lorentz-invariance frameworks and resonator test logic",
+      "Standard-Model Extension concepts relevant to resonance tests",
+      "Derivations of expected null behaviour",
+      "Comparison of theoretical models and their testable consequences"
+    ],
+    "excludes": [
+      "Invented results or measurements",
+      "Theory presented as evidence for the hypothesis",
+      "Testimonials or endorsements"
+    ],
+    "questions": [
+      "What does standard physics predict for LOC-1, and why?",
+      "How would a Lorentz-violation framework describe a resonance contrast?",
+      "What would a bounded null constrain, and what would it leave open?"
+    ]
+  },
+  "Uncertainty": {
+    "paragraphs": [
+      "Uncertainty analysis asks how wrong the LOC-1 measurement could be, term by term: timing drift, false-positive risk, environmental contributions, calibration limits, and the propagation of all of them into a combined uncertainty following the Guide to the Expression of Uncertainty in Measurement. The category exists because a resonance contrast smaller than its uncertainty is not a signal, and a null without a bound is not a result.",
+      "Articles here are proposal-stage: error budgets are frameworks with labelled assumptions until calibration replaces assumptions with measured values. SPHERE Research, LLC reports no measurement results in this category, and uncertainty claims are stated as targets to demonstrate, not performance achieved."
+    ],
+    "belongs": [
+      "Error budgets and uncertainty propagation",
+      "Timing, drift, and false-positive analysis",
+      "Environmental contributions to measurement uncertainty",
+      "Calibration and validation of measurement instruments"
+    ],
+    "excludes": [
+      "Invented results or measurements",
+      "Discovery or mechanism claims",
+      "Installed-hardware or system-performance claims"
+    ],
+    "questions": [
+      "Which uncertainty terms dominate, and which are still assumptions?",
+      "How small an effect could LOC-1 distinguish, and how is that decided?",
+      "What calibration evidence would close each budget row?"
+    ]
+  }
+};
+
+const categoryBody = (category) =>
+  CATEGORY_BODIES[category] ||
+  Object.entries(CATEGORY_BODIES).find(([name]) => name.toLowerCase() === category.toLowerCase())?.[1];
+
+function categoryBodyHtml(body) {
+  if (!body) return "";
+  const list = (items) => `<ul>${items.map((item) => `<li>${e(item)}</li>`).join("")}</ul>`;
+  return `<section class="article-body publication-body category-intro" aria-label="About this category">${body.paragraphs.map((paragraph) => `<p>${e(paragraph)}</p>`).join("")}<h2>What belongs here</h2>${list(body.belongs)}<h2>What does not belong here</h2>${list(body.excludes)}<h2>Questions this category answers</h2>${list(body.questions)}<p>Start with the <a href="/protocol/">registered LOC-1 protocol</a>, the <a href="/research/">research journal</a>, or the <a href="/glossary/">glossary</a>. Project S.P.H.E.R.E. is operated by SPHERE Research, LLC at readiness and proposal stage; hypotheses are not findings.</p></section>`;
+}
+
 const categoryIntro = (category) =>
   CATEGORY_INTROS[category] ||
   Object.entries(CATEGORY_INTROS).find(([name]) => name.toLowerCase() === category.toLowerCase())?.[1];
 
-function taxonomyPage({ title, route, records, description, intro, heading, noindex = true }) {
+function taxonomyPage({ title, route, records, description, intro, heading, body, noindex = true }) {
   const lede = intro || description;
-  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(heading || title)}</h1><p class="page-lede">${e(lede)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
+  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(heading || title)}</h1><p class="page-lede">${e(lede)}</p></header>${categoryBodyHtml(body)}<div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
   const seoTitle = title.startsWith("Research tagged ")
     ? `Tag: ${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
     : `${title} | Research | Project S.P.H.E.R.E.`;
@@ -1050,6 +1308,7 @@ for (const [slug, group] of categoryRoutes) {
     records: group.records,
     description: categoryIntro(group.category) || `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
     intro: categoryIntro(group.category),
+    body: categoryBody(group.category),
     heading: `${group.category} research`,
     noindex: false,
   }));

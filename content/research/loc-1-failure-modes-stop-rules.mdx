@@ -1,0 +1,77 @@
+---
+title: "LOC-1 failure modes and stop rules (proposed)"
+seoTitle: "LOC-1 failure modes and stop rules | Project S.P.H.E.R.E."
+description: "Proposed failure-mode handling for the registered LOC-1 resonance test: detection signal, immediate action, block exclusion and repetition, and deviation disclosure for nine failure classes, plus proposed stop and pause criteria. A proposal for review, not adopted policy."
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: proposed
+category: Test design
+subCategory: Deviation policy
+tags:
+  - failure modes
+  - stop rules
+  - deviation log
+author: Project S.P.H.E.R.E.
+related:
+  - resonance-change-verification-protocol
+  - loc-1-blind-analysis-checklist
+  - loc-1-confound-register
+knowledge:
+  - metrology
+faqs:
+  - question: "Are these stop rules already part of LOC-1?"
+    answer: "No. This is a proposed operational policy published for review. The registered LOC-1 plan on OSF, including its stopping criteria, governs unless formally amended before data inspection."
+  - question: "Why publish failure handling before any data exist?"
+    answer: "Because exclusion and repetition decisions made after seeing results are a classic source of bias. Writing the rules first makes later deviations visible."
+keywords:
+  - failure modes
+  - stop rules
+  - block exclusion
+  - deviation disclosure
+---
+
+Experiments fail in mundane ways, and the scientific damage usually comes not from the failure but from improvised handling after the results are visible. This page proposes failure-mode handling for [Protocol LOC-1](/protocol/) — detection signal, immediate action, whether the affected block is excluded or repeated, and how the deviation is disclosed — while Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is still at readiness and proposal stage and no data exist to argue about.
+
+This is a proposal for independent review, not adopted policy. The registered LOC-1 plan on OSF fixes the sampling, variables, analysis, and stopping criteria for confirmatory work; nothing here amends it. The point of publishing the proposal is that reviewers can attack the rules now, when changing them costs nothing.
+
+## Instrument failure
+
+Detection: data collection stops unexpectedly, the laser Doppler vibrometer (LDV) readout or the diagnostic vector network analyzer produces abnormal values, or instrument diagnostics alert. Proposed action: halt the run, inspect and diagnose, repair or replace before resuming. Proposed block handling: exclude the affected block under the pre-registered exclusion rules and repeat it only under the registered sampling plan, never as an ad hoc replacement chosen after inspecting results. Disclosure: log the failure, its time, and the action taken; report exclusions in the final publication.
+
+## Calibration drift
+
+Detection: routine calibration checks deviate from expected values, or repeated readings become inconsistent. Proposed action: halt, recalibrate against the stated standard, and verify before resuming. Proposed block handling: blocks since the last passing calibration check are flagged for exclusion review under blinded conditions. Disclosure: publish calibration records with the dataset so readers can judge the affected interval themselves.
+
+## Blinding breach
+
+Detection: coded labels are accessed by anyone who should not hold them, or the analysis team learns true positions before unblinding. Proposed action: halt, establish the extent of the compromise, and re-blind with new labels before any further confirmatory blocks. Proposed block handling: compromised blocks cannot support a confirmatory claim; whether they are excluded or demoted to exploratory status must follow the registered plan, not convenience. Disclosure: report the breach, its scope, and its handling in the deviation log and final publication.
+
+## Randomization failure
+
+Detection: the sequence of positions or conditions is non-random, predictable, or correlated with time or operator routine. Proposed action: halt, audit the randomization procedure, and generate a fresh sequence under the position keeper's custody. Proposed block handling: blocks run under a failed sequence are flagged; repeating them requires the registered plan to permit it. Disclosure: publish the randomization method and the failure, without publishing any live key.
+
+## Environmental excursion
+
+Detection: temperature, humidity, pressure, magnetic field, or vibration leaves the range the uncertainty budget assumes. Proposed action: pause acquisition, restore conditions, and verify stability before resuming. Proposed block handling: excursion blocks are excluded by the pre-set limits proposed in the [confound register](/research/loc-1-confound-register/), applied blind to condition. Disclosure: environmental logs are published with the data, so excursions are visible whether or not they were excluded.
+
+## Data loss or corruption
+
+Detection: files are missing, truncated, or unreadable, or hashes do not match the acquisition log. Proposed action: halt, attempt recovery from redundant copies, and identify the cause before resuming. Proposed block handling: unrecoverable blocks are missing data, reported as such; silent re-runs that replace only inconvenient blocks are prohibited by design. Disclosure: report what was lost and why.
+
+## Analysis-code bug
+
+Detection: the pipeline produces inconsistent outputs, fails synthetic-data tests, or errors on valid inputs. Proposed action: freeze analysis, fix the code, re-verify against synthetic datasets with known answers, and record the new code hash. Proposed block handling: no blocks are excluded because of a code bug; the corrected pipeline is re-run blind. Disclosure: publish both code versions, the bug, and its effect on any previously computed numbers.
+
+## Mode misidentification
+
+Detection: the tracked resonance mode is ambiguous, hops between peaks, or disagrees with the modal survey. Proposed action: halt confirmatory acquisition until mode identity is re-established by the pre-registered criteria. Proposed block handling: blocks with ambiguous mode identity are excluded under blinded rules, because a frequency from the wrong mode is not a measurement of the estimand. Disclosure: report mode-identification criteria and every excluded block.
+
+## Reference-sphere anomaly
+
+Detection: the stationary reference artifact behaves inconsistently with its calibration characterization. Proposed action: halt, inspect for damage or mounting change, and re-characterize before resuming. Proposed block handling: blocks since the last consistent reference check are flagged for blinded exclusion review. Disclosure: report the anomaly and its handling; a differential design is only as trustworthy as its reference.
+
+## Proposed stop and pause criteria
+
+To protect the integrity of a bounded-null or candidate-signal claim, this proposal would trigger a pause — acquisition halted, cause investigated, resumption only after documented correction — on any of the following: a blinding breach or suspected key leakage; calibration drift beyond the pre-set tolerance; environmental conditions outside the budgeted range; randomization failure; data-integrity failure such as hash mismatches; or reference-artifact anomaly. It would trigger a full stop and public deviation report if blinding cannot be restored, if the registered analysis can no longer be executed as written, or if repeated failures show the apparatus cannot meet its uncertainty budget. Stopping is a publishable outcome: an inconclusive result with honest logs is worth more than a clean-looking result with improvised rules.
+
+Reviewers are invited to challenge these rules through the [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/) before any of them are adopted into readiness procedures.

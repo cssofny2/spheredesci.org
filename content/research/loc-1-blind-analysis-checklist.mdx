@@ -1,0 +1,85 @@
+---
+title: "LOC-1 blind-analysis checklist (proposed)"
+seoTitle: "LOC-1 blind-analysis checklist | Project S.P.H.E.R.E."
+description: "A proposed step-by-step blind-analysis checklist for Protocol LOC-1: data freeze, coded labels, position-key custody, code freeze and hash, synthetic-data pipeline tests, blind exclusion rules, uncertainty-model lock, decision criteria, unblinding, and the 60-day release package."
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: proposed
+category: Experimental Protocols
+subCategory: Blind analysis
+tags:
+  - blind analysis
+  - checklist
+  - preregistration
+author: Project S.P.H.E.R.E.
+related:
+  - blind-analysis-position-labels
+  - loc-1-failure-modes-stop-rules
+  - loc-1-confound-register
+knowledge:
+  - metrology
+faqs:
+  - question: "Has any LOC-1 data been frozen or unblinded?"
+    answer: "No. No data collection has begun. Every date in this checklist is a future event to be recorded when it happens; none exists yet."
+  - question: "What is released, and when?"
+    answer: "The stated plan is to publish results within 60 days of unblinding, regardless of outcome, with raw data, environmental logs, code, and deviations."
+keywords:
+  - blind analysis checklist
+  - data freeze
+  - unblinding
+  - analyst degrees of freedom
+---
+
+Blind analysis only works if the sequence is fixed before anyone is tempted to peek. [Protocol LOC-1](/protocol/) already describes blinded coded labels held by an independent position keeper, with the analyst receiving coded data. This page proposes the operational checklist that would surround that commitment, published for review while Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at readiness and proposal stage. No data exist, no freeze date exists, and no step below has been performed.
+
+Each step names the analyst degree of freedom it is meant to block. Reviewers should treat any step that blocks nothing as decoration and say so.
+
+## Step 1: Data freeze
+
+Confirm data collection is complete under the registered sampling plan, verify file integrity against acquisition hashes, and store the dataset read-only. The freeze date and time are recorded when the freeze happens; there is no such date today. Blocks: adding, removing, or quietly repairing data after seeing preliminary numbers.
+
+## Step 2: Coded labels
+
+Conditions are represented to the analyst only by coded labels that do not reveal position or control type. Label generation is documented without publishing the mapping. Blocks: conscious or unconscious favouring of the expected condition during cleaning and exclusion.
+
+## Step 3: Position-key custody
+
+The independent position keeper holds the key mapping codes to conditions, stored so the analysis team cannot access it, with access attempts logged. Indirect leakage — file order, timestamps, environmental-log patterns — is audited as part of custody, not treated as someone else's problem. Blocks: early unblinding, deliberate or accidental.
+
+## Step 4: Code freeze and hash
+
+Analysis code is finalized, documented, version-controlled, and hashed. The hash is recorded publicly or with an independent holder before unblinding, so any later change is detectable. Blocks: tuning the pipeline until the answer looks right.
+
+## Step 5: Synthetic-data pipeline test
+
+The frozen pipeline is run on synthetic datasets with known ground truth, including null datasets and datasets with injected contrasts and artifacts. It must recover the injected answers within stated tolerances before it touches real coded data. Blocks: discovering pipeline bugs only when they change the real answer.
+
+## Step 6: Exclusion rules applied blind
+
+Pre-registered exclusion criteria — technical failures, environmental excursions, ambiguous mode identity — are applied to coded data, with every exclusion and its reason logged. Blocks: excluding inconvenient blocks under the cover of quality control.
+
+## Step 7: Uncertainty-model lock
+
+The statistical model, uncertainty propagation, covariate handling, and sensitivity analyses are locked as registered. Changes after this point are deviations, labelled as such. Blocks: shopping among models for the most favourable uncertainty.
+
+## Step 8: Decision criteria restated
+
+Before unblinding, the team restates the registered outcome rules in writing: what counts as a bounded null at the tested sensitivity, what counts as a candidate signal requiring artifact challenges and replication, and what counts as inconclusive. Blocks: moving the goalposts after seeing which outcome occurred.
+
+## Step 9: Unblinding
+
+Unblinding happens at a recorded time, with the position keeper revealing the key to the analysis team and the mapping documented. The frozen pipeline is then run once on the real data. Blocks: gradual, deniable unblinding through repeated peeks.
+
+## Step 10: Post-unblinding prohibitions
+
+After unblinding: no further data exclusion, no new primary analyses, and no exploratory pattern-hunting presented as confirmatory. Additional analyses are permitted only when labelled exploratory. Blocks: converting a null or inconclusive result into a story.
+
+## Step 11: Deviation log
+
+Every departure from the registered plan or this checklist is logged with its reason and assessed impact, and the log is published with the results. Blocks: silent protocol drift.
+
+## Step 12: The 60-day release package
+
+The stated plan is to publish results within 60 days of unblinding, regardless of outcome. The proposed package contains raw data, environmental logs, the frozen analysis code and its hash, the exclusion log, the locked uncertainty model, the decision criteria, the deviation log, and the results report. Blocks: selective release of favourable fragments.
+
+The background article on [why LOC-1 hides the position labels](/research/blind-analysis-position-labels/) explains the practice; this checklist is the proposed procedure. Criticism is welcome through the [community design review](/community/experiment-design-review/) — especially from anyone who has run a blinded analysis and knows which step fails first in practice.
