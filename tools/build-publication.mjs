@@ -1365,7 +1365,7 @@ async function researchLibraryPage() {
   if (!entries.length) throw new Error("data/research-library.json: no entries.");
   const trackOrder = ["metrology", "methods", "theory", "open"];
   const trackLabel = { metrology: "Metrology", methods: "Methods", theory: "Theory", open: "Open science" };
-  const tags = [...new Set(entries.flatMap((entry) => entry.tags || []))].sort((a, b) => a.localeCompare(b));
+  const tags = [...new Map(entries.flatMap((entry) => entry.tags || []).map((tag) => [slugify(tag), tag])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
   const hrefFor = (value) => /^https?:\/\//i.test(value) ? value : `https://doi.org/${String(value).replace(/^doi:\s*/i, "")}`;
   const card = (entry) => {
     const search = `${entry.id} ${entry.title} ${entry.authors} ${entry.venue} ${(entry.tags || []).join(" ")} ${entry.summary}`.toLowerCase();
@@ -1395,7 +1395,7 @@ async function researchLibraryPage() {
 <form class="publication-search" role="search" data-library-search>
 <label>Search text<input type="search" id="library-q" name="q" autocomplete="off" placeholder="Search titles, authors, summaries" aria-label="Search library entries"></label>
 <label>Track<select id="library-track" name="track"><option value="">All tracks</option>${trackOrder.map((track) => `<option value="${track}">${trackLabel[track]}</option>`).join("")}</select></label>
-<label>Tag<select id="library-tag" name="tag"><option value="">All tags</option>${tags.map((tag) => `<option value="${e(slugify(tag))}">${e(tag)}</option>`).join("")}</select></label>
+<label>Tag<select id="library-tag" name="tag"><option value="">All tags</option>${tags.map(([slug, tag]) => `<option value="${e(slug)}">${e(tag)}</option>`).join("")}</select></label>
 <p class="publication-status" aria-live="polite" id="library-status">${entries.length} of ${entries.length} entries</p></form>
 <nav aria-label="Library tracks"><p>${trackOrder.map((track) => `<a href="#track-${track}">${trackLabel[track]}</a>`).join(" <span aria-hidden=\"true\">·</span> ")}</p></nav>
 <p class="publication-empty" id="library-empty" hidden>No entries match those filters. Try a different term or clear a filter.</p></section>

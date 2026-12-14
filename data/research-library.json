@@ -3655,7 +3655,7 @@
   {
    "id": "LOC1-LIB-173",
    "title": "Estimating the reproducibility of psychological science",
-   "authors": "['Open Science Collaboration']",
+   "authors": "Open Science Collaboration",
    "date": "2015-08-28",
    "venue": "Science 349(6251), aac4716",
    "doi_or_url": "https://doi.org/10.1126/science.aac4716",
@@ -3677,7 +3677,7 @@
   {
    "id": "LOC1-LIB-174",
    "title": "A manifesto for reproducible science",
-   "authors": "['Marcus R. Munafò', 'Brian A. Nosek', 'Dorothy V. M. Bishop', 'Katherine S. Button', 'Christopher D. Chambers', 'Nathalie Percie du Sert', 'Uri Simonsohn', 'Eric-Jan Wagenmakers', 'Jennifer J. Ware', 'John P. A. Ioannidis']",
+   "authors": "Marcus R. Munafò, Brian A. Nosek, Dorothy V. M. Bishop, Katherine S. Button, Christopher D. Chambers, Nathalie Percie du Sert, Uri Simonsohn, Eric-Jan Wagenmakers, Jennifer J. Ware, John P. A. Ioannidis",
    "date": "2017-01-10",
    "venue": "Nature Human Behaviour 1, 0021",
    "doi_or_url": "10.1038/s41562-016-0021",
@@ -3698,7 +3698,7 @@
   {
    "id": "LOC1-LIB-175",
    "title": "1,500 scientists lift the lid on reproducibility",
-   "authors": "['Monya Baker']",
+   "authors": "Monya Baker",
    "date": "2016-05-26",
    "venue": "Nature 533, 452-454",
    "doi_or_url": "https://www.nature.com/articles/533452a",
@@ -3718,7 +3718,7 @@
   {
    "id": "LOC1-LIB-176",
    "title": "Promoting an open research culture",
-   "authors": "['B. A. Nosek', 'et al.']",
+   "authors": "B. A. Nosek, et al.",
    "date": "2015-06-26",
    "venue": "Science 348(6242), 1422-1425",
    "doi_or_url": "10.1126/science.aab2374",
@@ -3739,7 +3739,7 @@
   {
    "id": "LOC1-LIB-177",
    "title": "Investigating variation in replicability: A 'many labs' replication project",
-   "authors": "['Richard A. Klein', 'et al.', 'Brian A. Nosek']",
+   "authors": "Richard A. Klein, et al., Brian A. Nosek",
    "date": "2014",
    "venue": "Social Psychology 45(3), 142-152",
    "doi_or_url": "10.1027/1864-9335/a000178",
@@ -3760,7 +3760,7 @@
   {
    "id": "LOC1-LIB-178",
    "title": "A guide to preregistration and Registered Reports",
-   "authors": "['Emma L. Henderson']",
+   "authors": "Emma L. Henderson",
    "date": "2022-01-25",
    "venue": "OSF preprint / University of Surrey Open Research",
    "doi_or_url": "https://files.us.osf.io/v1/resources/2rf3x/providers/googledrive/Henderson_prereg%2526RRs_preprint.pdf",
@@ -3781,7 +3781,7 @@
   {
    "id": "LOC1-LIB-179",
    "title": "Welcome to Registrations & Preregistrations!",
-   "authors": "['OSF Support', 'Center for Open Science']",
+   "authors": "OSF Support, Center for Open Science",
    "date": "not captured (help page; verified 2026-12-14)",
    "venue": "OSF Support",
    "doi_or_url": "https://help.osf.io/article/330-welcome-to-registrations",
@@ -3802,7 +3802,7 @@
   {
    "id": "LOC1-LIB-180",
    "title": "Preregistration one-pager",
-   "authors": "['Center for Open Science']",
+   "authors": "Center for Open Science",
    "date": "not captured",
    "venue": "OSF file",
    "doi_or_url": "https://files.us.osf.io/v1/resources/hnp6x/providers/googledrive/preregistration_onepager.pdf",
@@ -3823,7 +3823,7 @@
   {
    "id": "LOC1-LIB-181",
    "title": "The FAIR Guiding Principles for scientific data management and stewardship",
-   "authors": "['Mark D. Wilkinson', 'et al.']",
+   "authors": "Mark D. Wilkinson, et al.",
    "date": "2016-03-15",
    "venue": "Scientific Data 3, 160018",
    "doi_or_url": "10.1038/sdata.2016.18",
@@ -3844,7 +3844,7 @@
   {
    "id": "LOC1-LIB-182",
    "title": "Open Science Framework (OSF)",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "2017-04",
    "venue": "Journal of the Medical Library Association 105(2), 203-206",
    "doi_or_url": "10.5195/jmla.2017.88",
@@ -3865,7 +3865,7 @@
   {
    "id": "LOC1-LIB-183",
    "title": "How to share your data online with OSF",
-   "authors": "['Peder M. Isager']",
+   "authors": "Peder M. Isager",
    "date": "not captured",
    "venue": "Personal blog / guide",
    "doi_or_url": "https://pedermisager.org/blog/how-to-share-your-data-with-osf/",
@@ -3886,7 +3886,7 @@
   {
    "id": "LOC1-LIB-184",
    "title": "Publishing Research Data on Zenodo",
-   "authors": "['Research Data Management Network, University of Basel']",
+   "authors": "Research Data Management Network, University of Basel",
    "date": "2025-10-07 (file date in filename)",
    "venue": "Zenodo record file / cheatsheet",
    "doi_or_url": "https://zenodo.org/records/17287918/files/PUBL_Cheatsheet15-Publishing-Zenodo-PDFA_20251007_pub.pdf",
@@ -3908,7 +3908,7 @@
   {
    "id": "LOC1-LIB-185",
    "title": "EPFL community on Zenodo",
-   "authors": "['EPFL Library']",
+   "authors": "EPFL Library",
    "date": "not captured (page copyright 2025)",
    "venue": "EPFL Library",
    "doi_or_url": "https://www.epfl.ch/campus/library/services-researchers/after-research/zenodo/",
@@ -3929,7 +3929,7 @@
   {
    "id": "LOC1-LIB-186",
    "title": "Zenodo Repository — How to upload guidance / Knowledge Bricks",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "Zenodo record file",
    "doi_or_url": "https://zenodo.org/records/10046127/files/Zenodo_Quick-Guide_How-To-Upload_v03.pdf?download=1",
@@ -3950,7 +3950,7 @@
   {
    "id": "LOC1-LIB-187",
    "title": "Willingness to Share Research Data Is Related to the Strength of the Evidence and the Quality of Reporting of Statistical Results",
-   "authors": "['Jelte M. Wicherts', 'Marjan Bakker', 'Dylan Molenaar']",
+   "authors": "Jelte M. Wicherts, Marjan Bakker, Dylan Molenaar",
    "date": "2011-11-02",
    "venue": "PLOS ONE 6(11), e26828",
    "doi_or_url": "10.1371/journal.pone.0026828",
@@ -3970,7 +3970,7 @@
   {
    "id": "LOC1-LIB-188",
    "title": "A Practical Guide for Improving Transparency and Reproducibility in Neuroimaging Research",
-   "authors": "['Krzysztof J. Gorgolewski', 'Russell A. Poldrack']",
+   "authors": "Krzysztof J. Gorgolewski, Russell A. Poldrack",
    "date": "2016-07-07",
    "venue": "PLOS Biology 14(7), e1002506",
    "doi_or_url": "10.1371/journal.pbio.1002506",
@@ -3991,7 +3991,7 @@
   {
    "id": "LOC1-LIB-189",
    "title": "The Brain Imaging Data Structure, a format for organizing and describing outputs of neuroimaging experiments",
-   "authors": "['Krzysztof J. Gorgolewski', 'et al.', 'Russell A. Poldrack']",
+   "authors": "Krzysztof J. Gorgolewski, et al., Russell A. Poldrack",
    "date": "2016",
    "venue": "Scientific Data 3, 160044",
    "doi_or_url": "10.1038/sdata.2016.44",
@@ -4012,7 +4012,7 @@
   {
    "id": "LOC1-LIB-190",
    "title": "Successes and Failures of Replications: A Meta-Analysis of Independent Replication Studies Based on the OSF Registries",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "not captured",
    "venue": "ResearchGate publication page",
    "doi_or_url": "https://www.researchgate.net/publication/362715061_Successes_and_Failures_of_Replications_A_Meta-Analysis_of_Independent_Replication_Studies_Based_on_the_OSF_Registries",
@@ -4034,7 +4034,7 @@
   {
    "id": "LOC1-LIB-191",
    "title": "Understanding Faraday Cages: Choosing the Right Copper Mesh for 400 MHz Signals",
-   "authors": "['Rattlerdad (thread starter)', 'Science Advisor (respondent, name not captured)']",
+   "authors": "Rattlerdad (thread starter), Science Advisor (respondent, name not captured)",
    "date": "2011-12-18",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/understanding-faraday-cages-choosing-the-right-copper-mesh-for-400-mhz-signals.561181/",
@@ -4056,7 +4056,7 @@
   {
    "id": "LOC1-LIB-192",
    "title": "Of shielding and apertures and seams",
-   "authors": "['cyclone24 (thread starter)']",
+   "authors": "cyclone24 (thread starter)",
    "date": "2010-10-18",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/of-shielding-and-apertures-and-seams.439367/",
@@ -4078,7 +4078,7 @@
   {
    "id": "LOC1-LIB-193",
    "title": "Faraday cage continuity question",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/faraday-cage-continuity-question.1055568/",
@@ -4099,7 +4099,7 @@
   {
    "id": "LOC1-LIB-194",
    "title": "Does copper or aluminum sheet block magnetic signal?",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/does-copper-or-aluminum-sheet-block-magnetic-signal.590690/",
@@ -4121,7 +4121,7 @@
   {
    "id": "LOC1-LIB-195",
    "title": "Why does a radio still work inside a metal box?",
-   "authors": "['Paul Uszak (thread starter)']",
+   "authors": "Paul Uszak (thread starter)",
    "date": "2015-06-06",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/why-does-a-radio-still-work-inside-a-metal-box.817805/",
@@ -4142,7 +4142,7 @@
   {
    "id": "LOC1-LIB-196",
    "title": "Faraday cage made of a real conductor",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "Physics Forums",
    "doi_or_url": "https://www.physicsforums.com/threads/faraday-cage-made-of-a-real-conductor.1046561/",
@@ -4164,7 +4164,7 @@
   {
    "id": "LOC1-LIB-197",
    "title": "want to check SE in CST, but how do I check S21?",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "ResearchGate Q&A",
    "doi_or_url": "https://www.researchgate.net/post/want_to_check_SE_in_CST_but_how_do_I_check_S21",
@@ -4186,7 +4186,7 @@
   {
    "id": "LOC1-LIB-198",
    "title": "What are the copyright limitations for posting publications on ResearchGate?",
-   "authors": "['not captured']",
+   "authors": "not captured",
    "date": "not captured",
    "venue": "ResearchGate Q&A",
    "doi_or_url": "https://www.researchgate.net/post/What_are_the_copyright_limitations_for_posting_publications_on_ResearchGate",
@@ -4207,7 +4207,7 @@
   {
    "id": "LOC1-LIB-199",
    "title": "Copyright and ResearchGate",
-   "authors": "['ResearchGate Help']",
+   "authors": "ResearchGate Help",
    "date": "not captured",
    "venue": "ResearchGate Help",
    "doi_or_url": "https://help.researchgate.net/copyright/copyright-and-researchgate",
@@ -4228,7 +4228,7 @@
   {
    "id": "LOC1-LIB-200",
    "title": "Defending Attribution Required",
-   "authors": "['Stack Overflow Blog']",
+   "authors": "Stack Overflow Blog",
    "date": "2010-08-11",
    "venue": "Stack Overflow Blog",
    "doi_or_url": "https://stackoverflow.blog/2010/08/11/defending-attribution-required/",
@@ -4250,7 +4250,7 @@
   {
    "id": "LOC1-LIB-201",
    "title": "Preregistration: Improve Research Rigor, Reduce Bias",
-   "authors": "['Brian Nosek']",
+   "authors": "Brian Nosek",
    "date": "not captured (YouTube page metadata limited in fetch; verified 2026-12-14)",
    "venue": "YouTube webinar, co-hosted by Health Research Alliance",
    "doi_or_url": "https://www.youtube.com/watch?v=PboPpcg6ik4",
@@ -4273,7 +4273,7 @@
   {
    "id": "LOC1-LIB-202",
    "title": "The promise and pitfalls of preregistration",
-   "authors": "['Tom Hardwicke', 'Marcus Munafò', 'Sophia Crüwell', 'Dorothy Bishop', 'Eric-Jan Wagenmakers', 'Brian Nosek (speaker)']",
+   "authors": "Tom Hardwicke, Marcus Munafò, Sophia Crüwell, Dorothy Bishop, Eric-Jan Wagenmakers, Brian Nosek (speaker)",
    "date": "2024-03",
    "venue": "Royal Society discussion meeting",
    "doi_or_url": "https://royalsociety.org/science-events-and-lectures/2024/03/preregistration/",
@@ -4295,7 +4295,7 @@
   {
    "id": "LOC1-LIB-203",
    "title": "How 'open science' is changing psychological research, with Brian Nosek, PhD",
-   "authors": "['Kim Mills (host)', 'Brian Nosek (guest)']",
+   "authors": "Kim Mills (host), Brian Nosek (guest)",
    "date": "not captured (APA page; verified 2026-12-14)",
    "venue": "APA Speaking of Psychology podcast",
    "doi_or_url": "https://www.apa.org/news/podcasts/speaking-of-psychology/open-science",
@@ -4318,7 +4318,7 @@
   {
    "id": "LOC1-LIB-204",
    "title": "Highs and lows on the road out of the replication crisis (with Brian Nosek)",
-   "authors": "['Spencer Greenberg (host)', 'Brian Nosek (guest)']",
+   "authors": "Spencer Greenberg (host), Brian Nosek (guest)",
    "date": "not captured",
    "venue": "ClearerThinking.org Podcast, episode 235",
    "doi_or_url": "https://podcast.clearerthinking.org/episode/235/brian-nosek-highs-and-lows-on-the-road-out-of-the-replication-crisis",
@@ -4340,7 +4340,7 @@
   {
    "id": "LOC1-LIB-205",
    "title": "Rebecca Goldin and Brian Nosek on Hard Truths in Math and Psychology",
-   "authors": "['Steven Strogatz (host)', 'Rebecca Goldin', 'Brian Nosek']",
+   "authors": "Steven Strogatz (host), Rebecca Goldin, Brian Nosek",
    "date": "2020-03-24",
    "venue": "Quanta Magazine, The Joy of x",
    "doi_or_url": "https://www.quantamagazine.org/rebecca-goldin-and-brian-nosek-on-hard-truths-in-math-and-psychology-20200324/",
@@ -4362,7 +4362,7 @@
   {
    "id": "LOC1-LIB-206",
    "title": "Lecture 5: Electrostatic Shielding (Faraday Cage)",
-   "authors": "['Walter Lewin']",
+   "authors": "Walter Lewin",
    "date": "2002 (Spring 2002 course)",
    "venue": "MIT 8.02 Electricity and Magnetism, MIT OpenCourseWare mirror found in search",
    "doi_or_url": "https://opencw.aprende.org/courses/physics/8-02-electricity-and-magnetism-spring-2002/video-lectures/lecture-5-electrostatic-shielding-faraday-cage/",
@@ -4385,7 +4385,7 @@
   {
    "id": "LOC1-LIB-207",
    "title": "Can Humans Sense Magnetic Fields?",
-   "authors": "['Derek Muller / Veritasium']",
+   "authors": "Derek Muller / Veritasium",
    "date": "2018-03-18 cataloged; another result said 2019-03-18 — discrepancy, verify on YouTube before citing date",
    "venue": "YouTube / Veritasium; cataloged by ComPADRE",
    "doi_or_url": "https://www.youtube.com/watch?v=dg3pza4y2ws&t=20s",
@@ -4408,7 +4408,7 @@
   {
    "id": "LOC1-LIB-208",
    "title": "License types on YouTube",
-   "authors": "['YouTube Help / Google Support']",
+   "authors": "YouTube Help / Google Support",
    "date": "not captured (verified 2026-12-14)",
    "venue": "YouTube Help",
    "doi_or_url": "https://support.google.com/youtube/answer/2797468?hl=en",
@@ -4430,7 +4430,7 @@
   {
    "id": "LOC1-LIB-209",
    "title": "Characteristics and Properties of Copper and Copper Alloy P/M Materials",
-   "authors": "['Copper Development Association']",
+   "authors": "Copper Development Association",
    "date": "not captured (source table: Standards Handbook, Part 2, Alloy Data, CDA 1973; verified 2026-12-14)",
    "venue": "Copper Development Association, copper.org",
    "doi_or_url": "https://copper.org/resource-library/characteristics-and-properties-of-copper-and-copper-alloy-p-m-materials/",
@@ -4452,7 +4452,7 @@
   {
    "id": "LOC1-LIB-210",
    "title": "CDA Copper No. C10100 / Oxygen-Free Electronic",
-   "authors": "['Hussey Copper (reproducing CDA data)']",
+   "authors": "Hussey Copper (reproducing CDA data)",
    "date": "not captured; search path contained 2026/05 — verify",
    "venue": "Hussey Copper PDF",
    "doi_or_url": "https://www.husseycopper.com/wp-content/uploads/2026/05/c10100.pdf",
@@ -4473,7 +4473,7 @@
   {
    "id": "LOC1-LIB-211",
    "title": "Properties of Selected Materials at Cryogenic Temperatures",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "not captured",
    "venue": "NIST",
    "doi_or_url": "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=913059",
@@ -4495,7 +4495,7 @@
   {
    "id": "LOC1-LIB-212",
    "title": "The temperature coefficient of resistance of copper",
-   "authors": "['J. H. Dellinger']",
+   "authors": "J. H. Dellinger",
    "date": "not captured in snippet (historical Bureau of Standards)",
    "venue": "Bulletin of the Bureau of Standards, Vol. 7 No. 1",
    "doi_or_url": "https://nvlpubs.nist.gov/nistpubs/bulletin/07/nbsbulletinv7n1p71_A2b.pdf",
@@ -4517,7 +4517,7 @@
   {
    "id": "LOC1-LIB-213",
    "title": "Effects of oxidation layer and roughness on the fretting wear behavior of copper under electrical contact",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "not captured",
    "venue": "IOPscience (Materials Research Express inferred from DOI prefix; verify)",
    "doi_or_url": "10.1088/2053-1591/ab5aaf",
@@ -4538,7 +4538,7 @@
   {
    "id": "LOC1-LIB-214",
    "title": "High Oxidation Resistance of CVD Graphene-Reinforced Copper Matrix Composites",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "2019-04-01",
    "venue": "Nanomaterials / MDPI",
    "doi_or_url": "https://www.Mdpi.Com/2079-4991/9/4/498",
@@ -4560,7 +4560,7 @@
   {
    "id": "LOC1-LIB-215",
    "title": "Electromagnetic Induction in Conductive Shells",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "1973-01",
    "venue": "Canadian Journal of Physics",
    "doi_or_url": "10.1139/p73-025",
@@ -4581,7 +4581,7 @@
   {
    "id": "LOC1-LIB-216",
    "title": "Spatial conduction and its countermeasures / Noise shield",
-   "authors": "['Murata Manufacturing']",
+   "authors": "Murata Manufacturing",
    "date": "not captured",
    "venue": "Murata EMC guidelines",
    "doi_or_url": "https://www.murata.com.cn/products/emc/emifil/library/knowhow/basic/chapter04-p3",
@@ -4603,7 +4603,7 @@
   {
    "id": "LOC1-LIB-217",
    "title": "Geometry and combined measurement uncertainty",
-   "authors": "['Revision Notes']",
+   "authors": "Revision Notes",
    "date": "not captured",
    "venue": "Revision Notes / AQA A-Level Environmental Science",
    "doi_or_url": "https://www.revision-notes.com/revise/geometry-combined-measurement-uncertainty",
@@ -4626,7 +4626,7 @@
   {
    "id": "LOC1-LIB-218",
    "title": "Cube Geometry Calculator: Volume, Surface Area & Structural Properties",
-   "authors": "['CalcExp']",
+   "authors": "CalcExp",
    "date": "not captured",
    "venue": "CalcExp",
    "doi_or_url": "https://calcexp.com/math-science-calculators/cube-geometry-calculator/",
@@ -4648,7 +4648,7 @@
   {
    "id": "LOC1-LIB-219",
    "title": "Largest sphere that can be inscribed inside a cube",
-   "authors": "['W3Tutorials']",
+   "authors": "W3Tutorials",
    "date": "not captured",
    "venue": "W3Tutorials",
    "doi_or_url": "https://www.w3tutorials.net/blog/largest-sphere-that-can-be-inscribed-inside-a-cube/",
@@ -4669,7 +4669,7 @@
   {
    "id": "LOC1-LIB-220",
    "title": "Measurement Uncertainty",
-   "authors": "['NIST']",
+   "authors": "NIST",
    "date": "Created 2010-09-29; Updated 2025-03-17 (verified 2026-12-14)",
    "venue": "NIST",
    "doi_or_url": "https://www.nist.gov/itl/sed/topic-areas/measurement-uncertainty",
@@ -4691,7 +4691,7 @@
   {
    "id": "LOC1-LIB-221",
    "title": "NIST TN 1297 Appendix C / Statements of Uncertainty Associated with Measurement Results",
-   "authors": "['Barry N. Taylor', 'Chris E. Kuyatt']",
+   "authors": "Barry N. Taylor, Chris E. Kuyatt",
    "date": "1994 (NIST Technical Note 1297)",
    "venue": "NIST Technical Note 1297",
    "doi_or_url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-c-nist-technical-communications-program",
@@ -4713,7 +4713,7 @@
   {
    "id": "LOC1-LIB-222",
    "title": "Achieving the World's Highest Level of Accuracy in Sphere Diameter Measurement",
-   "authors": "['AIST / National Metrology Institute of Japan']",
+   "authors": "AIST / National Metrology Institute of Japan",
    "date": "Updated 2025-01-27",
    "venue": "AIST",
    "doi_or_url": "https://www.aist.go.jp/aist_e/list/latest_research/2025/20250127/en20250127.html",
@@ -4735,7 +4735,7 @@
   {
    "id": "LOC1-LIB-223",
    "title": "Two-point diameter calibration of a sphere using a micro-coordinate measuring machine at NMIJ",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "2022-04-04",
    "venue": "IOPscience (Metrologia inferred; verify)",
    "doi_or_url": "10.1088/1681-7575/ac579e",
@@ -4757,7 +4757,7 @@
   {
    "id": "LOC1-LIB-224",
    "title": "System and method for shielding electrical components from electromagnetic waves",
-   "authors": "['Steven S. Reimers (inventor)']",
+   "authors": "Steven S. Reimers (inventor)",
    "date": "Filed 1999-10-20; Published 2001-11-20",
    "venue": "US Patent US6320123B1 via Google Patents",
    "doi_or_url": "https://patents.google.com/patent/US6320123B1/en",
@@ -4779,7 +4779,7 @@
   {
    "id": "LOC1-LIB-225",
    "title": "Enclosure having electromagnetic/radio frequency shielding",
-   "authors": "['B Hajdu Juan', 'W. Bastenbeck Edwin (as shown in snippet)']",
+   "authors": "B Hajdu Juan, W. Bastenbeck Edwin (as shown in snippet)",
    "date": "Priority 1984-11-06; Filed 1990-05-17; Published 1990-05-25",
    "venue": "Hong Kong Patent HK38090A via Google Patents; Original assignee Enthone Incorporated",
    "doi_or_url": "https://patents.google.com/patent/HK38090A/en",
@@ -4801,7 +4801,7 @@
   {
    "id": "LOC1-LIB-226",
    "title": "Modular Electromagnetically Shielded Enclosure",
-   "authors": "['Gale Nordling', 'David Blake Jackson', 'Frederick R. Faxvog', 'James Nicholas Ruehl', 'Wallace Jensen', 'Greg Fuchs', 'George Anderson']",
+   "authors": "Gale Nordling, David Blake Jackson, Frederick R. Faxvog, James Nicholas Ruehl, Wallace Jensen, Greg Fuchs, George Anderson",
    "date": "Filed 2010-10-18; Published 2011-04-21",
    "venue": "US Patent Publication US20110088940A1 via Google Patents; granted US8642900B2 mentioned",
    "doi_or_url": "https://patents.google.com/patent/US20110088940A1/en",
@@ -4823,7 +4823,7 @@
   {
    "id": "LOC1-LIB-227",
    "title": "Metamaterial spheric alignment mechanism",
-   "authors": "['Stephen Burns Kessler (inventor)']",
+   "authors": "Stephen Burns Kessler (inventor)",
    "date": "Filed 2008-12-23; Published 2009-06-04; granted US8383959B2 2013-02-26 (verified 2026-12-14)",
    "venue": "US Patent Publication US20090139762A1 via Google Patents",
    "doi_or_url": "https://patents.google.com/patent/US20090139762A1/en",
@@ -4846,7 +4846,7 @@
   {
    "id": "LOC1-LIB-228",
    "title": "Electromagnetic pulse protection invisibility cloak having spherical structure",
-   "authors": "['not captured in search snippet']",
+   "authors": "not captured in search snippet",
    "date": "Filed 2017-05-25; Published 2018-07-12",
    "venue": "WIPO Patent WO/2018/126600; PCT/CN2017/085954",
    "doi_or_url": "http://patentscope.wipo.int/search/en/WO2018126600",
@@ -4868,7 +4868,7 @@
   {
    "id": "LOC1-LIB-229",
    "title": "System using a photon-based power plane and signal transmission mechanism to electro-magnetically isolate and enhance the purity of output from quantum information measurement devices and transmit their data to a computing system",
-   "authors": "['John C. Valentino (inventor)']",
+   "authors": "John C. Valentino (inventor)",
    "date": "Filed 2021-02-26; Published/granted 2024-11-12 (verified 2026-12-14)",
    "venue": "US Patent US12140988B1 via Google Patents",
    "doi_or_url": "https://patents.google.com/patent/US12140988B1/en",
@@ -4892,7 +4892,7 @@
   {
    "id": "LOC1-LIB-230",
    "title": "Electromagnetic field generator and method to generate an electromagnetic field",
-   "authors": "['Salvatore Pais (inventor)', 'US Department of Navy (assignee)']",
+   "authors": "Salvatore Pais (inventor), US Department of Navy (assignee)",
    "date": "Filed 2015-07-24; Published 2018-11-20",
    "venue": "US Patent US10135366B2 via Google Patents",
    "doi_or_url": "https://patents.google.com/patent/US10135366B2/",
