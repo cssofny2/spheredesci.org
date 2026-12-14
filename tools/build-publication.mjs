@@ -698,12 +698,29 @@ function authorPage(profile) {
   return pageShell({ title: `${profile.name} | Research author`, description: profile.bio, url: route, content, schema, noindex: true });
 }
 
-function taxonomyPage({ title, route, records, description }) {
-  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(title)}</h1><p class="page-lede">${e(description)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
+// Category landing-page introductions: scope descriptions only, no research
+// claims. Archive and category pages are indexable; tag pages stay noindex.
+const CATEGORY_INTROS = {
+  "Commentary": "Commentary and position pieces from Project S.P.H.E.R.E. on resonance research, measurement practice, and open science. Views are the authors'; hypotheses are not findings.",
+  "Experimental protocols": "Experimental protocols for Project S.P.H.E.R.E., including registered designs, controls, blinding, and analysis plans. Protocols describe planned work; no project measurement results are reported here.",
+  "Instrumentation": "Instrumentation notes for Project S.P.H.E.R.E.: sensors, readout chains, calibration, and the hardware choices behind the resonance measurements. Proposal-stage; no measurement results are reported here.",
+  "Measurement methods": "Measurement methods for Project S.P.H.E.R.E.: how signals are acquired, calibrated, and checked so a claimed effect can be separated from drift and artefacts. Hypotheses are not findings.",
+  "Metrology": "Metrology articles from Project S.P.H.E.R.E. on traceability, calibration, and the measurement chain behind frequency and resonance work. Proposal-stage; no measurement results are reported here.",
+  "Open-science governance": "Open-science governance for Project S.P.H.E.R.E.: preregistration, open data and code, funding transparency, and how independent research stays auditable. Hypotheses are not findings.",
+  "Reference frames": "Reference-frame articles from Project S.P.H.E.R.E.: coordinate choices, Earth-rotation effects, and the frame dependence of precision resonance measurements. Proposal-stage; no results are reported here.",
+  "Request for expert comment": "Requests for expert comment from Project S.P.H.E.R.E.: open questions put to specialists, with the assumptions and failure modes stated for scrutiny. Hypotheses are not findings.",
+  "Test design": "Test-design articles for Project S.P.H.E.R.E.: controls, randomisation, blinding, and the design choices that decide whether an experiment can falsify its own hypothesis.",
+  "Theoretical physics": "Theoretical-physics background for Project S.P.H.E.R.E.: the models and symmetry frameworks the resonance programme is designed against. Theory is not evidence; no results are reported here.",
+  "Uncertainty": "Uncertainty analysis for Project S.P.H.E.R.E.: error budgets, propagation, and the dominant terms that set the floor for any resonance claim. Proposal-stage; no measurement results are reported here.",
+};
+
+function taxonomyPage({ title, route, records, description, intro, noindex = true }) {
+  const lede = intro || description;
+  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(title)}</h1><p class="page-lede">${e(lede)}</p></header><div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
   const seoTitle = title.startsWith("Research tagged ")
     ? `Tag: ${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
     : `${title} | Research | Project S.P.H.E.R.E.`;
-  return pageShell({ title: seoTitle, description, url: route, content, schema: indexSchema(title, description, route, records), noindex: true });
+  return pageShell({ title: seoTitle, description, url: route, content, schema: indexSchema(title, description, route, records), noindex });
 }
 
 async function makeAuthorProfiles(records) {
@@ -1027,7 +1044,9 @@ for (const [slug, group] of categoryRoutes) {
     title: group.category,
     route,
     records: group.records,
-    description: `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
+    description: CATEGORY_INTROS[group.category] || `Proposal-stage research and methods filed under ${group.category}. Hypotheses are not findings; no project measurement results are reported here.`,
+    intro: CATEGORY_INTROS[group.category],
+    noindex: false,
   }));
 }
 const tagRoutes = new Map();
@@ -1059,7 +1078,9 @@ await writeFile(archiveFile, taxonomyPage({
   title: "Research archive",
   route: archiveRoute,
   records: researchRecords,
-  description: "Chronological archive of research proposals, methods, and technical articles.",
+  description: "Chronological archive of Project S.P.H.E.R.E. research proposals, methods, and technical articles. Proposal-stage; hypotheses are not findings.",
+  intro: "Every Project S.P.H.E.R.E. research article in one chronological archive: proposals, protocols, measurement methods, and technical notes. The project is at proposal stage, so these pages present hypotheses and plans, not measurement results.",
+  noindex: false,
 }));
 await mkdir(path.join(ROOT, "research", "authors"), { recursive: true });
 await writeFile(path.join(ROOT, "research", "authors", "index.html"), authorDirectory(authorProfiles));

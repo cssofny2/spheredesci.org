@@ -22,7 +22,7 @@
     "assert": {
       "assertMatrix": [
         {
-          "matchingUrlPattern": "^http://localhost:4173/(?!research/(archive|category|tag|authors)/).*$",
+          "matchingUrlPattern": "^http://localhost:4173/(?!research/(tag|authors)/).*$",
           "assertions": {
             "categories:performance": [
               "error",
@@ -73,7 +73,7 @@
           }
         },
         {
-          "matchingUrlPattern": "^http://localhost:4173/research/(archive|category|tag|authors)/",
+          "matchingUrlPattern": "^http://localhost:4173/research/(tag|authors)/",
           "assertions": {
             "categories:performance": [
               "error",

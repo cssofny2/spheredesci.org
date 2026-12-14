@@ -105,9 +105,20 @@ for (const record of index) {
   }
 }
 
+// Archive and category pages are indexable landing pages; tag and author
+// listing pages stay noindex and out of the sitemap.
+for (const route of ["/research/archive/", "/research/category/measurement-methods/"]) {
+  if (!sitemapSet.has(`${SITE}${route}`)) fail(`${route}: indexable landing page must be listed in the sitemap.`);
+  const html = await readFile(path.join(ROOT, route.slice(1), "index.html"), "utf8");
+  if (/<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html)) fail(`${route}: indexable landing page must not carry noindex.`);
+  for (const lang of ["en", "x-default"]) {
+    if (!html.includes(`<link rel="alternate" hreflang="${lang}" href="${SITE}${route}">`)) fail(`${route}: missing hreflang="${lang}" alternate matching canonical.`);
+  }
+  if (html.match(/<h1\b/gi)?.length !== 1) fail(`${route}: expected exactly one H1.`);
+  if (!html.includes(`<link rel="canonical" href="${SITE}${route}">`)) fail(`${route}: missing canonical metadata.`);
+  if (!html.includes('type="application/ld+json"')) fail(`${route}: missing structured data.`);
+}
 for (const route of [
-  "/research/archive/",
-  "/research/category/measurement-methods/",
   "/research/tag/metrology/",
   "/research/authors/",
   "/research/authors/project-sphere/",

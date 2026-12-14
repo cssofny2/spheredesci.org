@@ -41,7 +41,7 @@ Research MDX can use `Citation`, `CitationList`, `Figure`, `ResearchNote`, `Warn
 
 The build creates searchable index data from article titles, descriptions, full text, authors, categories, tags, and keywords. Browser search ranks title and metadata matches above full-text matches, supports one-character fuzzy corrections for longer words, highlights exact matches, and supports keyboard result navigation. Search queries are sent to aggregate analytics only on the production hostname and only when Do Not Track is not enabled.
 
-Categories, tags, author routes, and individual articles are statically generated and added to `sitemap.xml`. Research articles are included in `rss.xml`. JSON-LD includes Organization, WebSite with SearchAction, WebPage, Article/BlogPosting, author, BreadcrumbList, and FAQPage when FAQs exist.
+Category, archive, tag, author routes, and individual articles are statically generated; the archive, categories, and articles are added to `sitemap.xml`, while tag and author listing pages stay `noindex` and out of the sitemap. Research articles are included in `rss.xml`. JSON-LD includes Organization, WebSite with SearchAction, WebPage, Article/BlogPosting, author, BreadcrumbList, and FAQPage when FAQs exist.
 
 ## Analytics and privacy
 
