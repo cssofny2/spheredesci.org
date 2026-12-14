@@ -66,15 +66,16 @@ const baseNavigation = navMatch[0]
   .replace(/\s+aria-current="page"/g, "")
   .replace(/\s+data-active="true"/g, "");
 function navForUrl(routeUrl = "") {
-  const sectionKey = routeUrl.startsWith("/research") ? "research"
-    : routeUrl.startsWith("/knowledge") ? "knowledge"
-    : routeUrl.startsWith("/glossary") ? "glossary"
-    : routeUrl.startsWith("/search") ? "search"
+  const sectionHref = routeUrl.startsWith("/research/library") ? "/research/library/"
+    : routeUrl.startsWith("/research") ? "/research/"
+    : routeUrl.startsWith("/knowledge") ? "/knowledge/"
+    : routeUrl.startsWith("/glossary") ? "/glossary/"
+    : routeUrl.startsWith("/search") ? "/search/"
     : "";
-  if (!sectionKey) return baseNavigation;
+  if (!sectionHref) return baseNavigation;
   return baseNavigation
     .replace('data-section="library" data-tone="cyan"', 'data-section="library" data-tone="cyan" data-active="true"')
-    .replace(new RegExp(`(<a\\b[^>]*\\bhref="/${sectionKey}/"[^>]*)>`, "g"), '$1 aria-current="page">');
+    .replace(new RegExp(`(<a\\b[^>]*\\bhref="${sectionHref}"[^>]*)>`, "g"), '$1 aria-current="page">');
 }
 const footer = footerMatch[0];
 
