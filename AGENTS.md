@@ -87,6 +87,7 @@ This is a pre-launch research project. Copy must stay honest about that.
 | `assets/vl/` link art | generated | `python3 tools/make-vl-art.py` |
 | `/whitepaper/` | `content/whitepaper.mdx` (uses `protocol/index.html` as its template) | `npm i --no-save katex@0.16.11 marked@12 && node tools/build-whitepaper.mjs` |
 | `/research/`, `/knowledge/`, `/glossary/`, `/search/`, `/analytics/`, `rss.xml`, and publication search data | `content/{research,knowledge,glossary}/*.mdx` | `npm ci && npm run build` |
+| `/research/library/` | `data/research-library.json` (230-entry catalogue; metadata, links, short original summaries, licence/permission status only) | `npm ci && npm run build` |
 | `assets/tailwind.css` | `styles.input.css`, `tailwind.config.cjs` | `npx --yes tailwindcss@3.4.17 -c tailwind.config.cjs -i styles.input.css -o assets/tailwind.css --minify` |
 | `/vote/`, `/vote/<project>/`, `worker/projects.js`, sitemap vote entries | `data/vote/projects.json`, `data/vote/<items>.json` | `python3 tools/make-vote-logos.py && python3 tools/build-vote.py` |
 | `assets/vote/logo-concepts/*.svg` | `data/vote/logo-concepts-source.json` (marks) and `data/vote/logo-concepts-type.json` (outlined wordmark/tagline layout) | `python3 tools/make-vote-logos.py` |

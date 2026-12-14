@@ -185,7 +185,7 @@ async function readContent(kind) {
     if (!meta || typeof meta !== "object" || Array.isArray(meta)) throw new Error(`${file}: frontmatter must be a YAML object.`);
     const slug = meta.slug || path.basename(file, ".mdx");
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`${file}: slug must be lowercase words separated by hyphens.`);
-    if (kind === "research" && ["archive", "authors", "category", "tag"].includes(slug)) {
+    if (kind === "research" && ["archive", "authors", "category", "library", "tag"].includes(slug)) {
       throw new Error(`${file}: slug "${slug}" is reserved for a research platform route.`);
     }
     if (meta.draft === true || meta.status === "draft") return null;
@@ -666,7 +666,7 @@ function researchCatalog(records) {
   const recent = records.slice(0, 3);
   const discovery = `${featured.length ? `<section class="publication-discovery" aria-labelledby="featured-title"><h2 id="featured-title">Editor's picks</h2><div class="publication-results">${featured.map((record) => articleCard(record)).join("")}</div></section>` : ""}<section class="publication-discovery" aria-labelledby="recent-title"><h2 id="recent-title">Recent publications</h2><div class="publication-results">${recent.map((record) => articleCard(record)).join("")}</div></section><section class="publication-discovery" aria-labelledby="popular-title" data-popular-articles hidden><h2 id="popular-title">Popular in the last 30 days</h2><ol data-popular-results></ol></section><section class="publication-discovery" aria-labelledby="trending-title" data-trending-articles hidden><h2 id="trending-title">Trending over the last 7 days</h2><ol data-trending-results></ol></section>`;
   return `<section class="publication-catalog" aria-labelledby="journal-title"><h2 id="journal-title">Research journal</h2><p>Browse proposal-stage research and methods. Hypotheses are not findings; no project measurement results are reported here.</p>
-${discovery}<nav class="publication-topics" aria-label="Research topics">${topics}</nav>${searchControls(records)}<div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record)).join("")}</div><p class="publication-empty" data-search-empty hidden>No articles match those filters. Try a different term or clear a filter.</p><p class="publication-more"><a href="/research/archive/">Browse the archive</a> <span aria-hidden="true">·</span> <a href="/research/authors/">Authors</a> <span aria-hidden="true">·</span> <a href="/search/">Search the full library</a> <span aria-hidden="true">·</span> <a href="/knowledge/">Knowledge base</a> <span aria-hidden="true">·</span> <a href="/glossary/">Glossary</a> <span aria-hidden="true">·</span> <a href="/analytics/">Aggregate analytics</a></p></section>`;
+${discovery}<nav class="publication-topics" aria-label="Research topics">${topics}</nav>${searchControls(records)}<div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record)).join("")}</div><p class="publication-empty" data-search-empty hidden>No articles match those filters. Try a different term or clear a filter.</p><p class="publication-more"><a href="/research/library/">Research library catalogue (227 entries)</a> <span aria-hidden="true">·</span> <a href="/research/archive/">Browse the archive</a> <span aria-hidden="true">·</span> <a href="/research/authors/">Authors</a> <span aria-hidden="true">·</span> <a href="/search/">Search the full library</a> <span aria-hidden="true">·</span> <a href="/knowledge/">Knowledge base</a> <span aria-hidden="true">·</span> <a href="/glossary/">Glossary</a> <span aria-hidden="true">·</span> <a href="/analytics/">Aggregate analytics</a></p></section>`;
 }
 
 function authorDirectory(profiles) {
@@ -1050,7 +1050,7 @@ async function readLegacyResearch(generatedSlugs) {
   const entries = await readdir(dir, { withFileTypes: true });
   const pages = [];
   for (const entry of entries.filter((item) => item.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (["archive", "authors", "category", "tag"].includes(entry.name)) continue;
+    if (["archive", "authors", "category", "library", "tag"].includes(entry.name)) continue;
     if (generatedSlugs.has(entry.name)) continue;
     const file = path.join(dir, entry.name, "index.html");
     let html;
@@ -1353,6 +1353,71 @@ for (const profile of authorProfiles) {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, authorPage(profile));
 }
+
+
+// Research library catalogue (/research/library/): generated from
+// data/research-library.json (230 deduped entries from the SPHERE Research, LLC
+// catalogue). Metadata, links, and short original summaries only; no
+// copyrighted full text. Licence and permission status shown per entry.
+async function researchLibraryPage() {
+  const raw = JSON.parse(await readFile(path.join(ROOT, "data", "research-library.json"), "utf8"));
+  const entries = Array.isArray(raw.entries) ? raw.entries : [];
+  if (!entries.length) throw new Error("data/research-library.json: no entries.");
+  const trackOrder = ["metrology", "methods", "theory", "open"];
+  const trackLabel = { metrology: "Metrology", methods: "Methods", theory: "Theory", open: "Open science" };
+  const tags = [...new Map(entries.flatMap((entry) => entry.tags || []).map((tag) => [slugify(tag), tag])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+  const hrefFor = (value) => /^https?:\/\//i.test(value) ? value : `https://doi.org/${String(value).replace(/^doi:\s*/i, "")}`;
+  const card = (entry) => {
+    const search = `${entry.id} ${entry.title} ${entry.authors} ${entry.venue} ${(entry.tags || []).join(" ")} ${entry.summary}`.toLowerCase();
+    const tagSpans = (entry.tags || []).map((tag) => `<span class="publication-tag">${e(tag)}</span>`).join("");
+    return `<article class="publication-result" id="${e(entry.id.toLowerCase())}" data-library-entry data-track="${e(entry.track)}" data-tags="${e((entry.tags || []).map((tag) => slugify(tag)).join("|"))}" data-search="${e(search)}">
+<p class="publication-card-meta">${e(entry.id)} <span aria-hidden="true">/</span> ${e(trackLabel[entry.track] || entry.track)} <span aria-hidden="true">/</span> ${e(entry.type)}${entry.date ? ` <span aria-hidden="true">/</span> ${e(entry.date)}` : ""}</p>
+<h3><a href="${e(hrefFor(entry.doi_or_url))}" rel="noopener noreferrer" target="_blank">${e(entry.title)}</a></h3>
+<p>${e(entry.authors)}${entry.venue ? ` — ${e(entry.venue)}` : ""}</p>
+<p>${e(entry.summary)}</p>
+<p><strong>Relevance to LOC-1:</strong> ${e(entry.relevance_loc1)}</p>
+<p><strong>Key methods / values:</strong> ${e(entry.key_methods_values)}</p>
+<p><strong>Licence:</strong> ${e(entry.license)}<br><strong>Permission status:</strong> ${e(entry.permission_status)}</p>
+<div class="publication-tags">${tagSpans}</div></article>`;
+  };
+  const sections = trackOrder.map((track) => {
+    const rows = entries.filter((entry) => entry.track === track);
+    return `<section data-library-track-section id="track-${track}" aria-labelledby="track-${track}-title"><h2 id="track-${track}-title">${trackLabel[track]} (${rows.length} entries)</h2><div class="publication-results">${rows.map(card).join("")}</div></section>`;
+  }).join("");
+  const description = `Searchable ${entries.length}-entry SPHERE Research, LLC library catalogue for LOC-1: metrology, methods, theory, and open science, with summaries, links, licence and permission status.`;
+  const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / Research library catalogue</div><header class="publication-header"><h1 class="page-title">Research library catalogue</h1><p class="page-lede">${entries.length} deduped entries compiled by SPHERE Research, LLC for Protocol LOC-1: metrology, methods, theory, and open science. Short original summaries and links only; no copyrighted full text is reproduced.</p></header>
+<aside class="research-disclaimer" aria-label="Research status notice"><strong>Research status:</strong> Project S.P.H.E.R.E. is at readiness and proposal stage. No LOC-1 measurement results exist; hypotheses are not findings. Null hypothesis: Δf = 0 for position A vs B (0.40 m).</aside>
+<section aria-labelledby="library-findings"><h2 id="library-findings">Key findings from the catalogue</h2><ul>
+<li><strong>Thermal:</strong> copper expansion α ≈ 16.5 ppm/K contributes about +8 ppm/K (+½α) to an elastic sphere resonance; modulus softening dominates with a negative coefficient of order −10<sup>−4</sup>/K, so millikelvin logging/control and per-artifact thermal calibration are required.</li>
+<li><strong>Gravity:</strong> gravitational redshift is ≈1.1×10<sup>−16</sup> per metre of height; a horizontal A/B move at equal height predicts zero first-order shift.</li>
+<li><strong>Methods:</strong> blind analysis, indistinguishable sham controls, and pre-registered equivalence testing (TOST) are the evidentiary core for any null or candidate signal.</li></ul></section>
+<section aria-labelledby="library-search"><h2 id="library-search">Search and filter</h2>
+<form class="publication-search" role="search" data-library-search>
+<label>Search text<input type="search" id="library-q" name="q" autocomplete="off" placeholder="Search titles, authors, summaries" aria-label="Search library entries"></label>
+<label>Track<select id="library-track" name="track"><option value="">All tracks</option>${trackOrder.map((track) => `<option value="${track}">${trackLabel[track]}</option>`).join("")}</select></label>
+<label>Tag<select id="library-tag" name="tag"><option value="">All tags</option>${tags.map(([slug, tag]) => `<option value="${e(slug)}">${e(tag)}</option>`).join("")}</select></label>
+<p class="publication-status" aria-live="polite" id="library-status">${entries.length} of ${entries.length} entries</p></form>
+<nav aria-label="Library tracks"><p>${trackOrder.map((track) => `<a href="#track-${track}">${trackLabel[track]}</a>`).join(" <span aria-hidden=\"true\">·</span> ")}</p></nav>
+<p class="publication-empty" id="library-empty" hidden>No entries match those filters. Try a different term or clear a filter.</p></section>
+${sections}`;
+  const route = "/research/library/";
+  const schema = { "@context": "https://schema.org", "@graph": [...schemaBase(), {
+    "@type": "CollectionPage", "@id": `${absolute(route)}#webpage`, url: absolute(route),
+    name: "Research library catalogue", description, isPartOf: { "@id": `${SITE}/#website` },
+    dateModified: raw.generated || TODAY,
+    mainEntity: { "@type": "ItemList", numberOfItems: entries.length, itemListElement: entries.map((entry, index) => ({ "@type": "ListItem", position: index + 1, name: entry.title, url: hrefFor(entry.doi_or_url) })) },
+  }, {
+    "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE}/` },
+      { "@type": "ListItem", position: 2, name: "Research", item: absolute("/research/") },
+      { "@type": "ListItem", position: 3, name: "Research library catalogue", item: absolute(route) },
+    ],
+  }] };
+  return pageShell({ title: "Research library catalogue | Project S.P.H.E.R.E.", description, url: route, content, schema, scripts: ["/assets/research-library.js"] });
+}
+
+await mkdir(path.join(ROOT, "research", "library"), { recursive: true });
+await writeFile(path.join(ROOT, "research", "library", "index.html"), await researchLibraryPage());
 
 await writeFile(path.join(ROOT, "assets", "publication-search.json"), safeJson(allSearchRecords.map((record) => ({
   title: record.title, description: record.description, url: record.url, kind: record.kind,
