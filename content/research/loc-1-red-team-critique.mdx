@@ -1,0 +1,90 @@
+---
+title: "Red-teaming LOC-1: how this experiment could fool itself"
+seoTitle: "LOC-1 red-team critique | Project S.P.H.E.R.E."
+description: "An adversarial critique of the registered LOC-1 design: twelve ways a position-associated resonance contrast could be faked or hidden, the controls the protocol already describes, and the open questions reviewers should press before confirmatory data collection."
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: in-review
+category: Commentary
+subCategory: Adversarial review
+tags:
+  - red team
+  - experimental design
+  - confounds
+author: Project S.P.H.E.R.E.
+related:
+  - loc-1-confound-register
+  - blind-analysis-position-labels
+  - resonance-change-verification-protocol
+knowledge:
+  - metrology
+  - resonance
+faqs:
+  - question: "Is this page a review finding or a result?"
+    answer: "Neither. It is a published critique and a list of open questions. No measurements exist, and nothing here reports an independent reviewer's verdict."
+  - question: "Does the red team endorse the hypothesis?"
+    answer: "No. The critique is theory-neutral: it asks how the apparatus and procedure could produce or mask a contrast, whatever the underlying claim."
+keywords:
+  - LOC-1 red team
+  - adversarial review
+  - false positive controls
+  - resonance confounds
+---
+
+This page publishes the strongest objections we can make to our own registered design, [Protocol LOC-1](/protocol/), before any confirmatory data exist. SPHERE Research, LLC operates Project S.P.H.E.R.E. at readiness and proposal stage: no measurements have been taken, and this critique reports no findings. Its purpose is transparency — a skeptic should be able to see exactly where the design could fool itself, and what would have to be true for a future contrast to mean anything.
+
+Each item below separates three things that are easy to blur: the failure mechanism, the controls the registered protocol and its public overview already describe, and the additional control or open question this critique puts to reviewers. Where a control is described as planned, it is a plan, not an installed or demonstrated capability.
+
+## Temperature drift masquerading as position
+
+Temperature changes the mechanical properties and dimensions of a copper shell, so its resonant frequencies move with temperature. If the two test positions differ systematically in temperature — or if handling warms the sphere before one position's readings — drift can mimic a position effect or mask a real one. LOC-1 describes thermal characterization during calibration and environmental temperature logging alongside the data. Open question: is logging enough, or does the design need active stabilization and a pre-registered temperature-correction model with stated limits?
+
+## Vibration and acoustic coupling
+
+Building vibration, nearby machinery, and acoustic noise add energy and noise to a resonance readout. The protocol describes vibration records in the environmental log. Open questions: what vibration level invalidates a block, is that threshold set before data collection, and is a dedicated vibration sensor — rather than a log entry — required to enforce it?
+
+## Magnetic-field variation
+
+Ambient magnetic-field changes could in principle couple to the artifact or, more plausibly, to the measurement chain. LOC-1 describes magnetic-field records in the environmental log; it does not claim magnetic shielding as a demonstrated control. Reviewers should ask whether monitoring alone bounds this term in the uncertainty budget, or whether shielding or a field-sensitivity calibration test is needed.
+
+## Humidity and pressure
+
+Humidity and pressure change air density and therefore acoustic loading and damping. The protocol describes humidity and pressure logging. Open question: are the logged ranges converted into a bounded frequency contribution, or merely recorded? A log that is never propagated into the uncertainty budget does not control anything.
+
+## Mounting and handling repeatability
+
+How a sphere is seated, lifted, and replaced changes contact conditions and can shift measured resonance. LOC-1 describes mount-repeatability checks — lift and replace at one position to quantify handling scatter — plus sham moves and rotations. Open question: is the measured handling scatter small compared with the smallest effect of interest, and is that comparison a formal readiness gate rather than a narrative claim?
+
+## Readout calibration
+
+A miscalibrated or drifting laser Doppler vibrometer (LDV) readout introduces systematic error that no amount of averaging removes. LOC-1 uses non-contact LDV as the primary readout and vector network analysis strictly as a diagnostic. Open questions: what frequency standard anchors the LDV calibration, how often is it checked, and is an independent calibration verification required before confirmatory blocks?
+
+## Blinding integrity
+
+If anyone who touches the data knows which position produced which readings, expectation can leak into exclusion decisions and analysis choices. LOC-1 describes blinded coded labels held by an independent position keeper, with the analyst receiving coded data. Open question: who else could infer the key from timestamps, file order, or environmental logs, and has that leakage path been audited? A stronger design would also blind the person performing moves to the analysis state.
+
+## Sham moves, rotations, and null tests
+
+Sham moves and rotations are meant to reproduce everything about a real move except the position change. If the sham is gentler, faster, or thermally different from the real move, the control is weaker than it looks. Open question: are sham and real moves matched in duration, handling, and settling time, randomized in order, and analyzed with the same pipeline and exclusion rules?
+
+## The reference sphere is not identical
+
+LOC-1 compares a moved test sphere with a stationary reference artifact, and the protocol overview states plainly that matched objects are not assumed to be identical. Any fixed difference between the artifacts is harmless only if the analysis is purely differential in the right way. Open questions: how are the two artifacts characterized, are their roles ever swapped in calibration blocks, and what reference-specific artifact would survive the current analysis?
+
+## Analysis degrees of freedom
+
+Choice of mode identification, outlier rules, covariates, and stopping rules can manufacture or erase a small contrast. The registered plan fixes sampling, variables, and analysis before data collection, and outcomes are framed as a bounded null, a candidate signal for follow-up, or inconclusive. Open question: is the full pipeline frozen and tested on synthetic data before unblinding, with deviations logged and published?
+
+## Environmental noise and enclosure gradients
+
+A single sensor reading is not the enclosure. Gradients across the enclosure mean the two positions may experience different conditions even when the log looks stable. Open question: how many sensors, placed where, are needed before a gradient term can be bounded rather than assumed away?
+
+## Human error and procedure drift
+
+Setup mistakes, mislabelled files, and gradual procedure drift are mundane and common. Written procedures help only if deviations are detectable after the fact. Open question: what independent checks — hashes, timestamps, duplicate logs, audits — would catch a mislabelled block before unblinding rather than after publication?
+
+## What this critique asks for before confirmatory data
+
+Three demands recur across the items above, stated here as open questions for independent reviewers rather than adopted policy. First, continuous environmental monitoring whose readings are propagated into the uncertainty budget with pre-set excursion limits, not logs kept for decoration. Second, a blinding audit that covers indirect leakage through metadata, not only the position key itself. Third, independent verification of readout calibration against a known standard. Reviewers who think these are insufficient — or unnecessary — are invited to say so through the [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/).
+
+A design that cannot state how it would fool itself cannot state what a positive result would mean. This page is our attempt to state it in public, while the experiment is still a proposal and changing it is cheap.

@@ -1,0 +1,73 @@
+---
+title: "LOC-1 replication kit outline (proposed)"
+seoTitle: "LOC-1 replication kit outline | Project S.P.H.E.R.E."
+description: "A proposed outline of the replication package for Protocol LOC-1: required artifacts, instrument categories, environmental logging, calibration sequence, randomization and blinding roles, data schema, analysis structure, and reporting template. Open parameters are labelled as undecided, not filled in."
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: proposed
+category: Open-Science Governance
+subCategory: Replication
+tags:
+  - replication
+  - open science
+  - data package
+author: Project S.P.H.E.R.E.
+related:
+  - loc-1-blind-analysis-checklist
+  - open-science-funding-independent-experiments
+  - loc-1-confound-register
+knowledge:
+  - metrology
+faqs:
+  - question: "Can an independent team replicate LOC-1 from this outline today?"
+    answer: "Not yet. Several parameters, including confirmatory artifact geometry and environmental setpoints, are explicitly undecided. The outline shows what the finished package must contain and what remains open."
+  - question: "What sphere diameter does LOC-1 use?"
+    answer: "Confirmatory geometry is to be determined by modelling, modal survey, and qualification. The registered compact baseline models a 9.2 mm thin-walled hollow copper sphere, while the motivating source describes a 3-4 inch shell; this outline does not pick between them."
+keywords:
+  - replication kit
+  - replication package
+  - open data
+  - LOC-1
+---
+
+A result nobody can replicate is an anecdote with error bars. [Protocol LOC-1](/protocol/) states that the planned release includes raw measurements, environmental logs, metadata, analysis scripts, deviations, and a replication package, with results published within 60 days of unblinding regardless of outcome. This page outlines what that replication package should contain, published for review while Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at readiness and proposal stage.
+
+Parameters that are not yet decided are labelled undecided. Filling them in with plausible numbers would make the outline look finished and be false.
+
+## Required artifacts
+
+Two hollow copper spheres: a test sphere moved between two fixed positions 0.40 m apart inside one controlled enclosure, and a stationary reference artifact. Confirmatory artifact geometry is undecided: the registered compact baseline models a 9.2 mm thin-walled hollow copper sphere, the motivating source describes a 3–4 inch shell, and the final geometry and mode identity are to be determined by finite-element modelling, modal survey, and qualification. Matched objects are not assumed identical; each artifact needs its own characterization record. Also required: the enclosure, a positioning mechanism capable of repeatable moves and matched sham moves, coded blinding labels, and a randomization procedure under the position keeper's custody.
+
+## Instrument categories
+
+Primary readout is non-contact laser Doppler vibrometry (LDV) of mechanical resonance. Vector network analysis is diagnostic only and must not be substituted for the primary readout. Environmental monitoring covers temperature, humidity, pressure, magnetic field, and vibration, logged alongside measurement data as the protocol describes. A data-logging system records measurements, environmental channels, timestamps, and integrity hashes. Specific instrument models are not specified here; a finished kit must state performance requirements — bandwidth, noise floor, calibration standard — rather than brand names, so an independent team can meet them with different hardware.
+
+## Enclosure and environmental logging
+
+Environmental setpoints and tolerances are undecided and must come from the uncertainty budget, not from this outline. What the kit must specify, once decided, is the target and tolerance for temperature, humidity, and pressure; continuous magnetic-field and vibration logging; sensor positions, including whether both test positions are monitored; and the excursion limits that exclude a block. Until those numbers exist, any replication attempt is a methods exercise, not a confirmatory replication.
+
+## Calibration sequence
+
+Proposed order: verify LDV calibration against a known frequency standard; characterize each artifact's resonance modes and temperature response; quantify mount-repeatability scatter; calibrate environmental sensors against secondary standards where available; verify positioning distance and repeatability with a calibrated length reference; and run sham-move and rotation null tests through the full pipeline. Calibration records are part of the published package, not lab folklore.
+
+## Randomization and blinding roles
+
+Three roles must be held by different people or, where that is impossible, the conflict must be declared: the position keeper, who holds the coded-label key and the randomization sequence; the data collector, who acquires and logs coded data; and the analyst, who works blind until the recorded unblinding. An independent reviewer role — checking blinding integrity, exclusions, and deviations — is proposed in the [independent reviewer brief](/research/independent-reviewer-brief/). The [blind-analysis checklist](/research/loc-1-blind-analysis-checklist/) proposes the sequence these roles execute.
+
+## Data schema fields
+
+Each record should carry, at minimum: artifact identifier, coded condition label, resonance frequency estimate with its mode identity, environmental channel values, timestamp, randomization or control-type code revealed only after unblinding, calibration-state identifier, and file-integrity hash. Units and conventions must be stated per field. The schema is published before data collection so that missing fields are a visible deviation, not a post hoc discovery.
+
+## Analysis-code structure
+
+The package includes the frozen analysis code and its hash, synthetic-data tests with known ground truth, and a one-command path from raw data to the reported numbers. The statistical analysis itself follows the registered plan; this outline deliberately does not prescribe a test statistic, because inventing one here would compete with the registration. Artifact checks — sham and rotation nulls, reference-artifact stability, environmental correlations — are reported alongside the primary result, not buried.
+
+## Reporting template
+
+Introduction stating the registered question; methods sufficient for an independent team to rebuild the setup; results with uncertainty budget and exclusion log; discussion separating observation from mechanism; and a deviations section. A bounded null, a candidate signal, and an inconclusive outcome all use the same template.
+
+## Replication checklist
+
+Use two characterized hollow copper artifacts with published geometry once decided. Move the test sphere between two fixed positions 0.40 m apart in one enclosure, with matched sham moves and rotations. Measure resonance by non-contact LDV, with VNA diagnostic only. Log temperature, humidity, pressure, magnetic field, and vibration with the data. Randomize and blind with an independent position keeper. Freeze code and decision criteria before unblinding. Publish raw data, logs, code, exclusions, and deviations within the stated 60-day window, whatever the outcome.
+
+Independent teams interested in replication, and reviewers who see gaps in this outline, are invited to respond through the [community design review](/community/experiment-design-review/).
