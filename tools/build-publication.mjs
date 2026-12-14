@@ -1384,7 +1384,7 @@ async function researchLibraryPage() {
     const rows = entries.filter((entry) => entry.track === track);
     return `<section data-library-track-section id="track-${track}" aria-labelledby="track-${track}-title"><h2 id="track-${track}-title">${trackLabel[track]} (${rows.length} entries)</h2><div class="publication-results">${rows.map(card).join("")}</div></section>`;
   }).join("");
-  const description = "Searchable 227-entry SPHERE Research, LLC library catalogue for LOC-1: metrology, methods, theory, and open science, with summaries, links, licence and permission status.";
+  const description = `Searchable ${entries.length}-entry SPHERE Research, LLC library catalogue for LOC-1: metrology, methods, theory, and open science, with summaries, links, licence and permission status.`;
   const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / Research library catalogue</div><header class="publication-header"><h1 class="page-title">Research library catalogue</h1><p class="page-lede">${entries.length} deduped entries compiled by SPHERE Research, LLC for Protocol LOC-1: metrology, methods, theory, and open science. Short original summaries and links only; no copyrighted full text is reproduced.</p></header>
 <aside class="research-disclaimer" aria-label="Research status notice"><strong>Research status:</strong> Project S.P.H.E.R.E. is at readiness and proposal stage. No LOC-1 measurement results exist; hypotheses are not findings. Null hypothesis: Δf = 0 for position A vs B (0.40 m).</aside>
 <section aria-labelledby="library-findings"><h2 id="library-findings">Key findings from the catalogue</h2><ul>
