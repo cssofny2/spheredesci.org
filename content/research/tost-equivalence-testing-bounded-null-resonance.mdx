@@ -1,0 +1,192 @@
+---
+title: "TOST Equivalence Testing and Bounded Null Criteria in Precision Resonance Metrology"
+seoTitle: "TOST Equivalence Testing in Resonance Metrology | Project S.P.H.E.R.E."
+description: "How Two One-Sided Tests (TOST) and pre-specified equivalence bounds define an informative bounded null result in precision copper sphere resonance experiments."
+seoDescription: "Learn how TOST equivalence testing and smallest effect sizes of interest establish bounded null criteria in precision acoustic resonance metrology."
+slug: tost-equivalence-testing-bounded-null-resonance
+category: Test design
+subCategory: Statistical inference
+tags:
+  - equivalence testing
+  - tost
+  - bounded null
+  - test design
+  - metrology
+keywords:
+  - TOST equivalence testing
+  - two one-sided tests
+  - smallest effect size of interest
+  - bounded null result
+  - resonance metrology
+seoKeywords:
+  - TOST equivalence testing
+  - two one-sided tests
+  - smallest effect size of interest
+  - equivalence bounds metrology
+  - bounded null result
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-15
+updatedDate: 2026-12-15
+status: proposed
+canonicalUrl: https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/
+featured: false
+relatedArticles:
+  - loc-1-failure-modes-stop-rules
+  - uncertainty-budget-for-resonance
+  - allan-deviation-resonance-frequency-stability
+  - blind-analysis-position-labels
+knowledge:
+  - metrology
+  - resonance
+citations:
+  - id: schuirmann-1987
+    type: journal
+    title: "A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability"
+    authors: Donald J. Schuirmann
+    year: 1987
+    doi: 10.1007/BF01068419
+    url: https://doi.org/10.1007/BF01068419
+  - id: lakens-2017
+    type: journal
+    title: "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses"
+    authors: Daniel Lakens
+    year: 2017
+    doi: 10.1177/1948550617697177
+    url: https://doi.org/10.1177/1948550617697177
+  - id: nosek-2018
+    type: journal
+    title: "The preregistration revolution"
+    authors: Brian A. Nosek; Charles R. Ebersole; Alexander C. DeHaven; David T. Mellor
+    year: 2018
+    doi: 10.1073/pnas.1708274114
+    url: https://doi.org/10.1073/pnas.1708274114
+  - id: rosenthal-1979
+    type: journal
+    title: "The 'File Drawer Problem' and Tolerance for Null Results"
+    authors: Robert Rosenthal
+    year: 1979
+    doi: 10.1037/0033-2909.86.3.638
+    url: https://doi.org/10.1037/0033-2909.86.3.638
+  - id: button-2013
+    type: journal
+    title: "Power failure: why small sample size undermines the reliability of neuroscience"
+    authors: Katherine S. Button; John P. A. Ioannidis; Claire Mokrysz; Brian A. Nosek; Jonathan Flint; Emma S. J. Robinson; Marcus R. Munafo
+    year: 2013
+    doi: 10.1038/nrn3475
+    url: https://doi.org/10.1038/nrn3475
+faqs:
+  - question: "Does Protocol LOC-1 already have experimental TOST results?"
+    answer: "No. Project S.P.H.E.R.E. is currently at the pre-launch readiness and proposal stage. No physical measurements have been collected, and no statistical outcomes exist yet."
+  - question: "Why is standard null-hypothesis significance testing (NHST) insufficient for demonstrating an absence of resonance shift?"
+    answer: "A non-significant NHST p-value (p ≥ 0.05) only indicates that the data are not inconsistent with zero difference; it can readily occur when measurement noise is high or sample size is inadequate. TOST explicitly tests whether the effect is smaller than a pre-registered equivalence bound."
+  - question: "Does proposing equivalence bounds amend the registered Protocol LOC-1 plan?"
+    answer: "No. Methodological proposals published on this site provide operational detail and statistical frameworks for public review, but they do not alter the registered Protocol LOC-1 on OSF."
+---
+
+In precision acoustic metrology and fundamental physics, experiments designed to test unconventional hypotheses face an asymmetrical inferential trap. When an experiment fails to find a proposed frequency shift, investigators frequently declare that "no effect was observed." Yet under classical null-hypothesis significance testing (NHST), failing to reject a null hypothesis ($p \ge 0.05$) is never mathematical proof that the true effect is zero. A non-significant contrast can just as easily stem from high environmental noise, inadequate sample size, poor thermal regulation, or uncharacterized sensor drift.
+
+To convert a non-significant outcome into a rigorous scientific finding—a bounded null result—experimentalists must invert the burden of proof using **Two One-Sided Tests (TOST) equivalence testing** <Citation id="schuirmann-1987" />. By pre-specifying an equivalence margin based on the smallest effect size of interest (SESOI) <Citation id="lakens-2017" />, researchers can formally differentiate between data that actively confirm the absence of a meaningful effect and data that are merely uninformative or inconclusive.
+
+<ResearchNote title="Proposal-Stage Metrology Note">
+Project S.P.H.E.R.E. is operated by SPHERE Research, LLC at the pre-launch readiness and proposal stage. This paper outlines statistical decision rules and equivalence criteria for [Protocol LOC-1](/protocol/) before data collection commences. It reports no physical measurements or statistical results, and it does not amend the registered Protocol LOC-1 plan archived on [OSF](https://osf.io/5b6mj/overview).
+</ResearchNote>
+
+## The Logical Flaw of "Absence of Evidence" in Precision Metrology
+
+The widespread conflation of "absence of evidence" with "evidence of absence" remains one of the most persistent sources of ambiguity in empirical science. In classical NHST, the null hypothesis posits an exact point null:
+
+<Equation latex="H_0: \Delta f = 0 \quad \text{versus} \quad H_1: \Delta f \neq 0" label="Point null hypothesis" />
+
+If an investigator evaluates whether moving a resonant test artifact between two spatial locations shifts its natural frequency $\Delta f = f_B - f_A$, obtaining $p = 0.28$ provides no justification for claiming that $\Delta f$ is zero. If the measurement apparatus has a noise floor of $5\text{ Hz}$ and the sample size is small, a genuine underlying shift of $3\text{ Hz}$ would be completely invisible to the test. Claiming that the null hypothesis is "accepted" under low statistical power creates severe false confidence <Citation id="button-2013" />.
+
+Furthermore, when researchers report uninformative nulls as conclusive evidence, literature reviews and meta-analyses suffer from severe distortion <Citation id="rosenthal-1979" />. If an experiment cannot rule out moderate or large effect sizes due to wide confidence intervals, the result is inconclusive rather than null.
+
+In [Protocol LOC-1](/protocol/), where the central research question asks whether relocating a hollow copper sphere across a $0.40\text{ m}$ baseline induces an anomalous resonance contrast relative to a co-located stationary reference sphere, an uninformative null would be a wasted effort. The protocol requires an analytical architecture capable of delivering a definitive bounded null if the motivating hypothesis is false.
+
+## Mathematical Formulation of Two One-Sided Tests (TOST)
+
+Originally introduced in biostatistics by Schuirmann <Citation id="schuirmann-1987" /> to demonstrate the bioequivalence of drug formulations, the TOST framework reverses the statistical burden of proof. Instead of testing whether a contrast is different from zero, TOST tests whether the contrast exceeds pre-declared equivalence boundaries $[-\Delta_{eq}, +\Delta_{eq}]$:
+
+<Equation latex="H_{01}: \Delta f \le -\Delta_{eq} \quad \text{and} \quad H_{02}: \Delta f \ge +\Delta_{eq}" label="TOST composite null hypotheses" />
+
+The alternative hypothesis is that the true physical contrast lies strictly within the equivalence bounds:
+
+<Equation latex="H_1: -\Delta_{eq} < \Delta_{f} < +\Delta_{eq}" label="Equivalence alternative hypothesis" />
+
+To establish equivalence at significance level $\alpha$ (conventionally $\alpha = 0.05$), both one-sided null hypotheses must be simultaneously rejected:
+
+1. Test 1 evaluates whether the observed contrast is significantly greater than the lower equivalence bound $-\Delta_{eq}$ ($t_1 > t_{crit, \alpha}$).
+2. Test 2 evaluates whether the observed contrast is significantly less than the upper equivalence bound $+\Delta_{eq}$ ($t_2 < -t_{crit, \alpha}$).
+
+Because both conditions must hold, the overall Type I error rate of the intersection-union test is bounded by $\alpha$, without requiring an additional Bonferroni multiplicity penalty <Citation id="lakens-2017" />.
+
+An equivalent and visually transparent representation of the TOST procedure relies on confidence intervals. Evaluating TOST at level $\alpha = 0.05$ is mathematically identical to calculating the central $(1 - 2\alpha) \times 100\% = 90\%$ confidence interval for the contrast $\Delta f$:
+
+<Equation latex="\text{CI}_{90\%} = \left[ \widehat{\Delta f} - t_{0.05, \nu} \cdot \text{SE}(\widehat{\Delta f}), \; \widehat{\Delta f} + t_{0.05, \nu} \cdot \text{SE}(\widehat{\Delta f}) \right]" label="Ninety percent confidence interval for TOST" />
+
+If the entire $90\%$ confidence interval falls strictly inside $[-\Delta_{eq}, +\Delta_{eq}]$, non-equivalence is rejected, and statistical equivalence is confirmed at $p < 0.05$.
+
+<WarningBox title="Confidence Level Distinction">
+Notice that an equivalence test at $\alpha = 0.05$ uses a $90\%$ confidence interval, not a $95\%$ confidence interval. Because TOST tests two separate one-sided hypotheses, each tail carries an error rate of $5\%$, resulting in a central interval of $90\%$. Using a $95\%$ interval for equivalence testing would be excessively conservative, corresponding to $\alpha = 0.025$.
+</WarningBox>
+
+## Setting the Smallest Effect Size of Interest (SESOI) in Physical Metrology
+
+The integrity of an equivalence test rests entirely on how the equivalence margin $\Delta_{eq}$ is chosen. If an investigator sets $\Delta_{eq}$ post-hoc after inspecting the data, or expands the margin simply to guarantee a passing result, the procedure loses all scientific credibility <Citation id="nosek-2018" />. The margin must represent a principled **smallest effect size of interest (SESOI)**, fixed and preregistered prior to confirmatory acquisition.
+
+In precision physical metrology, setting $\Delta_{eq}$ involves balancing three distinct physical thresholds:
+
+1. **Theoretical relevance:** What is the magnitude of the signal claimed by motivating literature or speculative hypotheses? For Protocol LOC-1, historical source literature discussed anomalous frequency contrasts on the order of parts in $10^4$ or higher.
+2. **Measurement noise floor and Allan deviation:** What is the fundamental statistical noise floor of the measurement apparatus? As detailed in our analysis of [Allan deviation in resonance metrology](/research/allan-deviation-resonance-frequency-stability/), overlapping Allan deviation establishes the optimal integration window $\tau_{opt}$ where white frequency noise averages down before thermal or oscillator drift takes over.
+3. **Combined systematic uncertainty:** What is the combined standard uncertainty $u_c$ derived from the [GUM uncertainty budget](/research/uncertainty-budget-for-resonance/)? An equivalence margin set smaller than $u_c$ is technically unachievable, as systematic laboratory instabilities would routinely cause spurious failures.
+
+<Equation latex="\Delta_{eq} > k \cdot u_c(\Delta f)" label="Equivalence margin bound relative to uncertainty" />
+
+For the compact $9.2\text{ mm}$ outer diameter hollow copper shell specified in the registered baseline of [Protocol LOC-1](/protocol/), the primary breathing mode $(n=0)$ occurs near $218\text{--}229\text{ kHz}$, with an inherited test band extending to $>230\text{ kHz}$. (This contrasts with the larger $3\text{--}4\text{ inch}$ shells associated with exploratory audio-frequency work near $20\text{--}28\text{ kHz}$.)
+
+At $220\text{ kHz}$, copper exhibits a severe thermal sensitivity dominated by shear and Young's modulus softening ($\sim -10^{-4}\text{ K}^{-1}$, producing $\sim -22\text{ Hz/K}$), which easily dwarfs geometric volumetric thermal expansion ($\sim +8\text{ ppm/K}$, producing $\sim +1.8\text{ Hz/K}$). As demonstrated in our study on [temperature coefficients in copper resonance](/research/temperature-coefficient-copper-sphere-resonance/), an uncontrolled thermal gradient of merely $1\text{ mK}$ between Position A and Position B creates an apparent differential shift of $\sim 22\text{ mHz}$.
+
+Consequently, in [Protocol LOC-1](/protocol/), non-contact laser Doppler vibrometry (LDV) serves as the primary readout to eliminate transducer mass loading, while a vector network analyzer (VNA) operates strictly as a diagnostic check during static calibration. The equivalence margin $\Delta_{eq}$ must be selected during the pre-confirmatory qualification phase such that:
+
+- $\Delta_{eq}$ is substantially smaller than any hypothesized macroscopic anomaly, ensuring genuine test power.
+- $\Delta_{eq}$ is sufficiently larger than the calibrated differential systematic uncertainty floor ($k \cdot u_c$), preventing false-positive declarations of non-equivalence caused by ambient drift.
+
+## The Four Possible Outcomes in Combined Testing
+
+When an experiment reports both the standard difference test (NHST) and the equivalence test (TOST), four distinct empirical outcomes can occur. This four-quadrant decision matrix provides complete transparency that a single p-value cannot deliver:
+
+| Outcome Category | NHST ($H_0: \Delta f = 0$) | TOST ($H_0: |\Delta f| \ge \Delta_{eq}$) | Physical Interpretation in LOC-1 |
+| :--- | :--- | :--- | :--- |
+| **Quadrant 1: Bounded Null** | Fail to reject ($p \ge 0.05$) | Reject ($p < 0.05$) | **Statistically equivalent and not different:** The $90\%$ CI falls entirely within $[-\Delta_{eq}, +\Delta_{eq}]$ and includes zero. Quantitative confirmation of a bounded null. |
+| **Quadrant 2: Trivial Difference** | Reject ($p < 0.05$) | Reject ($p < 0.05$) | **Statistically equivalent and different:** The $90\%$ CI excludes zero but falls entirely within $[-\Delta_{eq}, +\Delta_{eq}]$. A real physical shift exists (e.g., microkelvin thermal bias), but it is negligible relative to SESOI. |
+| **Quadrant 3: Inconclusive** | Fail to reject ($p \ge 0.05$) | Fail to reject ($p \ge 0.05$) | **Undetermined / underpowered:** The $90\%$ CI includes zero but also crosses one or both equivalence bounds. The measurement lacks precision to decide. |
+| **Quadrant 4: Candidate Signal** | Reject ($p < 0.05$) | Fail to reject ($p \ge 0.05$) | **Statistically non-equivalent and different:** The $90\%$ CI excludes zero and extends outside the equivalence bounds. Meets statistical criteria for a candidate anomaly. |
+
+<ProtocolBlock title="Decision Rules for Protocol LOC-1">
+1. **Pre-Registration:** The equivalence margin $\pm \Delta_{eq}$ and the target power ($1 - \beta \ge 0.90$) are specified and locked before unblinding position labels.
+2. **Blinded Evaluation:** The analysis pipeline computes the differential contrast $\widehat{\Delta f} = \bar{f}_B - \bar{f}_A$ and its standard error while true position identities remain encrypted under position-key custody.
+3. **Quadrant Evaluation:**
+   - If the result falls into **Quadrant 1**, a bounded null is declared and published under the [research charter](/charter/).
+   - If the result falls into **Quadrant 3**, the run is formally flagged as inconclusive under the pre-registered [failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/); no null claim is permitted without increased sample size or improved thermal shielding.
+   - If the result falls into **Quadrant 4**, confirmatory unblinding is halted until the identical analysis pipeline evaluates the concurrent **sham control** (Position A vs. Position A) and stationary reference artifact. A candidate signal is rejected if the sham control exhibits non-equivalence.
+</ProtocolBlock>
+
+## Integrating Equivalence Testing with Sham Controls and Blinding
+
+A critical safeguard in [Protocol LOC-1](/protocol/) is the integration of TOST with negative experimental controls. A statistical procedure alone cannot detect physical confounds that systematically bias both treatment arms.
+
+In LOC-1, data collection incorporates three layers of control:
+
+1. **Position-Key Blinding:** As analyzed in our guide on [blind analysis and position labels](/research/blind-analysis-position-labels/), physical positions $A$ and $B$ are assigned randomized, coded labels held by an independent trustee. The analysis pipeline computes contrasts blind to the spatial coordinates.
+2. **Sham Relocation Controls:** The test artifact undergoes identical mechanical transport, settling time, and acoustic excitation cycles, but is returned to its original position ($A \rightarrow A$). The sham contrast must satisfy Quadrant 1 (TOST equivalence to zero). If a sham run fails TOST, the apparatus has suffered mechanical or thermal disturbance, invalidating concurrent test blocks.
+3. **Stationary Reference Artifact:** A second identical hollow copper sphere remains stationary throughout acquisition. Its frequency drift is tracked synchronously to compute common-mode rejection ratios and verify that ambient environmental perturbations do not breach the budgeted uncertainty floor.
+
+By coupling TOST directly to sham controls and blind data governance, the experiment ensures that any candidate signal reflects a robust physical disparity, while any claimed bounded null represents an audited, mathematically defensible limit on physical reality.
+
+## Conclusion and Public Scrutiny
+
+In unconventional physics, claiming "we found no effect" is trivial; proving that an effect cannot exist above a rigorous, calibrated threshold is genuine science. 
+
+Two One-Sided Tests (TOST) provide the mathematical rigor required to elevate null findings from ambiguous silences to permanent metrological bounds. By preregistering the smallest effect size of interest ($\Delta_{eq}$) relative to comprehensive [uncertainty budgets](/research/uncertainty-budget-for-resonance/) and stability analyses, Project S.P.H.E.R.E. ensures that Protocol LOC-1 will deliver an informative, auditable verdict regardless of whether the physical outcome is a bounded null or a candidate anomaly.
+
+We invite independent researchers, statisticians, and metrologists to critique these statistical decision rules through our [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/) as we continue pre-launch qualification.
