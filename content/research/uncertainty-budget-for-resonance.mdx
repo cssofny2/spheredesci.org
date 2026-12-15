@@ -10,10 +10,11 @@ tags:
   - resonance
 author: Project S.P.H.E.R.E.
 published: 2026-10-21
-updated: 2026-10-21
+updated: 2026-12-14
 related:
   - frequency-measurement-error-budget
   - resonance-change-verification-protocol
+  - allan-deviation-resonance-frequency-stability
 knowledge:
   - metrology
   - resonance
@@ -47,7 +48,7 @@ The project’s registered <a href="/protocol/">LOC-1 protocol</a> remains the g
 
 ## Separate random variation from systematic effects
 
-Repeated readings can vary even when the underlying condition is unchanged. This random variation may be summarized statistically, subject to the assumptions of the analysis. A systematic effect, such as a temperature-dependent shift or a change in mounting, can move readings in one direction and may not be revealed by repeatability alone.
+Repeated readings can vary even when the underlying condition is unchanged. This random variation may be summarized statistically, subject to the assumptions of the analysis. A systematic effect, such as a temperature-dependent shift or a change in mounting, can move readings in one direction and may not be revealed by repeatability alone. Over longer runs, <a href="/research/allan-deviation-resonance-frequency-stability/">Allan deviation analysis</a> helps distinguish random scatter from slow drift across candidate averaging windows.
 
 For each contribution, record its source, evidence, model, sensitivity, and treatment. Typical candidates include temperature, timing, instrument calibration, alignment, mounting, vibration, and changes in the measurement chain. Which terms matter depends on the apparatus and the claimed comparison.
 

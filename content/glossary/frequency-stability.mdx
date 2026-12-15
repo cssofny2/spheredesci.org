@@ -1,0 +1,27 @@
+---
+title: Frequency stability
+description: "How consistently an oscillator or resonator holds its frequency over a specified averaging time, distinct from frequency accuracy or offset."
+slug: frequency-stability
+category: Metrology
+tags: [frequency stability, metrology, timing]
+author: Project S.P.H.E.R.E.
+published: 2026-12-14
+updated: 2026-12-14
+related: [allan-deviation-resonance-frequency-stability, allan-deviation, atomic-clock, thermal-drift]
+keywords:
+  - frequency stability
+  - frequency accuracy vs stability
+  - fractional frequency
+  - allan deviation
+  - resonator stability
+---
+
+**Frequency stability** describes how consistently an oscillator or mechanical resonator maintains its frequency over a chosen averaging time `τ`. It is distinct from frequency accuracy or frequency offset, which compare a measured value against a nominal or SI-traceable reference standard.
+
+Stability is not a single fixed number. Over short intervals, white readout noise dominates scatter and decreases with longer averaging. At intermediate intervals, a flicker floor may appear where additional integration stops helping. Over longer periods, temperature fluctuations, barometric shifts, or support relaxation drive random-walk or linear drift that causes stability to worsen again.
+
+In time-and-frequency metrology, researchers report fractional frequency fluctuations `y(t)` and evaluate two-sample statistics such as [Allan deviation](/glossary/allan-deviation/) across multiple values of `τ`. Classical standard deviation cannot distinguish random noise from slow drift because both get pooled into one number that shifts with total recording length.
+
+A resonator can be very stable at one location while still exhibiting a systematic frequency offset relative to another position. Differences in local temperature, mounting contact stiffness, or stray fields can produce a repeatable shift even when short-term scatter is small. For that reason, Project S.P.H.E.R.E. treats stability checks as one prerequisite inside readiness planning alongside calibration, thermal characterization, and blinded controls. The project remains pre-launch, and no measured resonator stability curves exist.
+
+Related: [Allan deviation in resonance metrology](/research/allan-deviation-resonance-frequency-stability/), [Allan deviation](/glossary/allan-deviation/), and [Metrology](/knowledge/metrology/).

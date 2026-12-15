@@ -1,0 +1,178 @@
+---
+title: "Allan Deviation in Resonance Metrology: Separating Noise from Drift"
+seoTitle: "Allan Deviation for Resonance Stability | Project S.P.H.E.R.E."
+description: "Why standard deviation fails under thermal drift and flicker noise in mechanical resonance tests, and how overlapping Allan deviation and gap handling guide Protocol LOC-1 readiness."
+seoDescription: "How Allan deviation separates white noise, flicker floor, and drift in resonance metrology—plus dead-time rules for relocation tests like Protocol LOC-1."
+slug: allan-deviation-resonance-frequency-stability
+category: Metrology
+subCategory: Frequency stability
+tags:
+  - metrology
+  - allan deviation
+  - frequency stability
+  - drift
+  - uncertainty
+  - resonance
+keywords:
+  - allan deviation
+  - allan deviation frequency stability
+  - allan variance
+  - overlapping allan deviation
+  - mechanical resonance stability
+  - dead time frequency measurement
+seoKeywords:
+  - allan deviation
+  - frequency stability analysis
+  - resonator drift vs noise
+  - overlapping allan deviation
+  - dead time allan variance
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-14
+updatedDate: 2026-12-14
+status: proposed
+canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
+relatedArticles:
+  - temperature-coefficient-copper-sphere-resonance
+  - uncertainty-budget-for-resonance
+  - loc-1-confound-register
+  - frequency-measurement-error-budget
+knowledge:
+  - metrology
+  - atomic-clocks
+  - resonance
+citations:
+  - id: allan1966
+    type: doi
+    doi: 10.1109/PROC.1966.4634
+    title: "Statistics of atomic frequency standards"
+    authors: David W. Allan
+    journal: "Proceedings of the IEEE 54(2):221-230"
+    year: 1966
+    url: https://doi.org/10.1109/PROC.1966.4634
+  - id: barnes1966
+    type: doi
+    doi: 10.1109/PROC.1966.4633
+    title: "Atomic timekeeping and the statistics of precision signal generators"
+    authors: J. A. Barnes
+    journal: "Proceedings of the IEEE 54(2):207-220"
+    year: 1966
+    url: https://doi.org/10.1109/PROC.1966.4633
+  - id: riley2008
+    type: external
+    doi: 10.6028/NIST.SP.1065
+    title: "Handbook of Frequency Stability Analysis (NIST Special Publication 1065)"
+    authors: William J. Riley, David A. Howe
+    year: 2008
+    url: https://doi.org/10.6028/NIST.SP.1065
+  - id: zhang2008
+    type: external
+    title: "Allan Variance of Time Series Models of Measurement Data"
+    authors: Nien F. Zhang
+    journal: Metrologia
+    year: 2008
+    url: https://www.nist.gov/publications/allan-variance-time-series-models-measurement-data
+  - id: howe2022
+    type: doi
+    doi: 10.1109/TUFFC.2021.3137425
+    title: "Characterizing Frequency Stability Measurements having Multiple Data Gaps"
+    authors: David A. Howe, Noah Schlossberger
+    journal: "IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control"
+    year: 2022
+    url: https://doi.org/10.1109/TUFFC.2021.3137425
+faqs:
+  - question: "Why is ordinary standard deviation inadequate for resonator frequency stability?"
+    answer: "Ordinary sample standard deviation assumes stationary, uncorrelated fluctuations. Under 1/f flicker noise or thermal drift, the variance depends on total record length and fails to separate short-term measurement noise from slow environmental drift."
+  - question: "What does the minimum of an Allan deviation curve indicate for an experiment?"
+    answer: "The minimum identifies the averaging time τ where random noise stops decreasing with longer integration and flicker or drift begins to dominate, guiding how long a stationary comparison block should run before switching conditions."
+  - question: "Does this article report Allan deviation measurements from Project S.P.H.E.R.E.?"
+    answer: "No. Project S.P.H.E.R.E. is at the readiness and proposal stage. No physical measurements, stability plots, or results exist, and this methodological note does not amend registered Protocol LOC-1 on OSF."
+---
+
+<ResearchNote title="Readiness scope">
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at the readiness and proposal stage. This article explains how [Allan deviation](/glossary/allan-deviation/) is proposed for characterizing [frequency stability](/glossary/frequency-stability/) prior to confirmatory runs. It reports no measured stability data and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview).
+</ResearchNote>
+
+When an experiment asks whether moving a mechanical resonator changes its natural frequency, a single summary number such as the sample mean and standard deviation can actively mislead. Real laboratory frequency series do not behave like independent coin flips: thermal drift, oscillator aging, support relaxation, and `1/f` electronics noise bind successive readings together over minutes and hours. In time-and-frequency metrology, Allan deviation solves that diagnostic problem by showing how stability changes with averaging time `τ`.
+
+For Project S.P.H.E.R.E., separating fast readout scatter from slow environmental drift is central to readiness planning. Whether tracking a compact hollow copper shell or characterizing a stationary reference resonator, understanding `σ_y(τ)` tells engineers when averaging helps, when drift takes over, and where relocation [dead time](/glossary/dead-time/) breaks naive statistical summaries.
+
+## Why classical standard deviation fails for drifting resonators
+
+Suppose a resonant frequency readout produces a sequence of block estimates `f_i` referenced to a nominal center frequency `f_0`. Converting those readings to dimensionless fractional frequency, `y_i = (f_i - f_0) / f_0`, allows direct comparison across oscillators, vibrometers, and mechanical modes operating at completely different frequencies.
+
+Classical sample variance measures each `y_i` relative to the global mean over the entire run. That works well for stationary white noise, where doubling the sample count shrinks the uncertainty of the mean by `1/√N`. However, David Allan showed in 1966 that for power-law noise processes common in real standards—specifically `1/f` flicker frequency modulation and random-walk frequency drift—the classical standard deviation diverges or scales with total measurement duration rather than converging to a stable property of the resonator. <Citation id="allan1966" /> Later time-series analysis formalized why two-sample variance stays well-behaved across stationary, random-walk, and `1/f` long-memory processes where classical variance breaks down. <Citation id="zhang2008" />
+
+Instead of comparing every sample to a global mean that moves as temperature drifts, the two-sample (Allan) variance compares adjacent non-overlapping averages of duration `τ`:
+
+<Equation latex="sigma_y(tau) = sqrt( (1 / (2 * (M - 1))) * sum_{i=1}^{M-1} (y_bar_{i+1} - y_bar_i)^2 )" label="Two-sample (Allan) deviation over averaging time tau" />
+
+Here `y_bar_i` is the `i`-th contiguous average fractional frequency over window `τ`, and `M` is the number of adjacent `τ`-length bins. Taking differences between neighboring windows acts as a simple detrending filter, keeping finite variance even when slow random walks are present. <Citation id="allan1966" />
+
+## Reading an Allan deviation curve: noise regimes and optimal averaging time
+
+Plotting `σ_y(τ)` against averaging time `τ` on log-log axes turns a time series into a diagnostic fingerprint. Different physical disturbances produce distinct slopes, letting an experimenter inspect which regime limits precision at each timescale. <Citation id="riley2008" />
+
+| Noise or drift regime | Log-log slope of `σ_y(τ)` | Typical benchtop copper-shell contributors | Design implication for averaging window `τ` |
+| --- | --- | --- | --- |
+| White phase or frequency modulation | `τ^-1` or `τ^-1/2` | Laser Doppler Vibrometer (LDV) shot/speckle noise, finite ring-down or sweep SNR, counter trigger jitter | Averaging longer improves frequency precision; block duration is still too short to hit drift |
+| Flicker frequency floor (`1/f` FM) | `τ^0` (flat plateau) | Electronics flicker noise, reference oscillator floor, low-level support relaxation | Identifies the practical noise floor; averaging past this band yields diminishing returns |
+| Random-walk frequency modulation | `τ^+1/2` | Uncontrolled room temperature fluctuations, air-pressure wandering, mount stress wander | Drift dominates over noise; blocks longer than this crossover degrade single-block precision |
+| Linear frequency drift | `τ^+1` | Steady lab warm-up, monotonic barometric ramp, slow radiative equilibration | Must be removed or balanced by symmetric alternation (such as `A-B-B-A`) rather than longer averaging |
+
+In a benchtop copper-sphere apparatus, the crossover at the bottom of the curve—the flicker floor before the `τ^+1/2` or `τ^+1` upward turn—is an essential planning target. Extending a single stationary measurement block well past that minimum wastes time while letting slow thermal or pressure excursions accumulate inside one condition. Conversely, stopping too far to the left on the `τ^-1/2` slope leaves unnecessary readout scatter in each block estimate. Detailed conventions for interpreting these slopes and preparing datasets appear in NIST Special Publication 1065 and the curated [research library catalogue](/research/library/). <Citation id="riley2008" />
+
+## Overlapping Allan deviation and confidence intervals
+
+Basic non-overlapping Allan deviation uses only disjoint adjacent bins of length `τ`. As `τ` approaches a tenth or a quarter of the total run duration, the number of independent bins `M` shrinks rapidly, leaving the right-hand tail of the curve noisy and poorly constrained.
+
+To extract more statistical degrees of freedom from finite pre-confirmatory runs, NIST Special Publication 1065 recommends the overlapping Allan deviation (OADEV). <Citation id="riley2008" /> Overlapping estimators slide the `τ`-window one basic sampling interval `τ_0` at a time rather than jumping by full `τ` steps, forming every valid pair of contiguous `τ`-averages across the record. Although adjacent overlapping differences are correlated—requiring equivalent degrees-of-freedom formulas for error bars—overlapping estimation tightens confidence intervals noticeably at longer `τ` and helps reveal drift onsets earlier during instrument qualification.
+
+Whenever a stability curve is presented in readiness documentation, the plot should report:
+
+1. The basic sampling cadence `τ_0` and measurement bandwidth (for instance, whether each point comes from a swept frequency response function, ring-down, or phase-locked tracking).
+2. Total record length `N · τ_0`, so readers can judge how well the long-`τ` tail is sampled.
+3. Explicit confidence intervals (`1σ` or `95%` chi-squared bounds) and whether linear drift was estimated or left unremoved. <Citation id="riley2008" />
+
+## Differential stability across sphere, reference, and shared timebase
+
+A mechanical resonance comparison never measures the test sphere in isolation; every reading is a differential measurement against a timing standard and, in Protocol LOC-1, alongside a stationary reference sphere. As J. A. Barnes emphasized in his companion 1966 paper, precision signal comparisons always combine the instabilities of the compared standards, meaning the measured difference variance reflects the sum of uncorrelated contributions plus any shared terms. <Citation id="barnes1966" />
+
+Consider the planned measurement chain documented in [Whitepaper v2.0](/whitepaper/) (superseding archived v1.0 at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932)) and our [synchronized hardware guide](/resources/synchronized-resonance-measurement-hardware/):
+
+- **Test and reference geometries:** The registered compact `9.2 mm` hollow copper shell baseline targets a breathing mode near `~218–229 kHz` (within a hypothesis-inherited `>230 kHz` test band, not a physical threshold), whereas the motivating `3–4 inch` (`76.2–101.6 mm`) hollow copper shell sits near `~20–28 kHz` for breathing and lower kHz for flexural modes.
+- **Primary vs. diagnostic readout:** Non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout so contact force does not shift boundary conditions, while Vector Network Analyzer (VNA) sweeps remain strictly diagnostic.
+- **Thermal dominance:** As worked out in our [copper resonance thermal drift analysis](/research/temperature-coefficient-copper-sphere-resonance/), copper's temperature coefficient is near `~−10⁻⁴ K⁻¹` (`−100 ppm/K`), dominated by elastic modulus softening rather than linear expansion (`~+8 ppm/K` contribution to frequency). Even a `10 mK` drift corresponds to roughly `1 ppm` (`10⁻⁶`) in fractional frequency—orders of magnitude larger than a stable rubidium or GPS-disciplined timebase (`10⁻¹¹` to `10⁻¹³` at `1000 s` as discussed in [atomic clocks](/knowledge/atomic-clocks/) and our [clock network commentary](/research/synchronous-clock-network-lessons/)).
+
+Plotting `σ_y(τ)` separately for the shared timebase, a single stationary sphere, and the differential ratio `f_test / f_ref` shows directly how much environmental drift cancels by common-mode rejection. If the single-sphere curve rises as `τ^+1/2` due to room temperature wandering, while the differential ratio remains flat to larger `τ`, the stationary reference is successfully tracking shared room drift. If the differential curve still climbs early, local gradients, differential mount coupling, or channel-specific timing errors remain uncancelled—feeding directly into the overall [measurement uncertainty and metrology](/learn/measurement-uncertainty-and-metrology/) budget.
+
+## Relocation dead time and data gaps in A/B tests
+
+<WarningBox title="Do not compute Allan deviation blindly across move transients">
+Moving a sphere between Position A and Position B introduces mechanical handling, optical realignment, thermal settling, and skipped sweeps. Computing standard Allan variance across concatenated segments while ignoring those gaps violates the contiguous-sampling assumption and can distort both the estimated noise floor and drift slope.
+</WarningBox>
+
+Standard Allan variance assumes equally spaced, contiguous measurements with zero dead time between averaging intervals. <Citation id="riley2008" /> Yet an `A/B` relocation experiment necessarily creates gaps: acquisition pauses while the sphere moves `0.40 m`, sits down on its mount, and waits through a pre-specified thermal and mechanical settling interval before the next block begins. Occasional LDV signal dropouts or excluded vibration excursions create additional missing intervals.
+
+As David Howe and Noah Schlossberger demonstrated in 2022, multiple data gaps bias conventional Allan variance calculations unless handled explicitly, though bounded imputation strategies over structured records can preserve stability bounds within confidence limits when gap statistics are known. <Citation id="howe2022" /> For readiness planning, two practical rules keep gap artifacts out of LOC-1 interpretation:
+
+1. **Separate stationary stability runs from relocation campaigns.** Measure continuous zero-gap `σ_y(τ)` curves while both spheres remain untouched at fixed mounts during qualification. That gives an uncorrupted baseline of intrinsic readout noise, thermal drift, and common-mode rejection.
+2. **Pre-register gap and settling rules before unblinding.** Document exact settling criteria, dropout exclusion thresholds, and block-handling rules in advance, aligning with the [LOC-1 confound register](/research/loc-1-confound-register/) and [failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/).
+
+## Proposed pre-confirmatory stability checks for LOC-1
+
+The steps below outline a readiness workflow for characterizing apparatus stability before collecting confirmatory data. They complement our [resonance uncertainty budget guide](/research/uncertainty-budget-for-resonance/) and [frequency error budget](/research/frequency-measurement-error-budget/) without modifying the registered study plan.
+
+<ProtocolBlock title="Proposed qualification sequence (not a protocol amendment)">
+1. **Verify timebase and counter floor:** Log the shared frequency reference against an independent reference or loopback test signal over the planned campaign duration to bound acquisition and counter dead-time contributions before measuring a sphere.
+2. **Acquire a continuous stationary sphere record:** Hold the test and reference spheres stationary and undisturbed across several hours while logging temperature, pressure, humidity, vibration, and magnetic field; compute overlapping `σ_y(τ)` and `95%` confidence bounds for each sphere and for the ratio `f_test / f_ref`.
+3. **Measure sham-move and settling transients:** Perform sham lifts and placements at one position to determine how quickly post-handling frequency transients decay into the stationary `σ_y(τ)` envelope, establishing objective stability gates for post-move settling.
+4. **Freeze block duration and gap handling:** Choose the confirmatory sweep cadence, averaging block window `τ`, dropout exclusion rule, and sequence randomization (`ABBA` or randomized balanced order) before opening blinded confirmatory trials.
+</ProtocolBlock>
+
+## Stability is not accuracy—and not a result
+
+A flat, quiet Allan deviation curve proves repeatability over time, not absence of bias between two locations. A resonator could hold `σ_y(τ) < 10⁻⁷` at both Position A and Position B while sitting on slightly different mount contact stiffnesses or across a persistent `20 mK` thermal gradient, producing an apparent shift that looks sharp precisely because the short-term noise is low.
+
+For that reason, stability characterization works alongside—never instead of—spatial gradient mapping, mount-repeatability checks, sham controls, [blind analysis of position labels](/research/blind-analysis-position-labels/), and pre-specified [TOST equivalence testing](/glossary/tost-equivalence-testing/). Only after calibration turns assumed sensitivities into measured terms can an equivalence bound or candidate residual be interpreted rigorously.
+
+Project S.P.H.E.R.E. remains at the readiness and proposal stage. No physical measurements, stability plots, or experimental findings are reported here, and the registered [Protocol LOC-1](https://osf.io/5b6mj/overview) on OSF governs any confirmatory test.

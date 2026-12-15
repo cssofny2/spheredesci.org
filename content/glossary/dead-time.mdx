@@ -1,0 +1,27 @@
+---
+title: Dead time
+description: "Unmeasured intervals or data gaps between sequential frequency readings that can bias standard Allan deviation unless handled explicitly."
+slug: dead-time
+category: Metrology
+tags: [frequency stability, timing, measurement]
+author: Project S.P.H.E.R.E.
+published: 2026-12-14
+updated: 2026-12-14
+related: [allan-deviation-resonance-frequency-stability, allan-deviation, uncertainty-budget]
+keywords:
+  - dead time
+  - data gaps frequency stability
+  - allan variance dead time
+  - sequential sampling
+  - thermal settling
+---
+
+**Dead time** is any unmeasured gap between consecutive frequency or phase readings. In benchtop timing systems, small dead times occur while a frequency counter re-arms or transfers data. Larger data gaps arise when an optical sensor loses lock, an environmental excursion triggers a pause, or a test sphere is physically moved and allowed to settle between positions.
+
+Standard two-sample [Allan deviation](/glossary/allan-deviation/) assumes contiguous, back-to-back averaging intervals with zero dead time. If an analyst concatenates readings across unrecorded intervals as though they were continuous, slow drift during the gap gets compressed into adjacent differences. That mistake can distort both the inferred noise slope and the apparent averaging floor.
+
+In relocation protocols such as [Protocol LOC-1](/glossary/loc-1/), moving a copper shell between Position A and Position B necessarily interrupts acquisition during handling, optical realignment, and thermal equilibration. Readiness planning separates continuous stationary stability runs from `A/B` relocation blocks and pre-registers explicit rules for dropouts, settling gates, and missing intervals before unblinding.
+
+Handling dead time cleanly also means publishing exact sampling cadences, gap durations, and exclusion criteria alongside any stability summary. Project S.P.H.E.R.E. is at the readiness and proposal stage, and no experimental time series or gap-adjusted stability runs have been collected yet.
+
+Related: [Allan deviation in resonance metrology](/research/allan-deviation-resonance-frequency-stability/), [Allan deviation](/glossary/allan-deviation/), and [LOC-1 confound register](/research/loc-1-confound-register/).
