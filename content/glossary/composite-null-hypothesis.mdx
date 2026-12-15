@@ -20,11 +20,11 @@ A **composite null hypothesis** is an assumption in statistical hypothesis testi
 
 In conventional null-hypothesis significance testing (NHST), experiments typically evaluate a point null hypothesis, such as `H₀: Δf = 0 Hz`. This formulation tests whether the data are inconsistent with zero difference. However, failing to reject a point null hypothesis (`p ≥ 0.05`) does not prove that the parameter equals zero; it only demonstrates that the observed data are compatible with zero alongside a wide band of other possible values.
 
-In contrast, [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/) use two composite null hypotheses:
+In contrast, [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/) uses two composite null hypotheses joined as a disjunction:
 
-`H₀₁: Δf ≤ −Δ_eq` and `H₀₂: Δf ≥ +Δ_eq`
+`H₀₁: Δf ≤ −Δ_eq` or `H₀₂: Δf ≥ +Δ_eq`
 
-Here, the null states that the physical effect is equal to or larger than the pre-specified [equivalence margin](/glossary/equivalence-margin/) `±Δ_eq` in either direction. Rejecting both composite nulls demonstrates that the true difference lies strictly inside the equivalence boundaries.
+Here, the overall null states that the physical effect is equal to or larger than the pre-specified [equivalence margin](/glossary/equivalence-margin/) `±Δ_eq` in either direction. Rejecting both composite nulls demonstrates that the true difference lies strictly inside the equivalence boundaries.
 
 In [Protocol LOC-1](/glossary/loc-1/), composite null hypotheses are central to defining a [bounded null](/glossary/bounded-null/). The protocol is at the proposal stage; no empirical tests have been conducted, and hypotheses remain methodological frameworks subject to independent review.
 

@@ -114,7 +114,7 @@ In [Protocol LOC-1](/protocol/), where the central research question asks whethe
 
 Originally introduced in biostatistics by Schuirmann <Citation id="schuirmann-1987" /> to demonstrate the bioequivalence of drug formulations, the TOST framework reverses the statistical burden of proof. Instead of testing whether a contrast is different from zero, TOST tests whether the contrast exceeds pre-declared equivalence boundaries `[−Δ_eq, +Δ_eq]`:
 
-<Equation latex="H₀₁: Δf ≤ −Δ_eq  and  H₀₂: Δf ≥ +Δ_eq" label="TOST composite null hypotheses" />
+<Equation latex="H₀₁: Δf ≤ −Δ_eq  or  H₀₂: Δf ≥ +Δ_eq" label="TOST composite null hypotheses" />
 
 The alternative hypothesis is that the true physical contrast lies strictly within the equivalence bounds:
 
@@ -170,7 +170,7 @@ When an experiment reports both the standard difference test (NHST) and the equi
 | **Quadrant 4: Candidate Signal** | Reject (`p < 0.05`) | Fail to reject (`p ≥ 0.05`) | **Statistically non-equivalent and different:** The 90% CI excludes zero and extends outside the equivalence bounds. Meets statistical criteria for a candidate anomaly. |
 
 <ProtocolBlock title="Decision Rules for Protocol LOC-1">
-1. **Pre-Registration:** The equivalence margin `±Δ_eq` and the target power (`1 − β ≥ 0.90`) are specified and locked before unblinding position labels.
+1. **Pre-Registration:** The equivalence margin `±Δ_eq` and the target power (`1 − β ≥ 0.90`) are specified and preregistered before data collection begins.
 2. **Blinded Evaluation:** The analysis pipeline computes the differential contrast `Δf_hat = f_bar_B − f_bar_A` and its standard error while true position identities remain encrypted under position-key custody.
 3. **Quadrant Evaluation:**
    - If the result falls into **Quadrant 1**, a bounded null is declared and published under the [research charter](/charter/).
