@@ -116,9 +116,9 @@ Originally introduced in biostatistics by Schuirmann <Citation id="schuirmann-19
 
 <Equation latex="H₀₁: Δf ≤ −Δ_eq  or  H₀₂: Δf ≥ +Δ_eq" label="TOST composite null hypotheses" />
 
-The alternative hypothesis is that the true physical contrast lies strictly within the equivalence bounds:
+The alternative hypothesis is that the true physical contrast lies strictly within the equivalence bounds (`|Δf| < Δ_eq`, or equivalently `−Δ_eq < Δf < +Δ_eq`):
 
-<Equation latex="H₁: −Δ_eq ≤ Δf ≤ +Δ_eq" label="Equivalence alternative hypothesis" />
+<Equation latex="H₁: |Δf| < Δ_eq" label="Equivalence alternative hypothesis" />
 
 To establish equivalence at significance level α (conventionally α = 0.05), both one-sided null hypotheses must be simultaneously rejected:
 
@@ -134,7 +134,7 @@ An equivalent and visually transparent representation of the TOST procedure reli
 If the entire 90% confidence interval falls strictly inside `[−Δ_eq, +Δ_eq]`, non-equivalence is rejected, and statistical equivalence is confirmed at `p < 0.05`.
 
 <WarningBox title="Confidence Level Distinction">
-Notice that an equivalence test at α = 0.05 uses a 90% confidence interval, not a 95% confidence interval. Because TOST tests two separate one-sided hypotheses, each tail carries an error rate of 5%, resulting in a central interval of 90%. Using a 95% interval for equivalence testing would be excessively conservative, corresponding to α = 0.025.
+Notice that an equivalence test at α = 0.05 uses a 90% confidence interval, not a 95% confidence interval. Because TOST tests two separate one-sided hypotheses, each tail carries an error rate of 5%, resulting in a central interval of 90%. Using a 95% interval for equivalence testing would be excessively conservative, corresponding to α = 0.025. Conversely, a two-sided NHST evaluation at α = 0.05 corresponds to whether the 95% confidence interval includes or excludes zero.
 </WarningBox>
 
 ## Setting the Smallest Effect Size of Interest (SESOI) in Physical Metrology
@@ -164,18 +164,18 @@ When an experiment reports both the standard difference test (NHST) and the equi
 
 | Outcome Category | NHST (`H₀: Δf = 0`) | TOST (`H₀: |Δf| ≥ Δ_eq`) | Physical Interpretation in LOC-1 |
 | :--- | :--- | :--- | :--- |
-| **Quadrant 1: Bounded Null** | Fail to reject (`p ≥ 0.05`) | Reject (`p < 0.05`) | **Statistically equivalent and not different:** The 90% CI falls entirely within `[−Δ_eq, +Δ_eq]` and includes zero. Quantitative confirmation of a bounded null. |
-| **Quadrant 2: Trivial Difference** | Reject (`p < 0.05`) | Reject (`p < 0.05`) | **Statistically equivalent and different:** The 90% CI excludes zero but falls entirely within `[−Δ_eq, +Δ_eq]`. A real physical shift exists (e.g., microkelvin thermal bias), but it is negligible relative to SESOI. |
-| **Quadrant 3: Inconclusive** | Fail to reject (`p ≥ 0.05`) | Fail to reject (`p ≥ 0.05`) | **Undetermined / underpowered:** The 90% CI includes zero but also crosses one or both equivalence bounds. The measurement lacks precision to decide. |
-| **Quadrant 4: Candidate Signal** | Reject (`p < 0.05`) | Fail to reject (`p ≥ 0.05`) | **Statistically non-equivalent and different:** The 90% CI excludes zero and extends outside the equivalence bounds. Meets statistical criteria for a candidate anomaly. |
+| **Quadrant 1: Bounded Null** | Fail to reject (`p ≥ 0.05`) | Reject (`p < 0.05`) | **Statistically equivalent and not distinguishable from zero:** The 95% CI includes zero while the 90% CI falls entirely within `(−Δ_eq, +Δ_eq)`. Confirms a bounded null within the pre-specified equivalence margin. |
+| **Quadrant 2: Trivial Difference** | Reject (`p < 0.05`) | Reject (`p < 0.05`) | **Statistically equivalent but non-zero:** The 95% CI excludes zero while the 90% CI falls entirely within `(−Δ_eq, +Δ_eq)`. A small physical shift exists (e.g., residual sub-millikelvin thermal bias), but it is negligible relative to SESOI. |
+| **Quadrant 3: Inconclusive** | Fail to reject (`p ≥ 0.05`) | Fail to reject (`p ≥ 0.05`) | **Undetermined / underpowered:** The 95% CI includes zero, but the 90% CI extends beyond one or both equivalence bounds. The measurement lacks sufficient precision to confirm equivalence or detect an effect. |
+| **Quadrant 4: Candidate Signal** | Reject (`p < 0.05`) | Fail to reject (`p ≥ 0.05`) | **Statistically different and non-equivalent:** The 95% CI excludes zero and the 90% CI extends outside the equivalence bounds. Meets preliminary criteria for a candidate anomaly warranting blinded control checks. |
 
 <ProtocolBlock title="Decision Rules for Protocol LOC-1">
-1. **Pre-Registration:** The equivalence margin `±Δ_eq` and the target power (`1 − β ≥ 0.90`) are specified and preregistered before data collection begins.
+1. **Proposed Pre-Registration:** Under proposed operational amendments, a numerical equivalence margin `±Δ_eq` and target power (`1 − β ≥ 0.90`) would be justified during readiness calibration and locked before confirmatory data collection begins.
 2. **Blinded Evaluation:** The analysis pipeline computes the differential contrast `Δf_hat = f_bar_B − f_bar_A` and its standard error while true position identities remain encrypted under position-key custody.
 3. **Quadrant Evaluation:**
    - If the result falls into **Quadrant 1**, a bounded null is declared and published under the [research charter](/charter/).
    - If the result falls into **Quadrant 3**, the run is formally flagged as inconclusive under the pre-registered [failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/); no null claim is permitted without increased sample size or improved thermal shielding.
-   - If the result falls into **Quadrant 4**, confirmatory unblinding is halted until the identical analysis pipeline evaluates the concurrent **sham control** (Position A vs. Position A) and stationary reference artifact. A candidate signal is rejected if the sham control exhibits non-equivalence.
+   - If the result falls into **Quadrant 4**, confirmatory unblinding is halted until the identical analysis pipeline evaluates the concurrent **sham control** (Position A vs. Position A) and stationary reference artifact. If the concurrent sham control exhibits non-equivalence or elevated drift, the entire measurement block is classified as inconclusive due to unmodeled disturbance rather than interpreted as a candidate physical contrast.
 </ProtocolBlock>
 
 ## Integrating Equivalence Testing with Sham Controls and Blinding
@@ -194,6 +194,6 @@ By coupling TOST directly to sham controls and blind data governance, the experi
 
 In unconventional physics, claiming "we found no effect" is trivial; proving that an effect cannot exist above a rigorous, calibrated threshold is genuine science. 
 
-Two One-Sided Tests (TOST) provide the mathematical rigor required to elevate null findings from ambiguous silences to permanent metrological bounds. By preregistering the smallest effect size of interest (`Δ_eq`) relative to comprehensive [uncertainty budgets](/research/uncertainty-budget-for-resonance/) and stability analyses, Project S.P.H.E.R.E. ensures that Protocol LOC-1 will deliver an informative, auditable verdict regardless of whether the physical outcome is a bounded null or a candidate anomaly.
+Two One-Sided Tests (TOST) provide the mathematical rigor required to elevate null findings from ambiguous silences to permanent metrological bounds. By preregistering the smallest effect size of interest (`Δ_eq`) relative to comprehensive [uncertainty budgets](/research/uncertainty-budget-for-resonance/) and stability analyses, Project S.P.H.E.R.E. ensures that Protocol LOC-1 provides an auditable, pre-specified decision framework for each possible outcome—whether resolving a bounded null, identifying a candidate anomaly, or transparently reporting an inconclusive result.
 
 We invite independent researchers, statisticians, and metrologists to critique these statistical decision rules through our [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/) as we continue pre-launch qualification.
