@@ -1,0 +1,28 @@
+---
+title: Optical Speckle
+description: "A random granular interference pattern produced when coherent laser light scatters from a rough surface, creating noise and dropouts in optical vibrometry."
+slug: optical-speckle
+category: Instrumentation
+tags: [optics, instrumentation, metrology, interferometry, vibration]
+author: Project S.P.H.E.R.E.
+published: 2026-12-16
+updated: 2026-12-16
+related: [ldv, heterodyne-vibrometry, interferometry, metrology, frf]
+keywords:
+  - optical speckle
+  - speckle noise
+  - speckle decorrelation
+  - laser Doppler vibrometer speckle
+  - pseudo-vibration noise
+  - non-contact vibrometry
+---
+
+**Optical speckle** is the granular intensity pattern created when mutually coherent light reflects from a surface that is rough on the scale of an optical wavelength. Microscopic variations in surface topography scatter incident light waves along slightly different path lengths. When these scattered waves recombine on a photodetector or optical aperture, constructive and destructive interference forms a complex spatial array of bright and dark speckles.
+
+In [Laser Doppler Vibrometry (LDV)](/glossary/ldv/), optical speckle is a primary source of measurement noise and signal degradation. When a vibrating target undergoes purely out-of-plane motion, the speckle pattern oscillates in phase, allowing the optical Doppler shift to track velocity accurately. However, if the target exhibits transverse in-plane displacement, rocking, or tilt relative to the laser probe beam, the illuminated surface elements shift. This causes the speckle pattern to move across the detector aperture, a phenomenon known as speckle decorrelation.
+
+Speckle decorrelation produces random amplitude fading, momentary signal dropouts, and abrupt phase shifts. Demodulation algorithms in the vibrometer interpret these non-Doppler phase jumps as apparent high-frequency motion, creating broadband pseudo-vibration noise. For high-frequency mechanical resonators such as spherical shells, speckle noise can distort ring-down decay envelopes, lower the effective carrier-to-noise ratio, and introduce systematic bias into resonant frequency peak extraction.
+
+In Protocol LOC-1 readiness planning, optical speckle represents a documented systematic effect that must be characterized on turned copper surfaces. Proposed qualification steps include rigid beam alignment, beam-waist optimization, surface finish characterization, and carrier-to-noise monitoring before any resonance comparison is conducted.
+
+Related: [Laser Doppler Vibrometer (LDV)](/glossary/ldv/), [Heterodyne Vibrometry](/glossary/heterodyne-vibrometry/), [Interferometry](/knowledge/interferometry/), and [Laser Doppler Vibrometry in Spherical Resonator Metrology](/research/laser-doppler-vibrometry-spherical-resonator-readout/).

@@ -1,0 +1,28 @@
+---
+title: Heterodyne Vibrometry
+description: "An optical interferometry technique using a frequency-shifted reference beam to resolve velocity direction and eliminate homodyne interference fading."
+slug: heterodyne-vibrometry
+category: Instrumentation
+tags: [instrumentation, interferometry, metrology, optics, vibration]
+author: Project S.P.H.E.R.E.
+published: 2026-12-16
+updated: 2026-12-16
+related: [ldv, optical-speckle, interferometry, metrology, frequency-stability]
+keywords:
+  - heterodyne vibrometry
+  - heterodyne detection
+  - acousto-optic modulator
+  - optical Doppler shift
+  - directional velocity readout
+  - laser Doppler vibrometer
+---
+
+**Heterodyne vibrometry** is an optical interferometric detection method that introduces a deliberate carrier frequency offset between the probe and reference laser beams, typically using an acousto-optic modulator (Bragg cell). In standard homodyne interferometry, both optical paths operate at the identical optical frequency. When a vibrating target changes direction, homodyne interference cannot distinguish forward from backward surface displacement without complex quadrature optics, and signals fade when the path difference reaches a static nodal point.
+
+Heterodyne detection overcomes these limitations by shifting the reference beam by a high-frequency carrier (commonly 40 MHz). When the probe beam reflects from a moving surface, the optical Doppler shift modulates this carrier frequency. The photodetector senses a high-frequency radio-frequency beat signal whose instantaneous frequency deviation is directly proportional to the surface velocity of the target.
+
+By centering the interference signal at the carrier frequency, heterodyne vibrometry moves the measurement band away from low-frequency `1/f` photodetector noise, intensity fluctuations, and ambient light pickup. Furthermore, frequency demodulation yields unambiguous directional information: velocity toward the laser shifts the beat frequency above the carrier, while velocity away shifts it below.
+
+In Protocol LOC-1 readiness planning, heterodyne vibrometry serves as the foundation for non-contact mechanical resonance readout of hollow copper shells. It isolates the mechanical readout channel from electrical ground loops, provides linear velocity tracking above 200 kHz, and enables carrier-to-noise ratio tracking to detect [optical speckle](/glossary/optical-speckle/) dropouts during proposed test blocks.
+
+Related: [Laser Doppler Vibrometer (LDV)](/glossary/ldv/), [Optical Speckle](/glossary/optical-speckle/), [Interferometry](/knowledge/interferometry/), and [Laser Doppler Vibrometry in Spherical Resonator Metrology](/research/laser-doppler-vibrometry-spherical-resonator-readout/).
