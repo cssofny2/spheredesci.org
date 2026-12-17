@@ -54,6 +54,27 @@ test("MDX build emits metadata, table of contents, citations, and FAQ schema", a
   assert.doesNotMatch(article, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<a\b/i);
 });
 
+test("TOST article distinguishes illustrative tests from the proposed LOC-1A estimand", async () => {
+  const article = await readFile(path.join(ROOT, "research", "tost-equivalence-testing-bounded-null-resonance", "index.html"), "utf8");
+  assert.match(article, /raw-frequency examples below illustrate TOST; they are not the LOC-1 decision rule/);
+  assert.match(article, /α = 0\.05 for illustration, not as a registered or proposed LOC-1 threshold/);
+  assert.match(article, /baseline-normalized contrast/);
+  assert.match(article, /not a raw-Hz margin/);
+  assert.match(article, /draft amendment has not been submitted or filed/);
+  assert.match(article, /α = 0\.01 would correspond to a central 98% interval for TOST/);
+  assert.match(article, /t_\(0\.95, ν\)/);
+  assert.doesNotMatch(article, /t_\(0\.05, ν\)/);
+  assert.match(article, /No numerical contrast from that material is established here/);
+  assert.match(article, /more independent placements may reduce the repeat-scatter contribution/);
+  assert.match(article, /either Quadrant 1 or 2 is equivalent/);
+  assert.match(article, /Unmodeled systematic effects may survive these controls/);
+  const register = await readFile(path.join(ROOT, "research", "loc-1-confound-register", "index.html"), "utf8");
+  assert.match(register, /it does not rule out confounds/);
+  const margin = await readFile(path.join(ROOT, "glossary", "equivalence-margin", "index.html"), "utf8");
+  assert.match(margin, /current combined uncertainty may leave a study underpowered, but is not automatically invalid/);
+  assert.match(margin, /Residual differential systematic uncertainty may not average down/);
+});
+
 test("knowledge and glossary routes are indexed and discoverable", async () => {
   const index = JSON.parse(await readFile(path.join(ROOT, "assets", "publication-search.json"), "utf8"));
   const routes = new Set(index.map((item) => item.url));

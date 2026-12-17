@@ -3,7 +3,7 @@ title: "LOC-1 failure modes and stop rules (proposed)"
 seoTitle: "LOC-1 failure modes and stop rules | Project S.P.H.E.R.E."
 description: "Proposed failure-mode handling for the registered LOC-1 resonance test: detection signal, immediate action, block exclusion and repetition, and deviation disclosure for nine failure classes, plus proposed stop and pause criteria. A proposal for review, not adopted policy."
 publishedDate: 2026-12-14
-updatedDate: 2026-12-14
+updatedDate: 2026-12-15
 status: proposed
 category: Test design
 subCategory: Deviation policy
@@ -16,6 +16,7 @@ related:
   - resonance-change-verification-protocol
   - loc-1-blind-analysis-checklist
   - loc-1-confound-register
+  - tost-equivalence-testing-bounded-null-resonance
 knowledge:
   - metrology
 faqs:
@@ -72,6 +73,6 @@ Detection: the stationary reference artifact behaves inconsistently with its cal
 
 ## Proposed stop and pause criteria
 
-To protect the integrity of a bounded-null or candidate-signal claim, this proposal would trigger a pause — acquisition halted, cause investigated, resumption only after documented correction — on any of the following: a blinding breach or suspected key leakage; calibration drift beyond the pre-set tolerance; environmental conditions outside the budgeted range; randomization failure; data-integrity failure such as hash mismatches; or reference-artifact anomaly. It would trigger a full stop and public deviation report if blinding cannot be restored, if the registered analysis can no longer be executed as written, or if repeated failures show the apparatus cannot meet its uncertainty budget. Stopping is a publishable outcome: an inconclusive result with honest logs is worth more than a clean-looking result with improvised rules.
+To protect the integrity of a bounded-null or candidate-signal claim evaluated under [TOST equivalence testing](/research/tost-equivalence-testing-bounded-null-resonance/), this proposal would trigger a pause — acquisition halted, cause investigated, resumption only after documented correction — on any of the following: a blinding breach or suspected key leakage; calibration drift beyond the pre-set tolerance; environmental conditions outside the budgeted range; randomization failure; data-integrity failure such as hash mismatches; or reference-artifact anomaly. It would trigger a full stop and public deviation report if blinding cannot be restored, if the registered analysis can no longer be executed as written, or if repeated failures show the apparatus cannot meet its uncertainty budget. Stopping is a publishable outcome: an inconclusive result with honest logs is worth more than a clean-looking result with improvised rules.
 
 Reviewers are invited to challenge these rules through the [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/) before any of them are adopted into readiness procedures.
