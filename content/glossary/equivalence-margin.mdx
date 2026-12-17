@@ -1,0 +1,27 @@
+---
+title: Equivalence margin
+description: "The pre-specified boundary interval defining the range within which an observed frequency difference is treated as practically negligible."
+slug: equivalence-margin
+category: Statistics and inference
+tags: [statistics, equivalence, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-15
+updated: 2026-12-17
+related: [tost-equivalence-testing-bounded-null-resonance, tost-equivalence-testing, smallest-effect-of-interest, bounded-null]
+keywords:
+  - equivalence margin
+  - equivalence bound
+  - TOST margin
+  - smallest effect size of interest
+  - bounded null
+---
+
+An **equivalence margin** (denoted `±Δ_eq` or `[−Δ_L, +Δ_U]`) is the numerical threshold that defines the region of practical equivalence around zero. In precision frequency metrology, it represents the largest shift that an experimenter is willing to declare scientifically negligible.
+
+In standard difference testing, researchers attempt to reject the null hypothesis of exact equality (`Δf = 0`). By contrast, in equivalence testing such as [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/), the equivalence margin defines a composite null hypothesis (`|Δf| ≥ Δ_eq`). To demonstrate that two measurement states are equivalent, the observed data must provide enough precision to reject shifts outside this margin in both directions.
+
+Choosing an equivalence margin requires physical and methodological justification. If the margin is chosen after inspecting data, the statistical test loses validity. A margin smaller than the current combined uncertainty may leave a study underpowered, but is not automatically invalid: calibration or modeling can address some contributions, and additional independent placements may reduce repeat scatter. Residual differential systematic uncertainty may not average down and must be calibrated or bounded separately. If the margin is set excessively wide, practically important differences may be treated as negligible.
+
+For [Protocol LOC-1](/glossary/loc-1/), any numerical equivalence margin would need to be empirically justified during readiness calibration and locked before confirmatory data collection begins, grounded in [Allan deviation](/glossary/allan-deviation/) stability floors and the [GUM uncertainty budget](/glossary/uncertainty-budget/). Project S.P.H.E.R.E. is at the proposal stage; no numerical margin has been locked, and no measurements have been conducted yet.
+
+Related: [TOST equivalence testing and bounded null criteria](/research/tost-equivalence-testing-bounded-null-resonance/), [TOST equivalence testing](/glossary/tost-equivalence-testing/), [Smallest effect of interest](/glossary/smallest-effect-of-interest/), and [Bounded null](/glossary/bounded-null/).
