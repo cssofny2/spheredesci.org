@@ -253,7 +253,10 @@ def collect() -> list[dict]:
         known = {e["commit"] for e in entries if e.get("commit")}
         entries += [e for e in committed_entries() if e.get("commit") not in known]
     entries += release_entries()
-    entries.sort(key=lambda e: (e["ts"], e.get("commit") or ""), reverse=True)
+    # Newest first by displayed date; timestamp only orders within a date
+    # (curated releases carry midnight UTC, so raw-ts sorting would drop
+    # them below late-evening commits from the previous day).
+    entries.sort(key=lambda e: (e["date"], e["ts"], e.get("commit") or ""), reverse=True)
     return entries
 
 

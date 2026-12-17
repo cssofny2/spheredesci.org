@@ -709,6 +709,17 @@
       "pr_url": "https://github.com/cssofny2/spheredesci.org/pull/55"
     },
     {
+      "date": "2026-10-23",
+      "ts": 1792713600,
+      "type": "release",
+      "title": "v1.0.0 — Registered Protocol LOC-1, Zenodo whitepaper & MDX publication platform",
+      "url": "/changelog/#v1-0-0",
+      "commit": null,
+      "commit_url": null,
+      "pr": null,
+      "pr_url": null
+    },
+    {
       "date": "2026-10-22",
       "ts": 1792727883,
       "type": "added",
@@ -784,17 +795,6 @@
       "commit_url": "https://github.com/cssofny2/spheredesci.org/commit/cb47d0def37071472556a0f1e275eddfdc020261",
       "pr": 48,
       "pr_url": "https://github.com/cssofny2/spheredesci.org/pull/48"
-    },
-    {
-      "date": "2026-10-23",
-      "ts": 1792713600,
-      "type": "release",
-      "title": "v1.0.0 — Registered Protocol LOC-1, Zenodo whitepaper & MDX publication platform",
-      "url": "/changelog/#v1-0-0",
-      "commit": null,
-      "commit_url": null,
-      "pr": null,
-      "pr_url": null
     },
     {
       "date": "2026-10-22",
