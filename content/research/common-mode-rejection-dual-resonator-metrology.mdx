@@ -103,7 +103,7 @@ However, cancellation in physical experiments is never infinite. Real resonators
 
 To appreciate why a differential design is mandatory, consider the thermal sensitivity of a metallic acoustic resonator. As derived in our analysis of [copper sphere thermal drift](/research/temperature-coefficient-copper-sphere-resonance/), the natural frequency of a hollow copper shell exhibits a fractional temperature coefficient near:
 
-<Equation latex="\frac{1}{f_0} \frac{df}{dT} \approx -10^{-4} \text{ K}^{-1} \quad (-100 \text{ ppm/K})" label="Fractional temperature coefficient of copper acoustic resonance" />
+<Equation latex="(1 / f_0) (df / dT) ≈ -10^(-4) K^(-1) (-100 ppm/K)" label="Fractional temperature coefficient of copper acoustic resonance" />
 
 Crucially, this sensitivity is dominated not by thermal expansion (+16 ppm/K in linear dimension, which lowers frequency by roughly +8 ppm/K), but by the temperature dependence of copper's elastic shear and Young's moduli (`dln E / dT ≈ -3.2 × 10^(-4) K^(-1)`), which softens the material as it warms.
 
@@ -117,27 +117,27 @@ A dual-resonator topology resolves this ambiguity by acquiring simultaneous time
 
 Let `f_1(t)` and `f_2(t)` denote their instantaneous resonance frequencies, with nominal unperturbed values `f_(1,0)` and `f_(2,0)`. We define the dimensionless fractional frequency deviation for each channel:
 
-<Equation latex="y_k(t) = \frac{f_k(t) - f_{k,0}}{f_{k,0}} \quad (k = 1, 2)" label="Dimensionless fractional frequency deviation" />
+<Equation latex="y_k(t) = (f_k(t) - f_(k,0)) / f_(k,0) (k = 1, 2)" label="Dimensionless fractional frequency deviation" />
 
 Each resonator responds to an ambient environmental disturbance `X(t)` (such as temperature, barometric pressure, or enclosure vibration) through its effective sensitivity coefficient `S_k = ∂ y_k / ∂ X`, plus local uncorrelated measurement noise `ε_k(t)`:
 
-<Equation latex="y_k(t) = S_k X_k(t) + \epsilon_k(t)" label="Resonator response to environmental disturbance" />
+<Equation latex="y_k(t) = S_k X_k(t) + ε_k(t)" label="Resonator response to environmental disturbance" />
 
 The local disturbance `X_k(t)` at each sphere's location is decomposed into a shared common-mode disturbance `X_(cm)(t)` and an artifact-specific local perturbation `δ X_k(t)`:
 
-<Equation latex="X_1(t) = X_{\text{cm}}(t) + \delta X_1(t), \quad X_2(t) = X_{\text{cm}}(t) + \delta X_2(t)" label="Decomposition into common-mode and local disturbance" />
+<Equation latex="X_1(t) = X_(cm)(t) + δX_1(t), X_2(t) = X_(cm)(t) + δX_2(t)" label="Decomposition into common-mode and local disturbance" />
 
 Taking the differential fractional frequency `y_(diff)(t) = y_1(t) - y_2(t)` yields:
 
-<Equation latex="y_{\text{diff}}(t) = (S_1 - S_2) X_{\text{cm}}(t) + \left[ S_1 \delta X_1(t) - S_2 \delta X_2(t) \right] + \left[ \epsilon_1(t) - \epsilon_2(t) \right]" label="Differential fractional frequency decomposition" />
+<Equation latex="y_(diff)(t) = (S_1 - S_2) X_(cm)(t) + [S_1 δX_1(t) - S_2 δX_2(t)] + [ε_1(t) - ε_2(t)]" label="Differential fractional frequency decomposition" />
 
 Defining the mean sensitivity `S_0 = (S_1 + S_2) / 2` and the sensitivity mismatch `Δ S = S_1 - S_2`, the common-mode term simplifies to `(Δ S / S_0) S_0 X_(cm)(t)`. The **Common-Mode Rejection Ratio (CMRR)** quantifies the factor by which shared disturbances are suppressed relative to the single-channel response:
 
-<Equation latex="\text{CMRR} = \left| \frac{S_0}{\Delta S} \right| = \left| \frac{S_1 + S_2}{2(S_1 - S_2)} \right|" label="Common-Mode Rejection Ratio linear definition" />
+<Equation latex="CMRR = |S_0 / ΔS| = |(S_1 + S_2) / (2(S_1 - S_2))|" label="Common-Mode Rejection Ratio linear definition" />
 
 Expressed in decibels, the rejection ratio is:
 
-<Equation latex="\text{CMRR}_{\text{dB}} = 20 \log_{10} \left| \frac{S_0}{S_1 - S_2} \right|" label="Common-Mode Rejection Ratio in decibels" />
+<Equation latex="CMRR_(dB) = 20 log_10 |S_0 / (S_1 - S_2)|" label="Common-Mode Rejection Ratio in decibels" />
 
 When the two resonators are perfectly matched in sensitivity (`Δ S → 0`), the CMRR approaches infinity, and the shared environmental disturbance `X_(cm)(t)` cancels completely from the differential signal. In that idealized regime, the differential stability is limited solely by local differential gradients `δ X_k(t)` and uncorrelated readout noise `ε_k(t)`.
 
@@ -157,22 +157,22 @@ If Sphere 1 has a wall thickness of `0.50 mm` and Sphere 2 has `0.52 mm`, their 
 ### 2. Spatial environmental gradients inside the enclosure
 Common-mode rejection cancels only what is truly common. If an enclosure maintains a static or wandering temperature gradient `∇ T`, the two spheres experience unequal environments:
 
-<Equation latex="\delta T(t) = T_1(t) - T_2(t) \neq 0" label="Differential temperature gradient" />
+<Equation latex="δT(t) = T_1(t) - T_2(t) ≠ 0" label="Differential temperature gradient" />
 
 This differential temperature passes directly into the differential frequency reading with the full unattenuated single-sphere sensitivity `S_0`:
 
-<Equation latex="y_{\text{diff,leak}}(t) \approx S_0 \cdot \delta T(t)" label="Gradient-induced differential frequency leakage" />
+<Equation latex="y_(diff,leak)(t) ≈ S_0 · δT(t)" label="Gradient-induced differential frequency leakage" />
 
 For copper, an unmitigated spatial temperature difference of just `5 mK` between the active mount and reference mount produces a differential fractional shift of `5 × 10^(-7)` (`0.5 ppm`), completely masking or mimicking an experimental effect. Spatial thermal symmetry, multi-layer radiation shielding, and co-located thermal logging are therefore as vital as matching the spheres themselves.
 
 ### 3. Thermal response lag and dynamic mismatch
 Each resonator assembly possesses an effective thermal capacitance `C_(th)` and thermal resistance `R_(th)` through its kinematic contact points and residual gas coupling, defining an assembly thermal time constant:
 
-<Equation latex="\tau_{\text{th}} = R_{\text{th}} C_{\text{th}}" label="Thermal relaxation time constant" />
+<Equation latex="τ_(th) = R_(th) C_(th)" label="Thermal relaxation time constant" />
 
 If Sphere 1 rests on its mount with slightly different contact pressure than Sphere 2, their thermal resistances differ (`R_(th,1) ≠ R_(th,2)`), leading to unequal time constants (`τ_(th,1) ≠ τ_(th,2)`). During a dynamic room temperature ramp, one sphere responds faster than the other. Even if their static, equilibrium sensitivities match perfectly (`Δ S = 0`), a transient temperature ramp `dT/dt` generates a dynamic differential temperature offset:
 
-<Equation latex="\delta T_{\text{dynamic}}(t) \approx (\tau_{\text{th},1} - \tau_{\text{th},2}) \frac{dT}{dt}" label="Dynamic thermal lag differential offset" />
+<Equation latex="δT_(dynamic)(t) ≈ (τ_(th,1) - τ_(th,2)) dT/dt" label="Dynamic thermal lag differential offset" />
 
 For a laboratory drift rate of `0.1 K/hour` (`2.8 × 10^(-5) K/s`) and a time-constant mismatch of `120 s`, the dynamic lag creates a steady differential error of `~ 3.3 mK`, corresponding to a `3.3 × 10^(-7)` frequency bias during active drifts.
 
@@ -213,7 +213,7 @@ Differential subtraction cancels only shared disturbances that reach both resona
 
 In formal metrological reporting governed by JCGM 100:2008 (GUM), common-mode leakage cannot simply be assumed to be zero. <Citation id="jcgm2008" /> Instead, the residual common-mode uncertainty term `u_(cm)` must be explicitly budgeted into the combined standard uncertainty `u_c(y_(diff))`:
 
-<Equation latex="u_c^2(y_{\text{diff}}) = u_{\text{readout}}^2 + u_{\text{cm,leakage}}^2 + u_{\text{gradient}}^2 + u_{\text{mount}}^2 + u_{\text{transfer}}^2" label="Combined standard uncertainty for differential resonance" />
+<Equation latex="u_c^2(y_(diff)) = u_(readout)^2 + u_(cm,leakage)^2 + u_(gradient)^2 + u_(mount)^2 + u_(transfer)^2" label="Combined standard uncertainty for differential resonance" />
 
 Here:
 - `u_(readout)` represents the uncorrelated LDV heterodyne detection noise,
