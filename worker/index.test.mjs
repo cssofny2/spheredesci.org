@@ -33,6 +33,12 @@ test("worker.fetch 301-redirects /demo and /demo/ to /vl/", async () => {
   }
 });
 
+test("worker.fetch 301-redirects /resources/equipment to trailing slash", async () => {
+  const res = await worker.fetch(new Request("https://spheredesci.org/resources/equipment"), {});
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "https://spheredesci.org/resources/equipment/");
+});
+
 test("worker.fetch passes non-lab requests through to env.ASSETS", async () => {
   let fetchedUrl = null;
   const mockEnv = {
