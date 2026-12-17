@@ -27,7 +27,7 @@ seoKeywords:
   - vibrometer calibration ISO 16063-41
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-16
-updatedDate: 2026-12-16
+updatedDate: 2026-12-17
 status: proposed
 canonicalUrl: https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/
 relatedArticles:
@@ -77,7 +77,7 @@ citations:
     url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925222
 faqs:
   - question: "Why does Protocol LOC-1 require a laser Doppler vibrometer instead of a contact accelerometer or piezo pickup?"
-    answer: "Contact transducers attach physical mass, stiffness, and electrical leads directly to the resonator. For a compact 9.2 mm hollow copper shell weighing only ~1.5 g, even a sub-gram contact probe drastically shifts the resonant frequency by hundreds of hertz, destroys acoustic symmetry, and couples radio-frequency ground loops directly into the readout."
+    answer: "Contact transducers attach physical mass, stiffness, and electrical leads directly to the resonator. For the compact 9.2 mm hollow copper shell, estimated at ~0.67 g in the whitepaper, even a small contact probe can perturb resonance, symmetry, and damping and introduce electrical interference. The actual shift depends on the qualified mode and sensor coupling."
   - question: "How does heterodyne detection prevent directional ambiguity and signal fading in vibrometry?"
     answer: "By passing the optical reference beam through an acousto-optic modulator that imposes an RF frequency carrier offset (typically 40 MHz), the optical beat signal sits on a high-frequency carrier. Surface motion modulates that carrier, resolving velocity direction toward or away from the sensor without homodyne zero-crossing fading."
   - question: "What is the role of Vector Network Analysis relative to the LDV in Protocol LOC-1?"
@@ -92,9 +92,9 @@ Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at the readiness and 
 
 In high-precision acoustic metrology, measuring the natural resonance frequencies of a lightweight resonator presents a fundamental measurement paradox: the sensor used to observe the resonance must not alter the object being measured. When testing whether spatial relocation or environmental factors induce subtle frequency contrasts, any physical contact between a sensor and the vibrating structure couples external mass, stiffness, damping, and electrical ground loops into the mechanical system.
 
-For [Protocol LOC-1](/protocol/), the primary test specimen is a precision-turned, hollow copper spherical shell with a compact 9.2 mm outer diameter, vibrating in its fundamental spheroidal breathing mode at approximately 218 to 229 kHz (with a hypothesis-inherited search band extending above 230 kHz). Because a 9.2 mm shell has an active vibrating mass of only ~1.5 grams, conventional contact transducers such as accelerometers, piezoelectric contact pins, or phonograph styli cannot be used.
+The compact baseline for [Protocol LOC-1](/protocol/) is a hollow copper spherical shell with a 9.2 mm outer diameter. Its fundamental spheroidal breathing mode is a proposed target estimated at approximately 218 to 229 kHz, with a hypothesis-inherited search band extending above 230 kHz. Final geometry and mode identity remain subject to modeling, modal survey, and qualification. The whitepaper estimates the shell mass at ~0.67 g, making contact transducer loading a significant concern.
 
-To achieve non-contact mechanical readout with radio-frequency (RF) galvanic isolation, Protocol LOC-1 specifies a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) as its primary readout instrument. This article examines the optical Doppler measurement chain, the physics of [heterodyne vibrometry](/glossary/heterodyne-vibrometry/), the challenges of [optical speckle](/glossary/optical-speckle/) decorrelation on curved copper surfaces, the boundaries of calibration under ISO 16063-41:2011, and the division of responsibilities between optical LDV readout and diagnostic Vector Network Analysis (VNA).
+To achieve non-contact mechanical readout with radio-frequency (RF) galvanic isolation, Protocol LOC-1 specifies a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) as its primary readout instrument. This article examines the optical Doppler measurement chain, the physics of [heterodyne vibrometry](/glossary/heterodyne-vibrometry/), the challenges of [optical speckle](/glossary/optical-speckle/) decorrelation on curved copper surfaces, the boundaries of calibration under ISO 16063-41:2011, and the division of responsibilities between optical LDV readout and diagnostic Vector Network Analysis (VNA). Related sources are catalogued in the [research library](/research/library/).
 
 ## The transducer dilemma: why contact sensors fail on miniature shells
 
@@ -102,13 +102,13 @@ The resonant frequency `f_0` of an acoustic mode depends on the ratio of effecti
 
 <Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{\Delta m}{m_{\text{eff}}}" label="First-order mass-loading frequency shift" />
 
-For larger motivating resonators—such as earlier 3-inch to 4-inch diameter copper spheres with fundamental modes in the 20 to 28 kHz range and masses exceeding 100 grams—a microscopic contact sensor might introduce fractional shifts on the order of parts per thousand. However, for the compact 9.2 mm thin-walled shell specified in Protocol LOC-1, the total mass is approximately 1.5 grams, and the effective modal mass `m_eff` of the radial breathing mode is less than 1.0 gram.
+For larger motivating resonators—such as earlier 3-inch to 4-inch diameter copper spheres with fundamental modes in the 20 to 28 kHz range and masses exceeding 100 grams—a microscopic contact sensor might introduce fractional shifts on the order of parts per thousand. For the compact 9.2 mm baseline, the whitepaper estimates a total shell mass of ~0.67 g; the effective modal mass and sensor coupling remain to be established through modeling and modal qualification.
 
-If a miniature commercial accelerometer weighing 0.2 grams were bonded to the shell surface, the mass-loading equation predicts an immediate frequency shift exceeding 10%:
+As an illustrative calculation only, assume a small effective added mass of 0.01 g, an effective modal mass of 1.0 g, and a 220 kHz mode. These hypothetical values are not a model or prediction for the registered artifact:
 
-<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \left(\frac{0.2\,\text{g}}{1.0\,\text{g}}\right) = -10\% \implies \Delta f \approx -22\,\text{kHz}" label="Contact transducer mass-loading penalty on a 9.2 mm shell" />
+<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \left(\frac{0.01\,\text{g}}{1.0\,\text{g}}\right) = -0.5\% \implies \Delta f \approx -1.1\,\text{kHz}" label="Illustrative first-order mass-loading calculation" />
 
-Beyond this severe frequency shift, contact sensors introduce three structural systematics:
+Contact sensors can introduce three further structural systematics:
 1. **Broken spherical symmetry:** A point mass destroys the isotropic boundary conditions of the breathing mode, splitting degenerate spatial modes and inducing spurious cross-axis coupling.
 2. **Contact damping:** Adhesive layers and lead wires contribute viscoelastic dissipation, reducing the mechanical [quality factor (Q)](/glossary/quality-factor/) from several thousand down to tens, which broadens resonance peaks and degrades frequency estimation precision.
 3. **Electromagnetic cross-talk:** Direct wire leads act as antennas and conduction paths for RF interference, coupling generator drive signals directly into the detection electronics and bypassing the mechanical acoustic transfer function.
@@ -133,7 +133,7 @@ Homodyne detection suffers from directional ambiguity: because `cos(Δφ)` is an
 
 [Heterodyne vibrometry](/glossary/heterodyne-vibrometry/) resolves both issues by passing the reference beam through an Acousto-Optic Modulator (AOM / Bragg cell). <Citation id="rothberg2017" /> The AOM imparts a fixed radio-frequency carrier shift `f_c` (typically 40 MHz) to the reference light. When the scattered beam recombines with the reference beam on a high-speed photodiode, the resulting photocurrent oscillates at the carrier frequency:
 
-<Equation latex="i_{\text{PD}}(t) \propto I_0 + I_{\text{mod}} \cos\left(2 \pi (f_c \pm f_D(t)) t + \phi_0\right)" label="Heterodyne RF photocurrent" />
+<Equation latex="i_{\text{PD}}(t) \propto I_0 + I_{\text{mod}} \cos\left(2 \pi f_c t \pm 2 \pi \int_0^t f_D(\tau)\,d\tau + \phi_0\right)" label="Heterodyne RF photocurrent" />
 
 Surface motion now appears as frequency modulation (FM) centered around the 40 MHz carrier. A surface moving toward the laser shifts the beat frequency above 40 MHz (`f_c + f_D`), while motion away shifts it below (`f_c - f_D`). Modern digital decoders track this instantaneous frequency deviation using phase-locked loops, providing linear, sign-sensitive velocity readings while rejecting low-frequency `1/f` photodetector noise. <Citation id="imeko2020" />
 
@@ -235,11 +235,11 @@ Optical measurement paths are subject to environmental disturbances that can mas
 To isolate optical path systematics from resonator behavior, Protocol LOC-1 proposes an unblinded stationary control target: an identical optical beam directed at an optically rigid Zerodur reference mirror mounted inside the chamber. Apparent Doppler frequency modulation or phase drift detected on the stationary mirror bounds the optical readout noise floor.
 
 <ProtocolBlock title="Proposed LDV readout qualification sequence">
-Before beginning confirmatory data collection under Protocol LOC-1, the optical measurement chain must satisfy the following qualification criteria:
+The following are proposed qualification targets, not registered acceptance criteria. Final thresholds and procedures must be established through qualification and any required preregistration before confirmatory data collection:
 1. **Beam alignment:** The LDV probe beam must be aligned normal to the spherical apex using a two-axis tilt stage, verified by maximizing backscattered DC light return on the receiver power meter.
-2. **Carrier-to-noise ratio (CNR):** The heterodyne carrier at 40 MHz must maintain a minimum CNR of >35 dB across the full measurement duration. Any drop below 30 dB aborts the acquisition block.
+2. **Carrier-to-noise ratio (CNR):** The heterodyne carrier at 40 MHz should maintain CNR >35 dB across the full measurement duration. Under this proposed rule, a drop to 35 dB or below aborts the acquisition block.
 3. **Stationary mirror baseline:** The LDV must measure the stationary reference mirror for a minimum of 30 minutes at both test locations. The measured velocity noise floor must not exceed `0.1 µm/s / √Hz` across the 218 to 229 kHz band.
-4. **Ring-down versus CW agreement:** The resonant frequency extracted from swept-sine continuous-wave excitation must agree with unforced transient ring-down extraction within the preregistered uncertainty tolerance `u_f ≤ 0.5 Hz`.
+4. **Ring-down versus CW agreement:** The resonant frequency extracted from swept-sine continuous-wave excitation should agree with unforced transient ring-down extraction within a proposed tolerance of `0.5 Hz`; this value is not a preregistered LOC-1 criterion.
 5. **Blinding handshake:** All optical telemetry—including raw RF carrier data, demodulated velocity time series, and CNR logs—must be encrypted and timestamped with the current run salt before position keys are decoded.
 </ProtocolBlock>
 
