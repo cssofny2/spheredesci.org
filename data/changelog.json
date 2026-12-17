@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.3",
-  "released": "2026-12-12",
+  "current_version": "1.6.4",
+  "released": "2026-12-17",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,33 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.4",
+      "date": "2026-12-17",
+      "title": "TOST, Laser Doppler vibrometry, and common-mode rejection research articles",
+      "scope": "Research Content",
+      "summary": "Publishes three reviewed proposal-stage metrology articles with companion glossary entries and bidirectional internal cross-links. No measurements or results are claimed, and registered Protocol LOC-1 is not amended.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "TOST equivalence testing and bounded-null criteria, with equivalence margin and composite null hypothesis glossary entries.",
+          "href": "/research/tost-equivalence-testing-bounded-null-resonance/",
+          "link_label": "TOST article"
+        },
+        {
+          "type": "added",
+          "text": "Laser Doppler vibrometry spherical-resonator readout, with optical speckle and heterodyne vibrometry glossary entries.",
+          "href": "/research/laser-doppler-vibrometry-spherical-resonator-readout/",
+          "link_label": "LDV article"
+        },
+        {
+          "type": "added",
+          "text": "Common-mode rejection in dual-resonator metrology, with common-mode rejection ratio and differential measurement glossary entries.",
+          "href": "/research/common-mode-rejection-dual-resonator-metrology/",
+          "link_label": "Common-mode article"
+        }
+      ]
+    },
     {
       "version": "1.6.3",
       "date": "2026-12-12",
@@ -105,7 +132,7 @@
         },
         {
           "type": "fixed",
-          "text": "Corrected homepage Figure 1 and explainer captions (>230 kHz test band vs differential shift, theory-neutral residual framing, 4-layer synchronization), reconciled motivating 3–4 in vs compact 9.2 mm copper sphere geometries, standardized copper thermal coefficients, and corrected 2025 primary citations.",
+          "text": "Corrected homepage Figure 1 and explainer captions (>230 kHz test band vs differential shift, theory-neutral residual framing, 4-layer synchronization), reconciled motivating 3\u20134 in vs compact 9.2 mm copper sphere geometries, standardized copper thermal coefficients, and corrected 2025 primary citations.",
           "href": "/#science",
           "link_label": "Homepage scientific figures"
         },
