@@ -68,13 +68,6 @@ citations:
     booktitle: "Solid-State Sensors, Actuators and Microsystems Workshop (Hilton Head 2016)"
     year: 2016
     url: https://engineering.purdue.edu/oxidemems/conferences/hh2016/PDFs/Papers/037_0057.pdf
-  - id: moldover1986
-    type: journal
-    title: "Gas-filled spherical resonators: Theory and experiment"
-    authors: Michael R. Moldover, James B. Mehl, Martin Greenspan
-    journal: "Journal of the Acoustical Society of America 79(2):253-272"
-    year: 1986
-    url: https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925222
 faqs:
   - question: "Why does Protocol LOC-1 require a laser Doppler vibrometer instead of a contact accelerometer or piezo pickup?"
     answer: "Contact transducers attach physical mass, stiffness, and electrical leads directly to the resonator. For the compact 9.2 mm hollow copper shell, estimated at ~0.67 g in the whitepaper, even a small contact probe can perturb resonance, symmetry, and damping and introduce electrical interference. The actual shift depends on the qualified mode and sensor coupling."
@@ -117,7 +110,7 @@ Non-contact optical probing eliminates physical mass loading, preserves modal sy
 
 ## Optical Doppler velocity readout and heterodyne demodulation
 
-A laser Doppler vibrometer measures surface velocity by detecting the Doppler frequency shift of coherent laser light scattered from a moving target. <Citation id="rothberg2017" /> When an illuminated point on the resonator surface moves with time-dependent out-of-plane velocity `v(t)` along the optical beam axis, the scattered light experiences an optical Doppler shift `f_D(t)`:
+A laser Doppler vibrometer measures surface velocity by detecting the Doppler frequency shift of coherent laser light scattered from a moving target. <Citation id="rothberg2017" /> With velocity `v(t)` signed positive toward the laser along the optical beam axis, the signed Doppler shift `f_D(t)` is:
 
 <Equation latex="f_D(t) = \frac{2 v(t)}{\lambda}" label="Optical Doppler frequency shift for backscattered light" />
 
@@ -129,13 +122,13 @@ In a simple homodyne interferometer, backscattered light interferes directly wit
 
 <Equation latex="I_{\text{PD}}(t) = I_{\text{ref}} + I_{\text{scat}} + 2 \sqrt{I_{\text{ref}} I_{\text{scat}}} \cos\left(\frac{4 \pi x(t)}{\lambda} + \phi_0\right)" label="Homodyne photodetector intensity" />
 
-Homodyne detection suffers from directional ambiguity: because `cos(Δφ)` is an even function, positive surface velocity (`+v`) produces the identical photodetector signal as negative velocity (`-v`). Furthermore, if slow thermal expansion shifts the static optical path difference to a multiple of `λ/2`, the interference slope `dI/dx` drops to zero, causing the measurement signal to fade entirely.
+Homodyne detection suffers from directional ambiguity: because `cos(Δφ)` is an even function, intensity alone cannot distinguish a phase trajectory from its negative. Furthermore, slow thermal expansion can move the operating point to a fringe extremum, where `4πx/λ + φ₀ = nπ` and the interference slope `dI/dx` vanishes, causing small-motion sensitivity to fade.
 
-[Heterodyne vibrometry](/glossary/heterodyne-vibrometry/) resolves both issues by passing the reference beam through an Acousto-Optic Modulator (AOM / Bragg cell). <Citation id="rothberg2017" /> The AOM imparts a fixed radio-frequency carrier shift `f_c` (typically 40 MHz) to the reference light. When the scattered beam recombines with the reference beam on a high-speed photodiode, the resulting photocurrent oscillates at the carrier frequency:
+[Heterodyne vibrometry](/glossary/heterodyne-vibrometry/) resolves both issues by passing the reference beam through an Acousto-Optic Modulator (AOM / Bragg cell). <Citation id="rothberg2017" /> The AOM imparts a fixed radio-frequency carrier shift `f_c` (typically 40 MHz) to the reference light. For this illustration, take the reference frequency to be lower than the stationary probe frequency by `f_c`, and define the beat phase as scattered minus reference phase. When the beams recombine on a high-speed photodiode, the resulting photocurrent oscillates at the carrier frequency:
 
-<Equation latex="i_{\text{PD}}(t) \propto I_0 + I_{\text{mod}} \cos\left(2 \pi f_c t \pm 2 \pi \int_0^t f_D(\tau)\,d\tau + \phi_0\right)" label="Heterodyne RF photocurrent" />
+<Equation latex="i_{\text{PD}}(t) \propto I_0 + I_{\text{mod}} \cos\left(2 \pi f_c t + 2 \pi \int_0^t f_D(\tau)\,d\tau + \phi_0\right)" label="Heterodyne RF photocurrent" />
 
-Surface motion now appears as frequency modulation (FM) centered around the 40 MHz carrier. A surface moving toward the laser shifts the beat frequency above 40 MHz (`f_c + f_D`), while motion away shifts it below (`f_c - f_D`). Modern digital decoders track this instantaneous frequency deviation using phase-locked loops, providing linear, sign-sensitive velocity readings while rejecting low-frequency `1/f` photodetector noise. <Citation id="imeko2020" />
+Surface motion now appears as frequency modulation (FM) centered around the 40 MHz carrier. Under this sign convention the instantaneous beat frequency is `f_c + f_D`: motion toward the laser raises it, and motion away lowers it. Other optical configurations can reverse this relation, so the direction must be checked with known motion. Modern digital decoders track this instantaneous frequency deviation using phase-locked loops, providing linear, sign-sensitive velocity readings while rejecting low-frequency `1/f` photodetector noise. <Citation id="imeko2020" />
 
 ## Optical speckle dynamics on curved copper surfaces
 
@@ -172,7 +165,7 @@ Speckle decorrelation produces two severe metrological artifacts:
 In ring-down decay measurements, optical speckle noise can distort the exponential decay envelope, leading automated fitting routines to report artificial damping or spurious mode splitting. Beam alignment must maintain normal incidence to the spherical vertex within tight geometric tolerances.
 </WarningBox>
 
-In Protocol LOC-1 readiness planning, mitigating speckle noise requires matching the probe beam waist `w_0` to the 4.6 mm radius of curvature: a waist that is too large collects excessive phase curvature across the spherical profile, while a waist that is too tight amplifies sensitivity to microscopic lateral translation.
+In Protocol LOC-1 readiness planning, spot size, depth of focus, incidence geometry, and expected surface motion require qualification against the shell curvature and surface finish. Speckle sensitivity and returned signal should be evaluated for the selected optical geometry rather than setting the beam waist equal to the shell radius.
 
 ## Calibration boundaries and frequency extraction metrology
 
@@ -201,9 +194,11 @@ Transient ring-down is particularly valuable for bounding electromagnetic feedth
 
 In the project's [synchronized resonance measurement architecture](/resources/synchronized-resonance-measurement-hardware/), both an LDV and a Vector Network Analyzer (VNA) are integrated into the testbench. It is critical to state clearly why the VNA is restricted to a diagnostic role and cannot replace the LDV as confirmatory readout.
 
-A VNA measures electrical reflection (`S_11`) through the piezoelectric transducer. The electrical impedance `Z(f)` combines transducer capacitance, contact resistance, cable inductance, and the motional impedance reflected from the sphere:
+A VNA measures electrical reflection (`S_11`) through the piezoelectric transducer. As an illustrative Butterworth–Van Dyke model, the transducer's clamped capacitance `C_0` is in parallel with a series motional RLC branch:
 
-<Equation latex="Z_{\text{electrical}}(f) = \frac{1}{j 2 \pi f C_0} + Z_{\text{motional}}(f)" label="Equivalent electromechanical impedance" />
+<Equation latex="Z_{\text{transducer}}(f) = \left(j 2 \pi f C_0 + \frac{1}{Z_{\text{motional}}(f)}\right)^{-1}, \quad Z_{\text{motional}}(f) = R_m + j 2 \pi f L_m + \frac{1}{j 2 \pi f C_m}" label="Illustrative parallel electromechanical impedance" />
+
+Contact resistance, cables, and the coupled shell can add further effects; this simplified circuit is not a validated model of the proposed apparatus.
 
 This coupling creates unavoidable confounds:
 1. **Lead resonance:** Cable flexing or lead-wire vibration produces electrical impedance dips that mimic mechanical shell modes.
@@ -228,7 +223,7 @@ In Protocol LOC-1:
 ## Environmental confounders, stationary controls, and qualification protocol
 
 Optical measurement paths are subject to environmental disturbances that can masquerade as acoustic frequency shifts if unmonitored:
-- **Refractive index turbulence:** Atmospheric pressure, temperature, and humidity fluctuations alter the refractive index of air `n(T, P)`, changing the optical path length `L_opt = n L_geo`. In an unevacuated or rough-vacuum chamber, acoustic pressure waves modulate `n`, creating apparent optical Doppler shifts. <Citation id="moldover1986" />
+- **Refractive index turbulence:** Atmospheric pressure, temperature, and humidity fluctuations alter the refractive index of air, changing the optical path. In an unevacuated or rough-vacuum chamber, fluctuating refractive index can contribute apparent optical phase or frequency shifts.
 - **Window mechanical deflection:** Optical chamber windows must not flex under pressure fluctuations or acoustic excitation.
 - **Bench vibration:** Low-frequency seismic floor noise can vibrate the LDV sensor head relative to the vacuum chamber.
 
