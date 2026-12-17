@@ -28,7 +28,7 @@ seoKeywords:
   - dead time allan variance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-14
-updatedDate: 2026-12-17
+updatedDate: 2026-12-16
 status: proposed
 canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
 relatedArticles:
@@ -36,7 +36,7 @@ relatedArticles:
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
   - loc-1-confound-register
-  - frequency-measurement-error-budget
+  - laser-doppler-vibrometry-spherical-resonator-readout
 knowledge:
   - metrology
   - atomic-clocks
@@ -115,7 +115,7 @@ Plotting `σ_y(τ)` against averaging time `τ` on log-log axes turns a time ser
 
 | Noise or drift regime | Log-log slope of `σ_y(τ)` | Typical benchtop copper-shell contributors | Design implication for averaging window `τ` |
 | --- | --- | --- | --- |
-| White phase or frequency modulation | `τ^-1` or `τ^-1/2` | Laser Doppler Vibrometer (LDV) shot/speckle noise, finite ring-down or sweep SNR, counter trigger jitter | Averaging longer improves frequency precision; block duration is still too short to hit drift |
+| White phase or frequency modulation | `τ^-1` or `τ^-1/2` | [Laser Doppler Vibrometer (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/) shot/speckle noise, finite ring-down or sweep SNR, counter trigger jitter | Averaging longer improves frequency precision; block duration is still too short to hit drift |
 | Flicker frequency floor (`1/f` FM) | `τ^0` (flat plateau) | Electronics flicker noise, reference oscillator floor, low-level support relaxation | Identifies the practical noise floor; averaging past this band yields diminishing returns |
 | Random-walk frequency modulation | `τ^+1/2` | Uncontrolled room temperature fluctuations, air-pressure wandering, mount stress wander | Drift dominates over noise; blocks longer than this crossover degrade single-block precision |
 | Linear frequency drift | `τ^+1` | Steady lab warm-up, monotonic barometric ramp, slow radiative equilibration | Must be removed or balanced by symmetric alternation (such as `A-B-B-A`) rather than longer averaging |
