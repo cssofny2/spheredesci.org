@@ -70,6 +70,9 @@ test("TOST article distinguishes illustrative tests from the proposed LOC-1A est
   assert.match(article, /Unmodeled systematic effects may survive these controls/);
   const register = await readFile(path.join(ROOT, "research", "loc-1-confound-register", "index.html"), "utf8");
   assert.match(register, /it does not rule out confounds/);
+  const margin = await readFile(path.join(ROOT, "glossary", "equivalence-margin", "index.html"), "utf8");
+  assert.match(margin, /current combined uncertainty may leave a study underpowered, but is not automatically invalid/);
+  assert.match(margin, /Residual differential systematic uncertainty may not average down/);
 });
 
 test("knowledge and glossary routes are indexed and discoverable", async () => {

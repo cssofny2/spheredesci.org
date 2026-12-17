@@ -6,7 +6,7 @@ category: Statistics and inference
 tags: [statistics, equivalence, metrology]
 author: Project S.P.H.E.R.E.
 published: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-17
 related: [tost-equivalence-testing-bounded-null-resonance, tost-equivalence-testing, smallest-effect-of-interest, bounded-null]
 keywords:
   - equivalence margin
@@ -20,7 +20,7 @@ An **equivalence margin** (denoted `±Δ_eq` or `[−Δ_L, +Δ_U]`) is the numer
 
 In standard difference testing, researchers attempt to reject the null hypothesis of exact equality (`Δf = 0`). By contrast, in equivalence testing such as [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/), the equivalence margin defines a composite null hypothesis (`|Δf| ≥ Δ_eq`). To demonstrate that two measurement states are equivalent, the observed data must provide enough precision to reject shifts outside this margin in both directions.
 
-Choosing an equivalence margin requires physical and methodological justification. If the margin is chosen after inspecting data, the statistical test loses validity. If the margin is smaller than the instrument's combined systematic uncertainty floor, the test will routinely fail due to ambient laboratory drift. If it is set excessively wide, practically important differences will be falsely accepted as null.
+Choosing an equivalence margin requires physical and methodological justification. If the margin is chosen after inspecting data, the statistical test loses validity. A margin smaller than the current combined uncertainty may leave a study underpowered, but is not automatically invalid: calibration or modeling can address some contributions, and additional independent placements may reduce repeat scatter. Residual differential systematic uncertainty may not average down and must be calibrated or bounded separately. If the margin is set excessively wide, practically important differences may be treated as negligible.
 
 For [Protocol LOC-1](/glossary/loc-1/), any numerical equivalence margin would need to be empirically justified during readiness calibration and locked before confirmatory data collection begins, grounded in [Allan deviation](/glossary/allan-deviation/) stability floors and the [GUM uncertainty budget](/glossary/uncertainty-budget/). Project S.P.H.E.R.E. is at the proposal stage; no numerical margin has been locked, and no measurements have been conducted yet.
 
