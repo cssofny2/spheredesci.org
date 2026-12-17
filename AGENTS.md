@@ -82,7 +82,8 @@ This is a pre-launch research project. Copy must stay honest about that.
 | Pages | Source of truth | Rebuild with |
 | --- | --- | --- |
 | `/links/`, `/directory/`, `/calendar/`, `/newsletter/` (and issues), `/careers/apply/` | `data/links.json`, `data/directory.json`, `data/events.json`, `data/newsletters.json`, `data/newsletters/*.html` | `python3 tools/build-directory.py` |
-| `/changelog/`, homepage `#changelog` section, and footer site-version badge | `data/changelog.json` | `python3 tools/build-changelog.py` (also runs during `npm run build`) |
+| `/changelog/`, homepage `#changelog` section, and footer site-version badge | `data/changelog.json` (curated releases) | `python3 tools/build-changelog.py` (also runs during `npm run build`) |
+| `/changelog/` full chronological history (every commit/merged PR + releases) | git history + `data/changelog.json`; generated snapshot in `data/history.json` | `python3 tools/build-history.py` (runs during `npm run build` after build-changelog; `.github/workflows/changelog-history.yml` refreshes `data/history.json` on push to main — never hand-edit the history list or `data/history.json`) |
 | `/vl/` | `data/vl-repo.json` (snapshot of the control-room repo) | `python3 tools/build-vl.py` (refresh snapshot: `--snapshot /path/to/sphere-control-room-v2`) |
 | `assets/vl/` link art | generated | `python3 tools/make-vl-art.py` |
 | `/whitepaper/` | `content/whitepaper.mdx` (uses `protocol/index.html` as its template) | `npm i --no-save katex@0.16.11 marked@12 && node tools/build-whitepaper.mjs` |
