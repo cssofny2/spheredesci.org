@@ -28,10 +28,11 @@ seoKeywords:
   - dead time allan variance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-14
-updatedDate: 2026-12-14
+updatedDate: 2026-12-17
 status: proposed
 canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
 relatedArticles:
+  - common-mode-rejection-dual-resonator-metrology
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
   - loc-1-confound-register
@@ -143,7 +144,7 @@ Consider the planned measurement chain documented in [Whitepaper v2.0](/whitepap
 - **Primary vs. diagnostic readout:** Non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout so contact force does not shift boundary conditions, while Vector Network Analyzer (VNA) sweeps remain strictly diagnostic.
 - **Thermal dominance:** As worked out in our [copper resonance thermal drift analysis](/research/temperature-coefficient-copper-sphere-resonance/), copper's temperature coefficient is near `~−10⁻⁴ K⁻¹` (`−100 ppm/K`), dominated by elastic modulus softening rather than linear expansion (`~+8 ppm/K` contribution to frequency). Even a `10 mK` drift corresponds to roughly `1 ppm` (`10⁻⁶`) in fractional frequency—orders of magnitude larger than a stable rubidium or GPS-disciplined timebase (`10⁻¹¹` to `10⁻¹³` at `1000 s` as discussed in [atomic clocks](/knowledge/atomic-clocks/) and our [clock network commentary](/research/synchronous-clock-network-lessons/)).
 
-Plotting `σ_y(τ)` separately for the shared timebase, a single stationary sphere, and the differential ratio `f_test / f_ref` shows directly how much environmental drift cancels by common-mode rejection. If the single-sphere curve rises as `τ^+1/2` due to room temperature wandering, while the differential ratio remains flat to larger `τ`, the stationary reference is successfully tracking shared room drift. If the differential curve still climbs early, local gradients, differential mount coupling, or channel-specific timing errors remain uncancelled—feeding directly into the overall [measurement uncertainty and metrology](/learn/measurement-uncertainty-and-metrology/) budget.
+Plotting `σ_y(τ)` separately for the shared timebase, a single stationary sphere, and the differential ratio `f_test / f_ref` shows directly how much environmental drift cancels by <a href="/research/common-mode-rejection-dual-resonator-metrology/">common-mode rejection</a>. If the single-sphere curve rises as `τ^+1/2` due to room temperature wandering, while the differential ratio remains flat to larger `τ`, the stationary reference is successfully tracking shared room drift. If the differential curve still climbs early, local gradients, differential mount coupling, or channel-specific timing errors remain uncancelled—feeding directly into the overall [measurement uncertainty and metrology](/learn/measurement-uncertainty-and-metrology/) budget.
 
 ## Relocation dead time and data gaps in A/B tests
 

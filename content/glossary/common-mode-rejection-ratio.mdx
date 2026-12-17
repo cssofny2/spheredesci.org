@@ -1,0 +1,28 @@
+---
+title: "Common-mode rejection ratio (CMRR)"
+description: "A logarithmic figure of merit quantifying a differential measurement system's ability to attenuate environmental disturbances shared across two channels."
+slug: common-mode-rejection-ratio
+category: Measurement methods
+tags: [differential measurement, drift, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-17
+updated: 2026-12-17
+related: [common-mode-rejection, differential-measurement, uncertainty-budget, metrology]
+keywords:
+  - common-mode rejection ratio
+  - CMRR
+  - differential metrology
+  - drift suppression
+---
+
+The **common-mode rejection ratio (CMRR)** is a figure of merit that quantifies how effectively a differential measurement system attenuates signals or environmental disturbances shared equally by two sensing channels, while preserving differential contrast signals.
+
+In precision resonance metrology, ambient laboratory disturbances—such as diurnal room temperature swings, atmospheric pressure changes, and acoustic building vibrations—affect co-located resonators simultaneously. When two resonators are observed in a differential topology, the common-mode rejection ratio is expressed in decibels as:
+
+$$\text{CMRR}_{\text{dB}} = 20 \log_{10} \left| \frac{S_0}{S_1 - S_2} \right|$$
+
+where $S_0$ is the average environmental sensitivity coefficient of the two artifacts (for example, the fractional temperature coefficient $df / (f_0 dT) \approx -10^{-4}\text{ K}^{-1}$ in hollow copper shells) and $S_1 - S_2$ is their sensitivity mismatch. A rejection ratio of $40\text{ dB}$ corresponds to a factor-of-100 reduction in shared drift, while $60\text{ dB}$ provides a factor-of-1000 attenuation.
+
+In physical experiments, CMRR is never infinite. Dimensional variations in wall thickness, mounting compliance differences, and local thermal gradients leave a finite residual common-mode leakage that must be accounted for in the uncertainty budget.
+
+Related: [Common-mode rejection in dual-resonator metrology](/research/common-mode-rejection-dual-resonator-metrology/), [Common-mode rejection](/glossary/common-mode-rejection/), and [Differential measurement](/glossary/differential-measurement/).

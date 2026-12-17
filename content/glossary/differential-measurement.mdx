@@ -1,0 +1,24 @@
+---
+title: "Differential measurement"
+description: "A measurement technique comparing two nominally identical sensing channels or artifacts to isolate contrast signals from shared background drift."
+slug: differential-measurement
+category: Measurement methods
+tags: [differential measurement, metrology, experimental design]
+author: Project S.P.H.E.R.E.
+published: 2026-12-17
+updated: 2026-12-17
+related: [common-mode-rejection, common-mode-rejection-ratio, uncertainty-budget, metrology]
+keywords:
+  - differential measurement
+  - common-mode rejection
+  - reference resonator
+  - drift cancellation
+---
+
+A **differential measurement** is an experimental method that compares the outputs of two sensing channels or physical artifacts simultaneously to detect relative differences while rejecting shared environmental fluctuations.
+
+In precision physical experiments, observing a single sensor over extended intervals exposes the measurement to slow laboratory disturbances, such as temperature drift, barometric pressure fluctuations, mechanical support relaxation, and power-supply noise. By placing a second, nominally identical sensor or reference artifact in the same environment and recording the mathematical difference or ratio between the two channels, disturbances that affect both channels equally cancel out through common-mode rejection.
+
+In [Protocol LOC-1](/protocol/), the experimental design applies differential measurement by monitoring an active hollow copper sphere moved between two spatial positions alongside a stationary reference copper sphere maintained within the same chamber. While the differential ratio cancels widespread room temperature drift, any local gradient between the two physical positions—or any asymmetry in artifact wall thickness or mounting stiffness—creates residual differential error. Quantifying those residual asymmetries through zero-baseline runs and calibration swaps is a core requirement of the measurement uncertainty evaluation. Furthermore, differential time series must be characterized using Allan deviation to verify that the differenced data achieves the intended drift-free stability plateau.
+
+Related: [Common-mode rejection in dual-resonator metrology](/research/common-mode-rejection-dual-resonator-metrology/), [Common-mode rejection](/glossary/common-mode-rejection/), and [Common-mode rejection ratio (CMRR)](/glossary/common-mode-rejection-ratio/).
