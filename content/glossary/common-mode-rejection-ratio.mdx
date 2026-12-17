@@ -19,9 +19,9 @@ The **common-mode rejection ratio (CMRR)** is a figure of merit that quantifies 
 
 In precision resonance metrology, ambient laboratory disturbances—such as diurnal room temperature swings, atmospheric pressure changes, and acoustic building vibrations—affect co-located resonators simultaneously. When two resonators are observed in a differential topology, the common-mode rejection ratio is expressed in decibels as:
 
-$$\text{CMRR}_{\text{dB}} = 20 \log_{10} \left| \frac{S_0}{S_1 - S_2} \right|$$
+<Equation latex="CMRR_dB = 20 log_10 |S_0 / (S_1 - S_2)|" label="Common-mode rejection ratio in decibels" />
 
-where $S_0$ is the average environmental sensitivity coefficient of the two artifacts (for example, the fractional temperature coefficient $df / (f_0 dT) \approx -10^{-4}\text{ K}^{-1}$ in hollow copper shells) and $S_1 - S_2$ is their sensitivity mismatch. A rejection ratio of $40\text{ dB}$ corresponds to a factor-of-100 reduction in shared drift, while $60\text{ dB}$ provides a factor-of-1000 attenuation.
+where `S_0` is the average environmental sensitivity coefficient of the two artifacts (for example, the fractional temperature coefficient `df / (f_0 dT) ≈ -10^(-4) K^(-1)` in hollow copper shells) and `S_1 - S_2` is their sensitivity mismatch. A rejection ratio of `40 dB` corresponds to a factor-of-100 reduction in shared drift, while `60 dB` provides a factor-of-1000 attenuation.
 
 In physical experiments, CMRR is never infinite. Dimensional variations in wall thickness, mounting compliance differences, and local thermal gradients leave a finite residual common-mode leakage that must be accounted for in the uncertainty budget.
 

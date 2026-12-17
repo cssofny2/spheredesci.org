@@ -105,33 +105,33 @@ To appreciate why a differential design is mandatory, consider the thermal sensi
 
 <Equation latex="\frac{1}{f_0} \frac{df}{dT} \approx -10^{-4} \text{ K}^{-1} \quad (-100 \text{ ppm/K})" label="Fractional temperature coefficient of copper acoustic resonance" />
 
-Crucially, this sensitivity is dominated not by thermal expansion (+16 ppm/K in linear dimension, which lowers frequency by roughly +8 ppm/K), but by the temperature dependence of copper's elastic shear and Young's moduli ($d\ln E / dT \approx -3.2 \times 10^{-4}\text{ K}^{-1}$), which softens the material as it warms.
+Crucially, this sensitivity is dominated not by thermal expansion (+16 ppm/K in linear dimension, which lowers frequency by roughly +8 ppm/K), but by the temperature dependence of copper's elastic shear and Young's moduli (`dln E / dT ≈ -3.2 × 10^(-4) K^(-1)`), which softens the material as it warms.
 
-In an experiment targeting fractional frequency resolution between $10^{-6}$ and $10^{-8}$, a temperature drift of merely $0.01\text{ K}$ (10 millikelvin) produces an apparent fractional shift of $10^{-6}$ (1 ppm). In an unshielded laboratory, ambient room temperature excursions of $0.5\text{ K}$ to $1.0\text{ K}$ are common, generating frequency excursions of $50\text{ ppm}$ to $100\text{ ppm}$—orders of magnitude larger than any hypothesized locational residual.
+In an experiment targeting fractional frequency resolution between `10^(-6)` and `10^(-8)`, a temperature drift of merely `0.01 K` (10 millikelvin) produces an apparent fractional shift of `10^(-6)` (1 ppm). In an unshielded laboratory, ambient room temperature excursions of `0.5 K` to `1.0 K` are common, generating frequency excursions of `50 ppm` to `100 ppm`—orders of magnitude larger than any hypothesized locational residual.
 
-If only one resonator is monitored, separating environmental drift from a candidate spatial effect requires unproven physical assumptions about drift linearity. In real systems, thermal drift exhibits $1/f$ flicker characteristics and random-walk behavior, as diagnosed by [Allan deviation analysis](/research/allan-deviation-resonance-frequency-stability/). A single resonator cannot distinguish whether an observed frequency step arose from relocation or from an unlogged thermal fluctuation during transfer.
+If only one resonator is monitored, separating environmental drift from a candidate spatial effect requires unproven physical assumptions about drift linearity. In real systems, thermal drift exhibits `1/f` flicker characteristics and random-walk behavior, as diagnosed by [Allan deviation analysis](/research/allan-deviation-resonance-frequency-stability/). A single resonator cannot distinguish whether an observed frequency step arose from relocation or from an unlogged thermal fluctuation during transfer.
 
 ## Mathematical formulation of the Common-Mode Rejection Ratio (CMRR)
 
 A dual-resonator topology resolves this ambiguity by acquiring simultaneous time series from two co-located resonators: the active relocated artifact (Sphere 1) and the stationary reference artifact (Sphere 2).
 
-Let $f_1(t)$ and $f_2(t)$ denote their instantaneous resonance frequencies, with nominal unperturbed values $f_{1,0}$ and $f_{2,0}$. We define the dimensionless fractional frequency deviation for each channel:
+Let `f_1(t)` and `f_2(t)` denote their instantaneous resonance frequencies, with nominal unperturbed values `f_(1,0)` and `f_(2,0)`. We define the dimensionless fractional frequency deviation for each channel:
 
 <Equation latex="y_k(t) = \frac{f_k(t) - f_{k,0}}{f_{k,0}} \quad (k = 1, 2)" label="Dimensionless fractional frequency deviation" />
 
-Each resonator responds to an ambient environmental disturbance $X(t)$ (such as temperature, barometric pressure, or enclosure vibration) through its effective sensitivity coefficient $S_k = \partial y_k / \partial X$, plus local uncorrelated measurement noise $\epsilon_k(t)$:
+Each resonator responds to an ambient environmental disturbance `X(t)` (such as temperature, barometric pressure, or enclosure vibration) through its effective sensitivity coefficient `S_k = ∂ y_k / ∂ X`, plus local uncorrelated measurement noise `ε_k(t)`:
 
 <Equation latex="y_k(t) = S_k X_k(t) + \epsilon_k(t)" label="Resonator response to environmental disturbance" />
 
-The local disturbance $X_k(t)$ at each sphere's location is decomposed into a shared common-mode disturbance $X_{\text{cm}}(t)$ and an artifact-specific local perturbation $\delta X_k(t)$:
+The local disturbance `X_k(t)` at each sphere's location is decomposed into a shared common-mode disturbance `X_(cm)(t)` and an artifact-specific local perturbation `δ X_k(t)`:
 
 <Equation latex="X_1(t) = X_{\text{cm}}(t) + \delta X_1(t), \quad X_2(t) = X_{\text{cm}}(t) + \delta X_2(t)" label="Decomposition into common-mode and local disturbance" />
 
-Taking the differential fractional frequency $y_{\text{diff}}(t) = y_1(t) - y_2(t)$ yields:
+Taking the differential fractional frequency `y_(diff)(t) = y_1(t) - y_2(t)` yields:
 
 <Equation latex="y_{\text{diff}}(t) = (S_1 - S_2) X_{\text{cm}}(t) + \left[ S_1 \delta X_1(t) - S_2 \delta X_2(t) \right] + \left[ \epsilon_1(t) - \epsilon_2(t) \right]" label="Differential fractional frequency decomposition" />
 
-Defining the mean sensitivity $S_0 = (S_1 + S_2) / 2$ and the sensitivity mismatch $\Delta S = S_1 - S_2$, the common-mode term simplifies to $(\Delta S / S_0) S_0 X_{\text{cm}}(t)$. The **Common-Mode Rejection Ratio (CMRR)** quantifies the factor by which shared disturbances are suppressed relative to the single-channel response:
+Defining the mean sensitivity `S_0 = (S_1 + S_2) / 2` and the sensitivity mismatch `Δ S = S_1 - S_2`, the common-mode term simplifies to `(Δ S / S_0) S_0 X_(cm)(t)`. The **Common-Mode Rejection Ratio (CMRR)** quantifies the factor by which shared disturbances are suppressed relative to the single-channel response:
 
 <Equation latex="\text{CMRR} = \left| \frac{S_0}{\Delta S} \right| = \left| \frac{S_1 + S_2}{2(S_1 - S_2)} \right|" label="Common-Mode Rejection Ratio linear definition" />
 
@@ -139,71 +139,69 @@ Expressed in decibels, the rejection ratio is:
 
 <Equation latex="\text{CMRR}_{\text{dB}} = 20 \log_{10} \left| \frac{S_0}{S_1 - S_2} \right|" label="Common-Mode Rejection Ratio in decibels" />
 
-When the two resonators are perfectly matched in sensitivity ($\Delta S \to 0$), the CMRR approaches infinity, and the shared environmental disturbance $X_{\text{cm}}(t)$ cancels completely from the differential signal. In that idealized regime, the differential stability is limited solely by local differential gradients $\delta X_k(t)$ and uncorrelated readout noise $\epsilon_k(t)$.
+When the two resonators are perfectly matched in sensitivity (`Δ S → 0`), the CMRR approaches infinity, and the shared environmental disturbance `X_(cm)(t)` cancels completely from the differential signal. In that idealized regime, the differential stability is limited solely by local differential gradients `δ X_k(t)` and uncorrelated readout noise `ε_k(t)`.
 
-As J. A. Barnes established in foundational signal metrology, when comparing two independent frequency sources, their uncorrelated white and flicker phase noise powers add in quadrature ($\sigma_{\text{diff}}^2 = \sigma_1^2 + \sigma_2^2$), while perfectly correlated fluctuations vanish. <Citation id="barnes1966" /> David W. Allan showed that plotting two-sample stability $\sigma_y(\tau)$ for both individual channels alongside the differential ratio reveals directly whether long-term drift is suppressed or leaking through. <Citation id="allan1966" />
+As J. A. Barnes established in foundational signal metrology, when comparing two independent frequency sources, their uncorrelated white and flicker phase noise powers add in quadrature (`σ_(diff)^2 = σ_1^2 + σ_2^2`), while perfectly correlated fluctuations vanish. <Citation id="barnes1966" /> David W. Allan showed that plotting two-sample stability `σ_y(τ)` for both individual channels alongside the differential ratio reveals directly whether long-term drift is suppressed or leaking through. <Citation id="allan1966" />
 
 ## Physical leakage mechanisms in hollow copper shells
 
 In a real laboratory apparatus, common-mode rejection is bounded by four distinct physical mechanisms that prevent perfect cancellation:
 
 ### 1. Shell geometric mismatch and wall-thickness variation
-Hollow spherical shells possess modal eigenfrequencies governed by outer radius $R$, shell thickness $h$, density $\rho$, Young's modulus $E$, and Poisson's ratio $\nu$. In Protocol LOC-1, the registered compact $9.2\text{ mm}$ hollow copper shell baseline targets a breathing mode near $\sim 218\text{--}229\text{ kHz}$ (within the hypothesis-inherited $>230\text{ kHz}$ test band), whereas the motivating $3\text{--}4\text{ inch}$ ($76.2\text{--}101.6\text{ mm}$) prototype operates near $\sim 20\text{--}28\text{ kHz}$.
+Hollow spherical shells possess modal eigenfrequencies governed by outer radius `R`, shell thickness `h`, density `ρ`, Young's modulus `E`, and Poisson's ratio `ν`. In Protocol LOC-1, the registered compact `9.2 mm` hollow copper shell baseline targets a breathing mode near `~ 218--229 kHz` (within the hypothesis-inherited `>230 kHz` test band), whereas the motivating `3--4 inch` (`76.2--101.6 mm`) prototype operates near `~ 20--28 kHz`.
 
 As analyzed by Moldover, Mehl, and Greenspan (1986) in precision spherical acoustic resonators, modal frequencies and boundary layers depend directly on interior shell geometry and compliance. <Citation id="moldover1986" /> Furthermore, Bassan et al. (2010) demonstrated that real hollow metal spheres assembled from spun or machined hemispheres exhibit weld seam asymmetries, wall-thickness variations of several percent, and suspension perturbations that split degenerate modal multiplets and degrade quality factors by 20% to 60%. <Citation id="bassan2010" />
 
-If Sphere 1 has a wall thickness of $0.50\text{ mm}$ and Sphere 2 has $0.52\text{ mm}$, their stress distributions, thermal masses, and effective elastic temperature coefficients differ slightly ($\Delta S / S_0 \approx 10^{-2}$). A 1% sensitivity mismatch caps the attainable CMRR at $40\text{ dB}$, allowing 1% of shared temperature drift to contaminate the differential channel.
+If Sphere 1 has a wall thickness of `0.50 mm` and Sphere 2 has `0.52 mm`, their stress distributions, thermal masses, and effective elastic temperature coefficients differ slightly (`Δ S / S_0 ≈ 10^(-2)`). A 1% sensitivity mismatch caps the attainable CMRR at `40 dB`, allowing 1% of shared temperature drift to contaminate the differential channel.
 
 ### 2. Spatial environmental gradients inside the enclosure
-Common-mode rejection cancels only what is truly common. If an enclosure maintains a static or wandering temperature gradient $\nabla T$, the two spheres experience unequal environments:
+Common-mode rejection cancels only what is truly common. If an enclosure maintains a static or wandering temperature gradient `∇ T`, the two spheres experience unequal environments:
 
 <Equation latex="\delta T(t) = T_1(t) - T_2(t) \neq 0" label="Differential temperature gradient" />
 
-This differential temperature passes directly into the differential frequency reading with the full unattenuated single-sphere sensitivity $S_0$:
+This differential temperature passes directly into the differential frequency reading with the full unattenuated single-sphere sensitivity `S_0`:
 
 <Equation latex="y_{\text{diff,leak}}(t) \approx S_0 \cdot \delta T(t)" label="Gradient-induced differential frequency leakage" />
 
-For copper, an unmitigated spatial temperature difference of just $5\text{ mK}$ between the active mount and reference mount produces a differential fractional shift of $5 \times 10^{-7}$ ($0.5\text{ ppm}$), completely masking or mimicking an experimental effect. Spatial thermal symmetry, multi-layer radiation shielding, and co-located thermal logging are therefore as vital as matching the spheres themselves.
+For copper, an unmitigated spatial temperature difference of just `5 mK` between the active mount and reference mount produces a differential fractional shift of `5 × 10^(-7)` (`0.5 ppm`), completely masking or mimicking an experimental effect. Spatial thermal symmetry, multi-layer radiation shielding, and co-located thermal logging are therefore as vital as matching the spheres themselves.
 
 ### 3. Thermal response lag and dynamic mismatch
-Each resonator assembly possesses an effective thermal capacitance $C_{\text{th}}$ and thermal resistance $R_{\text{th}}$ through its kinematic contact points and residual gas coupling, defining an assembly thermal time constant:
+Each resonator assembly possesses an effective thermal capacitance `C_(th)` and thermal resistance `R_(th)` through its kinematic contact points and residual gas coupling, defining an assembly thermal time constant:
 
 <Equation latex="\tau_{\text{th}} = R_{\text{th}} C_{\text{th}}" label="Thermal relaxation time constant" />
 
-If Sphere 1 rests on its mount with slightly different contact pressure than Sphere 2, their thermal resistances differ ($R_{\text{th},1} \neq R_{\text{th},2}$), leading to unequal time constants ($\tau_{\text{th},1} \neq \tau_{\text{th},2}$). During a dynamic room temperature ramp, one sphere responds faster than the other. Even if their static, equilibrium sensitivities match perfectly ($\Delta S = 0$), a transient temperature ramp $\dot{T}$ generates a dynamic differential temperature offset:
+If Sphere 1 rests on its mount with slightly different contact pressure than Sphere 2, their thermal resistances differ (`R_(th,1) ≠ R_(th,2)`), leading to unequal time constants (`τ_(th,1) ≠ τ_(th,2)`). During a dynamic room temperature ramp, one sphere responds faster than the other. Even if their static, equilibrium sensitivities match perfectly (`Δ S = 0`), a transient temperature ramp `dT/dt` generates a dynamic differential temperature offset:
 
 <Equation latex="\delta T_{\text{dynamic}}(t) \approx (\tau_{\text{th},1} - \tau_{\text{th},2}) \frac{dT}{dt}" label="Dynamic thermal lag differential offset" />
 
-For a laboratory drift rate of $0.1\text{ K/hour}$ ($2.8 \times 10^{-5}\text{ K/s}$) and a time-constant mismatch of $120\text{ s}$, the dynamic lag creates a steady differential error of $\sim 3.3\text{ mK}$, corresponding to a $3.3 \times 10^{-7}$ frequency bias during active drifts.
+For a laboratory drift rate of `0.1 K/hour` (`2.8 × 10^(-5) K/s`) and a time-constant mismatch of `120 s`, the dynamic lag creates a steady differential error of `~ 3.3 mK`, corresponding to a `3.3 × 10^(-7)` frequency bias during active drifts.
 
 ### 4. Readout channel non-commonality
 In the planned apparatus, non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout to prevent transducer mass loading, while Vector Network Analyzer (VNA) sweeps provide diagnostic checks.
 
-If two separate LDV optical heads interrogate the two spheres independently, optical path length drifts, photodetector thermal sensitivities, and interferometer phase noise are uncorrelated between channels. Uncorrelated readout noise $\epsilon_1(t) - \epsilon_2(t)$ does not cancel in the difference; it adds in quadrature per the GUM formulation. <Citation id="jcgm2008" /> To achieve high common-mode rejection in the readout chain itself, common-path optical delivery or high-speed optical multiplexing across a single laser interferometer head is preferred.
+If two separate LDV optical heads interrogate the two spheres independently, optical path length drifts, photodetector thermal sensitivities, and interferometer phase noise are uncorrelated between channels. Uncorrelated readout noise `ε_1(t) - ε_2(t)` does not cancel in the difference; it adds in quadrature per the GUM formulation. <Citation id="jcgm2008" /> To achieve high common-mode rejection in the readout chain itself, common-path optical delivery or high-speed optical multiplexing across a single laser interferometer head is preferred.
 
 ## Disturbance channels and target CMRR performance
 
 To systematically control ambient drift, the measurement design must evaluate target rejection ratios across all major disturbance channels. The table below outlines the budgeted tolerances for a precision dual-sphere campaign:
 
-| Environmental disturbance channel | Typical ambient fluctuation ($X_{\text{cm}}$) | Single-sphere sensitivity ($S_0$) | Unmitigated fractional drift | Target CMRR | Residual differential leakage ($u_{\text{cm}}$) |
+| Environmental disturbance channel | Typical ambient fluctuation (`X_(cm)`) | Single-sphere sensitivity (`S_0`) | Unmitigated fractional drift | Target CMRR | Residual differential leakage (`u_(cm)`) |
 | --- | --- | --- | --- | --- | --- |
-| Ambient enclosure temperature | $\pm 0.20\text{ K}$ (peak-to-peak) | $-100\text{ ppm/K}$ (modulus softening) | $20\text{ ppm}$ ($2 \times 10^{-5}$) | $\ge 50\text{ dB}$ ($316\times$) | $\le 0.063\text{ ppm}$ ($6.3 \times 10^{-8}$) |
-| Barometric pressure / gas loading | $\pm 1.5\text{ kPa}$ (weather front) | $+0.15\text{ ppm/kPa}$ (air mass loading) | $0.23\text{ ppm}$ ($2.3 \times 10^{-7}$) | $\ge 34\text{ dB}$ ($50\times$) | $\le 0.005\text{ ppm}$ ($4.6 \times 10^{-9}$) |
-| Enclosure floor vibration | $5 \times 10^{-3}\text{ m/s}^2$ (microseisms) | Support coupling dependent | $0.05\text{ ppm}$ ($5 \times 10^{-8}$) | $\ge 40\text{ dB}$ ($100\times$) | $\le 0.0005\text{ ppm}$ ($5 \times 10^{-10}$) |
-| Shared reference clock drift | $1 \times 10^{-9}$ (uncalibrated base) | $1.0\text{ ppm/ppm}$ (direct timebase) | $0.001\text{ ppm}$ ($1 \times 10^{-9}$) | $\ge 60\text{ dB}$ ($1000\times$) | $\le 1 \times 10^{-12}$ |
+| Ambient enclosure temperature | `± 0.20 K` (peak-to-peak) | `-100 ppm/K` (modulus softening) | `20 ppm` (`2 × 10^(-5)`) | `≥ 50 dB` (`316×`) | `≤ 0.063 ppm` (`6.3 × 10^(-8)`) |
+| Barometric pressure / gas loading | `± 1.5 kPa` (weather front) | `+0.15 ppm/kPa` (air mass loading) | `0.23 ppm` (`2.3 × 10^(-7)`) | `≥ 34 dB` (`50×`) | `≤ 0.005 ppm` (`4.6 × 10^(-9)`) |
+| Enclosure floor vibration | `5 × 10^(-3) m/s^2` (microseisms) | Support coupling dependent | `0.05 ppm` (`5 × 10^(-8)`) | `≥ 40 dB` (`100×`) | `≤ 0.0005 ppm` (`5 × 10^(-10)`) |
+| Shared reference clock drift | `1 × 10^(-9)` (uncalibrated base) | `1.0 ppm/ppm` (direct timebase) | `0.001 ppm` (`1 × 10^(-9)`) | `≥ 60 dB` (`1000×`) | `≤ 1 × 10^(-12)` |
 
-As the budget demonstrates, temperature drift is the overwhelming contributor to unmitigated resonance instability. Suppressing temperature drift to the parts-per-billion regime requires both aggressive thermal enclosure isolation (reducing $X_{\text{cm}}$) and tight sensitivity matching (ensuring $\text{CMRR} \ge 50\text{ dB}$).
+As the budget demonstrates, temperature drift is the overwhelming contributor to unmitigated resonance instability. Suppressing temperature drift to the parts-per-billion regime requires both aggressive thermal enclosure isolation (reducing `X_(cm)`) and tight sensitivity matching (ensuring `CMRR ≥ 50 dB`).
 
 ## Proposed qualification protocol for common-mode rejection
 
 Before unblinding position labels or conducting confirmatory A/B relocation runs, the experimental apparatus must demonstrate its actual common-mode rejection performance under controlled conditions. The sequence below outlines a pre-confirmatory qualification protocol that complements the [LOC-1 confound register](/research/loc-1-confound-register/) and [failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/) without amending the registered study plan.
 
 <ProtocolBlock title="Proposed Common-Mode Rejection Qualification Sequence (Not a Protocol Amendment)">
-1. **Acquire a continuous stationary baseline:** Mount both Sphere 1 and Sphere 2 on identical kinematic ruby-ball seats inside the sealed chamber. Keep both spheres completely undisturbed over a 48-hour continuous acquisition. Record individual frequencies $f_1(t)$, $f_2(t)$, and the differential ratio $r(t) = f_1(t) / f_2(t)$. Compute the overlapping Allan deviation $\sigma_y(\tau)$ for all three signals. Verify that the differential curve suppresses the $1/f$ and random-walk drift slopes seen in the single-sphere records.
-2. **Inject a calibrated thermal perturbation:** Introduce a controlled, intentional temperature step of $\Delta T \approx +0.50\text{ K}$ into the environmental chamber using heating coils or thermal jacket control. Measure the resulting steady-state frequency shifts $\Delta f_1$ and $\Delta f_2$. Calculate the empirical CMRR:
-$$\text{CMRR}_{\text{meas}} = 20 \log_{10} \left| \frac{\Delta f_1 / f_{1,0}}{\Delta f_1 / f_{1,0} - \Delta f_2 / f_{2,0}} \right|$$
-Verify that $\text{CMRR}_{\text{meas}} \ge 50\text{ dB}$. If the measured rejection is below threshold, inspect sphere wall tolerances, mount contact compliance, and internal radiative shielding before proceeding.
-3. **Perform a physical spatial permutation (sphere-swap test):** Invert the physical locations of Sphere 1 and Sphere 2 within the chamber (or switch the interrogating optical beams). If the residual differential frequency offset $\Delta y_{\text{diff}}$ inverts sign, the residual is dominated by artifact sensitivity mismatch $\Delta S$. If the offset retains its sign and magnitude, it is driven by an uncancelled spatial gradient $\delta X$ across the chamber.
+1. **Acquire a continuous stationary baseline:** Mount both Sphere 1 and Sphere 2 on identical kinematic ruby-ball seats inside the sealed chamber. Keep both spheres completely undisturbed over a 48-hour continuous acquisition. Record individual frequencies `f_1(t)`, `f_2(t)`, and the differential ratio `r(t) = f_1(t) / f_2(t)`. Compute the overlapping Allan deviation `σ_y(τ)` for all three signals. Verify that the differential curve suppresses the `1/f` and random-walk drift slopes seen in the single-sphere records.
+2. **Inject a calibrated thermal perturbation:** Introduce a controlled, intentional temperature step of `Δ T ≈ +0.50 K` into the environmental chamber using heating coils or thermal jacket control. Measure the resulting steady-state frequency shifts `Δ f_1` and `Δ f_2`. Calculate the empirical CMRR as `CMRR_(meas) = 20 log_10 |(Δf_1 / f_(1,0)) / (Δf_1 / f_(1,0) - Δf_2 / f_(2,0))|`. Verify that `CMRR_(meas) ≥ 50 dB`. If the measured rejection is below threshold, inspect sphere wall tolerances, mount contact compliance, and internal radiative shielding before proceeding.
+3. **Perform a physical spatial permutation (sphere-swap test):** Invert the physical locations of Sphere 1 and Sphere 2 within the chamber (or switch the interrogating optical beams). If the residual differential frequency offset `Δ y_(diff)` inverts sign, the residual is dominated by artifact sensitivity mismatch `Δ S`. If the offset retains its sign and magnitude, it is driven by an uncancelled spatial gradient `δ X` across the chamber.
 4. **Establish the pre-registered equivalence bounds:** Propagate the empirical residual common-mode variance into the [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/) analysis framework. Define the smallest effect size of interest (SESOI) strictly above the measured common-mode leakage floor.
 </ProtocolBlock>
 
@@ -213,16 +211,16 @@ Differential subtraction cancels only shared disturbances that reach both resona
 
 ## Uncertainty budget integration and research integrity
 
-In formal metrological reporting governed by JCGM 100:2008 (GUM), common-mode leakage cannot simply be assumed to be zero. <Citation id="jcgm2008" /> Instead, the residual common-mode uncertainty term $u_{\text{cm}}$ must be explicitly budgeted into the combined standard uncertainty $u_c(y_{\text{diff}})$:
+In formal metrological reporting governed by JCGM 100:2008 (GUM), common-mode leakage cannot simply be assumed to be zero. <Citation id="jcgm2008" /> Instead, the residual common-mode uncertainty term `u_(cm)` must be explicitly budgeted into the combined standard uncertainty `u_c(y_(diff))`:
 
 <Equation latex="u_c^2(y_{\text{diff}}) = u_{\text{readout}}^2 + u_{\text{cm,leakage}}^2 + u_{\text{gradient}}^2 + u_{\text{mount}}^2 + u_{\text{transfer}}^2" label="Combined standard uncertainty for differential resonance" />
 
 Here:
-- $u_{\text{readout}}$ represents the uncorrelated LDV heterodyne detection noise,
-- $u_{\text{cm,leakage}} = (S_0 / \text{CMRR}) u(X_{\text{cm}})$ captures the fraction of ambient drift that leaks through finite sensitivity matching,
-- $u_{\text{gradient}} = S_0 u(\delta X)$ reflects residual spatial gradients between the two sphere locations,
-- $u_{\text{mount}}$ accounts for contact stiffness repeatability across kinematic seats, and
-- $u_{\text{transfer}}$ bounds mechanical and thermal transients induced by relocation handling.
+- `u_(readout)` represents the uncorrelated LDV heterodyne detection noise,
+- `u_(cm,leakage) = (S_0 / CMRR) u(X_(cm))` captures the fraction of ambient drift that leaks through finite sensitivity matching,
+- `u_(gradient) = S_0 u(δ X)` reflects residual spatial gradients between the two sphere locations,
+- `u_(mount)` accounts for contact stiffness repeatability across kinematic seats, and
+- `u_(transfer)` bounds mechanical and thermal transients induced by relocation handling.
 
 In the SPHEREVL interactive 3D simulator, virtual dual-sphere resonators can be modeled with mathematically perfect symmetry and zero spatial gradient. In physical laboratory metrology, however, symmetry is always approximate, and every claimed rejection ratio must be demonstrated through empirical calibration data.
 
