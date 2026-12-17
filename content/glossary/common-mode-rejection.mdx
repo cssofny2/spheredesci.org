@@ -6,14 +6,17 @@ category: Measurement methods
 tags: [differential measurement, drift]
 author: Project S.P.H.E.R.E.
 published: 2026-12-14
-updated: 2026-12-14
-related: [uncertainty-budget, loc-1, metrology]
+updated: 2026-12-17
+related: [common-mode-rejection-ratio, differential-measurement, uncertainty-budget, loc-1, metrology]
 keywords:
   - common-mode rejection
   - LOC-1
   - resonance measurement
+  - common-mode rejection ratio
 ---
 
 **Common-mode rejection** is why differential designs compare two channels: drift, temperature change, or clock error that affects both equally cancels in the difference. Cancellation is never perfect. Channels differ in sensitivity, timing, and local environment, so the residual common-mode leakage belongs in the uncertainty budget.
 
-LOC-1 compares a moved test sphere with a stationary reference artifact partly so shared drift can be tracked. The protocol overview notes that matched objects are not assumed identical and no enclosure makes every variable equal. See the [confound register](/research/loc-1-confound-register/).
+LOC-1 compares a moved test sphere with a stationary reference artifact partly so shared drift can be tracked. The protocol overview notes that matched objects are not assumed identical and no enclosure makes every variable equal. See our research note on [Common-mode rejection in dual-resonator metrology](/research/common-mode-rejection-dual-resonator-metrology/) and the [confound register](/research/loc-1-confound-register/).
+
+Related: [Common-mode rejection ratio (CMRR)](/glossary/common-mode-rejection-ratio/), [Differential measurement](/glossary/differential-measurement/), and [Uncertainty budget](/glossary/uncertainty-budget/).
