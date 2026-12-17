@@ -103,6 +103,16 @@ def live_url_for(path: str) -> tuple[int, str] | None:
     match = re.fullmatch(r"content/(research|glossary|knowledge)/([^/]+)\.mdx", path)
     if match:
         section, slug = match.groups()
+        # The publication builder routes by frontmatter slug when present
+        # (tools/build-publication.mjs: meta.slug || basename), so resolve
+        # it from the working tree; filename is the fallback for files
+        # that no longer exist at HEAD.
+        source = ROOT / path
+        if source.is_file():
+            head = source.read_text(encoding="utf-8", errors="ignore")[:4000]
+            slug_match = re.search(r"^slug:\s*[\"']?([a-z0-9]+(?:-[a-z0-9]+)*)", head, re.M)
+            if slug_match:
+                slug = slug_match.group(1)
         return (100 if section == "research" else 90, f"/{section}/{slug}/")
     if path == "content/whitepaper.mdx":
         return (85, "/whitepaper/")
