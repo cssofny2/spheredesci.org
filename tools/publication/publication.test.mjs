@@ -62,6 +62,14 @@ test("TOST article distinguishes illustrative tests from the proposed LOC-1A est
   assert.match(article, /not a raw-Hz margin/);
   assert.match(article, /draft amendment has not been submitted or filed/);
   assert.match(article, /α = 0\.01 would correspond to a central 98% interval for TOST/);
+  assert.match(article, /t_\(0\.95, ν\)/);
+  assert.doesNotMatch(article, /t_\(0\.05, ν\)/);
+  assert.match(article, /No numerical contrast from that material is established here/);
+  assert.match(article, /more independent placements may reduce the repeat-scatter contribution/);
+  assert.match(article, /either Quadrant 1 or 2 is equivalent/);
+  assert.match(article, /Unmodeled systematic effects may survive these controls/);
+  const register = await readFile(path.join(ROOT, "research", "loc-1-confound-register", "index.html"), "utf8");
+  assert.match(register, /it does not rule out confounds/);
 });
 
 test("knowledge and glossary routes are indexed and discoverable", async () => {
