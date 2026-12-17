@@ -6,7 +6,7 @@ seoDescription: "Why copper's temperature-dependent stiffness, not expansion, se
 slug: temperature-coefficient-copper-sphere-resonance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-10-31
-updatedDate: 2026-12-14
+updatedDate: 2026-12-17
 status: proposed
 category: Metrology
 subCategory: Thermal systematics
@@ -29,6 +29,7 @@ seoKeywords:
 canonicalUrl: https://spheredesci.org/research/temperature-coefficient-copper-sphere-resonance/
 readingTime: 8
 relatedArticles:
+  - common-mode-rejection-dual-resonator-metrology
   - uncertainty-budget-for-resonance
   - frequency-measurement-error-budget
   - resonance-change-verification-protocol
@@ -145,7 +146,7 @@ The protocol already calls for deliberately varying temperature during calibrati
 </ExperimentStep>
 
 <ExperimentStep number="3" title="Use a stationary reference and ratios">
-A matched reference artifact that never moves shares the room's temperature drift. Analyzing the ratio of the two frequencies suppresses common-mode drift, though it cannot remove a temperature difference that exists only at one position.
+A matched reference artifact that never moves shares the room's temperature drift. Analyzing the ratio of the two frequencies suppresses common-mode drift via <a href="/research/common-mode-rejection-dual-resonator-metrology/">common-mode rejection</a>, though it cannot remove a temperature difference that exists only at one position.
 </ExperimentStep>
 
 <ExperimentStep number="4" title="Alternate positions symmetrically">
