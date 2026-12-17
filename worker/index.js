@@ -412,6 +412,11 @@ export default {
     if (url.pathname === "/demo" || url.pathname === "/demo/") {
       return Response.redirect(new URL("/vl/", url.origin), 301);
     }
+    // GSC redirect error (crawled Oct 9): assets binding answered 307 for the
+    // slashless URL; make it a permanent 301 to the canonical trailing slash.
+    if (url.pathname === "/resources/equipment") {
+      return Response.redirect(new URL("/resources/equipment/", url.origin), 301);
+    }
     if (url.pathname.startsWith(MEDIA_PREFIX)) return serveMedia(req, env);
     if (url.pathname === "/api/analytics/event") {
       try {
