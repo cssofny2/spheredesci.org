@@ -105,7 +105,7 @@ To appreciate why a differential design is mandatory, consider the thermal sensi
 
 <Equation latex="(1 / f_0) (df / dT) ≈ -10^(-4) K^(-1) (-100 ppm/K)" label="Fractional temperature coefficient of copper acoustic resonance" />
 
-Crucially, this sensitivity is dominated not by thermal expansion (+16 ppm/K in linear dimension, which lowers frequency by roughly +8 ppm/K), but by the temperature dependence of copper's elastic shear and Young's moduli (`dln E / dT ≈ -3.2 × 10^(-4) K^(-1)`), which softens the material as it warms.
+Crucially, this sensitivity is dominated not by thermal expansion (+16 ppm/K in linear dimension, contributing roughly +8 ppm/K to frequency when the accompanying density change is included), but by the temperature dependence of copper's elastic shear and Young's moduli (`dln E / dT ≈ -3.2 × 10^(-4) K^(-1)`), which softens the material as it warms.
 
 In an experiment targeting fractional frequency resolution between `10^(-6)` and `10^(-8)`, a temperature drift of merely `0.01 K` (10 millikelvin) produces an apparent fractional shift of `10^(-6)` (1 ppm). In an unshielded laboratory, ambient room temperature excursions of `0.5 K` to `1.0 K` are common, generating frequency excursions of `50 ppm` to `100 ppm`—orders of magnitude larger than any hypothesized locational residual.
 
@@ -148,7 +148,7 @@ As J. A. Barnes established in foundational signal metrology, when comparing two
 In a real laboratory apparatus, common-mode rejection is bounded by four distinct physical mechanisms that prevent perfect cancellation:
 
 ### 1. Shell geometric mismatch and wall-thickness variation
-Hollow spherical shells possess modal eigenfrequencies governed by outer radius `R`, shell thickness `h`, density `ρ`, Young's modulus `E`, and Poisson's ratio `ν`. In Protocol LOC-1, the registered compact `9.2 mm` hollow copper shell baseline targets a breathing mode near `~ 218--229 kHz` (within the hypothesis-inherited `>230 kHz` test band), whereas the motivating `3--4 inch` (`76.2--101.6 mm`) prototype operates near `~ 20--28 kHz`.
+Hollow spherical shells possess modal eigenfrequencies governed by outer radius `R`, shell thickness `h`, density `ρ`, Young's modulus `E`, and Poisson's ratio `ν`. For the registered compact `9.2 mm` hollow copper shell baseline, the estimated breathing mode near `~ 218--229 kHz` is below the separate hypothesis-inherited `>230 kHz` test band, whereas the motivating `3--4 inch` (`76.2--101.6 mm`) prototype operates near `~ 20--28 kHz`.
 
 As analyzed by Moldover, Mehl, and Greenspan (1986) in precision spherical acoustic resonators, modal frequencies and boundary layers depend directly on interior shell geometry and compliance. <Citation id="moldover1986" /> Furthermore, Bassan et al. (2010) demonstrated that real hollow metal spheres assembled from spun or machined hemispheres exhibit weld seam asymmetries, wall-thickness variations of several percent, and suspension perturbations that split degenerate modal multiplets and degrade quality factors by 20% to 60%. <Citation id="bassan2010" />
 
@@ -187,7 +187,7 @@ To systematically control ambient drift, the measurement design must evaluate ta
 
 | Environmental disturbance channel | Typical ambient fluctuation (`X_(cm)`) | Single-sphere sensitivity (`S_0`) | Unmitigated fractional drift | Target CMRR | Residual differential leakage (`u_(cm)`) |
 | --- | --- | --- | --- | --- | --- |
-| Ambient enclosure temperature | `± 0.20 K` (peak-to-peak) | `-100 ppm/K` (modulus softening) | `20 ppm` (`2 × 10^(-5)`) | `≥ 50 dB` (`316×`) | `≤ 0.063 ppm` (`6.3 × 10^(-8)`) |
+| Ambient enclosure temperature | `0.20 K` (peak-to-peak) | `-100 ppm/K` (modulus softening) | `20 ppm` (`2 × 10^(-5)`) | `≥ 50 dB` (`316×`) | `≤ 0.063 ppm` (`6.3 × 10^(-8)`) |
 | Barometric pressure / gas loading | `± 1.5 kPa` (weather front) | `+0.15 ppm/kPa` (air mass loading) | `0.23 ppm` (`2.3 × 10^(-7)`) | `≥ 34 dB` (`50×`) | `≤ 0.005 ppm` (`4.6 × 10^(-9)`) |
 | Enclosure floor vibration | `5 × 10^(-3) m/s^2` (microseisms) | Support coupling dependent | `0.05 ppm` (`5 × 10^(-8)`) | `≥ 40 dB` (`100×`) | `≤ 0.0005 ppm` (`5 × 10^(-10)`) |
 | Shared reference clock drift | `1 × 10^(-9)` (uncalibrated base) | `1.0 ppm/ppm` (direct timebase) | `0.001 ppm` (`1 × 10^(-9)`) | `≥ 60 dB` (`1000×`) | `≤ 1 × 10^(-12)` |
@@ -200,9 +200,9 @@ Before unblinding position labels or conducting confirmatory A/B relocation runs
 
 <ProtocolBlock title="Proposed Common-Mode Rejection Qualification Sequence (Not a Protocol Amendment)">
 1. **Acquire a continuous stationary baseline:** Mount both Sphere 1 and Sphere 2 on identical kinematic ruby-ball seats inside the sealed chamber. Keep both spheres completely undisturbed over a 48-hour continuous acquisition. Record individual frequencies `f_1(t)`, `f_2(t)`, and the differential ratio `r(t) = f_1(t) / f_2(t)`. Compute the overlapping Allan deviation `σ_y(τ)` for all three signals. Verify that the differential curve suppresses the `1/f` and random-walk drift slopes seen in the single-sphere records.
-2. **Inject a calibrated thermal perturbation:** Introduce a controlled, intentional temperature step of `Δ T ≈ +0.50 K` into the environmental chamber using heating coils or thermal jacket control. Measure the resulting steady-state frequency shifts `Δ f_1` and `Δ f_2`. Calculate the empirical CMRR as `CMRR_(meas) = 20 log_10 |(Δf_1 / f_(1,0)) / (Δf_1 / f_(1,0) - Δf_2 / f_(2,0))|`. Verify that `CMRR_(meas) ≥ 50 dB`. If the measured rejection is below threshold, inspect sphere wall tolerances, mount contact compliance, and internal radiative shielding before proceeding.
-3. **Perform a physical spatial permutation (sphere-swap test):** Invert the physical locations of Sphere 1 and Sphere 2 within the chamber (or switch the interrogating optical beams). If the residual differential frequency offset `Δ y_(diff)` inverts sign, the residual is dominated by artifact sensitivity mismatch `Δ S`. If the offset retains its sign and magnitude, it is driven by an uncancelled spatial gradient `δ X` across the chamber.
-4. **Establish the pre-registered equivalence bounds:** Propagate the empirical residual common-mode variance into the [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/) analysis framework. Define the smallest effect size of interest (SESOI) strictly above the measured common-mode leakage floor.
+2. **Inject a calibrated thermal perturbation:** Introduce a controlled, intentional temperature step of `Δ T ≈ +0.50 K` into the environmental chamber using heating coils or thermal jacket control. Measure the resulting steady-state frequency shifts `Δ f_1` and `Δ f_2`. Calculate the empirical CMRR as `CMRR_(meas) = 20 log_10 |((Δf_1 / f_(1,0) + Δf_2 / f_(2,0)) / 2) / (Δf_1 / f_(1,0) - Δf_2 / f_(2,0))|`. Verify that `CMRR_(meas) ≥ 50 dB`. If the measured rejection is below threshold, inspect sphere wall tolerances, mount contact compliance, and internal radiative shielding before proceeding.
+3. **Perform a physical spatial permutation (sphere-swap test):** Exchange the physical locations of Sphere 1 and Sphere 2, keeping the differential signal ordered by artifact identity. Under stable common-mode conditions and comparable mounting, a spatial-gradient contribution reverses sign, while the common-mode sensitivity-mismatch contribution retains its sign. Mixed contributions require analysis of both configurations; a beam swap alone is not a physical sphere swap.
+4. **Plan equivalence bounds before confirmatory collection:** Calibration can inform a future proposed amendment and uncertainty assessment for a [Two One-Sided Tests (TOST)](/glossary/tost-equivalence-testing/) analysis. Specify and freeze the smallest effect size of interest (SESOI) and equivalence bounds before confirmatory data collection; do not retrospectively change the registered plan or treat a proposed amendment as submitted.
 </ProtocolBlock>
 
 <WarningBox title="Common-mode cancellation does not eliminate local relocation confounds">
@@ -211,16 +211,18 @@ Differential subtraction cancels only shared disturbances that reach both resona
 
 ## Uncertainty budget integration and research integrity
 
-In formal metrological reporting governed by JCGM 100:2008 (GUM), common-mode leakage cannot simply be assumed to be zero. <Citation id="jcgm2008" /> Instead, the residual common-mode uncertainty term `u_(cm)` must be explicitly budgeted into the combined standard uncertainty `u_c(y_(diff))`:
+In formal metrological reporting governed by JCGM 100:2008 (GUM), common-mode leakage cannot simply be assumed to be zero. <Citation id="jcgm2008" /> For signed output-error contributions `e_i` from the sources below, the combined variance includes their covariances:
 
-<Equation latex="u_c^2(y_(diff)) = u_(readout)^2 + u_(cm,leakage)^2 + u_(gradient)^2 + u_(mount)^2 + u_(transfer)^2" label="Combined standard uncertainty for differential resonance" />
+<Equation latex="u_c^2(y_(diff)) = Σ_i u^2(e_i) + 2 Σ_(i&lt;j) cov(e_i, e_j)" label="Combined variance including covariance between error contributions" />
 
 Here:
 - `u_(readout)` represents the uncorrelated LDV heterodyne detection noise,
-- `u_(cm,leakage) = (S_0 / CMRR) u(X_(cm))` captures the fraction of ambient drift that leaks through finite sensitivity matching,
-- `u_(gradient) = S_0 u(δ X)` reflects residual spatial gradients between the two sphere locations,
+- `u_(cm,leakage) = |S_0 / CMRR| u(X_(cm))` captures the fraction of ambient drift that leaks through finite sensitivity matching,
+- `u_(gradient) = |S_0| u(δ X)` reflects residual spatial gradients between the two sphere locations,
 - `u_(mount)` accounts for contact stiffness repeatability across kinematic seats, and
 - `u_(transfer)` bounds mechanical and thermal transients induced by relocation handling.
+
+Temperature and handling can affect several contributions together, so their covariances must be evaluated or justified as negligible rather than presumed zero. The sum of squared uncertainties alone applies only when all relevant pairwise covariances are zero.
 
 In the SPHEREVL interactive 3D simulator, virtual dual-sphere resonators can be modeled with mathematically perfect symmetry and zero spatial gradient. In physical laboratory metrology, however, symmetry is always approximate, and every claimed rejection ratio must be demonstrated through empirical calibration data.
 
