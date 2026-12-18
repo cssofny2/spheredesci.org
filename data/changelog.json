@@ -1,6 +1,6 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.4",
+  "current_version": "1.6.5",
   "released": "2026-12-17",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
@@ -9,6 +9,27 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.6.5",
+      "date": "2026-12-17",
+      "title": "Canonical funding scope correction",
+      "scope": "Corrections",
+      "summary": "Homepage and updates now lead with the canonical active funding scope: $10,000 readiness ceiling within a $50,000 staged target, $0 raised. Earlier larger phase figures are historical contingent planning references only.",
+      "changes": [
+        {
+          "type": "fixed",
+          "text": "Replaced homepage hero and funding-phase figures (~$86k / ~$2.1M) with $10k readiness within $50k staged, $0 raised.",
+          "href": "/transparency/",
+          "link_label": "Budget & transparency"
+        },
+        {
+          "type": "fixed",
+          "text": "Annotated the October 14 updates entry as superseded by the canonical funding scope.",
+          "href": "/updates/",
+          "link_label": "Updates"
+        }
+      ]
+    },
     {
       "version": "1.6.4",
       "date": "2026-12-17",
