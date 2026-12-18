@@ -1,0 +1,30 @@
+---
+title: "Mounting compliance"
+description: "The mechanical flexibility of support fixtures holding an acoustic resonator, defining how boundary conditions shift natural frequencies."
+slug: mounting-compliance
+category: Metrology
+tags: [mounting compliance, contact stiffness, resonance, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-18
+updated: 2026-12-18
+related: [contact-stiffness, resonance, metrology, quality-factor]
+keywords:
+  - mounting compliance
+  - boundary conditions
+  - fixture elasticity
+  - acoustic resonator mounting
+---
+
+**Mounting compliance** is the mechanical flexibility or reciprocal stiffness of the support structure holding an acoustic resonator. It characterizes how much the fixture yields elastically under dynamic vibrational forces and static preloads.
+
+In theoretical acoustics, resonant frequency formulas—such as Horace Lamb's equations for spherical shells—assume ideal traction-free boundaries. Under free conditions, no external forces oppose surface motion. In a laboratory apparatus, however, a physical resonator must rest on mechanical supports against gravity or couple to excitation hardware.
+
+The compliance of the mounting interface determines how boundary conditions perturb natural frequencies:
+
+<Equation latex="Delta f / f_0 ≈ (1 / (2 omega_0^2 M_eff)) sum_i k_c,i u^2(x_i)" label="Frequency shift from mounting compliance" />
+
+where `k_c,i` is the localized contact stiffness at support coordinate `x_i`, `M_eff` is the modal effective mass, and `u(x_i)` is the mode displacement at the interface. A rigid support fixture acts as an added boundary constraint, shifting natural frequencies upward. A compliant support introduces a coupled mass-spring resonance and acoustic transmission loss.
+
+In relocation experiments like Protocol LOC-1, differences in mounting compliance between measurement stations can mimic an apparent locational contrast. Metrology protocols mitigate this confound by placing kinematic supports at vibrational nodal lines and verifying lift-and-reseat repeatability.
+
+Related: [Mounting compliance in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/), [Contact stiffness](/glossary/contact-stiffness/), [Resonance](/glossary/resonance/), and [Metrology](/glossary/metrology/).
