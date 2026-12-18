@@ -28,7 +28,7 @@ seoKeywords:
   - thermal drift suppression
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-17
-updatedDate: 2026-12-17
+updatedDate: 2026-12-18
 status: proposed
 canonicalUrl: https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/
 relatedArticles:
@@ -36,6 +36,7 @@ relatedArticles:
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
   - loc-1-confound-register
+  - mounting-compliance-spherical-resonator-metrology
 knowledge:
   - metrology
   - resonance
@@ -170,7 +171,7 @@ Each resonator assembly possesses an effective thermal capacitance `C_(th)` and 
 
 <Equation latex="τ_(th) = R_(th) C_(th)" label="Thermal relaxation time constant" />
 
-If Sphere 1 rests on its mount with slightly different contact pressure than Sphere 2, their thermal resistances differ (`R_(th,1) ≠ R_(th,2)`), leading to unequal time constants (`τ_(th,1) ≠ τ_(th,2)`). During a dynamic room temperature ramp, one sphere responds faster than the other. Even if their static, equilibrium sensitivities match perfectly (`Δ S = 0`), a transient temperature ramp `dT/dt` generates a dynamic differential temperature offset:
+If Sphere 1 rests on its mount with slightly different contact pressure or [mounting compliance and contact stiffness](/research/mounting-compliance-spherical-resonator-metrology/) than Sphere 2, their thermal resistances differ (`R_(th,1) ≠ R_(th,2)`), leading to unequal time constants (`τ_(th,1) ≠ τ_(th,2)`). During a dynamic room temperature ramp, one sphere responds faster than the other. Even if their static, equilibrium sensitivities match perfectly (`Δ S = 0`), a transient temperature ramp `dT/dt` generates a dynamic differential temperature offset:
 
 <Equation latex="δT_(dynamic)(t) ≈ (τ_(th,1) - τ_(th,2)) dT/dt" label="Dynamic thermal lag differential offset" />
 
