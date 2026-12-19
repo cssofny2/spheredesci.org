@@ -10,7 +10,7 @@ tags:
   - resonance
 author: Project S.P.H.E.R.E.
 published: 2026-10-21
-updated: 2026-12-16
+updated: 2026-12-19
 related:
   - common-mode-rejection-dual-resonator-metrology
   - frequency-measurement-error-budget
@@ -18,6 +18,7 @@ related:
   - allan-deviation-resonance-frequency-stability
   - laser-doppler-vibrometry-spherical-resonator-readout
   - tost-equivalence-testing-bounded-null-resonance
+  - gas-loading-spherical-resonator-damping
 knowledge:
   - metrology
   - resonance
@@ -53,7 +54,7 @@ The project’s registered <a href="/protocol/">LOC-1 protocol</a> remains the g
 
 Repeated readings can vary even when the underlying condition is unchanged. This random variation may be summarized statistically, subject to the assumptions of the analysis. A systematic effect, such as a temperature-dependent shift or a change in mounting, can move readings in one direction and may not be revealed by repeatability alone. Over longer runs, <a href="/research/allan-deviation-resonance-frequency-stability/">Allan deviation analysis</a> and differential <a href="/research/common-mode-rejection-dual-resonator-metrology/">common-mode rejection</a> help distinguish random scatter and shared environmental drift from candidate contrast signals across candidate averaging windows.
 
-For each contribution, record its source, evidence, model, sensitivity, and treatment. Typical candidates include temperature, timing, instrument calibration, alignment, mounting, vibration, and changes in the measurement chain. Which terms matter depends on the apparatus and the claimed comparison. For non-contact optical readout, [laser Doppler vibrometry metrology](/research/laser-doppler-vibrometry-spherical-resonator-readout/) introduces specific uncertainty terms for speckle decorrelation, optical path turbulence, and demodulator phase linearity that must be evaluated alongside thermal and mounting terms.
+For each contribution, record its source, evidence, model, sensitivity, and treatment. Typical candidates include temperature, timing, instrument calibration, alignment, mounting, vibration, and changes in the measurement chain. Ambient gas creates inertial virtual mass shifts and acoustic radiation damping that must be budgeted or eliminated in vacuum; see [gas loading and acoustic radiation damping in spherical resonators](/research/gas-loading-spherical-resonator-damping/). For non-contact optical readout, [laser Doppler vibrometry metrology](/research/laser-doppler-vibrometry-spherical-resonator-readout/) introduces specific uncertainty terms for speckle decorrelation, optical path turbulence, and demodulator phase linearity that must be evaluated alongside thermal and mounting terms.
 
 ## Combine contributions only under stated assumptions
 

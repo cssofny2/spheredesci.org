@@ -28,7 +28,7 @@ seoKeywords:
   - thermal drift suppression
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-17
-updatedDate: 2026-12-17
+updatedDate: 2026-12-19
 status: proposed
 canonicalUrl: https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/
 relatedArticles:
@@ -36,6 +36,7 @@ relatedArticles:
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
   - loc-1-confound-register
+  - gas-loading-spherical-resonator-damping
 knowledge:
   - metrology
   - resonance
@@ -192,7 +193,7 @@ To systematically control ambient drift, the measurement design must evaluate ta
 | Enclosure floor vibration | `5 × 10^(-3) m/s^2` (microseisms) | Support coupling dependent | `0.05 ppm` (`5 × 10^(-8)`) | `≥ 40 dB` (`100×`) | `≤ 0.0005 ppm` (`5 × 10^(-10)`) |
 | Shared reference clock drift | `1 × 10^(-9)` (uncalibrated base) | `1.0 ppm/ppm` (direct timebase) | `0.001 ppm` (`1 × 10^(-9)`) | `≥ 60 dB` (`1000×`) | `≤ 1 × 10^(-12)` |
 
-As the budget demonstrates, temperature drift is the overwhelming contributor to unmitigated resonance instability. Suppressing temperature drift to the parts-per-billion regime requires both aggressive thermal enclosure isolation (reducing `X_(cm)`) and tight sensitivity matching (ensuring `CMRR ≥ 50 dB`).
+As the budget demonstrates, temperature drift is the overwhelming contributor to unmitigated resonance instability. Suppressing temperature drift to the parts-per-billion regime requires both aggressive thermal enclosure isolation (reducing `X_(cm)`) and tight sensitivity matching (ensuring `CMRR ≥ 50 dB`). Likewise, for barometric fluctuations, virtual mass shifts and boundary layer dissipation alter resonance peaks unless evacuated; see the dedicated study on [gas loading and acoustic radiation damping](/research/gas-loading-spherical-resonator-damping/).
 
 ## Proposed qualification protocol for common-mode rejection
 
