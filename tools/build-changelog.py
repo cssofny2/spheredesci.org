@@ -274,60 +274,17 @@ def build_changelog_page(data: dict) -> str:
 def build_homepage_section(data: dict) -> str:
     cur_ver = data["current_version"].lstrip("v")
     released = data["released"]
-    releases = data["releases"]
-    latest = releases[0]
-    recent = releases[:HOME_RELEASES_LIMIT]
-    repo_url = data.get(
-        "repository_commits_url",
-        "https://github.com/cssofny2/spheredesci.org/commits/main/",
-    )
-
-    recent_html = "".join(
-        render_release_item(r, is_latest=(i == 0), heading_tag="h3", include_id=False)
-        for i, r in enumerate(recent)
-    )
-
+    latest = data["releases"][0]
     return (
         f'{MARKER_START}\n'
-        '    <!-- Chapter 08: Site Version & Chronological Release Log -->\n'
-        '    <section id="changelog" class="home-band band-deep">\n'
-        '        <div class="band-inner">\n'
-        '            <header class="chapter-head" data-tone="cyan">\n'
-        '                <div class="chapter-emblem"><svg class="ni" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-changelog"/></svg></div>\n'
-        '                <div class="chapter-copy">\n'
-        '                    <p class="chapter-kicker">08 &middot; Site Version &amp; Release Log</p>\n'
-        '                    <h2 class="chapter-title">Latest changes to spheredesci.org</h2>\n'
-        '                    <p class="chapter-lead">Every public website release is versioned and logged chronologically so visitors can see exactly what changed. Website versions track site releases only&mdash;not experimental measurements or protocol amendments.</p>\n'
-        '                </div>\n'
-        '            </header>\n'
-        '\n'
-        '            <div class="cl-banner" role="region" aria-label="Current website version">\n'
-        '                <div class="cl-banner-ver">\n'
-        '                    <div class="cl-ver-stamp">\n'
-        '                        <span class="cl-ver-stamp-label">Site Version</span>\n'
-        f'                        <span class="cl-ver-stamp-num">v{esc(cur_ver)}</span>\n'
-        '                    </div>\n'
-        '                    <div class="cl-banner-copy">\n'
-        f'                        <p class="cl-banner-title">{esc(latest["title"])}</p>\n'
-        f'                        <p class="cl-banner-meta">Released <time datetime="{esc(released)}">{human(released)}</time> &middot; {len(releases)} documented releases in chronological order</p>\n'
-        '                    </div>\n'
-        '                </div>\n'
-        '                <div class="cl-banner-actions">\n'
-        '                    <a class="hero-btn hero-btn-ghost" href="/changelog/">Full release history <span aria-hidden="true">&rarr;</span></a>\n'
-        '                </div>\n'
-        '            </div>\n'
-        '\n'
-        f'            <ol class="cl-list" aria-label="Latest website changes in chronological order">{recent_html}</ol>\n'
-        '\n'
-        '            <div class="cl-foot-bar">\n'
-        f'                <span>Showing the latest {len(recent)} of {len(releases)} website releases (newest first).</span>\n'
-        f'                <span><a href="/changelog/">Browse all {len(releases)} releases</a> &middot; <a href="/updates/">Project roadmap</a> &middot; <a href="{esc(repo_url)}" rel="noopener">GitHub commits</a></span>\n'
-        '            </div>\n'
-        '        </div>\n'
-        '    </section>\n'
-        f'    {MARKER_END}'
+        '  <section id="changelog" class="sh-changelog" aria-label="Latest website changes">\n'
+        '    <div class="sh-wrap sh-changelog-inner">\n'
+        f'      <p><strong>Site v{esc(cur_ver)}</strong> &middot; {esc(latest["title"])} &middot; <time datetime="{esc(released)}">{human(released)}</time></p>\n'
+        '      <p><a href="/changelog/">Full release history</a> &middot; <a href="/updates/">Project roadmap</a></p>\n'
+        '    </div>\n'
+        '  </section>\n'
+        f'  {MARKER_END}'
     )
-
 
 def main() -> int:
     check = "--check" in sys.argv
