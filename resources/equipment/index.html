@@ -197,19 +197,20 @@
 </div>
 </article>
 
-<article class="eq-card" id="optical-table">
+<article class="eq-card" id="twin-platforms">
 <div class="eq-card-head">
 <p class="eq-kicker">05 &middot; Mechanical Noise Control</p>
 <h3>Twin Controlled Measurement Platforms (planned, not built)</h3>
-<p><strong>Primary selection: none — no vendor selected.</strong> Apparatus correction (2026-12-19): not a table. The planned apparatus is two identical controlled measurement platforms — identical spheres, hardware, and enclosures — each with seismic/vibration damping, fully enclosed double Faraday-layered shielding, an extremely high vacuum chamber for thermal stability, and precise servo/motor electronic positioning to programmed/calculated coordinates (servo repeatability TBD). Both platforms measure synchronously at exact calibrated times in a logical sequence, because Earth&rsquo;s rotation, orbit, and solar motion change exact position moment to moment. Pre-results: no lab, instrument, or results; $0 raised.</p>
+<p><strong>Primary selection: none — no vendor selected.</strong> Apparatus correction (2026-12-19): not a table. The planned apparatus is two identical controlled measurement platforms — identical spheres, hardware, and enclosures — each with seismic/vibration damping, fully enclosed double Faraday-layered shielding, an ultra-high-vacuum chamber (target 1&times;10<sup>&minus;7</sup> mbar), and piezo servo positioning (&le;1 &micro;m repeatability requirement, independently demonstrated). A/B sit on a common frame at the same height, starting 0.40 m apart. Frozen vs qualification-gated detail: <a href="/protocol/#frozen-vs-gated">protocol design table</a>. Both platforms measure synchronously at exact calibrated times in a logical sequence, because Earth&rsquo;s rotation, orbit, and solar motion change exact position moment to moment. Pre-results: no lab, instrument, or results; $0 raised.</p>
 </div>
 <div class="eq-card-grid">
 <div>
 <h4>Vendor, model, specifications &amp; pricing</h4>
 <ul>
 <li><strong>Vendor / make / model:</strong> TBD — no vendor, model, or quotation selected for either platform.</li>
-<li><strong>Key specifications (all TBD by qualification):</strong> damping performance, double-Faraday shielding effectiveness including every penetration, vacuum pressure and thermal stability, servo positioning range/repeatability, LDV optical access through the vacuum/shield boundary, and residual gradients between the two platforms.</li>
-<li><strong>Pricing:</strong> not quoted. The twin design is written in as the design; budget will be re-costed after design freeze and staged funding revised accordingly. No prices are invented here.</li>
+<li><strong>Frozen specifications:</strong> UHV target 1&times;10<sup>&minus;7</sup> mbar, matched chambers with &Delta;p logged, metal seals, no polymers in the vacuum volume; double Faraday enclosure, staggered seams/penetrations, filtered feedthroughs, fibre-only data out, high-permeability magnetic layer, shielding verified to IEEE 299.1; LDV through a wedged conductive-coated window with reference beam; electrostatic excitation, minimal-contact support; piezo servo &le;1 &micro;m demonstrated by independent metrology; single simultaneous DAQ &ge;250 kS/s on a GPSDO clock with measured channel skew; thermally matched platforms with a gradient halt rule.</li>
+<li><strong>Qualification-gated:</strong> exact vacuum operating point and &Delta;p tolerance, shielding attenuation targets, drive amplitude/support loss, demonstrated positioning figures, skew tolerance, thermal halt threshold, damping performance, and residual inter-platform gradients.</li>
+<li><strong>Pricing:</strong> not quoted. Budget is re-costed from vendor quotes; the first funded stage is single-platform development only, then an identical second platform. No prices are invented here.</li>
 </ul>
 </div>
 <div>
@@ -218,7 +219,7 @@
 <li><strong>Typical use:</strong> Stable optical alignment, microscopy, interferometry, photonics and precision metrology.</li>
 <li><strong>Experiment use:</strong> Reduce and measure mechanical coupling into the sphere fixture and vibrometer optical path; compare isolated and deliberately perturbed control runs.</li>
 <li><strong>Alternatives:</strong> component-level damping/shielding/vacuum/servo subsystems to be compared during readiness; no complete-platform alternative is selected.</li>
-<li><strong>Qualification gate:</strong> Measure damping transfer, shielding effectiveness with all feedthroughs fitted, vacuum/thermal stability, servo repeatability, LDV readout through the chamber window, and inter-platform residual gradients; prove common-mode cancellation with swap, ABBA, and sham runs before confirmatory data.</li>
+<li><strong>Qualification gate:</strong> Measure damping transfer, IEEE 299.1 shielding effectiveness with all feedthroughs fitted, vacuum/thermal stability, piezo repeatability by independent metrology, LDV readout through the wedged window, DAQ channel skew, and inter-platform residual gradients; pilot A/B at 0.20 / 0.40 / 0.80 m, then freeze separation and &delta; in LOC-1A; prove common-mode cancellation with swaps, ABBA, and sham runs before confirmatory data.</li>
 </ul>
 </div>
 </div>
@@ -295,7 +296,7 @@
 <a href="#vna">02 &middot; Vector Network Analyzer</a>
 <a href="#rf-shield">03 &middot; RF Shielded Enclosure</a>
 <a href="#thermal-chamber">04 &middot; Temperature &amp; Humidity Chamber</a>
-<a href="#optical-table">05 &middot; Twin Platforms</a>
+<a href="#twin-platforms">05 &middot; Twin Platforms</a>
 <a href="#calibrator">06 &middot; Power Quality Calibrator</a>
 <a href="#phased-plan">Phased acquisition plan</a>
 <a href="#source-notes">Source notes</a>
