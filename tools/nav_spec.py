@@ -56,6 +56,13 @@ NAV_SECTIONS = [
         "blurb": "Research notes, core metrology concepts & plain-language guides",
         "items": [
             {
+                "key": "understand",
+                "href": "/understand/",
+                "label": "Understand (plain English)",
+                "desc": "Does every object contain its location? Start here",
+                "icon": "ni-learn",
+            },
+            {
                 "key": "research",
                 "href": "/research/",
                 "label": "Research journal",

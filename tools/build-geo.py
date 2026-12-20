@@ -47,7 +47,7 @@ def faq_section(items, heading="Frequently asked questions", section_id="page-fa
     )
     markup = ('<!--geo-faq:start--><section class="geo-faq" aria-labelledby="%s"><h2 id="%s">%s</h2>%s</section><!--geo-faq:end-->'
               % (section_id, section_id, esc(heading), body))
-    return markup, faq_node(items)
+    return markup, None  # FAQ rich results deprecated; visible FAQs only, no FAQPage schema
 
 
 def faq_node(items):
@@ -69,27 +69,14 @@ def page_faqs(page_html):
 
 
 def set_faq_schema(page_html, node, url):
+    # FAQPage schema removed sitewide (rich results deprecated); strip any existing node.
     def repl(m):
-        try:
-            data = json.loads(m.group(2))
-        except ValueError:
-            return m.group(0)
+        try: data = json.loads(m.group(2))
+        except ValueError: return m.group(0)
         graph = data.get("@graph")
-        if graph is None:
-            return m.group(0)
-        node_out = dict(node)
-        node_out["@id"] = url + "#faq"
-        indices = [i for i, n in enumerate(graph) if n.get("@type") == "FAQPage"]
-        if len(indices) == 1 and graph[indices[0]] == node_out:
-            return m.group(0)
-        if indices:
-            first_idx = indices[0]
-            graph[:] = [n for i, n in enumerate(graph) if i == first_idx or n.get("@type") != "FAQPage"]
-            graph[first_idx] = node_out
-        else:
-            graph.append(node_out)
+        if graph is None: return m.group(0)
+        graph[:] = [n for n in graph if n.get("@type") != "FAQPage"]
         return m.group(1) + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + m.group(3)
-
     return LD_RE.sub(repl, page_html, count=1)
 
 

@@ -55,6 +55,8 @@ Allow: /changelog/
 Allow: /vl/
 Allow: /collaborate/
 Allow: /newsletter/
+Allow: /search/
+Allow: /understand/
 Disallow: /api/
 Disallow: /admin/
 Disallow: /404.html
