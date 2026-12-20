@@ -1,6 +1,6 @@
 ---
 title: "Why a resonance measurement needs an uncertainty budget"
-seoTitle: "Resonance uncertainty budget | Project S.P.H.E.R.E."
+seoTitle: "Measurement Uncertainty Budget (GUM) for Resonance"
 description: "A practical guide to separating measured frequency changes from drift, calibration limits, and environmental effects in a proposed resonance experiment."
 slug: uncertainty-budget-for-resonance
 category: Measurement methods
@@ -72,3 +72,14 @@ Project S.P.H.E.R.E. is at the proposal stage. No measurement results are claime
 Related research: [Gas loading and acoustic radiation damping in spherical resonator metrology](/research/gas-loading-spherical-resonator-damping/).
 
 Related research: [RF galvanic isolation and ground-loop suppression in resonator metrology](/research/rf-galvanic-isolation-resonator-metrology/).
+
+## GUM-style budget template
+
+| Source | Type (A/B) | Standard uncertainty | Sensitivity | Correlated with |
+|---|---|---|---|---|
+| Thermal drift | B | from calibration | Hz/K | environment |
+| Peak fitting | A | from repeats | 1 | readout noise |
+| Clock/reference | B | from specification | fractional | timing |
+| Support coupling | B | from qualification | Hz | mounting |
+
+Combine independent terms in quadrature; document correlated terms separately instead of treating them as independent. Definition: [uncertainty budget](/glossary/uncertainty-budget/). Plain-English guide: [measurement uncertainty and metrology](/learn/measurement-uncertainty-and-metrology/).
