@@ -4,8 +4,48 @@
     <loc>https://spheredesci.org/</loc>
     <lastmod>2026-12-12</lastmod>
     <image:image>
-      <image:loc>https://spheredesci.org/assets/vl/vl-banner.svg</image:loc>
-      <image:caption>SPHEREVL Level 0 educational resonance simulator banner (not real measurements)</image:caption>
+      <image:loc>https://spheredesci.org/assets/brand/og-image.png</image:loc>
+      <image:caption>Illustration of a polished copper sphere surrounded by measurement instruments</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/twin-chambers.svg</image:loc>
+      <image:caption>Two identical platforms diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/earth-motion.svg</image:loc>
+      <image:caption>Why measure at the same instant? diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/swap-abba.svg</image:loc>
+      <image:caption>Swap, then swap back diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/sham-controls.svg</image:loc>
+      <image:caption>Sham moves diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/vacuum-faraday.svg</image:loc>
+      <image:caption>Vacuum and shielding layers diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/servo-positioning.svg</image:loc>
+      <image:caption>Precise servo positioning diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/laser-window.svg</image:loc>
+      <image:caption>Laser readout diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/frequency-shift.svg</image:loc>
+      <image:caption>The ring itself diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/publish-either-way.svg</image:loc>
+      <image:caption>Publish either way diagram</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/diagrams-bright/roadmap-funding.svg</image:loc>
+      <image:caption>Roadmap and money diagram</image:caption>
     </image:image>
   </url>
   <url>
@@ -26,7 +66,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/changelog/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/charter/</loc>
@@ -46,11 +86,15 @@
   </url>
   <url>
     <loc>https://spheredesci.org/faq/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/allan-deviation/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ant-b-01/</loc>
@@ -61,8 +105,36 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/blind-analysis/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/bounded-null/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/common-mode-rejection-ratio/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/common-mode-rejection/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/composite-null-hypothesis/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/dead-time/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/decentralized-science/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/differential-measurement/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/digital-twin/</loc>
@@ -73,12 +145,20 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/equivalence-margin/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/estimand/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/fair-principles/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/frequency-stability/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/frf/</loc>
@@ -89,12 +169,16 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/heterodyne-vibrometry/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/interferometry/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ldv/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/loc-1/</loc>
@@ -109,12 +193,28 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/mode-identification/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/optical-speckle/</loc>
+    <lastmod>2026-12-16</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/position-associated-residual/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/preregistration/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/qualification-confirmation-replication/</loc>
     <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/quality-factor/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quantum-field-theory/</loc>
@@ -125,8 +225,20 @@
     <lastmod>2026-12-12</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/sham-control/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/smallest-effect-of-interest/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/thermal-drift/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/tost-equivalence-testing/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/uncertainty-budget/</loc>
@@ -142,11 +254,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/atomic-clocks/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/decentralized-science/</loc>
@@ -154,11 +266,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/interferometry/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -166,7 +278,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -274,15 +386,71 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/acoustic-resonators-above-100ghz-nist-2026/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/archive/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/blind-analysis-position-labels/</loc>
     <lastmod>2026-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/commentary/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/experimental-protocols/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/instrumentation/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/measurement-methods/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/metrology/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/open-science-governance/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/reference-frames/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/request-for-expert-comment/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/test-design/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/theoretical-physics/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/category/uncertainty/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/earth-motion-resonance-measurements/</loc>
@@ -294,19 +462,47 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/environment-replay-copper-sphere-relocation/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/frequency-measurement-error-budget/</loc>
     <lastmod>2026-10-09</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/research/independent-reviewer-brief/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/research/library/</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/research/loc-1-blind-analysis-checklist/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/loc-1-confound-register/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/loc-1-failure-modes-stop-rules/</loc>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/loc-1-red-team-critique/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/loc-1-replication-kit-outline/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/research/lorentz-violation-loop-corrections-resonance-sensitivity/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/open-science-funding-independent-experiments/</loc>
@@ -326,11 +522,15 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/temperature-coefficient-copper-sphere-resonance/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/uncertainty-budget-for-resonance/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/resources/</loc>
@@ -344,7 +544,7 @@
     <loc>https://spheredesci.org/resources/hollow-copper-sphere/</loc>
     <lastmod>2026-11-24</lastmod>
     <image:image>
-      <image:loc>https://spheredesci.org/assets/hollow-copper-sphere/hollow-copper-sphere-cross-section-9-2mm-diameter-0-3mm-wall.svg</image:loc>
+      <image:loc>https://spheredesci.org/assets/hollow-copper-sphere/hollow-copper-sphere-cross-section-4in-diameter-1-5875mm-wall.svg</image:loc>
       <image:caption>Hollow copper sphere cross-section with an equatorial weld seam</image:caption>
     </image:image>
     <image:image>
@@ -362,15 +562,87 @@
   </url>
   <url>
     <loc>https://spheredesci.org/search/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/transparency/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/understand/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/ab-positions.svg</image:loc>
+      <image:caption>Diagram for SPHERE, Explained Simply</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/faq-and-glossary/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/how-we-will-know/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/status-and-roadmap/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/roadmap.svg</image:loc>
+      <image:caption>Diagram for Status and Roadmap: Where Things Actually Stand</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-experiment/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/ab-positions.svg</image:loc>
+      <image:caption>Diagram for The Experiment, Step by Step</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-idea/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/ringing.svg</image:loc>
+      <image:caption>Diagram for The Idea: Does Location Leave a Fingerprint?</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-money/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/money.svg</image:loc>
+      <image:caption>Diagram for The Money: What Each Dollar Is For</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-name/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-safeguards/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/safeguards.svg</image:loc>
+      <image:caption>Diagram for Safeguards: Blinding, Sham Moves, and Controls</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-science/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://spheredesci.org/assets/understand/ringing.svg</image:loc>
+      <image:caption>Diagram for The Science in Plain Words</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/understand/the-technology/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
@@ -959,7 +1231,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/whitepaper/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://spheredesci.org/assets/diagrams/document-authority-hierarchy.svg</image:loc>
       <image:caption>Seven-tier Project S.P.H.E.R.E. document and evidence precedence hierarchy</image:caption>

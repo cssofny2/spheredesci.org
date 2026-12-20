@@ -16,7 +16,7 @@
       "anchor": "after_h1",
       "summary": [
         "Project S.P.H.E.R.E. is a staged experimental research program operated by SPHERE Research, LLC (Delaware LLC, Rochester, NY). It does not assume its motivating hypotheses are correct.",
-        "Phase 1 (LOC-1) tests for a position-associated mechanical-resonance residual in a hollow copper sphere. The motivating >230 kHz figure and 3–4 inch sphere concept are source-inspired starting points, not recognized physical thresholds; final geometry and mode are subject to FEM and qualification.",
+        "Phase 1 (LOC-1) tests for a position-associated mechanical-resonance residual in a hollow copper sphere. Geometry freeze (2026-12-19): 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, twin identical planned controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement), expected breathing mode ~21 kHz (estimate; modal survey pending); A/B remain 0.40 m apart in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation. The freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update. Pre-results; $0 raised.",
         "Pre-results status: no measurements have been collected, and independent tracks (Phase 2 extensions and ANT-B-01) remain proposed and separate from registered LOC-1."
       ]
     },

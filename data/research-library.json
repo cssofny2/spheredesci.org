@@ -1643,7 +1643,7 @@
    "type": "journal article",
    "license": "unknown - publisher version",
    "summary": "Five-degree-of-freedom piezo isolation of an optical table with feedback in the microseism band, limited by tilt-to-translation coupling.",
-   "relevance_loc1": "Sets realistic expectations and sensor needs for LOC-1 table isolation; log residual motion at the sphere support, not only floor motion.",
+   "relevance_loc1": "Sets realistic expectations and sensor needs for LOC-1 platform isolation; log residual motion at the sphere support, not only floor motion.",
    "key_methods_values": "Feedback 0.3-3 Hz; suppression 21-36 dB at 0.5-1.3 Hz; residual about 1 nm/sqrt(Hz) at 1 Hz.",
    "tags": [
     "vibration-isolation",

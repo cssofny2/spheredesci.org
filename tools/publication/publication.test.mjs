@@ -40,7 +40,7 @@ function eventRequest(body, origin = SITE) {
   });
 }
 
-test("MDX build emits metadata, table of contents, citations, and FAQ schema", async () => {
+test("MDX build emits metadata, table of contents, citations, and no FAQPage schema", async () => {
   const article = await readFile(path.join(ROOT, "research", "uncertainty-budget-for-resonance", "index.html"), "utf8");
   assert.match(article, /rel="canonical" href="https:\/\/spheredesci\.org\/research\/uncertainty-budget-for-resonance\/"/);
   assert.match(article, /id="references-title"/);
@@ -50,7 +50,7 @@ test("MDX build emits metadata, table of contents, citations, and FAQ schema", a
   assert.match(article, /class="publication-share"/);
   assert.match(article, /class="author-panel"/);
   assert.match(article, /"@type":\["Article","BlogPosting"\]/);
-  assert.match(article, /"@type":"FAQPage"/);
+  assert.doesNotMatch(article, /"@type":"FAQPage"/);
   assert.doesNotMatch(article, /<a\b[^>]*>(?:(?!<\/a>)[\s\S])*<a\b/i);
 });
 
@@ -127,7 +127,7 @@ test("analytics records named interactions as daily counts without full URLs", a
   }
 });
 
-test("GEO summaries, FAQPage schema and social tags are present on core routes", async () => {
+test("GEO summaries, no FAQPage schema, and social tags are present on core routes", async () => {
   for (const route of ["", "about/", "protocol/", "vl/", "research/", "whitepaper/", "faq/"]) {
     const page = await readFile(path.join(ROOT, route, "index.html"), "utf8");
     if (route !== "faq/") assert.match(page, /class="geo-summary"/, `${route || "/"} should have a key-facts summary`);
@@ -145,9 +145,9 @@ test("GEO summaries, FAQPage schema and social tags are present on core routes",
   const faq = await readFile(path.join(ROOT, "faq", "index.html"), "utf8");
   const ld = [...faq.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
   const node = ld.flatMap((d) => d["@graph"] || []).find((n) => n["@type"] === "FAQPage");
-  assert.ok(node && node.mainEntity.length >= 5);
+  assert.equal(node, undefined, "FAQPage schema removed (rich results deprecated); visible FAQs remain");
   const visible = (faq.match(/<details class="faq-item">/g) || []).length;
-  assert.equal(node.mainEntity.length, visible);
+  assert.ok(visible >= 5);
 });
 
 test("analytics rejects cross-origin requests and is disabled by default", async () => {

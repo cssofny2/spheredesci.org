@@ -1,3 +1,5 @@
+> **Historical draft (v1.1) — superseded.** Geometry frozen 2026-12-19: 4 in (101.6 mm) OD, 1.5875 mm wall, expected breathing ~21 kHz (estimate; modal survey pending). Retained for audit history only.
+
 # Project S.P.H.E.R.E.
 
 Spatial Positioning Harmonic Empirical Resonance Experiment

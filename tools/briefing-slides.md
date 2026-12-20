@@ -12,7 +12,7 @@ Style: the site palette, calm and plain. Deep Space `#05070a` background, Copper
 | 4 | Where the idea comes from | Source of the question, not evidence for the answer | Plain card, no imagery |
 | 5 | Where the idea comes from | A hypothesis: a claim we can measure | Plain card |
 | 6 | The experiment | LOC-1: a proposed design, awaiting independent review | Two copper spheres in a shielded box |
-| 7 | The experiment | Reference sphere stays. Test sphere moves 0.40 m. | Positions A and B on a table |
+| 7 | The experiment | Reference sphere stays. Test sphere moves 0.40 m. | Twin identical controlled platforms, synchronized exact-time measurement |
 | 8 | The experiment | A laser reads each sphere without touching it | Laser and sphere |
 | 9 | The experiment | One clear resonance above 230 kHz (proposed) | A frequency axis with a marker |
 | 10 | The experiment | Random, blinded moves. At least 40 placements per position. | Coded labels "A / B" |

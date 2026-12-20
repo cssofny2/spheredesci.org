@@ -1,3 +1,5 @@
+> **Geometry superseded 2026-12-19.** Geometry freeze (2026-12-19): the confirmatory artifact is a thin hollow copper sphere, 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, in twin identical planned controlled measurement platforms (seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, precise servo/motor electronic positioning; synchronized calibrated exact-time measurement); expected breathing mode ~21 kHz (estimate; modal survey pending). Positions A/B remain 0.40 m apart in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation rather than silently changed (the earlier table-scale flag is superseded by the 2026-12-19 apparatus correction). The freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update; the registration does not state the 4 in geometry. Pre-results: no lab, instrument, or results; $0 raised. Geometry figures in this document predating the freeze are historical.
+
 # Human-Review Items & Blocked Decisions
 
 Items below require human verification, legal/statistical sign-off, external credentials, or policy authorization before action. None were silently assumed, fabricated, or executed in this PR.
@@ -18,7 +20,7 @@ Items below require human verification, legal/statistical sign-off, external cre
    - **Human action needed**: Confirm the full immutable LOC-1 specification PDF/markdown is publicly accessible without login on `osf.io/5b6mj`, and verify whether `α = 0.01`, `≥90%` power, and TOST equivalence testing appear in the registered text or belong exclusively in `Draft Amendment LOC-1A`.
 
 3. **Motivating Geometry Decision (`3–4 in` / `76.2–101.6 mm` vs `9.2 mm` Compact Shell) & `LOC-1A` Filing**:
-   - Whitepaper v2.0 §7 and `docs/LOC-1A-DRAFT-AMENDMENT.md` reconcile the motivating Bashar parameters (6–10 ft flat table, 3–4 in very thin hollow copper ball → ~20–28 kHz breathing mode / low-kHz flexural modes) with registered LOC-1's compact `9.2 mm` / `>230 kHz` / `0.40 m` baseline.
+   - Whitepaper v2.0 §7 and `docs/LOC-1A-DRAFT-AMENDMENT.md` reconcile the superseded historical motivating parameters (table apparatus and 3–4 in shell range; both superseded 2026-12-19 by the twin-platform apparatus and the frozen 4 in / 1.5875 mm geometry, ~21 kHz expected) with registered LOC-1's compact `9.2 mm` / `>230 kHz` / `0.40 m` baseline.
    - **Human action needed**: Commission analytical + FEM modal modeling and an experimental modal survey during the `$10,000` readiness phase, select the final geometry and mode, freeze qualification-derived thresholds, obtain independent 3-reviewer sign-off (≥2 metrology/physics reviewers + 1 distinct statistician), and submit finalized `LOC-1A` to OSF before confirmatory data collection.
 
 ---

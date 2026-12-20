@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.5",
-  "released": "2026-12-17",
+  "current_version": "1.7.0",
+  "released": "2026-12-20",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,60 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+   {
+     "version": "1.7.0",
+     "date": "2026-12-20",
+     "title": "Bright understand-first landing, plain-English Understand section, and SEO fixes",
+     "scope": "Feature",
+     "summary": "Combined release (PRs #117+#119, superseding draft PRs #115+#116): bright landing with exact H1 and short answer, 11 plain-English /understand/ chapters, twin-platform diagrams, frozen 4 in (101.6 mm) / 1.5875 mm-wall geometry with ~21 kHz expected breathing mode (exact frequency open pending modal survey), $105,000–$123,000 public-price floor for the twin setup excluding quote-only items (floor, not a quote), mega-nav/search/sitemap/robots updates, FAQPage schema removed with visible FAQs kept. Planned, not built; pre-results; $0 raised; publish either way.",
+     "changes": [
+       {
+         "type": "added",
+         "text": "Plain-English Understand section (11 chapters) and bright understand-first landing with diagrams.",
+         "href": "/understand/",
+         "link_label": "Understand SPHERE"
+       },
+       {
+         "type": "changed",
+         "text": "Money page states the $105,000–$123,000 twin public-price floor with exclusions; not a quote or final budget.",
+         "href": "/understand/the-money/",
+         "link_label": "The money"
+       },
+       {
+         "type": "changed",
+         "text": "SEO: sitemap includes Understand pages, search index and overlay, robots updates, hero image optimization, AI disclosure footer.",
+         "href": "/changelog/",
+         "link_label": "Changelog"
+       }
+     ]
+   },
+   {
+    "version": "1.6.6",
+    "date": "2026-12-19",
+    "title": "Confirmatory sphere geometry freeze (4 in / 101.6 mm)",
+    "scope": "Corrections",
+    "summary": "Geometry frozen 2026-12-19: thin hollow copper sphere, 4 in (101.6 mm) OD, 1.5875 mm (1/16 in) wall, twin identical planned controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement), expected breathing mode ~21 kHz (estimate; modal survey pending). A/B remain 0.40 m in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation. Freeze post-dates the sealed OSF registration (osf.io/pd3st); LOC-1A amendment pending formal update. Apparatus corrected same day: not a table — twin identical planned controlled platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned), synchronized exact-time measurement; budget to be re-costed after design freeze, staged funding revised accordingly. Pre-results; $0 raised.",
+    "changes": [
+     {
+      "type": "changed",
+      "text": "Updated homepage, about, FAQ, protocol, hollow-copper-sphere resource, learn guides, research articles, apparatus diagram, explainer captions, simulator captions, and program metadata from the superseded compact/motivating geometry framing to the frozen 4 in geometry; historical figures remain only where labeled superseded.",
+      "href": "/resources/hollow-copper-sphere/",
+      "link_label": "Hollow copper sphere"
+     },
+     {
+      "type": "added",
+      "text": "Geometry freeze notice on the whitepaper page (v2.0 text retained as controlled historical version pending v2.1) and a December 19 updates entry.",
+      "href": "/updates/",
+      "link_label": "Updates"
+     },
+     {
+      "type": "removed",
+      "text": "Removed source-attribution and speculative-extrapolation wording from public copy.",
+      "href": "/about/",
+      "link_label": "About"
+     }
+    ]
+   },
     {
       "version": "1.6.5",
       "date": "2026-12-17",
