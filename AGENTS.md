@@ -1,8 +1,10 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Codex, Claude Code, Cursor, Copilot, Gemini CLI and
-similar) working in this repository. Humans are welcome to read it too; the
-[README](README.md) is the general project overview.
+Canonical agent instructions for this repository (Antigravity/Gemini, Copilot,
+Claude Code, Codex, Cursor and similar). `GEMINI.md`, `CLAUDE.md` and
+`.github/copilot-instructions.md` point here — if they ever disagree with this
+file, this file wins and the pointer is the bug. Humans are welcome to read it
+too; the [README](README.md) is the general project overview.
 
 ## What this repository is
 
@@ -31,6 +33,43 @@ Empirical Resonance Experiment), served at https://spheredesci.org.
    (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`). Never write tokens, keys or
    personal data into files, commits or PR descriptions.
 
+## Owner gates (Mike, 2026-12-20) — non-negotiable
+
+- **SPHERE Research, LLC** is always the full legal name of the organization.
+  The project is pre-results: $0 raised, no physical measurements, apparatus
+  planned, not built. Never invent results, partners, testimonials, funding
+  or statistics.
+- Frozen confirmatory geometry (2026-12-19): 4 in / 101.6 mm OD thin hollow
+  copper sphere, 1.5875 mm (1/16 in) wall, breathing mode estimated ~21 kHz;
+  exact frequency open pending modal survey. Twin identical planned
+  controlled platforms (seismic/vibration damping, double-Faraday
+  extremely-high-vacuum chambers, precise servo positioning, synchronized
+  measurements for Earth/solar motion) — planned, not built; it is not a
+  table. Do not revive the dropped >230 kHz criterion or 9.2 mm shell as
+  current design; label such values historical/superseded if mentioned.
+- No Bashar, channeling or teleportation references in public copy. Public
+  copy is plain English a non-scientist fully understands; money numbers are
+  explained, never implied.
+- Mike's canonical title, identical everywhere: "Fractional CTO & AI Systems
+  Architect". Public business phone: 585-868-9996; never publish his private
+  cell number. Fields Of Green: Mike created its website only — no ownership,
+  operation, employment or affiliation claims.
+- **No spend, purchases, outreach, message sends, filings or publication**
+  beyond the approved branch → PR → verify → merge flow, without Mike's
+  approval for that specific action. Paid runs only under a cap Mike sets for
+  that job; state cap and projected cost before, actual cost after.
+- SEO: no scaled/thin programmatic content; **no `FAQPage` schema** (FAQ copy
+  may be visible text only — do not emit FAQ structured data from `faqs`
+  frontmatter or anywhere else); canonical URL, sitemap entry,
+  title/description and JSON-LD must agree on every page.
+- Verify build/checks **and the live rendered result** before claiming done:
+  after merge, confirm production returns 200 and the change is actually
+  rendered. Built is not proven.
+- Style: brisk, direct, fact-based. Short sentences. Label speculation as
+  speculation.
+- Do not edit `.github/workflows/` or repository settings unless the task
+  explicitly assigns that scope.
+
 ## Security maintenance
 
 - Keep [`SECURITY.md`](SECURITY.md) in the repository but excluded from public
@@ -52,8 +91,10 @@ This is a pre-launch research project. Copy must stay honest about that.
 - Frame claims as **hypotheses, proposals or plans**, never as results. Do not
   describe any measurement, dataset, preregistration, review or funding total as
   existing unless a real record exists.
-- The published LOC-1 preregistration is at
-  [OSF](https://osf.io/5b6mj/overview); the project whitepaper is archived at
+- The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj/overview); the
+  actual LOC-1 preregistration is [osf.io/pd3st](https://osf.io/pd3st). Do
+  not cite the project page as the preregistration. The project whitepaper
+  is archived at
   [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
 - No token, DAO, coin or "on-chain" claims, and no placeholder funding figures.
 - SPHEREVL / the Control Room is an **educational simulation, not measurements or
@@ -67,8 +108,9 @@ This is a pre-launch research project. Copy must stay honest about that.
 
 ## Names and addresses
 
-- Organization: **Project S.P.H.E.R.E.** (with the dots). Full name: Spatial
-  Positioning Harmonic Empirical Resonance Experiment.
+- Organization: **SPHERE Research, LLC** (full legal name, always). Project:
+  **Project S.P.H.E.R.E.** (with the dots) — Spatial Positioning Harmonic
+  Empirical Resonance Experiment.
 - Lab product brand: **SPHEREVL**.
 - Use only the official addresses from
   [`SPHERE-ADDRESS-STANDARD.md`](SPHERE-ADDRESS-STANDARD.md):
