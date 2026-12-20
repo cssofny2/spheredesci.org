@@ -14,7 +14,7 @@
     "date": "2026-12-19",
     "title": "Confirmatory sphere geometry freeze (4 in / 101.6 mm)",
     "scope": "Corrections",
-    "summary": "Geometry frozen 2026-12-19: thin hollow copper sphere, 4 in (101.6 mm) OD, 1.5875 mm (1/16 in) wall, 6-10 ft very flat table, expected breathing mode ~21 kHz (estimate; modal survey pending). A/B remain 0.40 m in the current protocol, flagged for justification against the table scale. Freeze post-dates the sealed OSF registration (osf.io/pd3st); LOC-1A amendment pending formal update. Pre-results; $0 raised.",
+    "summary": "Geometry frozen 2026-12-19: thin hollow copper sphere, 4 in (101.6 mm) OD, 1.5875 mm (1/16 in) wall, twin identical planned controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement), expected breathing mode ~21 kHz (estimate; modal survey pending). A/B remain 0.40 m in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation. Freeze post-dates the sealed OSF registration (osf.io/pd3st); LOC-1A amendment pending formal update. Apparatus corrected same day: not a table — twin identical planned controlled platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned), synchronized exact-time measurement; budget to be re-costed after design freeze, staged funding revised accordingly. Pre-results; $0 raised.",
     "changes": [
      {
       "type": "changed",

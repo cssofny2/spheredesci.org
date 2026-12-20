@@ -63,6 +63,8 @@ test("homepage and explainer captions enforce theory-neutral framing and frozen 
     assert.doesNotMatch(text, /Bashar|channeling|teleport/i, `${label} must not carry source-attribution or speculative-extrapolation wording`);
     assert.match(text, /21 kHz/, `${label} must state the frozen shell's expected ~21 kHz breathing mode`);
     assert.doesNotMatch(text, /encoded inside the matter itself/i, `${label} must use theory-neutral residual framing`);
+    assert.doesNotMatch(text, /6\s*[\u2013-]\s*10\s*ft[^<]{0,40}table/i, `${label} must not present the superseded table as apparatus`);
+    assert.match(text, /twin identical/i, `${label} must state the twin-platform apparatus correction`);
   }
 
   assert.match(indexHtml, /id="stewardship"/);
