@@ -1,6 +1,6 @@
 {
  "site": "spheredesci.org",
- "current_version": "1.7.2",
+ "current_version": "1.7.3",
  "released": "2026-12-20",
  "scheme": {
   "name": "Semantic Versioning (Website Releases)",
@@ -9,6 +9,21 @@
  },
  "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
  "releases": [
+  {
+   "version": "1.7.3",
+   "date": "2026-12-20",
+   "title": "RF galvanic isolation and ground-loop suppression in resonator metrology",
+   "scope": "Content",
+   "summary": "Ground-loop physics, shield transfer impedance, isolation barriers, VNA diagnostic boundaries and star grounding for the frozen 4 in (101.6 mm) / 1.5875 mm-wall shell (~21 kHz expected, exact frequency open). Pre-results, proposal-stage; planned, not built; publish either way.",
+   "changes": [
+    {
+     "type": "added",
+     "text": "Research article: RF galvanic isolation and ground-loop suppression in resonator metrology, with companion glossary entries and bidirectional internal cross-links.",
+     "href": "/research/rf-galvanic-isolation-resonator-metrology/",
+     "link_label": "RF galvanic isolation and ground-loop suppression in resonator metrology"
+    }
+   ]
+  },
   {
    "version": "1.7.2",
    "date": "2026-12-20",
