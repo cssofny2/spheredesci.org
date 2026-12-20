@@ -78,9 +78,9 @@
     "v2DoiStatus": "Pending manual Zenodo new-version deposit upon release approval"
   },
   "motivatingExperimentBase": {
-    "source": "Bashar material presented by Darryl Anka (source-inspired hypothesis only; not established physics and no implied endorsement)",
-    "table": "Ultra-flat table, 6 to 10 feet long (1.83 to 3.05 m)",
-    "artifact": "Very thin hollow copper sphere, 3 to 4 inches in diameter (76.2 to 101.6 mm), as round as practicable",
+    "source": "Source-inspired hypothesis only; not established physics and no implied endorsement",
+    "apparatus": "Twin identical planned controlled measurement platforms, not a table (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement; planned, not built)",
+    "artifact": "Thin hollow copper sphere, frozen 2026-12-19 at 4 inches (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, as round as practicable; expected breathing mode ~21 kHz (estimate; modal survey pending)",
     "coreTest": "Excite mechanical vibrations at Position A, measure resonant frequency with high precision, relocate to Position B, repeat measurement, and evaluate the differential frequency contrast.",
     "outOfScopeSpeculation": "Claims regarding acoustic/EM bombardment causing rolling or instantaneous relocation, charting a universal vibrational matrix/C-chart, or electromagnetic-gravitational bubbles are explicitly excluded from Phase 1 LOC-1 and treated as untested speculative conjecture."
   },
@@ -134,7 +134,7 @@
       "id": "Phase 2 Extensions",
       "status": "Draft / Proposed — not part of registered LOC-1",
       "includes": [
-        "6–10 ft precision bench & 3–4 in macroscopic sphere comparison (if not adopted via LOC-1A)",
+        "Twin-platform confirmatory campaign: two identical damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms, synchronized exact-time measurement (planned, not built; apparatus corrected 2026-12-19; LOC-1A formal update pending; budget re-costed after design freeze, staged funding revised accordingly; no prices quoted)",
         "Synchronized four-object measurement array with rotating assignments and 4-layer timing",
         "Closed-loop site-environment record-and-replay",
         "MOD-1 modal reconstruction and A1–B–A2 excitation-off verification",
@@ -146,5 +146,20 @@
       "id": "ANT-B-01",
       "status": "Draft / Proposed / Unregistered — scientifically and inferentially independent from LOC-1"
     }
+  },
+  "geometryFreeze": {
+    "date": "2026-12-19",
+    "outerDiameterMm": 101.6,
+    "outerDiameterIn": 4,
+    "wallMm": 1.5875,
+    "wallIn": "1/16",
+    "material": "thin hollow copper",
+    "expectedBreathingModeKHz": 21,
+    "expectedBreathingModeNote": "estimate; modal survey pending",
+    "apparatus": "Twin identical planned controlled measurement platforms, not a table: seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, common frame, same height, seam swap, A/B starting 0.40 m (pilot 0.20/0.40/0.80 m, final frozen in LOC-1A); UHV target 1e-7 mbar matched with Δp logged, metal seals, no polymers; double Faraday staggered/filtered, fibre out, LDV wedged conductive window + reference beam, IEEE 299.1, high-permeability magnetic layer; electrostatic excitation, minimal support; piezo servo ≤1 µm demonstrated by independent metrology; single DAQ ≥250 kS/s GPSDO with skew test; thermally matched with gradient halt; ABBA/shams/swaps, difference-in-differences, blinding; δ qualification-gated; planned, not built; budget re-costed from vendor quotes, single-platform development first; no prices quoted",
+    "abSeparationM": 0.4,
+    "abSeparationNote": "starting separation on common frame at same height; pilot 0.20/0.40/0.80 m, final separation frozen in LOC-1A (approved 2026-12-19)",
+    "registrationNote": "Freeze post-dates the sealed OSF registration (osf.io/pd3st), which does not state the 4 in geometry; LOC-1A amendment pending formal update",
+    "status": "pre-results; no lab, instrument, or results; $0 raised"
   }
 }
