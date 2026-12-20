@@ -1,0 +1,30 @@
+---
+title: "Contact stiffness"
+description: "The derivative of contact force with respect to elastic indentation at a mechanical interface, governing boundary-condition shifts in resonators."
+slug: contact-stiffness
+category: Metrology
+tags: [contact stiffness, Hertzian contact, resonance, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-18
+updated: 2026-12-20
+related: [mounting-compliance, resonance, metrology, quality-factor]
+keywords:
+  - contact stiffness
+  - Hertzian contact
+  - contact resonance
+  - normal stiffness
+---
+
+**Contact stiffness** is the instantaneous rate of change of contact force with respect to elastic displacement across a mechanical interface: `k_c = dF_N / d delta`. It defines the elastic resistance of localized contact patches when two solid bodies are pressed together.
+
+According to Hertzian contact mechanics, when a spherical shell of radius `R*` contacts a support seat under normal preload `F_N`, the resulting normal contact stiffness depends non-linearly on force:
+
+<Equation latex="k_c = 2 E* a = [6 F_N R* E*^2]^(1/3)" label="Hertzian normal contact stiffness" />
+
+where `a` is the radius of the circular contact patch and `E*` is the effective contact Young's modulus. As normal preload increases, the contact patch expands, increasing interfacial stiffness.
+
+In resonant ultrasound spectroscopy (RUS) and precision acoustic metrology, contact stiffness directly couples into the specimen's vibrational eigenmodes. As demonstrated by Akira Yoneda (2002), contact stiffness between samples and transducer horns produced fractional frequency shifts of order `10^-3` under the small clamp-force conditions studied; the sign and size are mode-dependent once fixture mass and damping are included.
+
+In Protocol LOC-1, when a copper sphere is relocated between Position A and Position B, microscopic variations in seating force or contact geometry change `k_c`. Proposed qualification controls (not yet adopted into the registered protocol) include non-contact Laser Doppler Vibrometry, mode-dependent kinematic contacts, and zero-force calibration extrapolation.
+
+Related: [Mounting compliance in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/), [Mounting compliance](/glossary/mounting-compliance/), [Quality factor](/glossary/quality-factor/), and [Resonance](/glossary/resonance/).
