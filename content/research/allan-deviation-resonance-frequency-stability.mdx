@@ -1,6 +1,6 @@
 ---
 title: "Allan Deviation in Resonance Metrology: Separating Noise from Drift"
-seoTitle: "Allan Deviation for Resonance Stability | Project S.P.H.E.R.E."
+seoTitle: "Allan Deviation: Frequency Stability for Resonance Tests"
 description: "Why standard deviation fails under thermal drift and flicker noise in mechanical resonance tests, and how overlapping Allan deviation and gap handling guide Protocol LOC-1 readiness."
 seoDescription: "How Allan deviation separates white noise, flicker floor, and drift in resonance metrology—plus dead-time rules for relocation tests like Protocol LOC-1."
 slug: allan-deviation-resonance-frequency-stability
@@ -28,7 +28,7 @@ seoKeywords:
   - dead time allan variance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-14
-updatedDate: 2026-12-19
+updatedDate: 2026-12-20
 status: proposed
 canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
 relatedArticles:
@@ -177,3 +177,7 @@ A flat, quiet Allan deviation curve proves repeatability over time, not absence 
 For that reason, stability characterization works alongside—never instead of—spatial gradient mapping, mount-repeatability checks, sham controls, [blind analysis of position labels](/research/blind-analysis-position-labels/), and pre-specified [TOST equivalence testing](/glossary/tost-equivalence-testing/). Only after calibration turns assumed sensitivities into measured terms can an equivalence bound or candidate residual be interpreted rigorously.
 
 Project S.P.H.E.R.E. remains at the readiness and proposal stage. No physical measurements, stability plots, or experimental findings are reported here, and the registered [Protocol LOC-1](https://osf.io/5b6mj/overview) on OSF governs any confirmatory test.
+
+## Worked example
+
+If fractional-frequency Allan deviation at 100 s is 1×10⁻⁹, the typical fractional wander over that averaging time is about one part in a billion — at 21 kHz, roughly 0.000021 Hz. Illustrative arithmetic only, not SPHERE data. Definition: [Allan deviation](/glossary/allan-deviation/). Plain-English measurement background: [measurement uncertainty and metrology](/learn/measurement-uncertainty-and-metrology/).
