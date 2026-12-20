@@ -440,14 +440,7 @@ function schemaFor(record, breadcrumbs, faqs = []) {
     "@type": "BreadcrumbList",
     itemListElement: breadcrumbs.map(([name, url], index) => ({ "@type": "ListItem", position: index + 1, name, item: url })),
   }];
-  if (faqs.length) graph.push({
-    "@type": "FAQPage",
-    mainEntity: faqs.map(({ question, answer }) => ({
-      "@type": "Question",
-      name: question,
-      acceptedAnswer: { "@type": "Answer", text: answer },
-    })),
-  });
+  // FAQPage schema intentionally omitted (rich results deprecated); visible FAQs remain.
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
