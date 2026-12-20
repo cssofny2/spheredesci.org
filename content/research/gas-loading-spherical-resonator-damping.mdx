@@ -28,7 +28,7 @@ seoKeywords:
   - Knudsen number acoustic resonator
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-19
-updatedDate: 2026-12-19
+updatedDate: 2026-12-20
 status: proposed
 canonicalUrl: https://spheredesci.org/research/gas-loading-spherical-resonator-damping/
 relatedArticles:
@@ -57,14 +57,6 @@ citations:
     journal: "Classical and Quantum Gravity 27(2):025014"
     year: 2010
     url: https://doi.org/10.1088/0264-9381/27/2/025014
-  - id: ma2017
-    type: doi
-    doi: 10.1016/j.fusengdes.2017.02.095
-    title: "Determination of elastic modulus for hollow spherical shells via resonant ultrasound spectroscopy"
-    authors: "X. Ma, H. L. Zhang, Z. B. Shen, F. S. Liu"
-    journal: "Fusion Engineering and Design 117:74-78"
-    year: 2017
-    url: https://doi.org/10.1016/j.fusengdes.2017.02.095
   - id: moldover1979
     type: external
     title: "Spherical acoustic resonators for temperature and thermophysical property measurements"
@@ -81,8 +73,8 @@ citations:
 faqs:
   - question: "How does ambient gas alter the natural frequency of an elastic spherical resonator?"
     answer: "Surrounding gas exerts a reactive inertial force (virtual mass loading) that lowers the resonant frequency proportionally to gas density, while viscous shear and acoustic radiation induce mechanical damping and broaden the resonance peak."
-  - question: "What vacuum level is required to suppress gas loading below the Protocol LOC-1 detection floor?"
-    answer: "Reducing pressure below 0.1 Pa (10^-3 mbar) transitions the surrounding medium into the free-molecular Knudsen regime, reducing fractional frequency shifts from gas mass loading below 10^-9."
+  - question: "What vacuum level is proposed to suppress gas loading, and is it a registered requirement?"
+    answer: "A proposed qualification target is 0.1 Pa (10^-3 mbar) or below. Model estimates at that pressure put residual gas-loading fractional shifts below roughly 10^-9 for the frozen geometry, but no threshold is established in the registered protocol and the value must be verified during qualification."
   - question: "Does this research article report experimental measurements or data?"
     answer: "No. Project S.P.H.E.R.E. is in a pre-launch proposal phase; this article establishes theoretical fluid-structure models and systematic error thresholds, and does not report experimental measurements or amend the registered LOC-1 protocol."
 ---
@@ -91,149 +83,122 @@ faqs:
 Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article provides a fluid-structure interaction and metrological uncertainty analysis of [gas loading](/glossary/gas-loading/) and [acoustic radiation damping](/glossary/acoustic-radiation-damping/) for spherical copper resonators. It reports no physical measurements, datasets, or experimental results, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) or the project [Whitepaper v2.0](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
 </ResearchNote>
 
+**Geometry status (updated 2026-12-20):** The confirmatory geometry was frozen on 2026-12-19 as a thin hollow copper sphere of 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, expected resonance near ~21 kHz with the exact frequency and target mode still open pending modelling and a modal survey. The apparatus is planned, not built: twin identical controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned) with synchronized measurement, not a table. Earlier compact-shell figures (9.2 mm, ~220 kHz, >230 kHz) are superseded; numerical examples below use the frozen geometry and are order-of-magnitude model estimates with stated assumptions, not measurements. No lab, instrument, measurements, or results exist yet; a null result is a possible outcome and would be published either way.
+
 When precision acoustic metrology evaluates whether moving a mechanical resonator between two spatial positions produces a detectable frequency shift, environmental fluid-structure interactions represent one of the most insidious systematic confounders. Any elastic structure vibrating in an ambient fluid medium—such as air at atmospheric pressure—does not oscillate in mechanical isolation. Instead, its vibrating boundary continuously accelerates the adjacent fluid layer, imparting an inertial virtual mass that lowers the eigenfrequencies, while simultaneously radiating acoustic waves and dissipating kinetic energy through viscous shear.
 
-For Project S.P.H.E.R.E., understanding the precise magnitude, pressure dependence, and rarefaction behavior of gas loading is critical for experimental design. In registered Protocol LOC-1, differential comparisons between a test resonator moved between Position A and Position B and a stationary reference resonator demand systematic control of all position-correlated environmental variables. If ambient barometric swings, localized ventilation drafts, or differential pressure between test stations alter the fluid impedance seen by the vibrating shell, the resulting frequency contrast can easily mimic or mask an anomalous physical signal.
+For Project S.P.H.E.R.E., understanding the precise magnitude, pressure dependence, and rarefaction behavior of gas loading is critical for experimental design. In the proposed twin-platform design, differential comparisons between identical resonators on two controlled platforms (with swap trials) demand systematic control of all position-correlated environmental variables. If ambient barometric swings, localized ventilation drafts, or differential pressure between test stations alter the fluid impedance seen by the vibrating shell, the resulting frequency contrast can easily mimic or mask an anomalous physical signal.
 
-This article models the fluid-solid coupling of hollow spherical resonators across pressure regimes, derives the reactive mass shift and dissipative damping factors, establishes the barometric sensitivity coefficients for benchtop and enclosed apparatus, and defines the vacuum threshold required to reduce gas loading uncertainties below the LOC-1 detection floor.
+This article models the fluid-solid coupling of hollow spherical resonators across pressure regimes, derives the reactive mass shift and dissipative damping factors, establishes the barometric sensitivity coefficients for benchtop and enclosed apparatus, and proposes a vacuum target intended to reduce gas-loading uncertainty to a negligible level, subject to qualification.
 
 ## Fluid-structure interaction and the acoustic boundary layer
 
-The dynamics of an elastic spherical shell surrounded by a fluid medium are governed by the coupled elastodynamic equations of the solid and the Navier-Stokes equations of the fluid. At the outer boundary of the sphere ($r = a$), the radial velocity of the shell surface, $v_n(t) = \dot{w}(a, \theta, \phi, t)$, must equal the normal velocity of the contacting fluid.
+The dynamics of an elastic spherical shell surrounded by a fluid medium are governed by the coupled elastodynamic equations of the solid and the Navier-Stokes equations of the fluid. At the outer boundary of the sphere (`r = a`), the radial velocity of the shell surface, `v_n(t) = dot{w(a, theta, phi, t)`, must equal the normal velocity of the contacting fluid.
 
-The reaction of the fluid onto the vibrating surface is completely characterized by the specific acoustic impedance $Z_{\text{fluid}} = p(a) / v_n(a)$, which decomposes into resistive (dissipative) and reactive (inertial) components:
+The reaction of the fluid onto the vibrating surface is completely characterized by the specific acoustic impedance `Z_{fluid = p(a) / v_n(a)`, which decomposes into resistive (dissipative) and reactive (inertial) components:
 
 <Equation latex="Z_{\text{fluid}}(\omega) = R_{\text{fluid}}(\omega) + i X_{\text{fluid}}(\omega)" label="Complex acoustic impedance of the surrounding fluid medium" />
 
-The real component, $R_{\text{fluid}}(\omega)$, represents irreversible energy transfer away from the shell, comprising far-field [acoustic radiation damping](/glossary/acoustic-radiation-damping/) into the propagating acoustic wave and viscous shear dissipation in the Stokes boundary layer. The imaginary component, $X_{\text{fluid}}(\omega) = \omega m_{\text{added}}'$, represents the out-of-phase reactive pressure field, which acts as an added virtual mass entrained by the vibrating shell surface.
+The real component, `R_{fluid(omega)`, represents irreversible energy transfer away from the shell, comprising far-field [acoustic radiation damping](/glossary/acoustic-radiation-damping/) into the propagating acoustic wave and viscous shear dissipation in the Stokes boundary layer. The imaginary component, `X_{fluid(omega) = omega m_{added'`, represents the out-of-phase reactive pressure field, which acts as an added virtual mass entrained by the vibrating shell surface.
 
-In continuum gas dynamics, the viscous boundary layer thickness (the Stokes penetration depth) governs the spatial extent of shear stress coupling at angular frequency $\omega = 2\pi f$:
+In continuum gas dynamics, the viscous boundary layer thickness (the Stokes penetration depth) governs the spatial extent of shear stress coupling at angular frequency `omega = 2pi f`:
 
 <Equation latex="\delta_v = \sqrt{\frac{2 \eta}{\rho_{\text{gas}} \omega}}" label="Viscous boundary layer thickness (Stokes penetration depth)" />
 
-For ambient dry air at standard temperature and pressure ($T = 293.15\text{ K}$, $P = 101.325\text{ kPa}$), the dynamic viscosity is $\eta \approx 1.82 \times 10^{-5}\text{ Pa}\cdot\text{s}$ and the density is $\rho_{\text{air}} \approx 1.204\text{ kg/m}^3$. For the fundamental radial breathing mode of the compact 9.2 mm outer-diameter copper sphere proposed in Protocol LOC-1 ($f_0 \approx 220\text{ kHz}$), the boundary layer thickness is remarkably thin:
+For ambient dry air near room temperature (`T ≈ 293 K`, `P = 101.325 kPa`), the dynamic viscosity is `eta ≈ 1.82 × 10^-5 Pa·s` and the density is `rho_air ≈ 1.204 kg/m^3`. At the frozen geometry's expected resonance (`f_0 ≈ 21 kHz`, exact frequency open), the boundary layer thickness is:
 
-$$\delta_v = \sqrt{\frac{2 \times 1.82 \times 10^{-5}\text{ Pa}\cdot\text{s}}{1.204\text{ kg/m}^3 \times 2\pi \times 220{,}000\text{ s}^{-1}}} \approx 4.7 \times 10^{-6}\text{ m} = 4.7\,\mu\text{m}$$
+<Equation latex="delta_v = sqrt(2 eta / (rho_air omega)) ≈ 15 micrometres at 21 kHz, 1 atm" label="Stokes penetration depth for the frozen geometry in air" />
 
-Because $\delta_v \ll a$ ($4.7\,\mu\text{m} \ll 4.6\text{ mm}$), the viscous shear zone is tightly confined to the near-wall region. As demonstrated in classic precision acoustic resonator experiments at the National Bureau of Standards (NBS/NIST) by Moldover, Mehl, and Greenspan, this separation of boundary layer scales allows boundary-layer perturbation theory to accurately predict acoustic eigenmode shifts and dissipation. <Citation id="moldover1986" /> Earlier spherical acoustic resonator studies likewise demonstrated that radial modes depend only quadratically on minor shape imperfections, establishing that cavity volume and boundary-layer mechanics dominate the systematic budget. <Citation id="moldover1979" />
+Because `delta_v` (about 15 micrometres) is far smaller than the shell radius `a = 50.8 mm`, the viscous shear zone is tightly confined to the near-wall region. Classic precision acoustic resonator work by Moldover, Mehl, and Greenspan developed boundary-layer perturbation theory for spherical resonators. <Citation id="moldover1986" /> <Citation id="moldover1979" /> That theory was developed for gas-filled cavities; applying it to a vibrating solid shell in gas requires the fluid field to be solved for the shell mode in question, so the estimates below are scaling models, not validated predictions.
 
 ## Virtual mass loading: Quantitative frequency shifts
 
-When an elastic shell vibrates in an external fluid, the work done against the reactive fluid pressure $X_{\text{fluid}}$ increases the effective kinetic energy of the modal oscillator without altering its elastic potential energy. In accordance with Rayleigh's quotient, adding mass to a mechanical resonator lowers its resonant frequency:
+When an elastic shell vibrates in an external fluid, the work done against the reactive fluid pressure `X_{fluid` increases the effective kinetic energy of the modal oscillator without altering its elastic potential energy. In accordance with Rayleigh's quotient, adding mass to a mechanical resonator lowers its resonant frequency:
 
-<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{m_{\text{added}}}{m_{\text{modal}}} = -\frac{1}{2} \frac{\iint_{S} \rho_{\text{gas}} \Phi_n^2 \, dS}{\iiint_{V} \rho_{\text{solid}} \mathbf{\Psi}_n \cdot \mathbf{\Psi}_n \, dV}" label="Fractional frequency shift from fluid virtual mass loading" />
+<Equation latex="Delta f / f_0 ≈ -(1/2) (m_added / m_modal)" label="Fractional frequency shift from fluid virtual mass loading" />
 
-Here $\mathbf{\Psi}_n(\mathbf{r})$ represents the solid displacement eigenvector for mode $n$, $\Phi_n$ is its normal displacement component at the exterior surface $S$, and $\rho_{\text{solid}}$ is the material density (for oxygen-free high-conductivity copper, $\rho_{\text{cu}} \approx 8960\text{ kg/m}^3$).
+Here `m_modal` is the modal mass of mode `n` under a stated normalization, and `m_added` is the equivalent added mass obtained from the kinetic energy of the fluid velocity field driven by that mode (equivalently, from the reactive part of the fluid impedance). It is not obtained by integrating gas density over the surface displacement alone; the fluid pressure and velocity fields, with their spatial decay away from the shell, determine the value. Copper density is taken as `rho_cu ≈ 8960 kg/m^3`.
 
 ### Mode dependence: Radial breathing mode vs. spheroidal quadrupole modes
 
 The geometry of the vibrational mode profoundly affects how the fluid reacts:
 
-1. **Radial breathing mode ($l=0$, spherically symmetric):** In the breathing mode, the shell expands and contracts uniformly in the radial direction. The fluid motion is purely radial and compressional. In the high-frequency limit where the acoustic wavenumber in air $k = \omega / c_{\text{sound}} \approx (2\pi \times 2.2 \times 10^5\text{ s}^{-1}) / 343\text{ m/s} \approx 4028\text{ m}^{-1}$ satisfies $k a \gg 1$ ($k a \approx 4028 \times 0.0046 \approx 18.5$), the fluid acts primarily as a radiating resistive acoustic load, with a reactive inertial component that scales as $\rho_{\text{gas}} / (k^2 a)$.
-2. **Spheroidal quadrupolar modes ($l=2$):** For quadrupolar modes, the sphere deforms into an oblate/prolate spheroid at constant volume. Fluid is displaced tangentially from compressing poles to expanding equators. Here, the added mass effect is predominantly dipolar/quadrupolar near-field entrainment:
-   $$m_{\text{added}} \approx \frac{4\pi a^3 \rho_{\text{gas}}}{2l + 1} = \frac{4\pi a^3 \rho_{\text{gas}}}{5}$$
-   Because fluid is shuttled across the surface rather than purely compressed, the entrained mass per unit area is higher than for the high-frequency breathing mode.
+1. **Radial breathing mode (`l=0`, spherically symmetric):** The shell expands and contracts uniformly in the radial direction and the fluid motion is purely radial. At the expected `~21 kHz`, the acoustic wavenumber in air is `k = omega / c ≈ 385 /m`, so `k a ≈ 19.5` for `a = 50.8 mm`: the fluid load is primarily resistive (radiating), with a smaller reactive part. For a pulsating sphere in this limit the equivalent added mass scales as `m_added ≈ 4 pi a rho_gas / k^2`.
+2. **Spheroidal quadrupolar modes (`l=2`):** The sphere deforms toward an oblate/prolate shape at roughly constant volume and fluid is displaced across the surface. Near-field entrainment then gives an added mass of order the displaced gas mass; a common scaling estimate is `m_added ~ 4 pi a^3 rho_gas / (2l + 1)`, i.e. divided by 5 for `l=2`. The coefficient depends on mode normalization and shell elasticity, so this is an order-of-magnitude scaling, and the entrained mass is much larger than for the high-`ka` breathing mode.
 
-### Numerical magnitude for Project S.P.H.E.R.E. geometries
+### Numerical magnitude for the frozen geometry (model estimates)
 
-To quantify the systematic hazard, consider the two primary shell geometries evaluated in SPHERE technical documentation:
+For the frozen shell (`a = 50.8 mm`, wall `1.5875 mm`, shell mass about `0.45 kg`) at an assumed `f_0 ≈ 21 kHz` in air at 1 atm, the two mode cases above give very different gas-loading scales. Using shell mass as a stand-in for modal mass (a simplification; the true modal mass is mode-dependent and generally smaller, which would increase the fractional shifts):
 
-| Resonator geometry | Nominal dimensions | Resonant mode & frequency | Shell mass ($m_{\text{shell}}$) | Effective added gas mass at 1 atm | Fractional frequency shift ($\Delta f / f_0$) | Barometric coefficient ($\partial(f/f_0)/\partial P$) |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Compact shell (LOC-1 candidate)** | Outer diam: $9.2\text{ mm}$, wall: $0.5\text{ mm}$ | Breathing mode ($l=0$), $\sim 220\text{ kHz}$ | $\approx 1.09\text{ g}$ | $\approx 0.33\,\mu\text{g}$ | $-1.5 \times 10^{-4}$ ($-150\text{ ppm}$) | $-1.5 \times 10^{-7}\text{ / kPa}$ ($-0.15\text{ ppm/kPa}$) |
-| **Motivating shell (Historical reference)** | Outer diam: $76.2\text{ mm}$ ($3\text{ in}$), wall: $1.0\text{ mm}$ | Spheroidal ($l=2$), $\sim 24\text{ kHz}$ | $\approx 162\text{ g}$ | $\approx 0.065\text{ g}$ | $-2.0 \times 10^{-4}$ ($-200\text{ ppm}$) | $-2.0 \times 10^{-7}\text{ / kPa}$ ($-0.20\text{ ppm/kPa}$) |
+| Mode case (assumed) | Added gas mass at 1 atm | Fractional shift `Delta f / f_0` | Barometric coefficient |
+| --- | --- | --- | --- |
+| Breathing (`l=0`, `ka ≈ 19.5`) | about `5 micrograms` | about `-6 × 10^-6` (`-6 ppm`) | about `-0.06 ppm/kPa` |
+| Quadrupolar (`l=2`, scaling estimate) | about `0.4 g` | order `-4 × 10^-4` (`-400 ppm`) | order `-4 ppm/kPa` |
 
-At atmospheric pressure, air mass loading induces a colossal $-150\text{ to } -200\text{ ppm}$ negative frequency offset relative to vacuum. More critically for laboratory metrology, the linear dependence on gas density produces a barometric sensitivity coefficient of approximately $-0.15\text{ ppm/kPa}$.
+The barometric coefficient follows from the atmospheric shift divided by `101.325 kPa`, because gas density—and therefore added mass—scales linearly with pressure at fixed temperature. Which row, if either, applies depends on the target mode, which is not yet chosen; that dependence is itself a design input, since a quadrupolar target would be far more pressure-sensitive in air.
 
-In an unevacuated laboratory, natural barometric pressure swings of $\pm 1.5\text{ kPa}$ (associated with passing synoptic weather fronts) shift the resonant frequency by $\pm 0.23\text{ ppm}$ ($\pm 2.3 \times 10^{-7}$, or $\approx \pm 50\text{ Hz}$ on a $220\text{ kHz}$ carrier). Even localized indoor HVAC pressure transients of $10\text{ Pa}$ produce fractional shifts of $1.5 \times 10^{-9}$, exceeding the bounded equivalence margins targeted in precision null tests.
+For scale: a weather-front swing of `±1.5 kPa` would shift a breathing-mode resonance by about `±0.09 ppm` (about `±1.8 Hz` at `21 kHz`) in this model, and a quadrupolar mode by order `±6 ppm`. A `10 Pa` indoor pressure transient corresponds to about `6 × 10^-10` fractional for the breathing case and order `4 × 10^-8` for the quadrupolar case. These are unevacuated-air model values; the proposed design operates in vacuum precisely to suppress them.
 
 ## Energy dissipation: Acoustic radiation vs. Stokes viscous shear
 
-In addition to shifting frequency, ambient gas severely degrades the mechanical [quality factor](/glossary/quality-factor/) $Q$ of the resonator. By the principle of independent dissipation channels, the total inverse quality factor is the sum of intrinsic material losses, mounting compliance losses, acoustic radiation, and viscous dissipation:
+In addition to shifting frequency, ambient gas severely degrades the mechanical [quality factor](/glossary/quality-factor/) `Q` of the resonator. By the principle of independent dissipation channels, the total inverse quality factor is the sum of intrinsic material losses, mounting compliance losses, acoustic radiation, and viscous dissipation:
 
 <Equation latex="Q_{\text{total}}^{-1} = Q_{\text{intrinsic}}^{-1} + Q_{\text{mount}}^{-1} + Q_{\text{rad}}^{-1} + Q_{\text{visc}}^{-1}" label="Loss factor decomposition for an elastic resonator in fluid" />
 
-For an oxygen-free copper sphere supported by kinematic point contacts in high vacuum, the intrinsic thermoelastic dissipation and internal friction limit $Q$ to $10^4 - 10^5$ at room temperature. <Citation id="bassan2010" /> However, in air at $101.325\text{ kPa}$, fluid dissipation dominates:
+The intrinsic (material and mounting) `Q` of the frozen shell is unknown until an instrument is built and measured; values of order `10^4` are sometimes assumed for planning. In air at atmospheric pressure, fluid dissipation can dominate:
 
-### 1. Acoustic radiation damping ($Q_{\text{rad}}$)
+### 1. Acoustic radiation damping (`Q_{rad`)
 
-When the sphere vibrates, normal surface displacement radiates acoustic energy into the surrounding medium. The radiated power $W_{\text{rad}}$ depends on the acoustic radiation resistance $R_{\text{rad}}$:
+When the sphere vibrates, normal surface displacement radiates acoustic energy into the surrounding medium. The radiated power `W_{rad` depends on the acoustic radiation resistance `R_{rad`:
 
-$$W_{\text{rad}} = \frac{1}{2} R_{\text{rad}} |v_n|^2$$
-
-For the radial breathing mode ($l=0$) where $k a \approx 18.5 \gg 1$, the specific radiation resistance matches the characteristic acoustic impedance of the gas: $Z_0 = \rho_{\text{air}} c_{\text{sound}} \approx 1.204 \times 343 \approx 413\text{ Pa}\cdot\text{s/m}$.
-
-The total stored mechanical energy of the shell is $E_{\text{stored}} = \frac{1}{2} m_{\text{shell}} |v_n|^2$. The radiation quality factor is therefore:
+For the radial breathing mode (`l=0`) with `ka ≈ 19.5`, the specific radiation resistance is close to the characteristic acoustic impedance of the gas, `Z_0 = rho_air c ≈ 413 Pa·s/m`. With stored energy `E_stored = (1/2) m_modal |v_n|^2` and radiated power set by that resistance over the shell area, the radiation quality factor is:
 
 <Equation latex="Q_{\text{rad}} = \frac{\omega_0 E_{\text{stored}}}{W_{\text{rad}}} = \frac{\omega_0 m_{\text{shell}}}{4\pi a^2 \rho_{\text{air}} c_{\text{sound}}}" label="Radiation quality factor for high-frequency breathing mode" />
 
-Substituting values for the 9.2 mm compact copper shell:
-$$Q_{\text{rad}} \approx \frac{(2\pi \times 220{,}000\text{ s}^{-1}) \times (1.09 \times 10^{-3}\text{ kg})}{4\pi (0.0046\text{ m})^2 \times (413\text{ Pa}\cdot\text{s/m})} \approx 13{,}700$$
+Substituting the frozen-geometry values (`f_0 ≈ 21 kHz`, `m ≈ 0.45 kg`, `a = 50.8 mm`) gives `Q_rad ≈ 4,400` in air at 1 atm for the breathing case—a model estimate using shell mass for modal mass. For modes with `ka` well below 1, multipole radiation damping drops sharply, while viscous losses can become relatively more important.
 
-For larger shells or lower-frequency modes ($ka \ll 1$), multipole radiation damping drops dramatically, but viscous losses rise.
+### 2. Viscous boundary layer dissipation (`Q_{visc`)
 
-### 2. Viscous boundary layer dissipation ($Q_{\text{visc}}$)
+Near the shell surface, the no-slip condition forces tangential gas velocity to zero, generating intense shear strain within the Stokes boundary layer `delta_v`. The energy dissipated per cycle by viscous friction scales with the surface area, gas viscosity, and the gradient of modal tangential velocity:
 
-Near the shell surface, the no-slip condition forces tangential gas velocity to zero, generating intense shear strain within the Stokes boundary layer $\delta_v$. The energy dissipated per cycle by viscous friction scales with the surface area, gas viscosity, and the gradient of modal tangential velocity:
+<Equation latex="Q_visc^-1 = P_visc / (omega_0 E_stored)" label="Viscous loss factor from cycle-averaged dissipated power" />
 
-$$Q_{\text{visc}}^{-1} \approx \frac{\rho_{\text{air}} \delta_v \iint |\mathbf{v}_{\text{tangential}}|^2 \, dS}{2 m_{\text{modal}} \omega_0}$$
-
-For non-radial modes (such as spheroidal $l=2$ quadrupoles), tangential shearing is substantial. In benchtop testing of metal spheres in ambient air, measured quality factors rarely exceed $Q \sim 500 - 2{,}000$, compared to $Q > 20{,}000$ in vacuum. <Citation id="bassan2010" /> This severe peak broadening degrades the signal-to-noise ratio of [laser Doppler vibrometer (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/) readout and inflates frequency tracking scatter.
+where `P_visc` is the cycle-averaged power dissipated by viscous shear in the boundary layer, obtained from the shear stress and velocity gradient at the surface for the mode in question. No closed-form value is claimed here: for non-radial modes tangential shearing is substantial, and a defensible number requires solving the fluid field for the chosen mode or measuring it during qualification. Either way, gas damping in air broadens the resonance peak, degrading [laser Doppler vibrometer (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/) tracking precision relative to vacuum operation.
 
 ## Pressure regimes and the Knudsen rarefaction transition
 
-As ambient gas pressure is systematically evacuated from atmospheric pressure down to ultra-high vacuum, the physical mechanism of gas-resonator interaction transitions through three distinct regimes governed by the dimensionless **Knudsen number** ($Kn$):
+As ambient gas pressure is systematically evacuated from atmospheric pressure down to ultra-high vacuum, the physical mechanism of gas-resonator interaction transitions through three distinct regimes governed by the dimensionless **Knudsen number** (`Kn`):
 
 <Equation latex="Kn = \frac{\lambda_{\text{mfp}}}{L_{\text{char}}}" label="Knudsen number defining fluid transport regimes" />
 
-Here $L_{\text{char}}$ is the characteristic length scale (the sphere radius $a = 4.6\text{ mm}$ or the Stokes layer thickness $\delta_v$), and $\lambda_{\text{mfp}}$ is the molecular mean free path:
+Here `L_char` is a characteristic length scale. Taking `L_char` as the shell radius `a = 50.8 mm` and the mean free path of air molecules as about `66 nm` at 1 atm, scaling inversely with pressure, gives the following approximate regimes. (Using a different characteristic length, such as the boundary-layer thickness, moves the boundaries; the table is a guide, not a set of sharp thresholds.)
 
-$$\lambda_{\text{mfp}} = \frac{k_B T}{\sqrt{2} \pi d_{\text{mol}}^2 P}$$
+| Pressure regime | Absolute pressure | Mean free path | `Kn = lambda / a` | Dominant interaction |
+| --- | --- | --- | --- | --- |
+| Continuum | 1 atm down to about `13 Pa` | `66 nm` to `0.5 mm` | below `0.01` | Hydrodynamic flow; viscous boundary layer; added mass proportional to pressure |
+| Slip / transition | about `13 Pa` to `0.013 Pa` | `0.5 mm` to `0.5 m` | `0.01` to `10` | Velocity slip; boundary-layer model breaks down; added mass falls with density |
+| Free molecular | below about `0.013 Pa` | above `0.5 m` | above `10` | Ballistic molecular collisions; residual damping approximately proportional to pressure |
 
-Taking the effective collision diameter of air molecules as $d_{\text{mol}} \approx 0.37\text{ nm}$:
+In the free-molecular regime there is no collective fluid wave to entrain, so the reactive added mass tends to zero with gas density, while a small dissipative drag from individual molecular impacts remains and scales approximately linearly with pressure. A standard kinetic-theory scaling for that residual damping is:
 
-| Pressure regime | Absolute pressure ($P$) | Mean free path ($\lambda_{\text{mfp}}$) | Knudsen number ($Kn = \lambda / a$) | Dominant physical interaction | Gas loading effect on resonance |
-| --- | --- | --- | --- | --- | --- |
-| **Continuum (viscous)** | $101.3\text{ kPa}$ (1 atm) to $100\text{ Pa}$ (1 mbar) | $66\text{ nm}$ to $66\,\mu\text{m}$ | $Kn < 0.01$ | Hydrodynamic continuum; Navier-Stokes flow; viscous boundary layer | Added mass shift $\propto P$; acoustic radiation and viscous shearing dominate damping ($Q \sim 10^3$) |
-| **Slip / Transition** | $100\text{ Pa}$ to $0.1\text{ Pa}$ ($10^{-3}\text{ mbar}$) | $66\,\mu\text{m}$ to $6.6\text{ cm}$ | $0.01 < Kn < 10$ | Velocity slip at boundary; effective viscosity drops; boundary layer breaks down | Added mass diminishes rapidly; damping transitions from viscous shear to kinetic drag |
-| **Free molecular** | $< 0.1\text{ Pa}$ ($< 10^{-3}\text{ mbar}$) | $> 6.6\text{ cm}$ | $Kn > 10$ | Ballistic molecular collisions; zero intermolecular scattering near shell | Virtual mass is zero ($\Delta f \to 0$); residual damping scales strictly linearly with pressure $P$ |
-| **High vacuum (HV)** | $< 10^{-4}\text{ Pa}$ ($< 10^{-6}\text{ mbar}$) | $> 66\text{ m}$ | $Kn > 10^4$ | Complete molecular decoupling | Gas damping and mass loading are completely negligible ($Q_{\text{gas}}^{-1} < 10^{-9}$) |
+<Equation latex="Q_gas^-1 ~ sqrt(32/pi) sqrt(M_mol/(R T)) P / (rho_solid h omega_0)" label="Free-molecular damping scaling (order of magnitude)" />
 
-In the free-molecular Knudsen regime ($Kn \gg 1$), individual gas molecules strike the vibrating shell surface and bounce off without colliding with other molecules. In this regime, Christian's kinetic model dictates that the residual damping force is purely dissipative:
+with `M_mol` the molar mass, `h` the wall thickness, and accommodation and geometry factors of order unity omitted. For the frozen shell at `~21 kHz` this scaling gives `Q_gas^-1` of order `6 × 10^-10` at `0.1 Pa`—negligible compared with plausible intrinsic losses—but it is an unvalidated model estimate, not a verified threshold.
 
-$$Q_{\text{gas}}^{-1} = \left(\frac{32}{\pi}\right)^{1/2} \left(\frac{M_{\text{mol}}}{R T}\right)^{1/2} \frac{P}{\rho_{\text{solid}} h \omega_0}$$
-
-Crucially, **the reactive added virtual mass vanishes identically in the free molecular regime** because there is no collective fluid wave or coherent pressure field to entrain.
-
-<ProtocolBlock title="Protocol LOC-1 vacuum baseline threshold">
-To eliminate gas loading as a confounding factor in Protocol LOC-1:
-1. **Operating pressure limit:** The test environment must maintain an absolute pressure $P \le 0.1\text{ Pa}$ ($1.0 \times 10^{-3}\text{ mbar}$).
-2. **Virtual mass elimination:** At $P \le 0.1\text{ Pa}$, the fractional frequency offset from virtual mass loading is verified to be $|\Delta f / f_0| < 1.5 \times 10^{-10}$, well below the project's statistical detection threshold.
-3. **Q-factor recovery:** Operating below $0.1\text{ Pa}$ restores the mechanical quality factor to its intrinsic material-limited value ($Q > 20{,}000$), sharpening the resonance peak and minimizing LDV phase tracking jitter.
+<ProtocolBlock title="Proposed vacuum target (not a registered requirement)">
+1. **Proposed operating pressure:** `P ≤ 0.1 Pa` (`1.0 × 10^-3 mbar`) in each twin platform chamber, to be confirmed or revised during qualification. The registered protocol does not currently establish this limit.
+2. **Model residual shift:** Scaling the atmospheric model shifts linearly with pressure gives residual fractional offsets at `0.1 Pa` of roughly `6 × 10^-12` (breathing case) to order `4 × 10^-10` (quadrupolar case). These are model estimates, not verified values.
+3. **Q-factor:** At that pressure, gas damping should be negligible in the model, so the measured `Q` would be set by intrinsic material and mounting losses. No specific `Q` value (such as `Q > 20,000`) is established or guaranteed.
 </ProtocolBlock>
 
 ## Dual-resonator common-mode rejection of barometric disturbances
 
-While high vacuum represents the ultimate gold standard for precision metrology, preliminary characterization or benchtop qualification campaigns often operate under ambient or semi-enclosed laboratory conditions. In such configurations, [common-mode rejection](/glossary/common-mode-rejection/) via a dual-resonator architecture provides a primary line of defense. <Citation id="ma2017" />
+While high vacuum represents the ultimate gold standard for precision metrology, preliminary characterization or benchtop qualification campaigns often operate under ambient or semi-enclosed laboratory conditions. In such configurations, [common-mode rejection](/glossary/common-mode-rejection/) via the twin-resonator architecture is a primary line of defense.
 
-In a dual-sphere differential setup—comprising a test sphere relocated between positions and an identical stationary reference sphere—both resonators experience common-mode atmospheric pressure fluctuations $\Delta P_{\text{atm}}(t)$. The measured differential frequency is:
-
-$$\Delta f_{\text{diff}}(t) = f_1(t) - f_2(t) = (f_{0,1} - f_{0,2}) + \left(\frac{\partial f_1}{\partial P} - \frac{\partial f_2}{\partial P}\right) \Delta P(t) + \delta f_{\text{uncorr}}(t)$$
-
-The Common-Mode Rejection Ratio for barometric variations is defined as:
-
-$$\text{CMRR}_{P} = \left|\frac{\partial f_1 / \partial P + \partial f_2 / \partial P}{2 (\partial f_1 / \partial P - \partial f_2 / \partial P)}\right|$$
-
-If two matched copper shells have outer radii matching within $\Delta a / a \le 0.5\%$ and wall thicknesses matching within $\Delta h / h \le 1.0\%$, their pressure sensitivity coefficients match within $1.5\%$. This guarantees an intrinsic barometric common-mode rejection of:
-
-$$\text{CMRR}_{P} \ge \frac{1}{0.015} \approx 67 \approx 36.5\text{ dB}$$
-
-Under this rejection level, a major weather-front barometric shift of $\pm 1.5\text{ kPa}$ (which shifts a single sphere by $2.3 \times 10^{-7}$) is attenuated in the differential observable to less than $3.4 \times 10^{-9}$.
+In the twin-platform differential setup, both resonators experience shared atmospheric pressure fluctuations when operated in air. The measured differential frequency then contains the difference of the two pressure sensitivities multiplied by the shared pressure variation, plus uncorrelated terms. If the two shells' pressure sensitivity coefficients matched within an assumed `1.5%`, the barometric common-mode rejection ratio would be about `1 / 0.015 ≈ 67` (about `36.5 dB`). That matching figure is an assumption to be demonstrated in qualification, not a guaranteed property: it depends on achieved dimensional matching, mode identity, and temperature matching between platforms. Under that assumed rejection, a `±1.5 kPa` weather-front swing in air would leave a differential residual of roughly `1 × 10^-9` fractional in the breathing-mode model (single-sphere shift about `9 × 10^-8`), and order `1 × 10^-7` in the quadrupolar scaling model. Vacuum operation is intended to make this term negligible rather than relying on rejection alone.
 
 <WarningBox title="Differential chamber pressure confounders">
-Differential subtraction cancels only shared pressure variations. If the experiment uses two physically separate vacuum chambers for Position A and Position B, any static pressure discrepancy $\Delta P = P_A - P_B$ or differential outgassing rate will induce a non-zero differential frequency offset:
-$$\Delta y_{\text{apparent}} = \left(\frac{\partial y}{\partial P}\right) (P_A - P_B)$$
-If Chamber A operates at $1.0\text{ Pa}$ and Chamber B operates at $0.05\text{ Pa}$, the resulting pressure discrepancy mimics a position-correlated fractional frequency shift of $\approx 1.4 \times 10^{-7}$! Protocol LOC-1 mandates that either a single continuous vacuum manifold encompass both positions or in-situ capacitive diaphragm manometers cross-calibrate inter-station pressure to within $\Delta P < 0.005\text{ Pa}$.
+Differential subtraction cancels only shared pressure variations. With two separate vacuum chambers, a static pressure difference `Delta P = P_A - P_B` or different outgassing rates produce a differential frequency offset equal to the pressure sensitivity coefficient times `Delta P`. For example, chambers at `1.0 Pa` and `0.05 Pa` differ by `0.95 Pa`; at the breathing-mode model coefficient (about `6 × 10^-11` fractional per pascal) that is roughly `5 × 10^-11` fractional, and at the quadrupolar scaling coefficient (order `4 × 10^-9` per pascal) roughly `4 × 10^-9`. The proposed design therefore calls for cross-calibrated in-situ pressure gauges on both platforms and a differential-pressure budget adopted during qualification; no specific inter-station limit is established in the registered protocol.
 </WarningBox>
 
 ## Uncertainty budget integration (GUM / JCGM 100:2008)
@@ -245,24 +210,24 @@ The standard uncertainty in fractional frequency arising from gas loading is:
 <Equation latex="u_{\text{gas}}(y) = \sqrt{c_P^2 u^2(P) + c_T^2 u^2(T_{\text{gas}}) + c_{\text{comp}}^2 u^2(x_{\text{comp}})}" label="Combined standard uncertainty from gas environment" />
 
 Where:
-- $c_P = \frac{\partial y}{\partial P} \approx -\frac{1}{2 m_{\text{modal}}} \frac{\partial m_{\text{added}}}{\partial P}$ is the barometric sensitivity coefficient.
-- $c_T = \frac{\partial y}{\partial T_{\text{gas}}} = -\frac{P}{T_{\text{gas}}} c_P$ is the thermal sensitivity of gas density.
-- $c_{\text{comp}}$ is the sensitivity to gas composition (relative humidity and molecular weight).
+- `c_P = frac{partial  y{partial  P ≈ -frac{1{2 m_{modal frac{partial  m_{added{partial  P` is the barometric sensitivity coefficient.
+- `c_T = frac{partial  y{partial  T_{gas = -frac{P{T_{gas c_P` is the thermal sensitivity of gas density.
+- `c_{comp` is the sensitivity to gas composition (relative humidity and molecular weight).
 
 ### Comparison with thermal and mounting systematics
 
 In the overarching metrological error budget of a hollow copper sphere, gas loading occupies a distinct hierarchy relative to other physical effects:
 
-1. **Thermal drift (Young's modulus softening):** The temperature coefficient of copper resonance is dominated by thermoelastic softening ($dE/dT \approx -3.3 \times 10^{-4}\text{ K}^{-1}$), producing a frequency sensitivity of $\approx -1.1 \times 10^{-4}\text{ K}^{-1}$ ($-110\text{ ppm/K}$). This is roughly $700$ times larger per unit disturbance than the barometric coefficient per kPa.
-2. **Mounting compliance:** Kinematic support contact stiffness introduces boundary-condition eigenvalue shifts of $10^{-6} - 10^{-5}$ if contact forces vary.
-3. **Gas loading:** At atmospheric pressure, gas loading is a primary confounder ($-150\text{ ppm}$ absolute shift; $0.15\text{ ppm/kPa}$ drift). In high vacuum ($P < 0.1\text{ Pa}$), its residual uncertainty shrinks to $u_{\text{gas}}(y) < 1.0 \times 10^{-10}$, successfully demoting it below thermal and electronic noise floors.
+1. **Thermal drift:** Copper resonance temperature sensitivity is dominated by modulus softening, of order `-10^-4 /K` fractionally (about `-100 ppm/K`). Per unit disturbance that is far larger than the breathing-mode barometric coefficient (about `0.06 ppm/kPa`) and still much larger than the quadrupolar scaling coefficient (order `4 ppm/kPa`), so temperature control and common-mode rejection remain primary.
+2. **Mounting compliance:** Support contact stiffness can introduce boundary-condition shifts whose size depends on contact-force repeatability; see the companion mounting-compliance article. No fixed magnitude is claimed before qualification.
+3. **Gas loading:** In air, model shifts range from about `-6 ppm` (breathing case) to order `-400 ppm` (quadrupolar scaling case), with barometric coefficients from about `0.06` to order `4 ppm/kPa`. At the proposed `0.1 Pa` vacuum target, linear pressure scaling puts the residual model shift below roughly `10^-9` fractional in both cases. That is a model estimate to verify, not a demonstrated uncertainty.
 
 ## Research integrity and pre-launch demarcation
 
 Project S.P.H.E.R.E. emphasizes rigorous adherence to scientific integrity standards:
 - **No results claimed:** This publication establishes theoretical fluid-structure models, Knudsen regime thresholds, and systematic uncertainty tolerances. It reports no measured resonance shifts, no completed vacuum chamber trials, and no experimental validation.
-- **Protocol demarcation:** This work provides technical background for instrument design and does not alter or supersede the preregistered Protocol LOC-1 document registered on OSF.
+- **Protocol demarcation:** This work provides technical background for instrument design. Its proposed vacuum target and thresholds do not alter or supersede the registered Protocol LOC-1 document on OSF unless adopted by formal amendment.
 - **Simulation distinction:** Educational demonstrations and numerical digital-twin models displayed in [SPHEREVL](/vl/) reflect simulated physics, not empirical measurements.
 - **Independent governance:** Project S.P.H.E.R.E. operates under open-science principles without speculative financial instruments or unverified funding figures.
 
-By rigorously establishing the fluid-structure interaction bounds and operating thresholds prior to physical commissioning, Project S.P.H.E.R.E. ensures that prospective experimental campaigns maintain verifiable traceability to established international metrological standards.
+Establishing fluid-structure bounds and proposed operating targets before physical commissioning is intended to keep any future campaign traceable to established metrological practice; the bounds themselves remain to be validated on built hardware.
