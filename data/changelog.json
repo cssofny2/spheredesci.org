@@ -1,6 +1,6 @@
 {
  "site": "spheredesci.org",
- "current_version": "1.7.1",
+ "current_version": "1.7.2",
  "released": "2026-12-20",
  "scheme": {
   "name": "Semantic Versioning (Website Releases)",
@@ -9,6 +9,21 @@
  },
  "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
  "releases": [
+  {
+   "version": "1.7.2",
+   "date": "2026-12-20",
+   "title": "Gas loading and acoustic radiation damping in spherical resonator metrology",
+   "scope": "Content",
+   "summary": "Virtual-mass loading, Stokes boundary layer, radiation damping, Knudsen regimes and a proposed 0.1 Pa vacuum target for the frozen 4 in (101.6 mm) / 1.5875 mm-wall shell (~21 kHz expected, exact frequency and target mode open); model estimates with stated assumptions. Pre-results, proposal-stage; planned, not built; publish either way.",
+   "changes": [
+    {
+     "type": "added",
+     "text": "Research article: Gas loading and acoustic radiation damping in spherical resonator metrology, with companion glossary entries and bidirectional internal cross-links.",
+     "href": "/research/gas-loading-spherical-resonator-damping/",
+     "link_label": "Gas loading and acoustic radiation damping in spherical resonator metrology"
+    }
+   ]
+  },
   {
    "version": "1.7.1",
    "date": "2026-12-20",
