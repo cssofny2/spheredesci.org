@@ -27,7 +27,7 @@ seoKeywords:
   - vibrometer calibration ISO 16063-41
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-16
-updatedDate: 2026-12-17
+updatedDate: 2026-12-19
 status: proposed
 canonicalUrl: https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/
 relatedArticles:
@@ -70,7 +70,7 @@ citations:
     url: https://engineering.purdue.edu/oxidemems/conferences/hh2016/PDFs/Papers/037_0057.pdf
 faqs:
   - question: "Why does Protocol LOC-1 require a laser Doppler vibrometer instead of a contact accelerometer or piezo pickup?"
-    answer: "Contact transducers attach physical mass, stiffness, and electrical leads directly to the resonator. For the compact 9.2 mm hollow copper shell, estimated at ~0.67 g in the whitepaper, even a small contact probe can perturb resonance, symmetry, and damping and introduce electrical interference. The actual shift depends on the qualified mode and sensor coupling."
+    answer: "Contact transducers attach physical mass, stiffness, and electrical leads directly to the resonator. For the frozen 4 in (101.6 mm) hollow copper shell, estimated at ~446 g, even a small contact probe can perturb resonance, symmetry, and damping and introduce electrical interference. The actual shift depends on the qualified mode and sensor coupling."
   - question: "How does heterodyne detection prevent directional ambiguity and signal fading in vibrometry?"
     answer: "By passing the optical reference beam through an acousto-optic modulator that imposes an RF frequency carrier offset (typically 40 MHz), the optical beat signal sits on a high-frequency carrier. Surface motion modulates that carrier, resolving velocity direction toward or away from the sensor without homodyne zero-crossing fading."
   - question: "What is the role of Vector Network Analysis relative to the LDV in Protocol LOC-1?"
@@ -85,7 +85,7 @@ Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at the readiness and 
 
 In high-precision acoustic metrology, measuring the natural resonance frequencies of a lightweight resonator presents a fundamental measurement paradox: the sensor used to observe the resonance must not alter the object being measured. When testing whether spatial relocation or environmental factors induce subtle frequency contrasts, any physical contact between a sensor and the vibrating structure couples external mass, stiffness, damping, and electrical ground loops into the mechanical system.
 
-The compact baseline for [Protocol LOC-1](/protocol/) is a hollow copper spherical shell with a 9.2 mm outer diameter. Its fundamental spheroidal breathing mode is a proposed target estimated at approximately 218 to 229 kHz, with a hypothesis-inherited search band extending above 230 kHz. Final geometry and mode identity remain subject to modeling, modal survey, and qualification. The whitepaper estimates the shell mass at ~0.67 g, making contact transducer loading a significant concern.
+The confirmatory artifact for [Protocol LOC-1](/protocol/) has geometry frozen 2026-12-19 at 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, expected breathing mode ~21 kHz (estimate; modal survey pending), on a 6–10 ft very flat table with A/B 0.40 m apart in the current protocol (flagged for justification against the table scale); the freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update. Its fundamental spheroidal breathing mode is a proposed target estimated near ~21 kHz; mode identity remains subject to modeling, modal survey, and qualification. The shell mass is estimated at ~446 g, and contact transducer loading remains a significant concern.
 
 To achieve non-contact mechanical readout with radio-frequency (RF) galvanic isolation, Protocol LOC-1 specifies a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) as its primary readout instrument. This article examines the optical Doppler measurement chain, the physics of [heterodyne vibrometry](/glossary/heterodyne-vibrometry/), the challenges of [optical speckle](/glossary/optical-speckle/) decorrelation on curved copper surfaces, the boundaries of calibration under ISO 16063-41:2011, and the division of responsibilities between optical LDV readout and diagnostic Vector Network Analysis (VNA). Related sources are catalogued in the [research library](/research/library/).
 
@@ -95,9 +95,9 @@ The resonant frequency `f_0` of an acoustic mode depends on the ratio of effecti
 
 <Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{\Delta m}{m_{\text{eff}}}" label="First-order mass-loading frequency shift" />
 
-For larger motivating resonators—such as earlier 3-inch to 4-inch diameter copper spheres with fundamental modes in the 20 to 28 kHz range and masses exceeding 100 grams—a microscopic contact sensor might introduce fractional shifts on the order of parts per thousand. For the compact 9.2 mm baseline, the whitepaper estimates a total shell mass of ~0.67 g; the effective modal mass and sensor coupling remain to be established through modeling and modal qualification.
+For the frozen 4 in (101.6 mm) copper sphere (expected fundamental mode near ~21 kHz, estimate; mass ~446 g), a microscopic contact sensor might introduce fractional shifts on the order of parts per thousand or less; the effective modal mass and sensor coupling remain to be established through modeling and modal qualification.
 
-As an illustrative calculation only, assume a small effective added mass of 0.01 g, an effective modal mass of 1.0 g, and a 220 kHz mode. These hypothetical values are not a model or prediction for the registered artifact:
+As an illustrative calculation only, assume a small effective added mass of 0.01 g, an effective modal mass of 1.0 g, and a 21 kHz mode (illustrative values, not the frozen shell's modal mass). These hypothetical values are not a model or prediction for the registered artifact:
 
 <Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \left(\frac{0.01\,\text{g}}{1.0\,\text{g}}\right) = -0.5\% \implies \Delta f \approx -1.1\,\text{kHz}" label="Illustrative first-order mass-loading calculation" />
 

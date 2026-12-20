@@ -28,7 +28,7 @@ seoKeywords:
   - dead time allan variance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-14
-updatedDate: 2026-12-16
+updatedDate: 2026-12-19
 status: proposed
 canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
 relatedArticles:
@@ -140,7 +140,7 @@ A mechanical resonance comparison never measures the test sphere in isolation; e
 
 Consider the planned measurement chain documented in [Whitepaper v2.0](/whitepaper/) (superseding archived v1.0 at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932)) and our [synchronized hardware guide](/resources/synchronized-resonance-measurement-hardware/):
 
-- **Test and reference geometries:** The registered compact `9.2 mm` hollow copper shell baseline targets a breathing mode near `~218–229 kHz` (within a hypothesis-inherited `>230 kHz` test band, not a physical threshold), whereas the motivating `3–4 inch` (`76.2–101.6 mm`) hollow copper shell sits near `~20–28 kHz` for breathing and lower kHz for flexural modes.
+- **Test and reference geometries:** Geometry frozen 2026-12-19 at 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, expected breathing mode ~21 kHz (estimate; modal survey pending), on a 6–10 ft very flat table with A/B 0.40 m apart in the current protocol (flagged for justification against the table scale); the freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update, with flexural modes at lower kHz.
 - **Primary vs. diagnostic readout:** Non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout so contact force does not shift boundary conditions, while Vector Network Analyzer (VNA) sweeps remain strictly diagnostic.
 - **Thermal dominance:** As worked out in our [copper resonance thermal drift analysis](/research/temperature-coefficient-copper-sphere-resonance/), copper's temperature coefficient is near `~−10⁻⁴ K⁻¹` (`−100 ppm/K`), dominated by elastic modulus softening rather than linear expansion (`~+8 ppm/K` contribution to frequency). Even a `10 mK` drift corresponds to roughly `1 ppm` (`10⁻⁶`) in fractional frequency—orders of magnitude larger than a stable rubidium or GPS-disciplined timebase (`10⁻¹¹` to `10⁻¹³` at `1000 s` as discussed in [atomic clocks](/knowledge/atomic-clocks/) and our [clock network commentary](/research/synchronous-clock-network-lessons/)).
 

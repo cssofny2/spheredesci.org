@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.5",
-  "released": "2026-12-17",
+  "current_version": "1.6.6",
+  "released": "2026-12-19",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,33 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+   {
+    "version": "1.6.6",
+    "date": "2026-12-19",
+    "title": "Confirmatory sphere geometry freeze (4 in / 101.6 mm)",
+    "scope": "Corrections",
+    "summary": "Geometry frozen 2026-12-19: thin hollow copper sphere, 4 in (101.6 mm) OD, 1.5875 mm (1/16 in) wall, 6-10 ft very flat table, expected breathing mode ~21 kHz (estimate; modal survey pending). A/B remain 0.40 m in the current protocol, flagged for justification against the table scale. Freeze post-dates the sealed OSF registration (osf.io/pd3st); LOC-1A amendment pending formal update. Pre-results; $0 raised.",
+    "changes": [
+     {
+      "type": "changed",
+      "text": "Updated homepage, about, FAQ, protocol, hollow-copper-sphere resource, learn guides, research articles, apparatus diagram, explainer captions, simulator captions, and program metadata from the superseded compact/motivating geometry framing to the frozen 4 in geometry; historical figures remain only where labeled superseded.",
+      "href": "/resources/hollow-copper-sphere/",
+      "link_label": "Hollow copper sphere"
+     },
+     {
+      "type": "added",
+      "text": "Geometry freeze notice on the whitepaper page (v2.0 text retained as controlled historical version pending v2.1) and a December 19 updates entry.",
+      "href": "/updates/",
+      "link_label": "Updates"
+     },
+     {
+      "type": "removed",
+      "text": "Removed source-attribution and speculative-extrapolation wording from public copy.",
+      "href": "/about/",
+      "link_label": "About"
+     }
+    ]
+   },
     {
       "version": "1.6.5",
       "date": "2026-12-17",

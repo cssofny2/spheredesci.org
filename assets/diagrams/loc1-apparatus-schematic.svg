@@ -120,9 +120,9 @@
 
   <!-- Bottom Box: Motivating Base vs Registered LOC-1 Reconciliation -->
   <rect class="panel" x="28" y="404" width="904" height="114" rx="8"/>
-  <text x="44" y="426" class="t-head">Explicit Geometry Reconciliation: Motivating Hypothesis Base vs. Registered OSF LOC-1 Baseline</text>
-  <text x="44" y="446" class="t-body"><tspan font-weight="700" fill="#e49b73">Motivating Source Base (Bashar concept):</tspan> Ultra-flat 6–10 ft (1.83–3.05 m) table; very thin hollow copper sphere 3–4 in (76.2–101.6 mm) OD → breathing mode ~20–28 kHz</text>
-  <text x="44" y="464" class="t-body">(low-kHz flexural modes). Speculative follow-on claims (rolling/teleportation via frequency bombardment, universal C-chart, ship bubbles) are OUT OF SCOPE of Phase 1.</text>
-  <text x="44" y="484" class="t-body"><tspan font-weight="700" fill="#22d3ee">Registered OSF LOC-1 Baseline (osf.io/5b6mj):</tspan> Compact 0.40 m enclosed separation; 99.999% Cu hollow sphere (&gt;230 kHz hypothesis-inherited band → ~9.2 mm OD, 0.3 mm wall).</text>
-  <text x="44" y="502" class="t-sub">230 kHz is NOT a recognized physical threshold. Final test geometry, mode family, and separation are TBD by FEM + qualification (governed via Draft Amendment LOC-1A if changed).</text>
+  <text x="44" y="426" class="t-head">Geometry Freeze (2026-12-19) vs. Sealed OSF Registration</text>
+  <text x="44" y="446" class="t-body"><tspan font-weight="700" fill="#e49b73">Frozen geometry (2026-12-19):</tspan> Very flat 6–10 ft (1.83–3.05 m) table; thin hollow copper sphere 4 in (101.6 mm) OD, 1.5875 mm wall → expected breathing mode ~21 kHz (estimate; modal survey pending)</text>
+  <text x="44" y="464" class="t-body">(low-kHz flexural modes). Speculative follow-on claims are OUT OF SCOPE of Phase 1.</text>
+  <text x="44" y="484" class="t-body"><tspan font-weight="700" fill="#22d3ee">Sealed OSF registration (osf.io/pd3st):</tspan> predates the freeze and does not state the 4 in geometry; freeze is a LOC-1A amendment pending formal update. A/B separation remains 0.40 m in the current protocol, flagged for justification vs. the 6–10 ft table scale.</text>
+  <text x="44" y="502" class="t-sub">Mode identity remains TBD by FEM + modal survey + qualification. Pre-results: no lab, instrument, or results; $0 raised.</text>
 </svg>

@@ -6,7 +6,7 @@ seoDescription: "Proposed protocol to separate a copper sphere's intrinsic reson
 slug: environment-replay-copper-sphere-relocation
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-11-03
-updatedDate: 2026-12-12
+updatedDate: 2026-12-19
 status: proposed
 category: Experimental Protocols
 subCategory: Environmental replay
@@ -92,33 +92,33 @@ Replay tests whether the first depends on the second.
 
 ## Where the sphere resonates
 
-The project's <a href="/resources/hollow-copper-sphere/">reference artifact</a> is a provisional 9.2 mm outer-diameter shell with a 0.3 mm wall. For a thin spherical shell, Lamb's analysis gives the breathing (ℓ = 0) mode: <Citation id="lamb1882" />
+The project's <a href="/resources/hollow-copper-sphere/">reference artifact</a> has geometry frozen 2026-12-19 at 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, expected breathing mode ~21 kHz (estimate; modal survey pending), on a 6–10 ft very flat table with A/B 0.40 m apart in the current protocol (flagged for justification against the table scale); the freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update. For a thin spherical shell, Lamb's analysis gives the breathing (ℓ = 0) mode: <Citation id="lamb1882" />
 
 <Equation latex="f₀ = (1 / 2πR) · √[ 2E / (ρ(1 − ν)) ]" label="Thin-shell breathing mode" />
 
-With E ≈ 128 GPa, ν ≈ 0.34 and ρ ≈ 8,960 kg/m³, the square-root term is about 6,580 m/s. For R = 4.6 mm that gives f₀ ≈ 228 kHz, consistent with the whitepaper's 230 kHz design band. Copper's modulus varies with alloy and temper (published values span roughly 117–130 GPa), which moves f₀ by about 5 percent. <Citation id="nistcu" /> The thin-shell spectrum also contains lower ℓ = 2 modes near 0.42 f₀ (about 95 kHz) and 0.70 f₀ (about 160 kHz), so a readout covering roughly 80–260 kHz is needed to identify modes correctly.
+With E ≈ 128 GPa, ν ≈ 0.34 and ρ ≈ 8,960 kg/m³, the square-root term is about 6,580 m/s. For the frozen R = 50.8 mm that gives f₀ ≈ 21 kHz (estimate; modal survey pending). Copper's modulus varies with alloy and temper (published values span roughly 117–130 GPa), which moves f₀ by about 5 percent. <Citation id="nistcu" /> The thin-shell spectrum also contains lower ℓ = 2 modes near 0.42 f₀ (about 9 kHz) and 0.70 f₀ (about 15 kHz), so a readout covering roughly 5–30 kHz is needed to identify modes correctly.
 
-<DataPoint label="Estimated breathing mode, 9.2 mm shell" value="≈ 228" unit="kHz" note="Analytical free-shell estimate, roughly ±5–10%; mounting adds stiffness and damping. Must be confirmed by sweep or finite-element analysis." />
+<DataPoint label="Estimated breathing mode, frozen 4 in (101.6 mm) shell" value="≈ 21" unit="kHz" note="Analytical free-shell estimate, roughly ±5–10%; mounting adds stiffness and damping. Must be confirmed by sweep or finite-element analysis." />
 
 Every frequency scales as 1/R, which makes larger prototypes useful for debugging:
 
 | Diameter | Shell f₀ | Solid ℓ = 2 | Solid f₀ |
 |---|---|---|---|
-| 9.2 mm | ≈ 228 kHz | — | — |
+| 9.2 mm (superseded, historical) | ≈ 228 kHz | — | — |
 | 5 cm | ≈ 42 kHz | ≈ 38 kHz | ≈ 82 kHz |
-| 10 cm | ≈ 21 kHz | ≈ 19 kHz | ≈ 41 kHz |
+| 10.16 cm / 4 in (frozen) | ≈ 21 kHz | ≈ 19 kHz | ≈ 41 kHz |
 | 30 cm | ≈ 7 kHz | ≈ 6.3 kHz | ≈ 14 kHz |
 
-"Shell f₀" is the thin hollow shell breathing mode (the 9.2 mm row is the 0.3 mm-wall baseline); "Solid ℓ = 2" and "Solid f₀" are the quadrupole and breathing modes of a solid sphere. All values are illustrative free-sphere calculations, not measurements.
+"Shell f₀" is the thin hollow shell breathing mode (the 4 in row is the frozen 1.5875 mm-wall geometry; the 9.2 mm row is the superseded historical baseline); "Solid ℓ = 2" and "Solid f₀" are the quadrupole and breathing modes of a solid sphere. All values are illustrative free-sphere calculations, not measurements.
 
 ### Electromagnetic scale
 
-For copper's resistivity, electromagnetic skin depth is about 8.4 mm at 60 Hz and about 0.14 mm at 230 kHz, so extremely-low-frequency (ELF) fields pass straight through a 0.3 mm wall. The lowest electromagnetic resonance of a 4.6 mm-radius sphere lies near c/(2πa), about 10 GHz, and its self-capacitance is about 0.5 pF. The fundamental Schumann resonance near 8 Hz has an amplitude that rarely exceeds about 1 pT. <Citation id="janssens2021" /> The sphere has no resonance in that band and no meaningful mechanism to store it.
+For copper's resistivity, electromagnetic skin depth is about 8.4 mm at 60 Hz and about 0.46 mm at ~21 kHz, so extremely-low-frequency (ELF) fields pass straight through the 1.5875 mm wall. The lowest electromagnetic resonance of a 50.8 mm-radius sphere lies near c/(2πa), about 0.94 GHz, and its self-capacitance is about 5.7 pF. The fundamental Schumann resonance near 8 Hz has an amplitude that rarely exceeds about 1 pT. <Citation id="janssens2021" /> The sphere has no resonance in that band and no meaningful mechanism to store it.
 
 ## Recording at Location A
 
 <ExperimentStep number="1" title="Thermal soak">
-Install the sphere on its standard mount in a passive thermal enclosure and wait until artifact temperature drift falls below about 10 mK per hour. The project's <a href="/research/temperature-coefficient-copper-sphere-resonance/">temperature analysis</a> estimates roughly 15–38 Hz per kelvin at 230 kHz, so tens of millikelvin already matter.
+Install the sphere on its standard mount in a passive thermal enclosure and wait until artifact temperature drift falls below about 10 mK per hour. The project's <a href="/research/temperature-coefficient-copper-sphere-resonance/">temperature analysis</a> estimates roughly 1.5–3.6 Hz per kelvin at ~21 kHz, so tens of millikelvin already matter.
 </ExperimentStep>
 
 <ExperimentStep number="2" title="Four-layer synchronization">
@@ -211,7 +211,7 @@ import numpy as np
 import scipy.signal as sig
 from scipy.optimize import curve_fit
 
-FS = 48_000  # environment channels; the 230 kHz readout needs a separate fast DAQ
+FS = 48_000  # environment channels; the ~21 kHz readout needs a separate fast DAQ
 
 def psd(x, nper=2**15):
     return sig.welch(x, FS, nperseg=nper)

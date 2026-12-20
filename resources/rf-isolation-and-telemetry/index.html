@@ -175,7 +175,7 @@
       <div id="out-cp" class="rf-metric-num">40.62 nF</div>
     </div>
   </div>
-  <p style="margin-top:.85rem;font-size:.85rem;color:var(--muted)">Reference design tool (<code>Z<sub>0</sub> = 50 &Omega;</code>). Sweep range <code>10&ndash;500 kHz</code> spans both macroscopic 3&ndash;4 inch shell breathing modes (<code>~20&ndash;28 kHz</code>) and the compact <code>9.2 mm</code> baseline band (<code>~218&ndash;229 kHz</code>). Real inductors and capacitors have finite ESR and parasitic capacitance that must be verified on a calibrated VNA.</p>
+  <p style="margin-top:.85rem;font-size:.85rem;color:var(--muted)">Reference design tool (<code>Z<sub>0</sub> = 50 &Omega;</code>). Sweep range <code>10&ndash;500 kHz</code> spans the frozen 4 in (101.6 mm) shell's expected breathing mode (<code>~21 kHz</code>, estimate; modal survey pending) and higher-order modes. Real inductors and capacitors have finite ESR and parasitic capacitance that must be verified on a calibrated VNA.</p>
 </div>
 </section>
 
@@ -187,7 +187,7 @@
   <div class="rf-card">
     <span class="rf-card-tag rf-card-tag-copper">Target shell · Reconciled scaling</span>
     <h3>OFHC Copper (UNS C10100)</h3>
-    <p>99.99% oxygen-free electronic copper (<code>&rho; = 8,940 kg/m&sup3;</code>, annealed <code>E &approx; 117 GPa</code>, optical polish <code>R<sub>a</sub> &lt; 0.02 &mu;m</code>). Thin-shell breathing frequency scales inversely with radius (Lamb 1882): <code>~218&ndash;229 kHz</code> for the <code>9.2 mm</code> compact baseline, <code>~20&ndash;28 kHz</code> for the <code>3&ndash;4 in</code> motivating shell, and <code>~13.5 kHz</code> for a <code>150 mm</code> shell.</p>
+    <p>99.99% oxygen-free electronic copper (<code>&rho; = 8,940 kg/m&sup3;</code>, annealed <code>E &approx; 117 GPa</code>, optical polish <code>R<sub>a</sub> &lt; 0.02 &mu;m</code>). Thin-shell breathing frequency scales inversely with radius (Lamb 1882): <code>~21 kHz</code> expected for the frozen <code>4 in (101.6 mm)</code> shell with a <code>1.5875 mm</code> wall (estimate; modal survey pending), and <code>~13.5 kHz</code> for a <code>150 mm</code> shell.</p>
   </div>
   <div class="rf-card">
     <span class="rf-card-tag">Excitation · Mechanical coupling</span>
@@ -274,8 +274,8 @@ import numpy as np
 import pyvisa
 
 VISA_RESOURCE_ADDR = "TCPIP0::192.168.1.100::inst0::INSTR"
-CENTER_FREQ_HZ = 230000.0   # Example diagnostic center frequency (Hz)
-SPAN_FREQ_HZ   = 300000.0   # Sweep span (Hz)
+CENTER_FREQ_HZ = 21000.0    # Example diagnostic center frequency (Hz); frozen-shell breathing estimate
+SPAN_FREQ_HZ   = 100000.0   # Sweep span (Hz)
 SWEEP_POINTS   = 1601
 Z0_REF         = 50.0       # System reference impedance (Ohms)
 

@@ -51,7 +51,7 @@ test("public HTML excludes private EIN, unverified LLC File No., unrelated lands
   assert.doesNotMatch(related, /fieldsofgreenrochester\.com/i);
 });
 
-test("homepage and explainer captions enforce theory-neutral framing and correct >230 kHz test-band wording", async () => {
+test("homepage and explainer captions enforce theory-neutral framing and frozen 4 in geometry wording", async () => {
   const indexHtml = await readFile(path.join(ROOT, "index.html"), "utf8");
   const vtt = await readFile(path.join(ROOT, "assets/video/locational-variable-explainer-v2.en.vtt"), "utf8");
 
@@ -59,8 +59,9 @@ test("homepage and explainer captions enforce theory-neutral framing and correct
     ["index.html", indexHtml],
     ["explainer VTT", vtt],
   ]) {
-    assert.doesNotMatch(text, /> 230 kHz candidate gap/i, `${label} must not describe >230 kHz as a shift gap`);
-    assert.doesNotMatch(text, /\|f_B\s*-\s*f_A\|\s*>\s*230/i, `${label} must not equate shift magnitude with >230 kHz`);
+    assert.doesNotMatch(text, /230 kHz/i, `${label} must not carry the superseded >230 kHz test band`);
+    assert.doesNotMatch(text, /Bashar|channeling|teleport/i, `${label} must not carry source-attribution or speculative-extrapolation wording`);
+    assert.match(text, /21 kHz/, `${label} must state the frozen shell's expected ~21 kHz breathing mode`);
     assert.doesNotMatch(text, /encoded inside the matter itself/i, `${label} must use theory-neutral residual framing`);
   }
 

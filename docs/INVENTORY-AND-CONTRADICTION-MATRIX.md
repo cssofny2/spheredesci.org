@@ -1,3 +1,5 @@
+> **Geometry superseded 2026-12-19.** Geometry freeze (2026-12-19): the confirmatory artifact is a thin hollow copper sphere, 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, on a 6–10 ft very flat table; expected breathing mode ~21 kHz (estimate; modal survey pending). Positions A/B remain 0.40 m apart in the current protocol, flagged for justification against the 6–10 ft table scale rather than silently changed. The freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update; the registration does not state the 4 in geometry. Pre-results: no lab, instrument, or results; $0 raised. Geometry figures in this document predating the freeze are historical.
+
 # Project S.P.H.E.R.E. Repository Inventory, Contradiction Matrix, Claim & Citation Audit, and Track Mapping
 
 - **Audit date**: 2026-11-24

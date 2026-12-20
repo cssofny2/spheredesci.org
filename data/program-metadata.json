@@ -78,9 +78,9 @@
     "v2DoiStatus": "Pending manual Zenodo new-version deposit upon release approval"
   },
   "motivatingExperimentBase": {
-    "source": "Bashar material presented by Darryl Anka (source-inspired hypothesis only; not established physics and no implied endorsement)",
-    "table": "Ultra-flat table, 6 to 10 feet long (1.83 to 3.05 m)",
-    "artifact": "Very thin hollow copper sphere, 3 to 4 inches in diameter (76.2 to 101.6 mm), as round as practicable",
+    "source": "Source-inspired hypothesis only; not established physics and no implied endorsement",
+    "table": "Very flat table, 6 to 10 feet long (1.83 to 3.05 m)",
+    "artifact": "Thin hollow copper sphere, frozen 2026-12-19 at 4 inches (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, as round as practicable; expected breathing mode ~21 kHz (estimate; modal survey pending)",
     "coreTest": "Excite mechanical vibrations at Position A, measure resonant frequency with high precision, relocate to Position B, repeat measurement, and evaluate the differential frequency contrast.",
     "outOfScopeSpeculation": "Claims regarding acoustic/EM bombardment causing rolling or instantaneous relocation, charting a universal vibrational matrix/C-chart, or electromagnetic-gravitational bubbles are explicitly excluded from Phase 1 LOC-1 and treated as untested speculative conjecture."
   },
@@ -134,7 +134,7 @@
       "id": "Phase 2 Extensions",
       "status": "Draft / Proposed — not part of registered LOC-1",
       "includes": [
-        "6–10 ft precision bench & 3–4 in macroscopic sphere comparison (if not adopted via LOC-1A)",
+        "6–10 ft precision bench & frozen 4 in macroscopic sphere campaign (geometry adopted via 2026-12-19 freeze; LOC-1A formal update pending)",
         "Synchronized four-object measurement array with rotating assignments and 4-layer timing",
         "Closed-loop site-environment record-and-replay",
         "MOD-1 modal reconstruction and A1–B–A2 excitation-off verification",
@@ -146,5 +146,20 @@
       "id": "ANT-B-01",
       "status": "Draft / Proposed / Unregistered — scientifically and inferentially independent from LOC-1"
     }
+  },
+  "geometryFreeze": {
+    "date": "2026-12-19",
+    "outerDiameterMm": 101.6,
+    "outerDiameterIn": 4,
+    "wallMm": 1.5875,
+    "wallIn": "1/16",
+    "material": "thin hollow copper",
+    "expectedBreathingModeKHz": 21,
+    "expectedBreathingModeNote": "estimate; modal survey pending",
+    "table": "6-10 ft very flat table",
+    "abSeparationM": 0.4,
+    "abSeparationNote": "current protocol; flagged for justification against the 6-10 ft table scale, not silently changed",
+    "registrationNote": "Freeze post-dates the sealed OSF registration (osf.io/pd3st), which does not state the 4 in geometry; LOC-1A amendment pending formal update",
+    "status": "pre-results; no lab, instrument, or results; $0 raised"
   }
 }
