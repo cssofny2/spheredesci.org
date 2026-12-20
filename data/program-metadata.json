@@ -78,8 +78,8 @@
     "v2DoiStatus": "Pending manual Zenodo new-version deposit upon release approval"
   },
   "motivatingExperimentBase": {
-    "source": "Bashar material presented by Darryl Anka (source-inspired hypothesis only; not established physics and no implied endorsement)",
-    "table": "Ultra-flat table, 6 to 10 feet long (1.83 to 3.05 m)",
+    "source": "Source-inspired hypothesis only; not established physics and no implied endorsement",
+    "apparatus": "Twin identical planned controlled measurement platforms, not a table (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement; planned, not built)",
     "artifact": "Very thin hollow copper sphere, 3 to 4 inches in diameter (76.2 to 101.6 mm), as round as practicable",
     "coreTest": "Excite mechanical vibrations at Position A, measure resonant frequency with high precision, relocate to Position B, repeat measurement, and evaluate the differential frequency contrast.",
     "outOfScopeSpeculation": "Claims regarding acoustic/EM bombardment causing rolling or instantaneous relocation, charting a universal vibrational matrix/C-chart, or electromagnetic-gravitational bubbles are explicitly excluded from Phase 1 LOC-1 and treated as untested speculative conjecture."
@@ -134,7 +134,7 @@
       "id": "Phase 2 Extensions",
       "status": "Draft / Proposed — not part of registered LOC-1",
       "includes": [
-        "6–10 ft precision bench & 3–4 in macroscopic sphere comparison (if not adopted via LOC-1A)",
+        "Twin-platform confirmatory campaign: two identical damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms, synchronized exact-time measurement (planned, not built; apparatus corrected 2026-12-19; LOC-1A formal update pending; budget re-costed after design freeze, staged funding revised accordingly; no prices quoted)",
         "Synchronized four-object measurement array with rotating assignments and 4-layer timing",
         "Closed-loop site-environment record-and-replay",
         "MOD-1 modal reconstruction and A1–B–A2 excitation-off verification",

@@ -64,9 +64,9 @@ No scientific claim advances without clearing sequential, documented gates: **(1
 
 ## 3. Motivating Experimental Base & Scope Quarantine
 
-The experimental question originates transparently from a source-inspired passage in the **Bashar** material presented by **Darryl Anka**: placing a **very thin hollow copper sphere, 3 to 4 inches (76.2–101.6 mm) in diameter**, on an **ultra-flat table 6 to 10 feet (1.83–3.05 m) long**, exciting mechanical vibrations at Position A, measuring the resonant frequency with high precision, relocating the sphere to Position B, and testing whether a differential frequency shift appears.
+The experimental question is source-inspired: placing a **very thin hollow copper sphere, 4 inches (101.6 mm) outer diameter, 1.5875 mm wall** (canonical geometry frozen 2026-12-19; expected breathing mode ~21 kHz, estimate, modal survey pending), in **twin identical controlled measurement platforms (planned, not built; not a table)** — each with seismic/vibration damping, fully enclosed double Faraday-layered shielding, an extremely high vacuum chamber for thermal stability, and precise servo/motor electronic positioning to programmed/calculated coordinates — exciting mechanical vibrations, measuring both spheres synchronously at exact calibrated times in a logical sequence (with sphere/platform swaps, ABBA ordering, and sham moves), and testing whether a differential frequency shift appears. Pre-results: no lab, instrument, or results; $0 raised.
 
-1. **Inspiration only, not established physics.** Mentioning this origin provides transparent provenance and implies zero endorsement by Darryl Anka or any associated organization.
+1. **Inspiration only, not established physics.** The source-inspired origin implies zero endorsement by any associated person or organization.
 2. **Strict quarantine of speculative extrapolations.** Follow-on claims in the motivating passage — such as acoustic/electromagnetic bombardment causing rolling or instantaneous relocation, mapping a universal vibrational matrix/C-chart, or electromagnetic-gravitational craft bubbles — are **explicitly out of scope** for Phase 1 LOC-1 and treated as untested speculative conjecture.
 3. **Standard physics baseline.** Under established continuum mechanics and local Lorentz invariance, moving a passive hollow copper sphere between two laboratory positions produces zero intrinsic shift (`\Delta f = 0`) once temperature, thermal gradients, mounting compliance, gas loading, gravitational gradient, seismic vibration, and electromagnetic confounders are controlled.
 
@@ -87,7 +87,7 @@ f_{\text{breathing}} \approx \frac{1}{2\pi R}\sqrt{\frac{2E}{\rho(1-\nu)}}
 | **Copper alloy & lot** | Single-heat `C10100 OFE` (`≥99.99% Cu`, `O ≤ 5 ppm`) | `99.999% (5N)` proposed; `C10100 OFE` practical fallback |
 | **Breathing mode (`\ell = 0`)** | `~20–28 kHz` (`~21 kHz` at 100 mm) | `~218 kHz` (annealed `E ≈ 117 GPa`) to `~229 kHz` (`E ≈ 130 GPa`) |
 | **Lower flexural modes** | Low-kHz band (`~5–15 kHz`) | `~95 kHz` (`\ell = 2`) and `~160 kHz` |
-| **Spatial separation span** | `1.83–3.05 m` (`6–10 ft` ultra-flat table) | `0.40 m` inside one thermally logged, shielded enclosure |
+| **Spatial separation span** | Twin identical controlled measurement platforms (planned, not built; not a table); A/B `0.40 m` retained pending LOC-1A justification of platform coordinates/separation | `0.40 m` inside one thermally logged, shielded enclosure (superseded single-enclosure framing) |
 | **Nominal thermal sensitivity** | `~2.1 Hz/K` at `21 kHz` (`~−10⁻⁴ K⁻¹`) | `~15–38 Hz/K` (`~23 Hz/K` or `~100 ppb/mK` nominal at `230 kHz`) |
 | **Fabrication route** | Spun/precision-formed hemispheres, vacuum EB weld, vacuum anneal | Machined/drawn halves, vacuum EB weld, vacuum anneal |
 | **Weld seam handling** | Logged seam azimuth; fixed orientation + rotation controls | Logged seam azimuth; fixed orientation + rotation controls |
@@ -153,7 +153,7 @@ Uncertainty evaluation follows the JCGM GUM suite (`JCGM 100:2008`, Monte Carlo 
 u_c^2(\theta) = \sum_{k=1}^{34} c_k^2\,u^2(x_k) + 2\sum_{k < j} c_k c_j\,u(x_k, x_j)
 ```
 
-The 34 explicit uncertainty components span six domains: **(A) Thermal** (mean temperature, `T–R` gradient, `\beta_i` and `q_i` calibration covariance, hysteresis, thermal lag, drive heating, radiation coupling), **(B) Mechanical & Mounting** (fixture seating repeatability, contact stiffness, weld-seam azimuth error, sphere roundness/doublet splitting, tilt/gravity sag, floor/table seismic transfer, actuator back-action), **(C) Gas & Surface** (ambient pressure/barometric loading, fluid–structure gas–shell coupling per `hal-01511297`, relative humidity/adsorbed moisture, cavity leak rate, surface oxidation/handling), **(D) Electromagnetic & Electrostatic** (ambient DC/AC magnetic fields, RF pickup, electrostatic charging, patch potentials, ground loops), **(E) Optical & Timing** (LDV spot alignment, optical phase noise, 10 MHz fractional stability, sample-clock jitter, trigger skew, differential channel delay), and **(F) Signal Processing & Statistical** (spectral leakage/windowing, estimator bias/variance, autocorrelation across blocks, missing-placement handling).
+The 34 explicit uncertainty components span six domains: **(A) Thermal** (mean temperature, `T–R` gradient, `\beta_i` and `q_i` calibration covariance, hysteresis, thermal lag, drive heating, radiation coupling), **(B) Mechanical & Mounting** (fixture seating repeatability, contact stiffness, weld-seam azimuth error, sphere roundness/doublet splitting, tilt/gravity sag, floor/platform seismic transfer, actuator back-action), **(C) Gas & Surface** (ambient pressure/barometric loading, fluid–structure gas–shell coupling per `hal-01511297`, relative humidity/adsorbed moisture, cavity leak rate, surface oxidation/handling), **(D) Electromagnetic & Electrostatic** (ambient DC/AC magnetic fields, RF pickup, electrostatic charging, patch potentials, ground loops), **(E) Optical & Timing** (LDV spot alignment, optical phase noise, 10 MHz fractional stability, sample-clock jitter, trigger skew, differential channel delay), and **(F) Signal Processing & Statistical** (spectral leakage/windowing, estimator bias/variance, autocorrelation across blocks, missing-placement handling).
 
 An explicit **anti-double-counting matrix** separates Type A empirical repeat scatter from Type B systematic bounds, and overlapping **Allan deviation** (`NIST SP 1065`) measured during qualification determines optimal averaging time `\tau_{\text{opt}}` and block duration before confirmatory runs begin.
 
@@ -202,7 +202,7 @@ Confirmatory acquisition halts automatically and requires full requalification (
 
 ### Phase 2 Extensions (*Draft / Proposed — Not Part of Registered LOC-1*)
 
-1. **6–10 ft precision bench & 3–4 in macroscopic sphere campaign** (if not selected via `LOC-1A`).
+1. **Twin-platform confirmatory campaign** (two identical damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms with synchronized exact-time measurement; planned, not built; LOC-1A formal update pending).
 2. **Synchronized four-object measurement array** (`S1–S4` concurrent optical channels, rotating assignments, 6-pair covariance; see [`/protocol/synchronized-four-object-frequency-measurement/`](/protocol/synchronized-four-object-frequency-measurement/)).
 3. **Closed-loop site-environment record-and-replay** (shaker + Helmholtz coil replay; see [`/research/environment-replay-copper-sphere-relocation/`](/research/environment-replay-copper-sphere-relocation/)).
 4. **MOD-1 modal reconstruction & A1–B–A2 excitation-off persistence tests** ([`/research/resonance-change-verification-protocol/`](/research/resonance-change-verification-protocol/)).
@@ -260,7 +260,7 @@ Key pre-confirmatory refinements isolated in `LOC-1A`:
 
 ## Appendix B: Indicative Instrumentation Categories
 
-Illustrative equipment categories (Polytec single-point/scanning LDVs, Keysight E5080B VNA, SRS FS725/PRS10 10 MHz rubidium references, NI PXIe simultaneous-sampling DAQs, ETS-Lindgren Series 81 RF enclosures, ESPEC climate chambers, Newport RS4000 optical tables) are cataloged strictly as unquoted technical reference examples on [`/resources/equipment/`](/resources/equipment/) and [`/resources/synchronized-resonance-measurement-hardware/`](/resources/synchronized-resonance-measurement-hardware/). No vendor is selected or endorsed, and no commercial rental business is bundled with scientific procurement.
+Illustrative equipment categories (Polytec single-point/scanning LDVs, Keysight E5080B VNA, SRS FS725/PRS10 10 MHz rubidium references, NI PXIe simultaneous-sampling DAQs, ETS-Lindgren Series 81 RF enclosures, ESPEC climate chambers, seismic/vibration-damping platforms) are cataloged strictly as unquoted technical reference examples on [`/resources/equipment/`](/resources/equipment/) and [`/resources/synchronized-resonance-measurement-hardware/`](/resources/synchronized-resonance-measurement-hardware/). No vendor is selected or endorsed, and no commercial rental business is bundled with scientific procurement.
 
 ## Appendix C: Galvanic RF Isolation, LC Impedance Matching & Thermal-Vacuum Reference Architecture
 

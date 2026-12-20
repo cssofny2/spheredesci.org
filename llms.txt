@@ -18,7 +18,7 @@
 - [Technical Whitepaper v2.0](https://spheredesci.org/whitepaper/): Full metrology, GUM uncertainty analysis, 17-row control matrix, Draft Amendment LOC-1A, independent Track ANT-B-01, and Appendices A–D.
 - [Whitepaper v2.0 Markdown Source](https://spheredesci.org/assets/whitepaper/SPHERE-WP-001-v2.0.md): Plain-text Markdown export of SPHERE-WP-001 v2.0.
 - [Resources & Hardware](https://spheredesci.org/resources/): Apparatus design, copper sphere manufacturing specs, equipment procurement plan, and RF telemetry guides.
-- [Equipment Procurement & Utilization Plan](https://spheredesci.org/resources/equipment/): Six-category instrument planning stack (LDV, VNA, RF shielding, thermal chambers, optical tables, calibrators) under staged readiness procurement.
+- [Equipment Procurement & Utilization Plan](https://spheredesci.org/resources/equipment/): Six-category instrument planning stack (LDV, VNA, RF shielding, twin damped double-Faraday high-vacuum servo-positioned platforms, calibrators) under staged readiness procurement.
 - [Hollow Copper Sphere Specification](https://spheredesci.org/resources/hollow-copper-sphere/): Purity, tolerances, manufacturing flow, and baseline vs. motivating-scale geometry comparison.
 - [RF Isolation, LC Matching & Telemetry Reference](https://spheredesci.org/resources/rf-isolation-and-telemetry/): Galvanic isolation, L-network matching, TVAC viewport architecture, HDF5 schema, and diagnostic SCPI reference.
 - [Visual Lab (SPHEREVL)](https://spheredesci.org/vl/): Documentation, architecture, and limitations of the Level 0 educational simulator.
