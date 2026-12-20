@@ -26,7 +26,7 @@ seoKeywords:
   - bounded null result
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-15
-updatedDate: 2026-12-17
+updatedDate: 2026-12-19
 status: proposed
 canonicalUrl: https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/
 featured: false
@@ -155,9 +155,9 @@ In the illustrative raw-Hz example, setting and evaluating `Δ_eq` involves thre
 
 The meaningful margin should not be enlarged merely to fit current precision. Qualification, a documented uncertainty model, and a power analysis should assess whether the planned design can support it.
 
-For the compact 9.2 mm outer diameter hollow copper shell specified in the registered baseline of [Protocol LOC-1](/protocol/), the primary breathing mode (n = 0) occurs near 218–229 kHz, with an inherited test band extending to >230 kHz. (This contrasts with the larger 3–4 inch shells associated with exploratory audio-frequency work near 20–28 kHz.)
+For the frozen 4 in (101.6 mm) outer diameter hollow copper shell of [Protocol LOC-1](/protocol/) (geometry frozen 2026-12-19 at 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall, expected breathing mode ~21 kHz (estimate; modal survey pending), in twin identical planned controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned; synchronized exact-time measurement) with A/B 0.40 m apart in the current protocol (retained pending LOC-1A justification of the twin-platform coordinates and separation); the freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update), the primary breathing mode (n = 0) is expected near ~21 kHz.
 
-At 220 kHz, copper exhibits a severe thermal sensitivity dominated by shear and Young's modulus softening (~−10⁻⁴ K⁻¹, producing ~−22 Hz/K), which easily dwarfs geometric volumetric thermal expansion (~+8 ppm/K, producing ~+1.8 Hz/K). As demonstrated in our study on [temperature coefficients in copper resonance](/research/temperature-coefficient-copper-sphere-resonance/), an uncontrolled thermal gradient of merely 1 mK between Position A and Position B creates an apparent differential shift of ~22 mHz.
+At ~21 kHz, copper exhibits thermal sensitivity dominated by shear and Young's modulus softening (~−10⁻⁴ K⁻¹, producing ~−2.1 Hz/K), which dwarfs geometric volumetric thermal expansion (~+8 ppm/K, producing ~+0.17 Hz/K). As demonstrated in our study on [temperature coefficients in copper resonance](/research/temperature-coefficient-copper-sphere-resonance/), an uncontrolled thermal gradient of merely 1 mK between Position A and Position B creates an apparent differential shift of ~2.1 mHz.
 
 Consequently, in [Protocol LOC-1](/protocol/), non-contact laser Doppler vibrometry (LDV) serves as the primary readout to eliminate transducer mass loading, while a vector network analyzer (VNA) operates strictly as a diagnostic check during static calibration. An illustrative raw-Hz equivalence margin `Δ_eq` would be selected during pre-confirmatory qualification such that:
 

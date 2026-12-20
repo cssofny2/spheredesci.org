@@ -1,0 +1,48 @@
+/* Bright welcoming theme — layout/palette adapted from Mike-supplied SPHERE_Research__LLC.html (2026-12-19).
+   Warm paper, copper, teal, amber. Overrides dark site.css variables; content unchanged. */
+:root{--paper:#fcfbfa;--surface:#ffffff;--panel:#ffffff;--panel-hover:#f7f2ea;--ink:#1c222b;--ink-bright:#1c222b;--muted:#4a5566;--line:#ddd6ce;--line-soft:rgba(28,34,43,.12);--accent:#9a5a24;--copper:#9a5a24;--copper-deep:#7c451a;--signal:#1f5c57}
+body{background:#fcfbfa;color:#1c222b;font-family:"IBM Plex Sans",Inter,system-ui,sans-serif}
+h1,h2,.serif{font-family:"IBM Plex Serif",Georgia,serif}
+.site-nav::before{background:rgba(252,251,250,.92)}
+.site-nav{box-shadow:0 4px 24px rgba(28,34,43,.08);border-bottom:1px solid #ddd6ce}
+.nav-trigger{color:#1c222b}.nav-trigger:hover{background:#f3e6d8;color:#7c451a}
+.nav-icon-btn{background:#fff;border-color:#ddd6ce;color:#1c222b}
+.menu-panel.nav-mega{background:#fff;border-color:#ddd6ce;box-shadow:0 24px 56px rgba(28,34,43,.16)}
+.nav-mega-title{color:#1c222b}.nav-card-title{color:#1c222b}
+.nav-card:hover,.nav-card:focus-visible{background:#f7f2ea!important}
+.ni{--ico-ink:#334155;--ico-copper:#9a5a24;--ico-cyan:#1f5c57;--ico-muted:#6b7686}
+a{color:#9a5a24}
+/* Landing: bright hero like attached */
+.sphere-home{background:#fcfbfa;color:#1c222b}
+.sh-hero{background:linear-gradient(180deg,#fdf6ec,#fcfbfa 78%);color:#1c222b;padding:56px 0 48px;border-bottom:1px solid #ddd6ce}
+.sphere-home h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;letter-spacing:-.02em}
+.sphere-home h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600}
+.sh-lead{color:#334155}.sh-sub{color:#4a5566}.sh-sub strong{color:#1c222b}
+.sh-eyebrow,.sh-kicker{color:#9a5a24}
+.sh-btn-primary{background:#9a5a24;color:#fff;box-shadow:0 10px 24px rgba(154,90,36,.22)}
+.sh-btn-ghost{background:#fff;border-color:#c9beb0;color:#1c222b}
+.sh-textlink{color:#9a5a24}
+.sh-status{background:#ddd6ce;border-color:#ddd6ce}
+.sh-status li{background:#fff}.sh-status strong{color:#1c222b}.sh-status span{color:#4a5566}
+.sh-diagram-card{background:#fff;border-color:#ddd6ce;box-shadow:0 18px 44px rgba(28,34,43,.10)}
+.sh-diagram-card figcaption{color:#4a5566}.sh-diagram-card figcaption strong{color:#1c222b}
+.sh-dark{background:#f1ede8;color:#1c222b}.sh-dark p{color:#4a5566}
+.sh-steps li{background:#fff;border-color:#ddd6ce;box-shadow:0 10px 28px rgba(28,34,43,.06)}
+.sh-safeguards{background:#e2efed;border-color:#bcd8d3}.sh-links a{color:#1f5c57}
+.sh-faq details{background:#fff;border-color:#ddd6ce}.sh-faq summary{color:#1c222b}
+.sh-null{background:#f7ecd2}.sh-sim{background:#232a35}
+.sh-changelog{background:#f1ede8}
+/* Pathways + diagram gallery (new) */
+.bright-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
+.bright-path{background:#fff;border:1px solid #ddd6ce;border-top:4px solid #9a5a24;border-radius:14px;padding:24px;text-decoration:none!important;color:#1c222b!important;box-shadow:0 10px 28px rgba(28,34,43,.06)}
+.bright-path:nth-child(2){border-top-color:#1f5c57}.bright-path:nth-child(3){border-top-color:#8a6414}
+.bright-path strong{display:block;font-size:1.12rem;margin-bottom:6px}.bright-path span{color:#4a5566}
+.bright-diagrams{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:34px 0}
+.bright-diagram{background:#fff;border:1px solid #ddd6ce;border-radius:14px;padding:18px;margin:0}
+.bright-diagram img{width:100%;height:auto;display:block}
+.bright-diagram figcaption{color:#4a5566;font-size:.95rem;padding-top:12px}
+.bright-diagram figcaption strong{color:#1c222b}
+.bright-hero-img{width:100%;height:auto;border-radius:12px;display:block}
+.bright-crumb{font-size:.9rem;color:#6b7686;margin:18px 0}.bright-crumb a{color:#9a5a24}
+@media(max-width:900px){.bright-paths,.bright-diagrams{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){body{background:#12161c;color:#ece8e1}.sphere-home{background:#12161c;color:#ece8e1}.sh-hero{background:linear-gradient(180deg,#1a2029,#12161c);color:#ece8e1}.sh-lead,.sh-sub{color:#b9c0cb}.bright-path,.bright-diagram,.sh-status li,.sh-steps li,.sh-faq details{background:#1a2029;border-color:#2e3846;color:#ece8e1!important}.bright-path span,.bright-diagram figcaption{color:#b9c0cb}.bright-diagram figcaption strong,.sh-status strong{color:#ece8e1}}

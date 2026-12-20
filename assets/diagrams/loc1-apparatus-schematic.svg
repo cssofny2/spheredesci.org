@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="loc1-title loc1-desc">
   <title id="loc1-title">Proposed Phase 1 LOC-1 Differential Mechanical-Resonance Apparatus Schematic</title>
-  <desc id="loc1-desc">Conceptual architecture of the proposed Phase 1 LOC-1 enclosed differential resonator chamber (0.40 m separation between Stations A and B, thermally regulated optical bench, non-contact optical laser readout, environmental telemetry, and 4-layer timing discipline), contrasted with the motivating 6 to 10 foot table and 3 to 4 inch thin hollow copper sphere hypothesis base. Proposed schematic, not built hardware.</desc>
+  <desc id="loc1-desc">Conceptual architecture of the proposed Phase 1 LOC-1 enclosed differential resonator chamber (0.40 m separation between Stations A and B, twin damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms, non-contact optical laser readout, environmental telemetry, and 4-layer timing discipline), with the apparatus corrected 2026-12-19 to twin identical controlled measurement platforms (not a table). Proposed schematic, not built hardware.</desc>
   <defs>
     <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M1 1 L9 5 L1 9 z" fill="#22d3ee"/>
@@ -50,9 +50,9 @@
   <text x="44" y="98" class="t-head">Thermally Regulated Acoustic/EM-Shielded Enclosure (Controlled Gas or Vacuum Mode)</text>
   <text x="44" y="114" class="t-sub">Bounded stability envelope; temperature, pressure, magnetic field &amp; floor vibration logged concurrently</text>
 
-  <!-- Vibration-Isolated Optical Bench -->
+  <!-- Twin controlled measurement platforms (planned, not built) -->
   <rect class="bench" x="56" y="294" width="544" height="34" rx="5"/>
-  <text x="328" y="315" text-anchor="middle" class="t-body">Vibration-Isolated Flat Optical Breadboard / Table — Kinematic Station Indexing</text>
+  <text x="328" y="315" text-anchor="middle" class="t-body">Twin Controlled Platforms — Damped · Double Faraday · High Vacuum · Servo Positioning</text>
   <rect fill="#26364d" x="94" y="328" width="26" height="28" rx="3"/>
   <rect fill="#26364d" x="536" y="328" width="26" height="28" rx="3"/>
   <text x="328" y="352" text-anchor="middle" class="t-sub">Pneumatic / Elastomeric Isolators + Reference Seismometer</text>
@@ -120,9 +120,9 @@
 
   <!-- Bottom Box: Motivating Base vs Registered LOC-1 Reconciliation -->
   <rect class="panel" x="28" y="404" width="904" height="114" rx="8"/>
-  <text x="44" y="426" class="t-head">Explicit Geometry Reconciliation: Motivating Hypothesis Base vs. Registered OSF LOC-1 Baseline</text>
-  <text x="44" y="446" class="t-body"><tspan font-weight="700" fill="#e49b73">Motivating Source Base (Bashar concept):</tspan> Ultra-flat 6–10 ft (1.83–3.05 m) table; very thin hollow copper sphere 3–4 in (76.2–101.6 mm) OD → breathing mode ~20–28 kHz</text>
-  <text x="44" y="464" class="t-body">(low-kHz flexural modes). Speculative follow-on claims (rolling/teleportation via frequency bombardment, universal C-chart, ship bubbles) are OUT OF SCOPE of Phase 1.</text>
-  <text x="44" y="484" class="t-body"><tspan font-weight="700" fill="#22d3ee">Registered OSF LOC-1 Baseline (osf.io/5b6mj):</tspan> Compact 0.40 m enclosed separation; 99.999% Cu hollow sphere (&gt;230 kHz hypothesis-inherited band → ~9.2 mm OD, 0.3 mm wall).</text>
-  <text x="44" y="502" class="t-sub">230 kHz is NOT a recognized physical threshold. Final test geometry, mode family, and separation are TBD by FEM + qualification (governed via Draft Amendment LOC-1A if changed).</text>
+  <text x="44" y="426" class="t-head">Geometry Freeze (2026-12-19) vs. Sealed OSF Registration</text>
+  <text x="44" y="446" class="t-body"><tspan font-weight="700" fill="#e49b73">Frozen geometry + apparatus correction (2026-12-19):</tspan> Not a table — twin identical controlled platforms; sphere 4 in (101.6 mm) OD, 1.5875 mm wall → ~21 kHz (estimate)</text>
+  <text x="44" y="464" class="t-body">(low-kHz flexural modes). Speculative follow-on claims are OUT OF SCOPE of Phase 1.</text>
+  <text x="44" y="484" class="t-body"><tspan font-weight="700" fill="#22d3ee">Sealed OSF registration (osf.io/pd3st):</tspan> predates the freeze and does not state the 4 in geometry; freeze is a LOC-1A amendment pending formal update. A/B separation remains 0.40 m in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates/separation.</text>
+  <text x="44" y="502" class="t-sub">Mode identity remains TBD by FEM + modal survey + qualification. Pre-results: no lab, instrument, or results; $0 raised.</text>
 </svg>

@@ -1,0 +1,13 @@
+/* SPHERE Understand section — library look/feel, navy/slate + copper */
+.und-hero{padding:2.5rem 0 1rem}.und-kicker{color:#e0a458;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:700}
+.und-hook{font-size:clamp(1.9rem,4.5vw,3.2rem);line-height:1.12;margin:.4rem 0}
+.und-lede{font-size:1.15rem;max-width:46rem}
+.und-fig{margin:1.5rem 0}.und-fig img,.und-fig svg{width:100%;height:auto;border-radius:16px;border:1px solid rgba(184,115,51,.45)}
+.und-fig figcaption{color:#94a3b8;font-size:.9rem;margin-top:.5rem}
+.und-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1.5rem 0}
+.und-card{display:block;padding:1.1rem;border:1px solid rgba(148,163,184,.3);border-radius:14px;text-decoration:none}
+.und-card:hover{border-color:#b87333}.und-card h3{margin:.2rem 0}
+.und-body{max-width:48rem;font-size:1.06rem;line-height:1.75}
+.und-callout{border-left:4px solid #b87333;padding:.8rem 1.1rem;background:rgba(184,115,51,.08);border-radius:0 12px 12px 0;margin:1.4rem 0}
+.und-nav{display:flex;justify-content:space-between;gap:1rem;margin:2.5rem 0;flex-wrap:wrap}
+.und-toc{columns:2;max-width:48rem}@media(max-width:640px){.und-toc{columns:1}}
