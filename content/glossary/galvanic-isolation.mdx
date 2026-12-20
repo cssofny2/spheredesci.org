@@ -1,0 +1,25 @@
+---
+title: Galvanic isolation
+description: "The electrical separation of functional circuits to prevent direct current flow between them while still allowing signal, energy, or optical transmission."
+slug: galvanic-isolation
+category: Instrumentation
+tags: [instrumentation, electrical-noise, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-20
+updated: 2026-12-20
+related: [ground-loop, ldv, vna, uncertainty-budget, loc-1, metrology]
+keywords:
+  - galvanic isolation
+  - ground loop
+  - isolation transformer
+  - common-mode noise
+  - LOC-1
+---
+
+**Galvanic isolation** is the principle of electrically separating two or more functional circuits such that no direct conduction path exists between them. Energy, data, or optical signals cross the isolation barrier via electric fields, magnetic induction, or optical photons, but direct current (DC) and low-frequency circulating ground currents cannot flow.
+
+In precision metrology and acoustic resonance testing, galvanic isolation is essential for preventing [ground loops](/glossary/ground-loop/) and suppressing common-mode electrical interference. When sensitive measurement instruments—such as signal generators, frequency counters, and data acquisition units—are connected via metallic coaxial cables to a shared mains power grid, subtle differences in earth potential drive stray currents through cable shields. These circulating currents induce spurious voltages across input impedances, injecting noise, phase jitter, and artificial frequency shifts into the measurement chain.
+
+The proposed LOC-1 design provides galvanic isolation in its primary measurement architecture by utilizing a non-contact [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) for mechanical readout. Because the optical beam interrogates the spherical copper shell through a transparent vacuum window, no physical or electrical connection touches the resonator. Auxiliary electrical lines—such as piezo excitation lines or diagnostic [Vector Network Analyzer (VNA)](/glossary/vna/) probes—would require wideband RF isolation transformers, optical fiber data links, and single-point star grounding to preserve isolation and eliminate conducted electromagnetic interference. See our research article on [RF galvanic isolation and ground-loop suppression in resonator metrology](/research/rf-galvanic-isolation-resonator-metrology/) and the [uncertainty budget](/research/uncertainty-budget-for-resonance/).
+
+Related: [Ground loop](/glossary/ground-loop/), [Common-mode rejection](/glossary/common-mode-rejection/), [Laser Doppler vibrometer (LDV)](/glossary/ldv/), and [Vector network analyzer (VNA)](/glossary/vna/).
