@@ -35,7 +35,7 @@ jobs:
           cache: npm
 
       - name: Build publication
-        run: npm ci && npm run verify
+        run: npm ci && npm run build
 
       - name: Create Cloudflare preview
         id: preview
