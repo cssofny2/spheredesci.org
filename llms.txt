@@ -25,6 +25,8 @@
 
 ## Research Library & Reference
 
+- [Understand SPHERE](https://spheredesci.org/understand/): Plain-English explanation of the whole project — idea, experiment, safeguards, technology, money, status, FAQ and glossary — for readers with no science background.
+
 - [Research Journal](https://spheredesci.org/research/): Proposal-stage technical articles, thermal sensitivity analyses, record-and-replay designs, and blind analysis protocols.
 - [Knowledge Base](https://spheredesci.org/knowledge/): Concept guides on metrology, resonance, interferometry, atomic clocks, vacuum chambers, QFT, and DeSci.
 - [Glossary](https://spheredesci.org/glossary/): 22 canonical metrology, statistical, and governance definitions (including LOC-1, GUM, TOST, LDV, EMAT, VNA, MAC, FRF, Estimand, and FAIR).

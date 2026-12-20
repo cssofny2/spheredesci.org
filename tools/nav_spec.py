@@ -70,6 +70,14 @@ NAV_SECTIONS = [
                 "icon": "ni-sec-library",
             },
             {
+                "key": "understand",
+                "href": "/understand/",
+                "label": "Understand SPHERE",
+                "desc": "The whole project in plain English",
+                "icon": "ni-learn",
+                "highlight": True,
+            },
+            {
                 "key": "knowledge",
                 "href": "/knowledge/",
                 "label": "Knowledge base",

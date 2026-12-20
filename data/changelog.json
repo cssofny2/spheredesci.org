@@ -1,7 +1,7 @@
 {
   "site": "spheredesci.org",
-  "current_version": "1.6.5",
-  "released": "2026-12-17",
+  "current_version": "1.7.0",
+  "released": "2026-12-19",
   "scheme": {
     "name": "Semantic Versioning (Website Releases)",
     "summary": "Website versions follow MAJOR.MINOR.PATCH and track public interface, documentation, publication platform, and infrastructure releases on spheredesci.org.",
@@ -9,6 +9,21 @@
   },
   "repository_commits_url": "https://github.com/cssofny2/spheredesci.org/commits/main/",
   "releases": [
+    {
+      "version": "1.7.0",
+      "date": "2026-12-19",
+      "title": "Understand SPHERE: plain-English section",
+      "scope": "New section",
+      "summary": "New /understand/ section explaining the whole project in plain English for readers with no science background: the idea, the name, the science, the experiment, safeguards, technology, money, status, FAQ and glossary, with custom illustrations and diagrams. Pre-results status and $0 raised stated throughout; no results claimed.",
+      "changes": [
+        {
+          "type": "added",
+          "text": "Understand SPHERE section (11 pages) with custom illustrations and diagrams.",
+          "href": "/understand/",
+          "link_label": "Understand SPHERE"
+        }
+      ]
+    },
     {
       "version": "1.6.5",
       "date": "2026-12-17",
