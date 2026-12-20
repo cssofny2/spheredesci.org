@@ -82,7 +82,7 @@ faqs:
 ---
 
 <ResearchNote title="Readiness and pre-launch scope">
-Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at the readiness and proposal stage. This article describes the instrumentation principles, optical physics, and control boundaries governing the proposed use of a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) as the primary mechanical readout for [Protocol LOC-1](/protocol/). The protocol is preregistered and live on [OSF](https://osf.io/5b6mj/overview), and the project whitepaper (v2.0) is archived under [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932). This article reports no experimental measurements and does not amend the registered LOC-1 protocol.
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is at the readiness and proposal stage. This article describes the instrumentation principles, optical physics, and control boundaries governing the proposed use of a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/) as the primary mechanical readout for [Protocol LOC-1](/protocol/). The OSF project is at [osf.io/5b6mj](https://osf.io/5b6mj/overview) and the LOC-1 preregistration is at [osf.io/pd3st](https://osf.io/pd3st), and the project whitepaper (v2.0) is archived under [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932). This article reports no experimental measurements and does not amend the registered LOC-1 protocol.
 </ResearchNote>
 
 In high-precision acoustic metrology, measuring the natural resonance frequencies of a lightweight resonator presents a fundamental measurement paradox: the sensor used to observe the resonance must not alter the object being measured. When testing whether spatial relocation or environmental factors induce subtle frequency contrasts, any physical contact between a sensor and the vibrating structure couples external mass, stiffness, damping, and electrical ground loops into the mechanical system.
@@ -171,9 +171,9 @@ In Protocol LOC-1 readiness planning, spot size, depth of focus, incidence geome
 
 ## Calibration boundaries and frequency extraction metrology
 
-A primary challenge in applying laser vibrometry to high-frequency acoustic resonators is calibration traceability. The international standard governing vibrometer calibration—ISO 16063-41:2011—specifies primary calibration methods using reference laser interferometers, but its standard frequency scope extends from 0.4 Hz to 50 kHz. <Citation id="iso16063-41" />
+A primary challenge in applying laser vibrometry to acoustic resonators is calibration traceability. The international standard governing vibrometer calibration—ISO 16063-41:2011—specifies primary calibration methods using reference laser interferometers, but its standard frequency scope extends from 0.4 Hz to 50 kHz. <Citation id="iso16063-41" />
 
-Because Protocol LOC-1 operates in the 218 to 229 kHz frequency band, the metrology must distinguish between two fundamentally different quantities:
+Under the geometry frozen 2026-12-19, Protocol LOC-1's expected breathing mode is ~21 kHz (estimate; exact frequency open pending modal survey), inside the standard's stated scope. Earlier drafts targeted a 218 to 229 kHz band for a smaller, superseded shell design; that band is historical, not the current design point. Either way, the metrology must distinguish between two fundamentally different quantities:
 - **Absolute velocity amplitude calibration (`m/s` scale factor):** Required if claiming absolute surface displacement or energy dissipation.
 - **Resonant frequency determination (`Hz` pole tracking):** The primary estimand of Protocol LOC-1.
 
@@ -235,14 +235,14 @@ To isolate optical path systematics from resonator behavior, Protocol LOC-1 prop
 The following are proposed qualification targets, not registered acceptance criteria. Final thresholds and procedures must be established through qualification and any required preregistration before confirmatory data collection:
 1. **Beam alignment:** The LDV probe beam must be aligned normal to the spherical apex using a two-axis tilt stage, verified by maximizing backscattered DC light return on the receiver power meter.
 2. **Carrier-to-noise ratio (CNR):** The heterodyne carrier at 40 MHz should maintain CNR >35 dB across the full measurement duration. Under this proposed rule, a drop to 35 dB or below aborts the acquisition block.
-3. **Stationary mirror baseline:** The LDV must measure the stationary reference mirror for a minimum of 30 minutes at both test locations. The measured velocity noise floor must not exceed `0.1 µm/s / √Hz` across the 218 to 229 kHz band.
+3. **Stationary mirror baseline:** The LDV must measure the stationary reference mirror for a minimum of 30 minutes at both test locations. The measured velocity noise floor must not exceed `0.1 µm/s / √Hz` across a band bracketing the expected ~21 kHz mode, with the final band set at modal survey and qualification. (Earlier drafts specified the 218 to 229 kHz band of the superseded shell design.)
 4. **Ring-down versus CW agreement:** A proposed comparison tolerance is `0.5 Hz`; this value is not a preregistered LOC-1 criterion. Qualification must define the frequency being compared and the fitted model or conversion accounting for damping so both methods estimate the same quantity before applying any tolerance.
 5. **Blinding handshake:** All optical telemetry—including raw RF carrier data, demodulated velocity time series, and CNR logs—must be encrypted and timestamped with the current run salt before position keys are decoded.
 </ProtocolBlock>
 
 ## Summary and integration into the uncertainty budget
 
-Laser Doppler vibrometry provides the non-contact optical velocity readout necessary to evaluate the fundamental breathing modes of compact hollow copper resonators without physical mass loading or RF contamination. However, optical readout is not an automatic guarantee of precision. Optical speckle decorrelation on turned surfaces, ISO 16063-41 calibration boundaries above 50 kHz, and refractive index turbulence must be bounded through rigorous stationary-target controls and carrier-to-noise monitoring.
+Laser Doppler vibrometry provides the non-contact optical velocity readout necessary to evaluate the fundamental breathing modes of compact hollow copper resonators without physical mass loading or RF contamination. However, optical readout is not an automatic guarantee of precision. Optical speckle decorrelation on turned surfaces, calibration traceability at the operating frequency (the frozen ~21 kHz estimate sits inside ISO 16063-41's 0.4 Hz to 50 kHz scope, but scope inclusion is not itself a calibration), and refractive index turbulence must be bounded through rigorous stationary-target controls and carrier-to-noise monitoring.
 
 In the project's [uncertainty budget for resonance](/research/uncertainty-budget-for-resonance/), the LDV readout uncertainty terms are grouped under optical path noise, speckle phase jitter, and frequency demodulator phase linearity. Integrating these optical controls ensures that if a bounded null or candidate residual is observed during confirmatory execution of Protocol LOC-1, the finding reflects genuine resonator behavior rather than an artifact of the optical transducer chain.
 
