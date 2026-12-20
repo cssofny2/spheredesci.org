@@ -28,13 +28,14 @@ seoKeywords:
   - thermal drift suppression
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-17
-updatedDate: 2026-12-17
+updatedDate: 2026-12-20
 status: proposed
 canonicalUrl: https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/
 relatedArticles:
   - allan-deviation-resonance-frequency-stability
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
+  - rf-galvanic-isolation-resonator-metrology
   - loc-1-confound-register
 knowledge:
   - metrology
@@ -177,7 +178,7 @@ If Sphere 1 rests on its mount with slightly different contact pressure than Sph
 For a laboratory drift rate of `0.1 K/hour` (`2.8 × 10^(-5) K/s`) and a time-constant mismatch of `120 s`, the dynamic lag creates a steady differential error of `~ 3.3 mK`, corresponding to a `3.3 × 10^(-7)` frequency bias during active drifts.
 
 ### 4. Readout channel non-commonality
-In the planned apparatus, non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout to prevent transducer mass loading, while Vector Network Analyzer (VNA) sweeps provide diagnostic checks.
+In the planned apparatus, non-contact Laser Doppler Vibrometry (LDV) serves as the primary readout to prevent transducer mass loading, while Vector Network Analyzer (VNA) sweeps provide diagnostic checks. In addition, electrical drive lines and auxiliary instruments must maintain strict [RF galvanic isolation](/research/rf-galvanic-isolation-resonator-metrology/) to ensure conducted shield currents and laboratory ground loops do not bypass common-mode suppression.
 
 If two separate LDV optical heads interrogate the two spheres independently, optical path length drifts, photodetector thermal sensitivities, and interferometer phase noise are uncorrelated between channels. Uncorrelated readout noise `ε_1(t) - ε_2(t)` does not cancel in the difference; it adds in quadrature per the GUM formulation. <Citation id="jcgm2008" /> To achieve high common-mode rejection in the readout chain itself, common-path optical delivery or high-speed optical multiplexing across a single laser interferometer head is preferred.
 
