@@ -4,6 +4,19 @@
 
 Read AGENTS.md before editing. Follow CONTENT_GUIDE.md for publication content, AUTHOR_GUIDE.md for author records, and SPHERE-ADDRESS-STANDARD.md for official addresses. Inspect the current sources and relevant workflow files before making changes. Do not replace newer corrections with historical audit findings. If instructions conflict or evidence is unavailable, identify the conflict rather than inventing a resolution.
 
+## Owner gates (summary — AGENTS.md is canonical)
+
+SPHERE Research, LLC full name; pre-results, $0, planned-not-built; never
+invent results/partners/testimonials. Frozen geometry: 4 in / 101.6 mm OD,
+1.5875 mm wall, ~21 kHz estimated, exact frequency open; no >230 kHz or
+9.2 mm shell as current design. No Bashar/channeling/teleportation in public
+copy. Mike's title is "Fractional CTO & AI Systems Architect"; public phone
+585-868-9996, never his private cell; Fields Of Green is website-creator
+credit only. No spend/outreach/publication beyond the approved PR flow. SEO:
+no scaled thin content, no `FAQPage` schema, canonical/sitemap/schema must
+agree. Verify build/checks and the live rendered result before claiming
+done. Brisk, direct style.
+
 ## Repository and deployment
 
 This repository contains the public Project S.P.H.E.R.E. website at https://spheredesci.org. It uses static HTML plus generated publication pages, Cloudflare Workers and D1. Consult AGENTS.md for the source-of-truth and generator mapping.
