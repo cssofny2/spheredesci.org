@@ -113,11 +113,11 @@ Because copper resonance has a large temperature coefficient (modulus softening 
 
 A ground loop is established whenever two interconnected pieces of equipment have multiple conductive paths to earth ground, forming a closed conductive loop. In a typical laboratory setup, instruments are connected to mains AC power through third-pin protective earth conductors, while their signal inputs and outputs are linked through the braided shields of coaxial cables.
 
-Stray time-varying magnetic fields `B(t)`—originating from mains transformers, building wiring, vacuum pump motors, or fluorescent lighting ballasts—thread the open area `S_{loop` bounded by the coaxial cables and mains ground wires. By Faraday's law of induction, this magnetic flux generates an electromotive force (EMF) around the loop:
+Stray time-varying magnetic fields `B(t)`—originating from mains transformers, building wiring, vacuum pump motors, or fluorescent lighting ballasts—thread the open area `S_loop` bounded by the coaxial cables and mains ground wires. By Faraday's law of induction, this magnetic flux generates an electromotive force (EMF) around the loop:
 
 <Equation latex="V_{\text{loop}} = -\frac{d\Phi_B}{dt} = -\frac{d}{dt} \int_{S_{\text{loop}}} \mathbf{B} \cdot d\mathbf{A}" label="Faraday induction in ground loop" />
 
-This induced voltage drives a circulating shield current `I_{shield` through the loop impedance `Z_{loop = Z_{shield + Z_{ground`:
+This induced voltage drives a circulating shield current `I_shield` through the loop impedance `Z_loop = Z_shield + Z_ground`:
 
 <Equation latex="I_{\text{shield}} = \frac{V_{\text{loop}}}{Z_{\text{shield}} + Z_{\text{ground}}}" label="Circulating ground-loop shield current" />
 
@@ -125,9 +125,9 @@ Crucially, real coaxial cables do not provide infinite isolation between shield 
 
 <Equation latex="V_{\text{diff}} = I_{\text{shield}} \cdot Z_T \cdot L" label="Differential voltage from shield transfer impedance" />
 
-where `L` is cable length. This induced differential voltage `V_{diff` appears directly across the receiver input terminals, perfectly superimposing onto the physical measurement signal.
+where `L` is cable length. This induced differential voltage `V_diff` appears directly across the receiver input terminals, perfectly superimposing onto the physical measurement signal.
 
-As documented by Bucci et al. <Citation id="bucci2017" /> in the cryogenic bolometer environment of CUORE, and by Nguyen et al. <Citation id="nguyen2021" /> in the Advanced LIGO gravitational wave detectors, circulating ground currents at mains harmonics and high frequencies cause severe baseline fluctuations and broadband phase noise. In a differential relocation experiment where an apparatus is moved between Position A and Position B, any spatial gradient in laboratory stray magnetic fields (`Delta  Phi_B = Phi_A - Phi_B`) or slight mains earth potential differences (`Delta  V_{ground`) will produce station-correlated differences in `I_{shield`. Consequently, an apparent location contrast `Delta  f_{AB` can be generated purely by electrical ground-loop differences, entirely independent of the test resonator.
+As documented by Bucci et al. <Citation id="bucci2017" /> in the cryogenic bolometer environment of CUORE, and by Nguyen et al. <Citation id="nguyen2021" /> in the Advanced LIGO gravitational wave detectors, circulating ground currents at mains harmonics and high frequencies cause severe baseline fluctuations and broadband phase noise. In a differential relocation experiment where an apparatus is moved between Position A and Position B, any spatial gradient in laboratory stray magnetic fields (`Delta  Phi_B = Phi_A - Phi_B`) or slight mains earth potential differences (`Delta  V_ground`) will produce station-correlated differences in `I_shield`. Consequently, an apparent location contrast `Delta  f_AB` can be generated purely by electrical ground-loop differences, entirely independent of the test resonator.
 
 ## The role of non-contact optical readout: intrinsic galvanic decoupling
 
@@ -167,7 +167,7 @@ To maximize isolation during critical metrological acquisitions, excitation sign
 
 ## Diagnostic Vector Network Analysis vs. primary metrological runs
 
-A [Vector Network Analyzer (VNA)](/glossary/vna/) is a standard diagnostic instrument in RF and ultrasonic engineering. By measuring complex scattering parameters (`S_{11` reflection and `S_{21` transmission) across a frequency sweep, a VNA provides comprehensive characterization of electrical impedance, transducer matching, cable resonances, and return loss.
+A [Vector Network Analyzer (VNA)](/glossary/vna/) is a standard diagnostic instrument in RF and ultrasonic engineering. By measuring complex scattering parameters (`S_11` reflection and `S_21` transmission) across a frequency sweep, a VNA provides comprehensive characterization of electrical impedance, transducer matching, cable resonances, and return loss.
 
 However, in precision spherical resonator metrology, a VNA cannot serve as the primary measurement instrument.
 
@@ -176,7 +176,7 @@ A Vector Network Analyzer is strictly an auxiliary diagnostic instrument. It mus
 </WarningBox>
 
 The reasons for this strict separation are structural:
-- **Direct metallic contact:** Measuring `S_{11` requires a conductive transmission line terminated at a piezoelectric or electromagnetic transducer attached to the resonator or its mount. This introduces contact stiffness, transducer mass, and lead wire damping that swamp the intrinsic sphere damping (`Q ~ 10^4`).
+- **Direct metallic contact:** Measuring `S_11` requires a conductive transmission line terminated at a piezoelectric or electromagnetic transducer attached to the resonator or its mount. This introduces contact stiffness, transducer mass, and lead wire damping that swamp the intrinsic sphere damping (`Q ~ 10^4`).
 - **Instrument grounding:** Commercial VNAs have internal 50 `ohm` source and receiver ports with chassis-tied outer shields. Connecting a VNA directly to the vacuum chamber introduces low-impedance ground loops between the VNA chassis, vacuum vessel, and mains earth.
 - **Role in Protocol LOC-1:** In Protocol LOC-1, VNA diagnostics are restricted to pre-experiment qualification: verifying piezoelectric transducer health, identifying coaxial cable self-resonances, and confirming that electrical leads are free of intermittent contact. Once diagnostic baseline checks are complete, VNA test leads are physically removed before optical LDV metrology begins.
 
@@ -193,11 +193,11 @@ To prevent ground loops from forming among remaining instrumentation, the propos
 
 In accordance with JCGM 100:2008 (Guide to the Expression of Uncertainty in Measurement) <Citation id="jcgm2008" />, every potential source of systematic bias must be evaluated and bounded within the [uncertainty budget](/research/uncertainty-budget-for-resonance/).
 
-Let `V_{signal` be the nominal mechanical velocity signal amplitude detected by the optical receiver, and let `V_{leak` be the residual common-mode electrical leakage voltage that bypasses galvanic isolation barriers. The relative phase error `delta phi_{EM` injected by orthogonal electrical crosstalk is bounded by:
+Let `V_signal` be the nominal mechanical velocity signal amplitude detected by the optical receiver, and let `V_leak` be the residual common-mode electrical leakage voltage that bypasses galvanic isolation barriers. The relative phase error `delta phi_EM` injected by orthogonal electrical crosstalk is bounded by:
 
 <Equation latex="|\delta \phi_{\text{EM}}| \le \frac{|V_{\text{leak}}|}{|V_{\text{signal}}|}" label="Phase error from electrical leakage" />
 
-Converting this phase error into an equivalent frequency shift via the resonator phase slope yields the standard uncertainty contribution `u(f_{EM)`:
+Converting this phase error into an equivalent frequency shift via the resonator phase slope yields the standard uncertainty contribution `u(f_EM)`:
 
 <Equation latex="u(f_{\text{EM}}) = \frac{f_0}{2 Q} \cdot \frac{u(V_{\text{leak}})}{V_{\text{signal}}}" label="Uncertainty contribution from electrical leakage" />
 
@@ -209,7 +209,7 @@ For the frozen shell at the expected `f_0 ≈ 21 kHz` with an assumed `Q ≈ 20,
 <ProtocolBlock title="Proposed electrical isolation verification checklist">
 Before commencing confirmatory metrological acquisitions, the proposed design would require the laboratory apparatus to satisfy verification criteria such as:
 
-1. **DC isolation resistance:** Measure DC resistance between the vacuum chamber hull and all isolated signal lines using a calibrated megohmmeter at 250 V. Verify `R_{iso ≥ 100 Mohm`.
+1. **DC isolation resistance:** Measure DC resistance between the vacuum chamber hull and all isolated signal lines using a calibrated megohmmeter at 250 V. Verify `R_iso ≥ 100 Mohm`.
 2. **Common-mode attenuation at resonance:** Inject a test signal at the measured resonance frequency (expected near ~21 kHz, exact value open) between building ground and the isolation barrier input, at a level set during qualification. Verify that common-mode leakage at the receiver input meets the suppression target adopted for the confirmatory budget (a proposed target is `≥ 60 dB`).
 3. **Ambient magnetic field survey:** Measure AC magnetic fields (`50/60 Hz` and harmonics) at the vacuum vessel exterior using a three-axis fluxgate magnetometer. Confirm field levels remain below `0.2 muT` RMS.
 4. **VNA decoupling confirmation:** Verify by physical inspection and interlock switch state that all diagnostic Vector Network Analyzer cables are disconnected from the vacuum chamber feedthroughs during LDV data acquisition.
