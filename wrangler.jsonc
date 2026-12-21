@@ -28,7 +28,7 @@
   },
   "vars": {
     "REMIX_ENABLED": "true",
-    "ANALYTICS_ENABLED": "false"
+    "ANALYTICS_ENABLED": "true"
   },
   "previews": {}
 }
