@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="t d">
+<title id="t">How the SPHEREVL Control Room works</title>
+<desc id="d">Plan a scan, run the simulated chamber and instruments, then inspect the recorded result and faults. Educational simulation, not physical measurement.</desc>
+<rect width="900" height="620" rx="24" fill="#fff8f1"/>
+<text x="450" y="52" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="30" font-weight="800" fill="#14202e">How the Control Room works</text>
+<text x="450" y="84" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" fill="#3d4a5c">A practice lab in your browser — every reading is simulated</text>
+<!-- chamber -->
+<rect x="285" y="125" width="330" height="300" rx="28" fill="#ffffff" stroke="#8a4f1d" stroke-width="4"/>
+<rect x="312" y="152" width="276" height="246" rx="20" fill="#e2efed" stroke="#17554f" stroke-width="3" stroke-dasharray="9 7"/>
+<circle cx="450" cy="275" r="82" fill="#d99a5b" stroke="#7c451a" stroke-width="4"/>
+<path d="M385 235 Q450 205 515 235 M375 285 Q450 255 525 285 M390 335 Q450 310 510 335" fill="none" stroke="#8a4f1d" stroke-width="3" opacity=".65"/>
+<line x1="450" y1="152" x2="450" y2="205" stroke="#17554f" stroke-width="5"/>
+<polygon points="450,218 438,198 462,198" fill="#17554f"/>
+<text x="450" y="455" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="700" fill="#14202e">Simulated chamber + copper sphere</text>
+<!-- left -->
+<rect x="35" y="150" width="205" height="105" rx="16" fill="#ffffff" stroke="#17554f" stroke-width="3"/>
+<text x="137" y="188" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#17554f">1 · Plan</text>
+<text x="137" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">Choose positions,</text>
+<text x="137" y="240" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">order and repeats</text>
+<path d="M240 202 H282" stroke="#17554f" stroke-width="5"/><polygon points="285,202 264,191 264,213" fill="#17554f"/>
+<rect x="35" y="315" width="205" height="105" rx="16" fill="#ffffff" stroke="#17554f" stroke-width="3"/>
+<text x="137" y="353" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#17554f">Break it safely</text>
+<text x="137" y="383" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">Inject faults and</text>
+<text x="137" y="405" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">learn to spot them</text>
+<path d="M240 368 H282" stroke="#8a4f1d" stroke-width="5"/><polygon points="285,368 264,357 264,379" fill="#8a4f1d"/>
+<!-- right -->
+<rect x="660" y="150" width="205" height="105" rx="16" fill="#ffffff" stroke="#17554f" stroke-width="3"/>
+<text x="762" y="188" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#17554f">2 · Measure*</text>
+<text x="762" y="218" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">VNA · laser · clock</text>
+<text x="762" y="240" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">panels respond</text>
+<path d="M618 202 H657" stroke="#17554f" stroke-width="5"/><polygon points="660,202 639,191 639,213" fill="#17554f"/>
+<rect x="660" y="315" width="205" height="105" rx="16" fill="#ffffff" stroke="#17554f" stroke-width="3"/>
+<text x="762" y="353" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="800" fill="#17554f">3 · Inspect</text>
+<text x="762" y="383" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">Runs, notes and</text>
+<text x="762" y="405" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" fill="#2c3a4d">quality checks</text>
+<path d="M618 368 H657" stroke="#17554f" stroke-width="5"/><polygon points="660,368 639,357 639,379" fill="#17554f"/>
+<rect x="205" y="505" width="490" height="62" rx="31" fill="#17554f"/>
+<text x="450" y="543" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="800" fill="#ffffff">* Simulated readings — not physical data</text>
+</svg>

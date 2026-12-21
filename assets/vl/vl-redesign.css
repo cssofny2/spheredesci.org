@@ -1,0 +1,48 @@
+/* SPHEREVL bright redesign — scoped to /vl/ only */
+body{background:#fdf8f1}
+.vl-page{--ink:#14202e;--muted:#3d4a5c;--line:#d8c9b8;--panel:#fff;--accent:#8a4f1d;--signal:#17554f;color:#14202e;max-width:1240px}
+.vl-page .breadcrumbs,.vl-page .breadcrumbs a{color:#3d4a5c}
+.vl-page .eyebrow{color:#17554f;font-weight:700}
+.vl-page .page-title{color:#14202e;max-width:900px}
+.vl-page .page-lede{color:#2c3a4d;font-size:1.18rem;line-height:1.65}
+.vl-page .geo-summary{background:#fff;border-color:#d8c9b8;border-left:4px solid #8a4f1d;color:#14202e;box-shadow:0 8px 28px rgba(20,32,46,.07)}
+.vl-page .geo-summary .geo-summary-title{color:#17554f}
+.vl-page .page-meta{color:#3d4a5c}
+.vl-page .article-body{color:#24344a;font-size:1.02rem;line-height:1.72}
+.vl-page .article-body h2,.vl-page .article-body h3,.vl-page .article-body h4{color:#14202e}
+.vl-page .article-body a{color:#17554f;text-decoration-color:#8a4f1d}
+.vl-hero2{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:2rem;align-items:center;background:linear-gradient(135deg,#fff 0%,#fff8f1 58%,#e2efed 100%);border:1px solid #d8c9b8;border-radius:1.1rem;padding:clamp(1.4rem,3vw,2.4rem);box-shadow:0 18px 48px rgba(20,32,46,.10);margin:0 0 1.4rem}
+.vl-hero2-kicker{font:700 .74rem/1.4 "JetBrains Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:#17554f;margin:0 0 .7rem}
+.vl-hero2 h2{font-size:clamp(1.9rem,3.4vw,3rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 1rem}
+.vl-hero2 p{margin:.7rem 0;color:#2c3a4d}
+.vl-truth{display:inline-block;background:#17554f;color:#fff;font-weight:700;border-radius:999px;padding:.42rem .8rem;font-size:.86rem;margin:.4rem 0}
+.vl-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.vl-page .vl-btn{background:#8a4f1d;border:2px solid #8a4f1d;border-radius:.65rem;padding:.82rem 1.25rem}
+.vl-page .vl-btn:hover{background:#6f3f16}
+.vl-page .vl-btn.alt{background:#fff;border-color:#17554f;color:#17554f!important}
+.vl-page .vl-btn.alt:hover{background:#e2efed}
+.vl-diagram{margin:0;background:#fff;border:1px solid #d8c9b8;border-radius:.9rem;padding:.8rem}
+.vl-diagram img{display:block;width:100%;height:auto}
+.vl-diagram figcaption{color:#3d4a5c;font-size:.88rem;line-height:1.5;padding:.7rem .3rem .2rem}
+.vl-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}
+.vl-step{background:#fff;border:1px solid #d8c9b8;border-top:4px solid #17554f;border-radius:.85rem;padding:1.15rem;box-shadow:0 8px 24px rgba(20,32,46,.06)}
+.vl-step b{display:flex;align-items:center;justify-content:center;width:2rem;height:2rem;border-radius:50%;background:#8a4f1d;color:#fff;margin-bottom:.7rem}
+.vl-step h3{margin:.2rem 0 .45rem;font-size:1.08rem}
+.vl-step p{margin:0;color:#3d4a5c;font-size:.95rem;line-height:1.6}
+.vl-is{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.2rem 0}
+.vl-is>div{border-radius:.85rem;padding:1.15rem 1.25rem;border:1px solid #d8c9b8;background:#eef6f3}
+.vl-is>div:last-child{background:#fff3e6}
+.vl-is h3{margin-top:0}
+.vl-is ul{margin:.4rem 0;padding-left:1.15rem;color:#2c3a4d}
+.vl-page .vl-callout{background:#fff3e6;border:1px solid #d8a86f;border-left:5px solid #8a4f1d;color:#2c3a4d;border-radius:.7rem}
+.vl-page .vl-callout strong{color:#14202e}
+.vl-page .vl-stat,.vl-page .vl-feat,.vl-page .vl-shot{background:#fff;border-color:#d8c9b8;box-shadow:0 6px 20px rgba(20,32,46,.05)}
+.vl-page .vl-stat strong,.vl-page .article-body .vl-feat h4,.vl-page .vl-shot figcaption strong{color:#14202e}
+.vl-page .vl-stat span,.vl-page .vl-feat p,.vl-page .vl-shot figcaption,.vl-page .vl-stamp,.vl-page .vl-note,.vl-page .vl-by,.vl-page .vl-pr{color:#3d4a5c}
+.vl-page .vl-table th{color:#14202e}
+.vl-page .vl-table th,.vl-page .vl-table td{border-bottom-color:#d8c9b8}
+.vl-page .vl-code{background:#14202e;color:#f4f7fa}
+.vl-page details.vl-screens{background:#fff;border:1px solid #d8c9b8;border-radius:.85rem;padding:1rem 1.2rem;margin:1rem 0}
+.vl-page details.vl-screens>summary{cursor:pointer;font-weight:800;color:#17554f;font-size:1.05rem}
+@media(max-width:900px){.vl-hero2{grid-template-columns:1fr}.vl-steps,.vl-is{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.vl-page *{animation:none!important;transition:none!important}}

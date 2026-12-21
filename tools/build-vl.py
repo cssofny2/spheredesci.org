@@ -215,9 +215,29 @@ def build():
     authors = ", ".join(f'{esc(a)} ({n})' for a, n in snap["authors"].items())
 
     body = f'''
-<div class="vl-hero"><img src="/assets/vl/vl-banner.svg" width="1200" height="360" alt="Illustration of a cutaway copper sphere on a scan grid in a vacuum chamber, with a laser beam" decoding="async">
-<div class="vl-hero-copy"><p>SPHEREVL is the visual lab brand of Project S.P.H.E.R.E. Its first experience, the <strong>S.P.H.E.R.E. Control Room</strong>, is a <strong>Level&nbsp;0 educational simulator</strong> &mdash; a browser-based metrology laboratory trainer with a conceptual thermal-vacuum chamber, Rubidium frequency reference, vector network analyzer, laser Doppler vibrometer, and scan planner you can operate, break, and troubleshoot.</p>
-<p><a class="vl-btn" href="{LAB_URL}">Launch the Control Room</a> <a class="vl-btn alt" href="#gallery">See it first</a> <a class="vl-btn alt" href="{REPO_URL}">View source on GitHub</a></p></div></div>
+<section class="vl-hero2" aria-labelledby="vl-start">
+<div>
+<p class="vl-hero2-kicker">Start here · No equipment needed</p>
+<h2 id="vl-start">Step inside the virtual lab</h2>
+<p>SPHEREVL is the visual lab brand of Project S.P.H.E.R.E. Its first experience, the <strong>S.P.H.E.R.E. Control Room</strong>, lets you practice the planned measurement workflow in your browser.</p>
+<p>Plan a scan. Run the simulated chamber and instruments. Break things safely, find the fault, and inspect the record.</p>
+<p><span class="vl-truth">Level 0 educational simulation — not physical data</span></p>
+<div class="vl-actions"><a class="vl-btn" href="{LAB_URL}">Launch the Control Room</a><a class="vl-btn alt" href="#how">See how it works</a><a class="vl-btn alt" href="{REPO_URL}">View source on GitHub</a></div>
+</div>
+<figure class="vl-diagram"><img src="/assets/vl/vl-how-it-works.svg" width="900" height="620" alt="Diagram: plan a scan, run simulated chamber and instruments, inspect runs and faults" decoding="async">
+<figcaption><strong>Read it left to right.</strong> You plan the scan, the simulated instruments respond, then you inspect the run. Fault drills teach what can go wrong.</figcaption></figure>
+</section>
+
+<section id="how"><h2>How it works</h2>
+<div class="vl-steps">
+<div class="vl-step"><b>1</b><h3>Plan the scan</h3><p>Choose positions, order and repeats. The simulator checks the plan before it runs.</p></div>
+<div class="vl-step"><b>2</b><h3>Run the instruments</h3><p>Operate the conceptual chamber, stage, frequency reference, VNA, laser vibrometer and scan planner.</p></div>
+<div class="vl-step"><b>3</b><h3>Inspect and troubleshoot</h3><p>Review simulated runs and notes. Inject faults, then work out what changed.</p></div>
+</div>
+<div class="vl-is">
+<div><h3>What this is</h3><ul><li>A hands-on trainer for the workflow</li><li>A way to see the planned lab before hardware exists</li><li>A safe place to make mistakes</li></ul></div>
+<div><h3>What this is not</h3><ul><li>Not a real laboratory</li><li>Not physical measurement data</li><li>Not proof for or against the hypothesis</li></ul></div>
+</div></section>
 <aside class="vl-callout"><strong>Level 0 Educational Simulation &mdash; Not a Validated Digital Twin or Physical Measurement.</strong> Under the <a href="/whitepaper/#10-digital-twin-vvuq-capability-ladder-ai-governance-firewall">Whitepaper v2.0 VVUQ capability ladder</a> (Levels&nbsp;0&ndash;4), SPHEREVL is strictly <strong>Level&nbsp;0</strong>: modeled outputs are illustrative only, are not scientific validation, and are not evidence for or against the locational-variable hypothesis. No physical equipment is connected, and the public source repository does not yet carry an open-source license file (so public visibility does not by itself grant reuse rights).</aside>
 
 <section id="snapshot"><h2>Repository at a glance</h2>
@@ -229,9 +249,9 @@ def build():
 <tr><th scope=row>Tracked files</th><td>{snap["tracked_files"]} files excluding the lockfile; about {loc["all"]:,} lines in total, of which the active v3 simulator is {loc["app_v3"]:,}, the retained earlier simulator {loc["app_legacy"]:,} (not imported by the entry point), domain and simulation modules {loc["src_other"]:,}, and test scripts {loc["tests"]:,}.</td></tr></tbody></table>
 <p class="vl-stamp">Data snapshot: {human(snap["head_date"])} head, reviewed <time datetime="{UPDATED}">{human(UPDATED)}</time>.</p></section>
 
-<section id="gallery"><h2>Inside the virtual lab</h2>
+<section id="gallery"><h2>Inside the virtual lab</h2><details class="vl-screens"><summary>Open the real application screenshots</summary>
 <p>These images are screenshots of the real application, built from the repository at <code>{snap["head_short"]}</code> and captured on {human(UPDATED)}. Click an image for the full-size version. Instrument names on some panels are descriptive labels for simulated front panels; no manufacturer sponsors, endorses or is affiliated with SPHEREVL.</p>
-<div class="vl-gallery">{shots}</div></section>
+<div class="vl-gallery">{shots}</div></details></section>
 
 <section id="workspaces"><h2>Fourteen workspaces</h2>
 <p>The Control Room groups its tools into four areas. Descriptions come from the repository README and the application interface.</p>{feats}</section>
@@ -275,17 +295,20 @@ npm run build    # type-check and production build</code></pre>
 <section id="related"><h2>Related pages</h2>
 <p><a href="/">Project S.P.H.E.R.E. home</a> &middot; <a href="/protocol/">Protocol</a> &middot; <a href="/resources/equipment/">Equipment guide</a> &middot; <a href="/transparency/">Transparency</a> &middot; <a href="/updates/">Project updates</a> &middot; <a href="/privacy/">Privacy notice</a></p></section>
 '''
-    toc = [("snapshot", "Repository at a glance"), ("gallery", "Inside the virtual lab"), ("workspaces", "Fourteen workspaces"),
+    toc = [("how", "How it works"), ("snapshot", "Repository at a glance"), ("gallery", "Inside the virtual lab"), ("workspaces", "Fourteen workspaces"),
            ("engineering", "Engineering and quality"), ("history", "Development history"), ("limits", "Limitations"),
            ("run", "Run it yourself"), ("faq", "Questions and answers")]
     ld = {"@type": "WebPage", "about": {"@type": "SoftwareSourceCode", "name": "S.P.H.E.R.E. Control Room", "codeRepository": REPO_URL,
           "programmingLanguage": ["TypeScript", "TSX"], "runtimePlatform": "Web browser"}}
     html = bd.page("/vl/", "SPHEREVL: visual lab and Control Room",
                    "SPHEREVL is S.P.H.E.R.E.'s visual lab: a metrology simulator with screenshots, history and limitations. Educational simulation, not measurements.",
-                   "SPHEREVL, the visual lab",
-                   "An interactive, educational simulator of the S.P.H.E.R.E. measurement laboratory, with the repository facts and development history behind it.",
+                   "SPHEREVL: step inside the virtual lab",
+                   "Practice the planned S.P.H.E.R.E. measurement workflow in your browser. Plan scans, run simulated instruments, inject faults, and inspect the record.",
                    body, toc, eyebrow="Visual lab", parent=[], navkey="vl", added="2026-10-07", updated=UPDATED,
                    extra_ld=ld, image="https://spheredesci.org/assets/vl/vl-og.jpg", crumb="Visual Lab")
+    html = html.replace('<meta name="theme-color" content="#05070a">', '<meta name="theme-color" content="#fdf8f1">')
+    html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css" rel="stylesheet"></head>', 1)
+    html = html.replace('<main id="main-content" class="content-shell">', '<main id="main-content" class="content-shell vl-page">', 1)
     bd.write("/vl/", html)
 
 
