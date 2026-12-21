@@ -71,3 +71,15 @@
 @media (max-width:900px){.sh-hero{padding:54px 0 48px}.sh-hero-grid,.sh-two-col{grid-template-columns:1fr;gap:38px}.sh-steps,.sh-faq-grid{grid-template-columns:1fr}.sh-section{padding:62px 0}.sphere-home h1{max-width:13ch}}
 @media (max-width:560px){.sh-wrap{width:calc(100% - 32px)}.sh-status{grid-template-columns:1fr}.sh-form-row,.sh-funding{grid-template-columns:1fr}.sh-sim{align-items:flex-start;flex-wrap:wrap}.sh-actions .sh-btn{flex:1 1 100%}.sh-diagram-card{padding:10px;border-radius:22px}.sh-form{padding:22px}}
 @media (prefers-reduced-motion:reduce){.sphere-home *{transition:none!important}}
+
+/* PageSpeed/a11y fixes 2026-12-20 */
+.sphere-home .geo-summary{background:#fff8f1!important;color:#1c222b!important;border:1px solid #d8c7b4}
+.sphere-home .geo-summary h2,.sphere-home .geo-summary h3,.sphere-home .geo-summary strong{color:#17554f!important}
+.sphere-home .geo-summary a{color:#8a4f1d!important;text-decoration:underline}
+.sphere-home a:focus-visible,.sphere-home summary:focus-visible,.sphere-home button:focus-visible{outline:3px solid #17554f!important;outline-offset:2px}
+.sphere-home .sh-provenance a,.sphere-home .sh-changelog a,.sphere-home .sh-card-label{color:#8a4f1d!important}
+.sphere-home input,.sphere-home textarea,.sphere-home select{border-color:#64748b!important}
+.sphere-home input::placeholder,.sphere-home textarea::placeholder{color:#475569!important;opacity:1}
+.sphere-home .sh-form-success{color:#14532d!important}
+.sphere-home .sh-form-success *{color:#14532d!important}
+.site-footer .footer-grid a{padding:.35rem 0}
