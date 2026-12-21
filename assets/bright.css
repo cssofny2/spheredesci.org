@@ -165,3 +165,13 @@ a.publication-tag:hover{border-color:#17554f;color:#17554f}
 /* Nav needs ~1180px; switch to mobile menu before it squeezes */
 @media(max-width:1180px){.nav-links,.nav-actions{display:none}.mobile-only{display:block}.mobile-actions.mobile-only{display:flex}}
 .mob-trigger{min-height:44px}
+
+/* PageSpeed contrast cascade fixes 2026-12-20: .sphere-home a{color:inherit} outranked single-class component colors */
+.sphere-home .geo-summary .geo-summary-title{color:#17554f!important}
+.sphere-home a.sh-btn-primary,.sphere-home a.sh-btn-primary:hover{color:#fff}
+.sphere-home a.sh-btn-ghost{color:#1c222b}
+.sphere-home a.sh-textlink{color:#8a4f1d}
+.sphere-home a.sh-sim,.sphere-home a.sh-sim strong{color:#e8eff7}
+.site-footer .footer-version-link{color:#f0c297}
+.site-footer .ai-disclosure{opacity:1!important;color:#dbe4ee}
+.site-footer .ai-disclosure a{color:#f0c297}
