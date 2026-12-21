@@ -1,5 +1,6 @@
 (() => {
   if (location.hostname !== "spheredesci.org") return;
+  if (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl) return;
 
   function send(type, data = {}) {
     const payload = { type, path: location.pathname, ...data };
