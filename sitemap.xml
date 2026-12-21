@@ -410,7 +410,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/acoustic-resonators-above-100ghz-nist-2026/</loc>
@@ -498,7 +498,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/independent-reviewer-brief/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/</loc>
@@ -541,12 +541,20 @@
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/research/preregistration-null-results/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/research/record-replay-resonance/</loc>
     <lastmod>2026-10-16</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/resonance-change-verification-protocol/</loc>
     <lastmod>2026-10-16</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/resonant-frequency-location-dependence/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/</loc>
@@ -1269,13 +1277,4 @@
     <loc>https://spheredesci.org/whitepaper/</loc>
     <lastmod>2026-12-20</lastmod>
   </url>
-  <url>
-    <loc>https://spheredesci.org/research/preregistration-null-results/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://spheredesci.org/research/resonant-frequency-location-dependence/</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
 </urlset>
-
