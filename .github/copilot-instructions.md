@@ -11,7 +11,7 @@ invent results/partners/testimonials. Frozen geometry: 4 in / 101.6 mm OD,
 1.5875 mm wall, ~21 kHz estimated, exact frequency open; no >230 kHz or
 9.2 mm shell as current design. No Bashar/channeling/teleportation in public
 copy. Mike's title is "Fractional CTO & AI Systems Architect"; public phone
-585-868-9996, never his private cell; Fields Of Green is website-creator
+585-748-0966, never his private cell; Fields Of Green is website-creator
 credit only. No spend/outreach/publication beyond the approved PR flow. SEO:
 no scaled thin content, no `FAQPage` schema, canonical/sitemap/schema must
 agree. Verify build/checks and the live rendered result before claiming

@@ -51,7 +51,7 @@ Empirical Resonance Experiment), served at https://spheredesci.org.
   copy is plain English a non-scientist fully understands; money numbers are
   explained, never implied.
 - Mike's canonical title, identical everywhere: "Fractional CTO & AI Systems
-  Architect". Public business phone: 585-868-9996; never publish his private
+  Architect". Public business phone: 585-748-0966; never publish his private
   cell number. Fields Of Green: Mike created its website only — no ownership,
   operation, employment or affiliation claims.
 - **No spend, purchases, outreach, message sends, filings or publication**
