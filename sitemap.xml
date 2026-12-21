@@ -90,11 +90,15 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/acoustic-radiation-damping/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/allan-deviation/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ant-b-01/</loc>
@@ -114,15 +118,19 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/common-mode-rejection-ratio/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/common-mode-rejection/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/composite-null-hypothesis/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/contact-stiffness/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/dead-time/</loc>
@@ -165,6 +173,18 @@
     <lastmod>2026-11-24</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/galvanic-isolation/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/gas-loading/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/ground-loop/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/gum/</loc>
     <lastmod>2026-12-12</lastmod>
   </url>
@@ -178,7 +198,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ldv/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/loc-1/</loc>
@@ -194,7 +214,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/mode-identification/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/mounting-compliance/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/optical-speckle/</loc>
@@ -214,7 +238,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quality-factor/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quantum-field-theory/</loc>
@@ -222,7 +246,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/resonance/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/sham-control/</loc>
@@ -242,11 +266,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/uncertainty-budget/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vacuum-chamber/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vna/</loc>
@@ -254,7 +278,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/atomic-clocks/</loc>
@@ -270,7 +294,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -278,11 +302,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
-    <lastmod>2026-10-21</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/</loc>
@@ -386,7 +410,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/acoustic-resonators-above-100ghz-nist-2026/</loc>
@@ -394,11 +418,11 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/archive/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/blind-analysis-position-labels/</loc>
@@ -450,7 +474,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/earth-motion-resonance-measurements/</loc>
@@ -462,11 +486,15 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/environment-replay-copper-sphere-relocation/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/frequency-measurement-error-budget/</loc>
     <lastmod>2026-10-09</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/gas-loading-spherical-resonator-damping/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/independent-reviewer-brief/</loc>
@@ -474,7 +502,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/library/</loc>
@@ -486,7 +514,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-confound-register/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-failure-modes-stop-rules/</loc>
@@ -505,6 +533,10 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/research/mounting-compliance-spherical-resonator-metrology/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/research/open-science-funding-independent-experiments/</loc>
     <lastmod>2026-11-24</lastmod>
   </url>
@@ -517,12 +549,16 @@
     <lastmod>2026-10-16</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/research/synchronous-clock-network-lessons/</loc>
     <lastmod>2026-10-09</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/temperature-coefficient-copper-sphere-resonance/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/</loc>
@@ -530,7 +566,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/uncertainty-budget-for-resonance/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/resources/</loc>
@@ -562,7 +598,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/search/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/transparency/</loc>
@@ -652,8 +688,8 @@
     <loc>https://spheredesci.org/vl/</loc>
     <lastmod>2026-11-24</lastmod>
     <image:image>
-      <image:loc>https://spheredesci.org/assets/vl/vl-banner.svg</image:loc>
-      <image:caption>Illustration of a cutaway copper sphere on a scan grid in a vacuum chamber, with a laser beam</image:caption>
+      <image:loc>https://spheredesci.org/assets/vl/vl-how-it-works.svg</image:loc>
+      <image:caption>Diagram: plan a scan, run simulated chamber and instruments, inspect runs and faults</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://spheredesci.org/assets/vl/vl-lab-overview.webp</image:loc>
@@ -1231,26 +1267,6 @@
   </url>
   <url>
     <loc>https://spheredesci.org/whitepaper/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <image:image>
-      <image:loc>https://spheredesci.org/assets/diagrams/document-authority-hierarchy.svg</image:loc>
-      <image:caption>Seven-tier Project S.P.H.E.R.E. document and evidence precedence hierarchy</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://spheredesci.org/assets/diagrams/stage-gates-qualification-replication.svg</image:loc>
-      <image:caption>Stage gates separating qualification, blinded pilot, fresh confirmation, and independent replication</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://spheredesci.org/assets/diagrams/raw-to-inference-pipeline.svg</image:loc>
-      <image:caption>Eight-stage raw-to-inference deterministic data and blinding pipeline</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://spheredesci.org/assets/diagrams/loc1-apparatus-schematic.svg</image:loc>
-      <image:caption>Protocol LOC-1 differential dual-sphere optical vibrometry and 4-layer synchronization schematic</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://spheredesci.org/assets/diagrams/control-matrix-overview.svg</image:loc>
-      <image:caption>Seventeen-row adversarial control matrix organized by confounder domain and binding failure action</image:caption>
-    </image:image>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>

@@ -111,15 +111,23 @@ test("entity separation disclosure and domain hygiene rules hold for /about/, /p
   }
 });
 
-test("Whitepaper v2.0, Markdown export, Draft Amendment LOC-1A anchor, and 5 SVG diagrams are published", async () => {
+test("Whitepaper v2.3, exact approved Markdown export, LOC-1A anchor, and 5 SVG diagrams are published", async () => {
   const wpHtml = await readFile(path.join(ROOT, "whitepaper/index.html"), "utf8");
-  assert.match(wpHtml, /Version 2\.0/);
-  assert.match(wpHtml, /id="appendix-a-draft-amendment-loc-1a"/);
-  assert.match(wpHtml, /\/assets\/whitepaper\/SPHERE-WP-001-v2\.0\.md/);
+  assert.match(wpHtml, /Version 2\.3 \(2026-12-20\) supersedes v2\.0/);
+  assert.match(wpHtml, /id="2-2-relationship-to-the-osf-registration"/);
+  assert.match(wpHtml, /\/assets\/whitepaper\/SPHERE-WP-001-v2\.3\.md/);
+  // The v1.0 Zenodo DOI must not be presented as the v2.3 citation DOI.
+  assert.doesNotMatch(wpHtml, /name="citation_doi"/);
 
-  const mdPath = path.join(ROOT, "assets/whitepaper/SPHERE-WP-001-v2.0.md");
+  const mdPath = path.join(ROOT, "assets/whitepaper/SPHERE-WP-001-v2.3.md");
   const md = await readFile(mdPath, "utf8");
-  assert.ok(md.length > 20000, "Expected complete Markdown export for SPHERE-WP-001 v2.0");
+  assert.ok(md.length > 100000, "Expected complete Markdown export for SPHERE-WP-001 v2.3");
+  const { createHash } = await import("node:crypto");
+  assert.equal(
+    createHash("sha256").update(md).digest("hex"),
+    "4dc2b9bed469c280a5de65d1de34d7d02746c4ba1f4177234ddf619e6204ab75",
+    "Downloadable v2.3 Markdown must be the exact approved text",
+  );
 
   for (const svg of [
     "assets/diagrams/document-authority-hierarchy.svg",

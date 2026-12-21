@@ -58,9 +58,9 @@ test("TOST article distinguishes illustrative tests from the proposed LOC-1A est
   const article = await readFile(path.join(ROOT, "research", "tost-equivalence-testing-bounded-null-resonance", "index.html"), "utf8");
   assert.match(article, /raw-frequency examples below illustrate TOST; they are not the LOC-1 decision rule/);
   assert.match(article, /α = 0\.05 for illustration, not as a registered or proposed LOC-1 threshold/);
-  assert.match(article, /baseline-normalized contrast/);
+  assert.match(article, /log scale/);
   assert.match(article, /not a raw-Hz margin/);
-  assert.match(article, /draft amendment has not been submitted or filed/);
+  assert.match(article, /LOC-1A has not been submitted or filed/);
   assert.match(article, /α = 0\.01 would correspond to a central 98% interval for TOST/);
   assert.match(article, /t_\(0\.95, ν\)/);
   assert.doesNotMatch(article, /t_\(0\.05, ν\)/);
