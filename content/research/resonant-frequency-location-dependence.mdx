@@ -1,0 +1,86 @@
+---
+title: "Does Resonant Frequency Depend on Location? A Pre-Results Test Design"
+seoTitle: "Does Resonant Frequency Depend on Location? | SPHERE Research, LLC"
+description: "How a twin-platform, swapped-assignment experiment would test for a position-associated resonance residual — and why temperature, mounting, and drift are the real opponents. Pre-results; no apparatus built."
+seoDescription: "How a twin-platform, swapped-assignment experiment would test for a position-associated resonance residual — and why temperature, mounting, and drift are the real opponents. Pre-results; no apparatus built."
+slug: resonant-frequency-location-dependence
+category: Test design
+subCategory: Experimental design
+tags:
+  - resonant frequency
+  - location dependence
+  - twin platforms
+  - preregistration
+  - null results
+keywords:
+  - does resonant frequency depend on location
+  - resonant frequency location dependence test
+  - position-associated resonance residual
+  - twin sphere resonance experiment
+author: Michael P. Goodman
+publishedDate: 2026-12-20
+updatedDate: 2026-12-20
+status: proposed
+canonicalUrl: https://spheredesci.org/research/resonant-frequency-location-dependence/
+relatedArticles:
+  - preregistration-null-results
+  - allan-deviation-resonance-frequency-stability
+  - frequency-measurement-error-budget
+citations:
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Does standard physics predict that resonant frequency depends on location?"
+    answer: "No. For an object moved horizontally at the same height, in the same gravitational potential, there is no established mechanism that changes its intrinsic resonant frequency just because its coordinates changed. LOC-1 is a pre-results test design for bounding any position-associated residual, not a claim that one exists."
+  - question: "Has SPHERE Research, LLC measured a location-dependent frequency shift?"
+    answer: "No. The project is pre-results: no apparatus is built, no LOC-1 measurement has been taken, and $0 has been raised as of 2026-12-20."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC is pre-results. No laboratory, platform, chamber, sphere, or instrument is owned or built, $0 has been raised as of 2026-12-20, and no LOC-1 measurement has been taken. This article describes a planned test design and commits to publishing the outcome either way, including a null. It does not amend the sealed historical registration at [osf.io/pd3st](https://osf.io/pd3st); a LOC-1A amendment must be filed before confirmatory data collection.
+</ResearchNote>
+
+Short answer: standard physics predicts no. For an object moved horizontally at the same height, in the same gravitational potential, there is no established mechanism that changes its intrinsic resonant frequency just because its coordinates changed. That is exactly why a careful test is interesting — and why a careless one is worthless. Any apparent shift will almost certainly be temperature, mounting stress, gas loading, excitation level, or clock error wearing a costume.
+
+This article explains how SPHERE Research, LLC proposes to test the question honestly. Status first, because it matters: the project is pre-results. No laboratory, platform, chamber, sphere, or instrument is owned or built, $0 has been raised as of 2026-12-20, and no LOC-1 measurement has been taken. What exists is a published design, a frozen geometry, and a commitment to publish the outcome either way, including a null.
+
+## The narrow question
+
+LOC-1 does not ask whether "location" in some broad sense matters. It asks one narrow, falsifiable question: after filed controls and corrections, is there a reproducible position-associated difference in a selected resonant frequency between two programmed positions, A and B, that exceeds both a pre-registered smallest effect size of interest and the demonstrated systematics floor?
+
+Every clause does work. "Position-associated" is deliberately weaker than "caused by position." "Pre-registered" means the threshold is fixed before confirmatory data exist, not chosen after seeing a wiggle. "Demonstrated systematics floor" means the experiment must first prove, with control runs, how small a difference it can credibly resolve — then claim nothing below that floor.
+
+## Why one sphere moved A-then-B cannot answer it
+
+The naive design — measure a sphere at A, carry it to B, measure again — confounds position with time. Earth rotates, orbits, and moves with the solar system, so the apparatus's absolute position differs at every epoch anyway. Temperature drifts. Mounting stress relaxes after handling. If the second reading differs, you have learned that two readings taken at different times in different handling states differ. That is not evidence about position.
+
+The proposed design therefore uses twin identical controlled platforms, measured simultaneously. Each planned platform holds a nominally identical thin hollow copper sphere: outside diameter of 101.6 mm and a wall of 1.5875 mm. The candidate primary mode is the spheroidal breathing mode, with a planning estimate near ~21 kHz; the exact mode, frequency, and acceptance band are qualification-gated and must be established by finite-element modeling and an experimental modal survey before any confirmatory run. Each platform combines seismic and vibration damping, a double Faraday enclosure, a 10^-7 mbar-class vacuum chamber design target, and servo/piezo positioning with independent metrology. None of this hardware exists yet; it is a specification, not a description of a room you can visit.
+
+Simultaneity is the point. At each synchronized epoch, both spheres share the same Earth-motion state and, to first order, the same environmental drift. The paired difference cancels those common terms. Cancellation is first-order only: finite separation, inter-enclosure gradients, and synchronization skew remain systematics that qualification must bound.
+
+## Swapping is what separates position from identity
+
+Two spheres are never truly identical. Neither are two platforms, two chambers, or two measurement channels. If sphere 1 sits at A and sphere 2 at B forever, a frequency difference tells you the two assemblies differ — nothing about A versus B.
+
+So assignments swap, in a pre-registered ABBA block sequence, by whole-platform exchange: each complete sealed platform moves between positions so vacuum and shielding are never broken for a swap. A stable sphere-plus-platform offset then changes sign relative to position and cancels in the block estimator, while a genuine position-associated term does not. Sham controls — A/A and B/B runs, move-and-return, channel swaps — measure how much apparent signal the swapping machinery itself manufactures. If the shams produce the same size of effect as the real contrast, the experiment has quantified its own handling, and must say so.
+
+## The opponents, quantified
+
+Temperature is the dominant enemy. The planning coefficient is about −2.0×10^-4 per kelvin, roughly 200 parts per billion per millikelvin of differential temperature. A differential drift too small to feel on skin can swamp a parts-per-billion residual. That is why the design pairs symmetric thermal management with per-sphere measured coefficients during qualification, and why the estimand is defined on the log-frequency scale in parts per billion: the analysis must be as precise as the claim.
+
+Gas loading, support contact, excitation amplitude, and estimator bias at finite Q each get the same treatment: a named control, a numeric threshold filed before confirmatory data, and a halt rule when the threshold is breached. At present those thresholds are open blockers, not solved problems. The numeric smallest effect size of interest, the GUM uncertainty budget, and the control thresholds do not exist yet, and this article will not pretend otherwise.
+
+## What each outcome would mean
+
+The decision rule has four reportable outcomes, crossing a significance test with an equivalence test against the pre-registered threshold: a difference beyond the threshold, equivalence within it, both, or neither (inconclusive). A null or equivalence outcome is a publishable answer, committed to in advance — it bounds any position-associated residual below the demonstrated floor. A beyond-threshold outcome would not announce new physics; it would trigger artifact challenge and independent replication first, because the prior against it is strong and the list of mundane explanations is long.
+
+## Cost and status, plainly
+
+A public-price floor of approximately $105,000–$123,000 has been identified for the twin design, excluding quote-only items such as the two chambers, the laser Doppler vibrometer pair, mu-metal, and sphere fabrication. That floor is not a total budget, not a vendor quote, and not a funding ask. Funding is staged: qualification first, confirmatory build only after gate evidence. The [whitepaper](/whitepaper/) is archived as version 2.3.1, DOI [10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288). A [plain-English overview](/understand/) covers the same question without the metrology, and our [Allan deviation explainer](/research/allan-deviation-resonance-frequency-stability/) covers how frequency stability would be read honestly. A [synthetic simulator](https://lab.spheredesci.org/) rehearses the analysis on planted data; it is not a measurement. The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj); the sealed historical registration is [osf.io/pd3st](https://osf.io/pd3st), and a LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+
+If the answer is "no difference," the experiment will have done its job: replacing an intriguing question with a number, a bound, and a method others can check.

@@ -16,5 +16,27 @@
         "url": "https://spheredesci.org"
       }
     ]
+  },
+  {
+    "name": "Michael P. Goodman",
+    "slug": "michael-p-goodman",
+    "type": "Person",
+    "bio": "Michael P. Goodman is a Fractional CTO & AI Systems Architect and the founder of SPHERE Research, LLC. SPHERE Research, LLC is pre-results: no apparatus is built and no LOC-1 measurement has been taken.",
+    "interests": [
+      "Metrology",
+      "Experimental design",
+      "Preregistration",
+      "Open science"
+    ],
+    "links": [
+      {
+        "label": "ORCID",
+        "url": "https://orcid.org/0009-0008-3796-5857"
+      },
+      {
+        "label": "Personal website",
+        "url": "https://michaelpgoodman.com/"
+      }
+    ]
   }
 ]

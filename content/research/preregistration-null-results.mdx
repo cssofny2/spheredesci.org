@@ -1,0 +1,74 @@
+---
+title: "Preregistration and Null Results: Committing Before the Data Exist"
+seoTitle: "Preregistration and Null Results | SPHERE Research, LLC"
+description: "What preregistration actually locks down, why a smallest effect size of interest matters more than a p-value, and how equivalence testing makes a null result informative."
+seoDescription: "What preregistration actually locks down, why a smallest effect size of interest matters more than a p-value, and how equivalence testing makes a null result informative."
+slug: preregistration-null-results
+category: Open-Science Governance
+subCategory: Preregistration
+tags:
+  - preregistration
+  - null results
+  - equivalence testing
+  - smallest effect size of interest
+  - open science
+keywords:
+  - preregistration null results publish either way
+  - smallest effect size of interest SESOI
+  - equivalence testing TOST explained
+  - why publish null results
+author: Michael P. Goodman
+publishedDate: 2026-12-20
+updatedDate: 2026-12-20
+status: proposed
+canonicalUrl: https://spheredesci.org/research/preregistration-null-results/
+relatedArticles:
+  - resonant-frequency-location-dependence
+  - tost-equivalence-testing-bounded-null-resonance
+  - blind-analysis-position-labels
+citations:
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Why publish a null result?"
+    answer: "A null or equivalence outcome bounds any effect below a pre-registered threshold and the demonstrated systematics floor. Committed to in advance, it is a publishable answer, not a failure to hide."
+  - question: "Is the LOC-1A amendment filed?"
+    answer: "No. The sealed historical registration is osf.io/pd3st and describes an earlier design. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry; until then, work is qualification and protocol development, not confirmatory testing."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC is pre-results: no apparatus is built, no measurement has been taken, and $0 has been raised as of 2026-12-20. The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj); the sealed historical registration is [osf.io/pd3st](https://osf.io/pd3st). A LOC-1A amendment must be filed before confirmatory data collection, and the outcome will be published either way, including a null.
+</ResearchNote>
+
+A null result is only as informative as the commitments made before it arrived. If the hypothesis, threshold, estimator, and stopping rule were all chosen after looking at the data, then "we found nothing" and "we found something" are equally cheap. Preregistration is the discipline of paying in advance: writing down, in a timestamped public record, what would count as an answer — before knowing which answer you will get.
+
+SPHERE Research, LLC runs its LOC-1 proposal under that discipline, and its current status shows why the details matter. The project is pre-results: no apparatus is built, no measurement has been taken, $0 has been raised as of 2026-12-20. The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj). The sealed historical registration is [osf.io/pd3st](https://osf.io/pd3st) — and it describes an earlier design. The geometry has since been frozen at an outside diameter of 101.6 mm and a wall of 1.5875 mm thin hollow copper sphere with a candidate breathing mode near a ~21 kHz planning estimate, measured by twin identical controlled platforms rather than a single sequential setup. Publishing a new whitepaper does not amend a sealed registration. A formal LOC-1A amendment must be filed before confirmatory data collection, and until it is, work under the current design is qualification and protocol development, not confirmatory testing. That sentence is preregistration doing its job: it prevents a design change from quietly inheriting an old registration's credibility.
+
+## What a registration should lock
+
+A useful registration fixes the estimand (the exact quantity to be estimated, here a log-frequency contrast between programmed positions, reported in parts per billion), the estimator and its variance, block structure and missing-data rules, the error rates, the sample size justification, and the decision rule. It also fixes the unglamorous parts that quietly determine outcomes: exclusion criteria, control thresholds and halt rules, randomization and blinding implementation, and what happens when a control fails. Anything left open will be decided later, possibly by someone who has seen the data, possibly in the direction of a more interesting story. The point is not distrust of any individual; it is that human beings, including honest ones, cannot unsee a result while choosing an analysis.
+
+Amendments are legitimate — designs improve, hardware teaches lessons — but they are filed before the data they govern, with reasons, and they never retroactively cover data already collected. Qualification and pilot data used to set numeric parameters are not pooled into the confirmatory dataset. That non-pooling rule is what keeps "we tuned until it worked" from masquerading as a test.
+
+## The smallest effect size of interest
+
+Statistical significance answers the wrong question by itself. With enough epochs, a trivially small difference becomes "significant"; with too few, an important difference is missed and reported as absence. The smallest effect size of interest — SESOI, written δ — is the threshold below which a difference would not matter for the claim being tested, fixed in advance with a stated justification.
+
+In LOC-1, δ is still an open blocker, deliberately. It must exceed the demonstrated systematics floor: the smallest contrast the apparatus proves it can resolve using sham controls such as A/A and B/B runs and move-and-return sequences. Filing a δ below that floor would manufacture inconclusive or false outcomes. So the order of operations is qualification first, measured paired-difference variance and control distributions second, δ and sample size third, confirmatory data last. A registration that invents δ early to look complete is worse than one that states plainly that δ is gated on qualification evidence.
+
+## Equivalence testing makes nulls informative
+
+Failing to reject a null hypothesis is not evidence of absence; it is often just evidence of an underpowered study. Equivalence testing fixes this by reversing the burden: two one-sided tests (TOST) ask whether the effect is demonstrably inside the interval from −δ to +δ. Crossing the significance test with the equivalence test gives four reportable outcomes: a difference beyond δ, equivalence within δ, both (a real but smaller-than-δ effect), or neither — inconclusive, which is also a reported outcome, not a drawer to hide in. A claim that the magnitude exceeds δ requires the confidence interval to lie entirely beyond the threshold, not merely to exclude zero.
+
+This four-outcome rule is what "publish either way" means in practice. The commitment is not to publish a press release regardless of outcome; it is to report whichever of the four outcomes the filed rule produces, with the same prominence, including the bound an equivalence outcome places on any residual.
+
+## Money and status, stated plainly
+
+Preregistration credibility also covers resources. A public-price floor of approximately $105,000–$123,000 has been identified for the twin design, excluding quote-only items; it is a floor, not a total budget, quote, or ask, and funding is staged qualification-first. The current whitepaper, version 2.3.1, is archived at DOI [10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288); see the [whitepaper](/whitepaper/) for the full design and [does resonant frequency depend on location?](/research/resonant-frequency-location-dependence/) for the test it governs. Our [TOST equivalence testing article](/research/tost-equivalence-testing-bounded-null-resonance/) treats the bounded-null statistics in depth. Earlier design figures and geometries are superseded and should not be quoted as the current plan.
+
+None of this guarantees a correct answer. It guarantees something more basic: that the answer, whatever it is, was produced by the procedure that was promised, at the threshold that was promised, and that a null bounds the effect instead of merely disappointing its authors. For a question standard physics expects to answer "no difference," that bound is the deliverable.
