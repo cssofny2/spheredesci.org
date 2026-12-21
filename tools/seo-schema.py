@@ -43,7 +43,7 @@ SEARCH = {
     "query-input": "required name=search_term_string",
 }
 # Published Protocol LOC-1 OSF preregistration and Zenodo whitepaper DOI.
-RECORDS = ["https://osf.io/5b6mj/overview", "https://doi.org/10.5281/zenodo.23583932"]
+RECORDS = ["https://osf.io/pd3st/", "https://doi.org/10.5281/zenodo.25469288"]
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 

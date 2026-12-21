@@ -7,10 +7,10 @@
       "title": "Project S.P.H.E.R.E. Official Channels & Research Records",
       "intro": "Primary project channels and permanent scientific records operated by SPHERE Research, LLC.",
       "items": [
-        {"name": "Website", "url": "https://spheredesci.org/", "desc": "Public research portal, registered LOC-1 overview, Whitepaper v2.0, and project updates.", "internal": true},
-        {"name": "Technical Whitepaper (v2.0)", "url": "/whitepaper/", "desc": "Controlled versioned specification (SPHERE-WP-001 v2.0; pre-results).", "internal": true},
+        {"name": "Website", "url": "https://spheredesci.org/", "desc": "Public research portal, registered LOC-1 overview, Whitepaper v2.3.1, and project updates.", "internal": true},
+        {"name": "Technical Whitepaper (v2.3.1)", "url": "/whitepaper/", "desc": "Controlled versioned specification (SPHERE-WP-001 v2.3.1; pre-results).", "internal": true},
         {"name": "Protocol LOC-1 Preregistration (OSF)", "url": "https://osf.io/5b6mj/overview", "desc": "Immutable registered Phase 1 study plan on the Open Science Framework."},
-        {"name": "Zenodo Whitepaper Archive (v1.0)", "url": "https://doi.org/10.5281/zenodo.23583932", "desc": "Permanent archive of Version 1.0 (DOI 10.5281/zenodo.23583932); Version 2.0 deposit pending."},
+        {"name": "Zenodo Whitepaper Archive (v1.0)", "url": "https://doi.org/10.5281/zenodo.23583932", "desc": "Permanent archive of Version 1.0 (DOI 10.5281/zenodo.23583932); Version 2.3.1 archived at Zenodo DOI 10.5281/zenodo.25469288."},
         {"name": "SPHEREVL Visual Lab Overview", "url": "/vl/", "desc": "Level 0 educational simulation overview (not physical measurements or scientific validation).", "internal": true},
         {"name": "SPHEREVL Live Simulator", "url": "https://lab.spheredesci.org", "desc": "Interactive Control Room educational simulation (Level 0; not measured evidence)."},
         {"name": "GitHub Website Repository", "url": "https://github.com/cssofny2/spheredesci.org", "desc": "Public source repository, build verification scripts, and change history for spheredesci.org."},
