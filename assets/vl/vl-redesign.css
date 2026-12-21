@@ -46,3 +46,14 @@ body{background:#fdf8f1}
 .vl-page details.vl-screens>summary{cursor:pointer;font-weight:800;color:#17554f;font-size:1.05rem}
 @media(max-width:900px){.vl-hero2{grid-template-columns:1fr}.vl-steps,.vl-is{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vl-page *{animation:none!important;transition:none!important}}
+
+/* Follow-up visual scan: no dark-on-dark anywhere on /vl/ */
+body:has(.vl-page){background:#fdf8f1;color:#14202e}
+.vl-page .article-aside,.vl-page .faq-item,.vl-page details{background:#fff;color:#24344a;border:1px solid #d8c9b8;border-radius:.85rem}
+.vl-page .aside-title,.vl-page summary{color:#14202e}
+.vl-page .article-aside a,.vl-page details a{color:#17554f}
+.vl-page .vl-table{background:#fff;color:#24344a;border:1px solid #d8c9b8}
+.vl-page .vl-table th{background:#e2efed;color:#14202e}
+.vl-page .vl-table td{color:#24344a}
+.vl-page .vl-gallery img,.vl-page .vl-shot img{border:1px solid #d8c9b8;border-radius:.7rem;background:#fff}
+.vl-page :focus-visible{outline:3px solid #17554f;outline-offset:3px}
