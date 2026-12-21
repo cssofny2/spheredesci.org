@@ -307,7 +307,7 @@ npm run build    # type-check and production build</code></pre>
                    body, toc, eyebrow="Visual lab", parent=[], navkey="vl", added="2026-10-07", updated=UPDATED,
                    extra_ld=ld, image="https://spheredesci.org/assets/vl/vl-og.jpg", crumb="Visual Lab")
     html = html.replace('<meta name="theme-color" content="#05070a">', '<meta name="theme-color" content="#fdf8f1">')
-    html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css" rel="stylesheet"></head>', 1)
+    html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css?v=2" rel="stylesheet"></head>', 1)
     html = html.replace('<main id="main-content" class="content-shell">', '<main id="main-content" class="content-shell vl-page">', 1)
     bd.write("/vl/", html)
 
