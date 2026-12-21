@@ -2,16 +2,16 @@
 const $=s=>document.querySelector(s);
 // Return stack: remember where visitor started / left off
 const KEY='sphere-return-stack-v1';let stack=[];try{stack=JSON.parse(sessionStorage.getItem(KEY)||'[]')}catch(e){}
-const save=()=>sessionStorage.setItem(KEY,JSON.stringify(stack.slice(-12)));
+const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(stack.slice(-12)))}catch(e){}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const u=new URL(a.href,location.href);
  if(u.origin===location.origin&&u.pathname!==location.pathname){stack.push({url:location.href,title:document.title.split('|')[0].trim(),scroll:scrollY});save();}});
 const bar=document.createElement('div');bar.className='tpl-return';
 if(stack.length){const last=stack[stack.length-1];bar.style.display='flex';
  bar.innerHTML=`<button id="tpl-back">← Return: ${last.title.slice(0,42)}</button><button class="ghost" id="tpl-start">Back to start</button>`;
  document.body.append(bar);
- $('#tpl-back').onclick=()=>{stack.pop();save();sessionStorage.setItem('sphere-restore-scroll',last.scroll);location.href=last.url};
- $('#tpl-start').onclick=()=>{const first=stack[0];stack=[];save();sessionStorage.setItem('sphere-restore-scroll',first.scroll);location.href=first.url};}
-const rs=sessionStorage.getItem('sphere-restore-scroll');if(rs!==null){sessionStorage.removeItem('sphere-restore-scroll');addEventListener('load',()=>scrollTo(0,+rs));}
+ $('#tpl-back').onclick=()=>{stack.pop();save();try{sessionStorage.setItem('sphere-restore-scroll',last.scroll)}catch(e){};location.href=last.url};
+ $('#tpl-start').onclick=()=>{const first=stack[0];stack=[];save();try{sessionStorage.setItem('sphere-restore-scroll',first.scroll)}catch(e){};location.href=first.url};}
+let rs=null;try{rs=sessionStorage.getItem('sphere-restore-scroll')}catch(e){}if(rs!==null){try{sessionStorage.removeItem('sphere-restore-scroll')}catch(e){}addEventListener('load',()=>scrollTo(0,+rs));}
 // TOC from real headings (progressive enhancement; content crawlable without JS)
 const heads=[...document.querySelectorAll('main h2,main h3,article h2,article h3')].filter(h=>h.textContent.trim()).slice(0,18);
 if(heads.length>2){const toc=document.createElement('nav');toc.className='tpl-toc';toc.setAttribute('aria-label','On this page');
