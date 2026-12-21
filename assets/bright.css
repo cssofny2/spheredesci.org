@@ -175,3 +175,15 @@ a.publication-tag:hover{border-color:#17554f;color:#17554f}
 .site-footer .footer-version-link{color:#f0c297}
 .site-footer .ai-disclosure{opacity:1!important;color:#dbe4ee}
 .site-footer .ai-disclosure a{color:#f0c297}
+
+/* Final footer contrast hardening 2026-12-20: explicit pairs, no inherited/var colors */
+.site-footer{background:#14202e!important;color:#e6ebf0!important}
+.site-footer p,.site-footer a,.site-footer .footer-entity-attribution p,.site-footer .footer-entity-attribution a{color:#e6ebf0!important}
+.site-footer h3,.site-footer .footer-name,.footer-records .footer-records-label{color:#ffffff!important}
+.site-footer a:hover,.site-footer a:focus-visible{color:#f0c297!important}
+.site-footer .ai-disclosure{opacity:1!important;color:#e6ebf0!important}
+.site-footer .ai-disclosure a,.site-footer .footer-version-link{color:#f0c297!important}
+.footer-version{background:#1d2a3a!important;color:#e6ebf0!important}
+.footer-version-pill{background:#153241!important;color:#a5f3fc!important}
+.footer-records .record-badge-key{background:#f0c297!important;color:#14202e!important}
+.footer-records .record-badge-val{background:#14202e!important;color:#e6ebf0!important}
