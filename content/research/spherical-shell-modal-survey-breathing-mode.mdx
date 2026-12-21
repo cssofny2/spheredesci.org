@@ -1,0 +1,218 @@
+---
+title: "Modal Survey of Thin Spherical Shells: Breathing Mode Identification in Precision Metrology"
+seoTitle: "Spherical Shell Modal Survey: Breathing Mode | Project S.P.H.E.R.E."
+description: "How an experimental modal survey and finite element modeling identify the breathing mode of a hollow copper sphere, resolve split doublets, and enforce MAC."
+seoDescription: "How an experimental modal survey and finite element modeling identify the breathing mode of a hollow copper sphere, resolve split doublets, and enforce MAC."
+slug: spherical-shell-modal-survey-breathing-mode
+category: Measurement methods
+subCategory: Modal analysis
+tags:
+  - modal survey
+  - breathing mode
+  - resonance metrology
+  - copper sphere
+  - modal assurance criterion
+keywords:
+  - vibration modes of a sphere
+  - spherical shell modal survey
+  - breathing mode identification
+  - modal assurance criterion resonance
+  - copper sphere resonance modal analysis
+seoKeywords:
+  - vibration modes of a sphere
+  - breathing mode frequency copper sphere
+  - modal assurance criterion MAC resonance
+  - spherical resonator modal survey
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-21
+updatedDate: 2026-12-21
+status: proposed
+canonicalUrl: https://spheredesci.org/research/spherical-shell-modal-survey-breathing-mode/
+relatedArticles:
+  - laser-doppler-vibrometry-spherical-resonator-readout
+  - mounting-compliance-spherical-resonator-metrology
+  - temperature-coefficient-copper-sphere-resonance
+  - common-mode-rejection-dual-resonator-metrology
+knowledge:
+  - resonance
+  - metrology
+  - interferometry
+citations:
+  - id: allemang2003
+    type: journal
+    title: "The Modal Assurance Criterion – Twenty Years of Use and Abuse"
+    authors: R. J. Allemang
+    year: 2003
+    url: https://www.researchgate.net/publication/241159992_The_Modal_Assurance_Criterion_MAC_Twenty_Years_of_Use_and_Abuse
+  - id: ma2017
+    type: doi
+    doi: 10.1016/j.fusengdes.2017.02.012
+    title: "Determination of elastic modulus for hollow spherical shells via resonant ultrasound spectroscopy"
+    authors: X. Ma, et al.
+    year: 2017
+    url: https://doi.org/10.1016/j.fusengdes.2017.02.012
+  - id: yoneda2002
+    type: journal
+    title: "Intrinsic eigenvibration frequency in resonant ultrasound spectroscopy: coupling vibration between sample and transducers"
+    authors: Akira Yoneda
+    year: 2002
+    url: https://www.cc.okayama-u.ac.jp/~hacto/personal/yoneda/fshift.pdf
+  - id: iso16063-41
+    type: website
+    title: "Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers"
+    authors: International Organization for Standardization
+    year: 2014
+    url: https://www.iso.org/standard/55272.html
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Why does Protocol LOC-1 require an experimental modal survey before confirmatory testing?"
+    answer: "The classical thin-shell breathing mode formula yields an idealized planning estimate near ~21 kHz, but real manufactured copper spheres possess wall thickness variations, equatorial joining seams, and mounting contacts that split and shift modes. An experimental modal survey paired with 3D finite-element modeling confirms the true mode identity and verifies that measurements track the radial breathing mode rather than an adjacent flexural doublet."
+  - question: "Has SPHERE Research, LLC measured the modal frequencies of the 4-inch copper sphere?"
+    answer: "No. The project is at proposal and readiness stage: no physical apparatus is built, $0 has been raised as of 2026-12-20, and no measurement data exist. The ~21 kHz figure is an unmeasured planning estimate. Mode identity, Q factor, and acceptance bands remain strictly qualification-gated under Gates 3 and 6."
+  - question: "How does the Modal Assurance Criterion (MAC) prevent mode confusion?"
+    answer: "The Modal Assurance Criterion computes a normalized scalar correlation between measured spatial velocity vectors and finite-element predictions. Requiring MAC ≥ 0.95 ensures that tracking algorithms follow the same spatial deflection shape across platform swaps and thermal cycles, preventing mode-hopping."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC is pre-results: no laboratory, platform, chamber, sphere, or instrument is owned or built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The registered [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj)) describes an earlier sequential baseline. The confirmatory geometry was frozen on 2026-12-19 at 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, tested in twin identical controlled platforms. The breathing mode frequency is estimated near ~21 kHz for planning, but its exact value, mode shape, and acceptance band remain strictly qualification-gated under Gates 3 and 6. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+</ResearchNote>
+
+In precision resonance metrology, frequency tracking is only as trustworthy as mode identification. If an instrument locks onto a resonance peak, observes a parts-per-billion frequency shift, and attributes that shift to an experimental treatment, the conclusion is invalid if the measurement accidentally hopped between adjacent vibrational modes or tracked an asymmetric split peak. Comparing a frequency from one vibrational mode with a frequency from another is not a physical measurement of change; it is a category error.
+
+For [Project S.P.H.E.R.E.](/), the central experimental proposal—Protocol LOC-1, detailed in the [whitepaper](/whitepaper/) <Citation id="whitepaper-v231" />—asks whether moving a thin hollow copper sphere between two positions produces a repeatable resonance residual after differential drift and environmental confounders are controlled. Under the frozen confirmatory geometry (101.6 mm outer diameter, 1.5875 mm wall thickness), standard thin-shell elasticity yields an unverified planning estimate near ~21 kHz for the fundamental radial breathing mode. However, a real manufactured macroscopic copper shell is not a mathematical abstraction. Material anisotropy, wall thickness tolerances, equatorial joining seams, and physical supports break spherical symmetry, shifting eigenfrequencies and splitting degenerate modes into closely spaced doublets.
+
+This article details why a rigorous experimental modal survey paired with 3D finite-element modeling (FEM) is an absolute prerequisite before confirmatory data collection can begin. It examines how spheroidal breathing modes differ from flexural modes, how structural asymmetries split vibrational degeneracies, and how the Modal Assurance Criterion (MAC) enforces quantitative mode tracking.
+
+## Spheroidal Eigenmodes and the Radial Breathing Mode
+
+The elastic vibrations of a spherical shell divide into two broad mathematical families: torsional modes and spheroidal modes. Torsional modes involve purely tangential, divergence-free shear displacements with zero radial deflection and zero volume change. Because they produce no normal surface displacement, torsional modes cannot be efficiently excited or detected by normal-incidence non-contact optical probes.
+
+Spheroidal modes involve both radial and tangential motion and are indexed by radial order $n$ and spherical harmonic degree $l$. For an isotropic hollow sphere:
+- **Flexural Modes ($l \ge 2$):** The lowest-frequency spheroidal modes ($l = 2$) are flexural bending modes, in which the sphere deforms into an oblate-prolate spheroid. In a thin shell, these bending-dominated modes sit at lower frequencies (typically several kilohertz for a 100 mm shell) and feature distinct nodal circles on the surface.
+- **The Fundamental Breathing Mode ($n = 0, l = 0$):** The breathing mode represents pure radial expansion and contraction. Every point on the sphere surface moves radially in phase, with zero nodal lines, zero shear, and maximum volumetric dilation.
+
+In classical membrane thin-shell theory, where wall thickness $h$ is assumed infinitesimally small compared to radius $R$, the fundamental breathing mode frequency $f_0$ is governed by Young's modulus $E$, Poisson's ratio $\nu$, material density $\rho$, and outer radius $R$:
+
+<Equation latex="f_0 = \frac{1}{2\pi R} \sqrt{\frac{2E}{\rho(1-\nu)}}" label="Idealized thin-shell breathing mode frequency" />
+
+For oxygen-free high-conductivity (OFHC) copper with nominal room-temperature properties ($\rho \approx 8940\text{ kg/m}^3$, $\nu \approx 0.34$, and $E \approx 117\text{--}130\text{ GPa}$) and a 101.6 mm outer diameter ($R \approx 50.8\text{ mm}$), this formula evaluates to approximately 20.0 to 21.1 kHz.
+
+<WarningBox title="The thin-shell formula is a planning estimate, not a measurement">
+The classical formula assumes zero bending stiffness, infinitesimal thickness ratio ($h/R \to 0$), and perfect spherical symmetry. For the frozen 4-inch shell with a 1.5875 mm wall, the thickness-to-radius ratio is $h/R \approx 0.031$, placing it where transverse shear deformation and rotary inertia introduce measurable shifts. Finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must establish the true as-built frequency.
+</WarningBox>
+
+## Symmetry Breaking and Split Doublets
+
+In an ideal, stress-free isotropic sphere, every spheroidal mode of degree $l$ is $(2l + 1)$-fold degenerate. For the quadrupole mode ($l = 2$), five distinct orthogonal mode shapes share the exact same eigenfrequency. For the breathing mode ($l = 0$), the mode is spatially non-degenerate: because $2l + 1 = 1$, there is only a single spheroidal breathing shape.
+
+However, real manufacturing processes violate ideal symmetry in three primary ways:
+
+1. **Geometric Out-of-Roundness:** Spun, hydroformed, or deep-drawn copper hemispheres exhibit dimensional ovality. An ellipticity as small as $\Delta R / R \sim 10^{-4}$ lifts the $(2l + 1)$-fold degeneracy of flexural modes, splitting single resonance peaks into multiplets or closely spaced "split doublets." While the $l=0$ mode has no spatial degeneracy to split, ellipticity couples the radial breathing mode weakly to adjacent even-degree flexural modes.
+2. **Equatorial Seam and Wall Thickness Gradients:** Fabricating a hollow metal sphere typically requires joining two stamped hemispheres using electron-beam welding or brazing. The resulting equatorial seam introduces a localized band of altered thickness and stiffness. This axial anisotropy breaks spherical symmetry into axisymmetric spheroid symmetry, defining a permanent polar axis.
+3. **Mounting Compliance and Gravity:** Supporting the sphere against gravity requires physical contact. As analyzed in our [mounting compliance study](/research/mounting-compliance-spherical-resonator-metrology/), contact stiffness at kinematic contact points acts as a localized restoring spring, shifting resonance frequencies upward and breaking spatial degeneracy along the support axes <Citation id="yoneda2002" />.
+
+If an experiment monitors resonance using a single-channel probe without a full spatial modal map, an asymmetric split doublet can easily be mistaken for a single shifted peak. If temperature drifts or acoustic excitation changes the relative phase of the doublet branches, the apparent peak maximum will migrate across the doublet skirt, creating an artifactual frequency change on the order of parts per million.
+
+## Experimental Modal Survey Architecture
+
+To eliminate mode ambiguity, Protocol LOC-1 defines a multi-stage qualification protocol prior to any confirmatory data collection. The survey integrates resonant ultrasound spectroscopy (RUS) principles <Citation id="ma2017" /> with multi-point non-contact optical readout.
+
+```
+       [ Tunable Electrostatic Drive / Piezo Actuator ]
+                              │
+                              ▼
+               ┌──────────────────────────────┐
+               │  Thin Hollow Copper Sphere   │
+               │   (4" OD, 1.5875 mm Wall)    │
+               └──────────────┬───────────────┘
+                              │ Surface Velocity
+                              ▼
+            [ Multi-Point / Scanning Laser Vibrometer ]
+                              │
+                              ▼
+           [ Dual-Channel Common-Clock Digitizer ]
+                              │
+            ┌─────────────────┴─────────────────┐
+            ▼                                   ▼
+   [ Frequency Response ]             [ Spatial Mode Vector ]
+      Function (FRF)                      ψ_exp (θ_i, φ_i)
+            │                                   │
+            ▼                                   ▼
+    Peak Identification               Modal Assurance Criterion
+     f_res, Q, Skirt                     MAC(ψ_exp, ψ_fem) ≥ 0.95
+```
+
+### Resonant Ultrasound Spectroscopy (RUS) Formulation
+
+Resonant ultrasound spectroscopy determines elastic moduli and mode spectra by exciting an elastic body and measuring its mechanical frequency response function (FRF) <Citation id="ma2017" />. In solid samples, small piezoelectric transducers are placed in direct contact with the specimen. However, as demonstrated by Yoneda <Citation id="yoneda2002" />, transducer clamp force couples the transducer's own vibration into the specimen, shifting measured eigenfrequencies by tens to hundreds of parts per million.
+
+For precision metrology, Protocol LOC-1 replaces physical contact transducers with non-contact electrostatic drive and non-contact optical detection:
+- **Non-Contact Electrostatic Drive:** Localized electrode plates inside the vacuum chamber apply an electrostatic driving force without physical mass loading or surface contact damping.
+- **Laser Doppler Vibrometry (LDV):** As detailed in our [LDV readout analysis](/research/laser-doppler-vibrometry-spherical-resonator-readout/), a calibrated laser vibrometer measuring normal surface velocity provides non-contact readout traceable to optical wavelength standards under ISO 16063-41 <Citation id="iso16063-41" />.
+
+### Spatial Mapping and Deflection Shape Verification
+
+A single-point LDV measurement cannot verify a mode shape; it only records velocity at one surface coordinate. An experimental modal survey requires measuring the complex transfer function $H(\omega, \theta, \phi)$ across a grid of polar angles $\theta$ and azimuthal angles $\phi$:
+- **Radial Uniformity:** For the fundamental breathing mode, measured velocity amplitude $|v(\theta, \phi)|$ must be uniform across all coordinates within wall thickness tolerances.
+- **Phase Coherence:** The phase $\angle H(\omega, \theta, \phi)$ must remain identical across the entire sphere. Flexural modes ($l \ge 2$) exhibit 180° phase transitions across nodal boundaries; the breathing mode exhibits zero nodal crossings.
+- **Seam Characterization:** Measurements aligned parallel, perpendicular, and at 45° to the equatorial weld seam quantify the exact mechanical perturbation introduced by the joint.
+
+## The Modal Assurance Criterion (MAC)
+
+To establish mathematical traceability between analytical models and measured hardware, structural dynamicists rely on the Modal Assurance Criterion (MAC) <Citation id="allemang2003" />. MAC computes a normalized scalar correlation coefficient comparing an experimental modal deflection vector $\psi_{\text{exp}}$ against an analytical finite-element eigenvector $\psi_{\text{fem}}$:
+
+<Equation latex="\text{MAC}(\psi_{\text{exp}}, \psi_{\text{fem}}) = \frac{|\psi_{\text{exp}}^H \psi_{\text{fem}}|^2}{(\psi_{\text{exp}}^H \psi_{\text{exp}})(\psi_{\text{fem}}^H \psi_{\text{fem}})}" label="Modal Assurance Criterion definition" />
+
+Where superscript $H$ denotes the complex conjugate transpose (Hermitian) operator. The resulting MAC value is bounded between 0 and 1:
+- $\text{MAC} = 1.0$: Perfect spatial correlation between experimental vibration shape and theoretical mode shape.
+- $\text{MAC} = 0.0$: Orthogonal mode shapes with zero spatial correlation.
+- In modal testing practice, $\text{MAC} \ge 0.90\text{--}0.95$ indicates consistent mode identification, while off-diagonal terms between distinct modes should remain below $0.10$ <Citation id="allemang2003" />.
+
+```
+                  Theoretical FEM Modes
+                 Breathing   Flexural 1   Flexural 2
+               ┌───────────┬────────────┬────────────┐
+   Breathing   │   0.98    │    0.02    │    0.01    │  <-- Clean Identification
+               ├───────────┼────────────┼────────────┤
+  Flexural 1   │   0.03    │    0.96    │    0.04    │
+               ├───────────┼────────────┼────────────┤
+  Flexural 2   │   0.01    │    0.05    │    0.95    │
+               └───────────┴────────────┴────────────┘
+               Measured Experimental Modes (LDV Grid)
+```
+
+In Protocol LOC-1, tracking algorithms must enforce a pre-registered MAC threshold before and after every platform relocation. If thermal expansion, mounting relaxation, or acoustic coupling causes the measured deflection shape to degrade below $\text{MAC} = 0.95$, the run is flagged as an ambiguous mode event and excluded by pre-registered stop rules.
+
+## Protocol LOC-1 Qualification Sequence
+
+The verification of mode identity is organized under the staged qualification architecture of Protocol LOC-1. No confirmatory data may be collected while mode identity remains unverified.
+
+<ProtocolBlock title="Qualification Gate Sequence: Mode Verification">
+1. **Gate 3 (3D Finite-Element Modeling):** Construct a 3D elastodynamic model of the 101.6 mm OD, 1.5875 mm wall copper sphere, incorporating measured wall-thickness variations, equatorial seam thickness, and three-point kinematic mount boundaries. Compute eigenfrequencies, spatial mode shapes, and temperature derivatives.
+2. **Gate 6 (Experimental Modal Survey):** Mount the qualified copper spheres in the vacuum test chamber ($10^{-7}\text{ mbar}$ design target). Perform a multi-point FRF sweep across the 10 kHz to 35 kHz spectrum using electrostatic excitation and laser Doppler vibrometry.
+3. **Doublet Resolution:** Identify all resonance peaks within $\pm 20\%$ of the ~21 kHz planning band. Measure full width at half maximum (FWHM) and Q factor for each peak. Confirm that the candidate breathing mode peak is separated from adjacent flexural doublets by at least five linewidths ($\Delta f \ge 5\times \text{FWHM}$).
+4. **MAC Verification:** Compute the MAC matrix between experimental grid velocities and Gate 3 eigenvectors. Confirm $\text{MAC} \ge 0.95$ for the breathing mode and off-diagonal cross-orthogonality $< 0.10$.
+5. **Freeze Acceptance Band:** Lock the verified breathing mode center frequency, acceptance bandwidth, and quadratic temperature coefficients into the formal LOC-1A preregistration filing on OSF before initiating confirmatory data runs.
+</ProtocolBlock>
+
+## Proposed Failure Modes and Pre-Registered Stop Rules
+
+A credible experimental design must specify the conditions under which it will declare itself baffled. In accordance with the proposed [LOC-1 failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/), mode identification triggers three explicit halt conditions:
+
+1. **Doublet Skirt Overlap:** If manufacturing ovality or seam asymmetry splits a flexural mode such that its resonance skirt overlaps the breathing mode within the operating Q-bandwidth ($\Delta f < 3\times \text{FWHM}$), the artifact is rejected. Overlapping skirts generate phase distortion and amplitude-dependent frequency pulling that cannot be modeled to parts-per-billion precision.
+2. **MAC Degradation:** If the Modal Assurance Criterion drops below $0.95$ during baseline monitoring, thermal cycling, or post-swap verification, data acquisition halts immediately. A drop in MAC indicates boundary-condition relaxation, localized slip on the kinematic mount, or optical misalignment.
+3. **Q-Factor Discrepancy:** The breathing mode in vacuum exhibits a characteristic intrinsic quality factor dominated by copper thermoelastic damping and mounting losses. If the measured Q factor deviates by more than $20\%$ between spheres or between swapped positions, the run is invalidated until the loss mechanism is resolved.
+
+## Conclusion and Research Integrity
+
+The fundamental breathing mode of a thin hollow copper sphere is an attractive candidate for precision metrology: its high volumetric dilation and radial symmetry make it an exceptionally clean dynamical system. But cleanliness on paper is not cleanliness in the laboratory.
+
+SPHERE Research, LLC operates strictly under a pre-results governance framework. No laboratory apparatus has been constructed, $0 has been raised as of 2026-12-20, and no physical measurement has been performed. The ~21 kHz breathing mode frequency is an unmeasured theoretical planning estimate; earlier compact 9.2 mm shells (~218–229 kHz) and historical $>230\text{ kHz}$ criteria are superseded and do not reflect the current design.
+
+Before Protocol LOC-1 can collect a single byte of confirmatory data, 3D finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must independently verify the mode identity, resolve all neighboring split doublets, and confirm a Modal Assurance Criterion of $\text{MAC} \ge 0.95$. Bounding systematic error before claiming a signal is not an administrative delay; it is the entire difference between science and self-deception.
