@@ -1,391 +1,554 @@
 ---
-title: "Project S.P.H.E.R.E. Whitepaper: Open Resonance Metrology, Experimental Controls, and Accountable Research Infrastructure"
-subtitle: "Spatial Positioning Harmonic Empirical Resonance Experiment (SPHERE-WP-001)"
-description: "Controlled v2.0 technical whitepaper (SPHERE-WP-001): hollow-copper-sphere resonance metrology, GUM uncertainty, controls, Draft LOC-1A, and governance."
-version: "2.0"
-date: "2026-11-24"
-updated: "2026-12-19"
-status: "Controlled versioned specification — pre-results; proposal and readiness stage"
+title: "SPHERE-WP-001 v2.3 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+subtitle: "LOC-1 Pre-Results Protocol & Qualification Plan (SPHERE-WP-001)"
+description: "Whitepaper v2.3 (2026-12-20): pre-results LOC-1 protocol and qualification plan for twin hollow copper spheres. No apparatus built, no measurement taken, $0 raised."
+version: "2.3"
+date: "2026-12-20"
+updated: "2026-12-20"
+status: "Pre-results protocol and qualification plan; no apparatus owned or built; $0 raised"
 domain: "spheredesci.org"
 ---
 
-# Project S.P.H.E.R.E. Whitepaper (SPHERE-WP-001, Version 2.0)
+# SPHERE-WP-001 v2.3 — FINAL CANDIDATE FOR AUTHOR SIGN-OFF
 
-**Open Resonance Metrology, Experimental Controls, and Accountable Research Infrastructure** — Controlled Version 2.0 specification published November 24, 2026 by **SPHERE Research, LLC** (Rochester, NY). Pre-results and pre-funding: no experimental measurements have been taken, and no funding campaign is currently open.
+## LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere
 
-> **Geometry freeze notice (2026-12-19) — supersedes the geometry framing in §3, §4, and Appendix A below.** Geometry freeze (2026-12-19): the confirmatory artifact is a thin hollow copper sphere, 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, in twin identical planned controlled measurement platforms (seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, precise servo/motor electronic positioning; synchronized calibrated exact-time measurement); expected breathing mode ~21 kHz (estimate; modal survey pending). Positions A/B remain 0.40 m apart in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation rather than silently changed (the earlier table-scale flag is superseded by the 2026-12-19 apparatus correction). The freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update; the registration does not state the 4 in geometry. Pre-results: no lab, instrument, or results; $0 raised. The v2.0 text below is retained as the controlled historical version pending a v2.1 correction; where it describes a 9.2 mm compact baseline, a >230 kHz band, or a 3–4 in motivating range as current options, those passages are superseded by this notice. Source attribution wording in §3 has been removed in this web rendering; no technical content was changed by that removal.
+**Author:** Michael P. Goodman (ORCID 0009-0008-3796-5857)  
+**Organization:** SPHERE Research, LLC  
+**Version:** 2.3 (final candidate; becomes the release version only on author exact-text sign-off)  
+**Date:** 2026-12-20  
+**Document status:** **FINAL CANDIDATE — PENDING AUTHOR EXACT-TEXT SIGN-OFF. Not yet a release; do not publish, deposit, or circulate as a published version until that sign-off is recorded.** Pre-results. Decisions marked **RECOMMENDED FOR SIGN-OFF** in this candidate (swap kinematics, A/B pilot rule, budget framing, vacuum operating-point rule, estimator defaults) become adopted only when the author signs the accompanying approval packet; decisions marked **FROZEN** were approved 2026-12-19.  
+**Registration:** OSF project osf.io/5b6mj. Sealed historical LOC-1 registration: osf.io/pd3st. **Identifiers — verify before publish:** the ORCID, OSF identifiers, Zenodo DOI, and every reference DOI/URL in this candidate must be checked before any publication to confirm that each resolves, belongs to the stated person/project/version, and is cited for the correct version; record checker and date. They were not verified by the automated review that produced this candidate.  
+**Archive note:** Zenodo DOI 10.5281/zenodo.23583932 is stated to apply to v1.0 only. It does not archive v2.0, v2.1, v2.2, or this v2.3 candidate (verify before publish, above).  
+**License:** CC BY 4.0 for this document.
 
-> **Apparatus correction (2026-12-19, same day) — not a table.** The planned confirmatory apparatus is **two identical controlled measurement platforms** (identical spheres, hardware, and enclosures), each with seismic/vibration damping, fully enclosed double Faraday-layered shielding, an extremely high vacuum chamber for thermal stability (pressure target TBD), and precise servo/motor electronic positioning to programmed/calculated coordinates (servo repeatability TBD). Earth's rotation, orbit, and solar motion change exact position moment to moment, so both platforms take synchronized, calibrated, exact-time full measurements in a logical sequence; the twin differential cancels common-mode drift to first order, while residual inter-platform gradients must be mapped and bounded and sphere/platform swaps, ABBA ordering, and sham moves are required controls. Tradeoffs: vacuum removes gas loading but complicates LDV optical access, excitation, thermal equilibration, outgassing, and feedthroughs; double Faraday layers suppress EMI but every penetration is a potential leak and heat/charge can be trapped; servos add heat, vibration, magnetic fields, and repeatability error. **Planned, not built** — pre-results, no lab/instrument/results, $0 raised. A budget to be re-costed after design freeze and staged funding revised accordingly ($10k readiness / $50k staged are the prior planning frame, not a constraint on the design); no prices quoted. A/B 0.40 m retained pending LOC-1A justification of platform coordinates/separation.
+---
 
-## 1. Document Control & Authority Hierarchy
+> ### Epistemic and funding ledger (authoritative status summary)
+> * **Hardware and data:** No physical LOC-1 measurement has been taken. No laboratory, platform, chamber, sphere, or instrument is owned or built. Every architecture, figure, and performance value below is a planned specification, requirement, or planning estimate — not demonstrated performance.
+> * **Funding and costing:** **$0** has been raised as of 2026-12-20. Earlier $10k readiness and $50k staged figures are superseded planning figures: not a budget cap, not a design constraint, and not asserted to cover the twin build. **RECOMMENDED FOR SIGN-OFF (budget framing):** a public-price floor of approximately **$105,000–$123,000** has been identified for the twin design, **excluding quote-only items** (two chambers, LDV pair, mu-metal, sphere fabrication). That floor is not a total budget, not a vendor quote, and not a funding ask. The completed twin design is to be independently re-costed from vendor quotes by category after design freeze (Section 10, Gate 2), funding is staged (qualification first; confirmatory build only after Gate 1–6 evidence), and the ask is set from the re-costed figure.
+> * **Registration boundary:** This candidate post-dates the sealed historical OSF registration (osf.io/pd3st; verify before publish) and does not amend it. A formal **LOC-1A** amendment must be filed before any confirmatory data collection.
+> * **Swap kinematics — RECOMMENDED FOR SIGN-OFF:** whole-platform exchange on a common rail/translation system (Section 4.4, option 1): each complete sealed platform moves between lab positions A and B, so vacuum and shielding are never broken for a swap and a stable sphere-plus-platform offset cancels in the Section 3 estimator. Dimensioned envelope, transport/settling disturbance, and sham-move controls remain Gate 1 qualification evidence; if Gate 1 shows whole-platform exchange is not buildable at the pilot separations, the design returns for a new decision rather than silently switching kinematics.
 
-| Control Field | Canonical Value |
-|---|---|
-| **Document ID & Version** | `SPHERE-WP-001` · **Version 2.0** (Controlled Versioned Specification) |
-| **Release Date** | November 24, 2026 (`2026-11-24`) |
-| **Legal Operator** | **SPHERE Research, LLC** (Delaware LLC formed October 23, 2026; Rochester, NY) |
-| **Author / Principal** | Michael P. Goodman, Founder & Sole Managing Member ([ORCID 0009-0008-3796-5857](https://orcid.org/0009-0008-3796-5857)) |
-| **Canonical HTML URL** | `https://spheredesci.org/whitepaper/` |
-| **Downloadable Markdown** | [`/assets/whitepaper/SPHERE-WP-001-v2.0.md`](/assets/whitepaper/SPHERE-WP-001-v2.0.md) |
-| **Governing Phase 1 Record** | Immutable OSF Protocol LOC-1 Registration ([`https://osf.io/5b6mj/overview`](https://osf.io/5b6mj/overview), registered 2026-10-23) |
-| **Prior Archived Edition** | Version 1.0 (2026-10-22), permanently preserved at Zenodo DOI [`10.5281/zenodo.23583932`](https://doi.org/10.5281/zenodo.23583932); Version 2.0 Zenodo deposit pending manual new-version release |
-| **Supersedes** | Version 1.0 (2026-10-22) and unpublished internal working compilation Version 1.6 (2026-10-30) |
-| **Scientific Status** | Pre-results; proposal, readiness, and pre-confirmatory qualification stage (`$0` raised) |
-| **Open Licensing** | Documentation & reports: `CC BY 4.0`; Website code: `MIT`; Research software default: `Apache-2.0`; Datasets: `CC BY 4.0 / CC0 1.0`; Open hardware: `CERN-OHL-P-2.0` |
-| **Source Repository** | [`https://github.com/cssofny2/spheredesci.org`](https://github.com/cssofny2/spheredesci.org) |
+## Abstract
 
-### How to read this document
+LOC-1 is a proposed twin-platform differential resonance experiment. Two nominally identical controlled measurement platforms will each hold a nominally identical thin hollow copper sphere. Each planned platform combines seismic and vibration damping, a fully enclosed double Faraday-layered enclosure, a $10^{-7}$ mbar-class UHV chamber, and a piezo/flexure vacuum positioner with independent position metrology that places its sphere at programmed coordinates. The experiment will test whether the measured resonant frequencies of the two spheres differ, beyond a pre-registered smallest effect size of interest, when the spheres are simultaneously assigned to two programmed positions, A and B, and the assignments are then swapped in a pre-registered logical time sequence.
 
-1. **Hypotheses are not findings.** Project S.P.H.E.R.E. has collected no physical measurement data and claims no confirmed effect.
-2. **This whitepaper does not silently amend registered Protocol LOC-1.** The October 23, 2026 OSF registration ([`osf.io/5b6mj/overview`](https://osf.io/5b6mj/overview)) remains the governing Phase 1 baseline unless and until pre-confirmatory refinements isolated in [Appendix A: Draft Amendment LOC-1A](#appendix-a-draft-amendment-loc-1a) are independently reviewed and formally filed on OSF before confirmatory data collection.
-3. **Tracks are inferentially isolated.** Phase 1 LOC-1, Phase 2 Extensions, and Independent Track ANT-B-01 are distinct experimental programs; evidence from one never validates another.
+The twin design addresses a time confound in any sequential single-sphere design: Earth rotation, Earth orbital motion, and the motion of the solar system change the apparatus's absolute position from moment to moment, so a measurement at A followed later by a measurement at B cannot separate a hypothesized position-associated frequency difference from a change between the two measurement epochs. Simultaneous, synchronized measurement of both spheres makes the Earth-motion state, and other common environmental drift, common to both channels at each epoch, so that it cancels to first order in the paired difference. It does not stop or shield Earth motion, and residual effects from finite separation, inter-enclosure gradients, and imperfect synchronization remain systematics to be bounded in qualification.
 
-### Seven-tier Document & Evidence Precedence
+The frozen basis (v2.1, approved 2026-12-19) freezes the sphere geometry at 4 inches outside diameter with a 1/16-inch wall and identifies the spheroidal breathing mode, with a planning estimate near 21 kHz, as the candidate primary mode; the measured mode identity remains **QUALIFICATION-GATED** pending finite-element modeling and an experimental modal survey. The operating frequency and acceptance band are not frozen: they must be established by finite-element modeling and an experimental modal survey during qualification, then filed before any confirmatory data collection. **FROZEN architecture (approved 2026-12-19):** the twin platforms sit side by side in a common laboratory frame; positions A and B are at the same height with matched sphere seam azimuth, sphere 1 at A and sphere 2 at B in one assignment and swapped in the other, starting at 0.40 m inter-sphere separation. Vacuum is $10^{-7}$ mbar-class ultra-high vacuum (UHV), matched between chambers, with metal seals, bakeable in-vacuum materials, and a default-deny in-vacuum polymer rule (Section 4.3). Each platform has a double, independently closed Faraday enclosure with staggered, filtered penetrations and fiber-optic data egress; electrostatic non-contact excitation; a minimal-contact, nominally identical support; and a piezo/flexure vacuum positioner with independent position metrology and a repeatability requirement of $\le 1\ \mu$m to be demonstrated in vacuum under load. Both channels share a single simultaneous-sampling DAQ on a common clock at $\ge 250$ kS/s per channel with GPS-disciplined-oscillator (GPSDO) timestamps. **QUALIFICATION-GATED:** the confirmatory A/B separation (pilot scaling at 0.2/0.4/0.8 m, then one value frozen in LOC-1A before confirmatory data), operating pressure and inter-chamber pressure-difference limit, shielding-effectiveness and thermal-gradient halt thresholds, maximum synchronization skew and drift budget, the smallest effect size of interest $\delta$, sample size, and every numeric control threshold. Nothing gated is claimed as achieved performance.
 
-| Tier | Authority Class | Controlling Role |
+No physical LOC-1 measurement has been taken. No laboratory, platform, chamber, or instrument is owned or built, and $0 has been raised as of 2026-12-20. The twin platform is a planned design, not existing hardware. The twin design is the design: the budget will be adjusted to the completed design by independent re-costing from vendor quotes after design freeze, and staged funding will be revised to the re-costed figure. Earlier readiness/staging figures are superseded planning figures, not a cap or constraint that blocks or shrinks the design, and no price is asserted in this version. This document is a proposal, correction, and qualification plan. It is not evidence for or against the motivating hypothesis, and it reports no result.
+
+This v2.3 text is a **proposed final candidate**, built on the full v2.1 text (so detail dropped in the shorter v2.2 patched draft is restored) with the approved-direction v2.2 patches re-applied in corrected form: a consolidated status ledger, a proposed paired log-frequency estimator with a four-outcome equivalence decision rule (Section 3), a mechanical-envelope clearance note (Section 4.4), an explicit in-vacuum polymer exclusion with a default-deny exception rule (Section 4.3), a paired-versus-two-sample sample-size clarification (Section 8), a finite-element verification flag for the classical mode estimate (Section 5.1), a null/equivalence publication commitment (Section 10, Gate 11), and dependency ordering of open items (Section 14.2). The recommended resolutions carried into this final candidate for author sign-off are: whole-platform rail exchange for swap kinematics (Section 4.4), a buildable-separation pilot rule centered on 0.40 m (Section 4.4), the $105,000–$123,000 public-price floor framing with staged qualification-first funding (ledger above), a $10^{-7}$ mbar-class design target with a qualification-gated operating point (Section 4.3), and the Section 3 estimator defaults (log estimand, equal block weights, missing-block rule, block-level variance, four-outcome decision rule). Qualification-gated numerics (SESOI $\delta$, sample size, uncertainty budget, thresholds, mode/band) remain gated and are not resolved by sign-off of this document.
+
+The geometry and platform design post-date the sealed historical OSF registration. They therefore do not retroactively amend that registration. A formal LOC-1A update must be filed, with the frozen geometry, the Gate 1 swap-kinematics decision, platform and position definitions, measured mode and band, numeric effect-size and sample-size justification, final estimator and its variance/missing-data rules, uncertainty budget, and control thresholds, before confirmatory data are collected under this design.
+
+**Keywords:** spherical shell; breathing mode; resonance metrology; twin differential measurement; vacuum chamber; Faraday enclosure; laser Doppler vibrometry; preregistration; equivalence testing; uncertainty budget; qualification
+
+## 1. Status and scope
+
+Pre-results, and proposed: this is a final candidate, not an approved or published version. No physical LOC-1 measurement has been taken, no laboratory, platform, chamber, sphere, or instrument is owned or built, and $0 has been raised as of 2026-12-20. The twin controlled measurement platform described in this version is planned, not owned or built. This document is a proposal and qualification plan, not evidence for or against the motivating hypothesis.
+
+SPHERE is the Spatial Positioning Harmonic Empirical Resonance Experiment. LOC-1 asks one narrow question:
+
+> After the controls and corrections specified in a filed confirmatory protocol, is there a reproducible position-associated difference in the selected resonant frequency between programmed positions A and B, estimated from simultaneous paired measurements of two nominally identical spheres in two nominally identical platforms with swapped assignments, that exceeds both the pre-registered smallest effect size of interest and the demonstrated systematics floor?
+
+Standard physics predicts no intrinsic frequency difference for an equal-height horizontal position change of this kind. Thermal, mounting, gas-loading, handling, excitation, positioning, enclosure, and estimator effects are expected to be far larger than any small residual of interest unless they are measured and controlled. A candidate residual, if one were ever observed, would therefore require artifact challenge and independent replication before any physical interpretation.
+
+Earth motion is treated in this design as a confound to be controlled, not as an established cause of frequency change. Because Earth rotation, orbital motion, and solar-system motion continually change the absolute position of the apparatus, sequential measurements at A and then at B would confound position with epoch under the hypothesis being tested: if a locational frequency existed and varied with absolute position, it could differ at every measurement interval. The twin design therefore measures both spheres at the same calibrated, synchronized epochs in a fixed logical time sequence, so the Earth-motion state is common to both channels and cancels to first order in their difference (Sections 4.3-4.5). This cancellation is first-order only; it is not a claim that Earth motion has been eliminated or that any locational effect has been shown to exist.
+
+LOC-1 does not test movement, propulsion, consciousness, or energy generation. No result from LOC-1 will be presented as supporting claims of those kinds, or any specific mechanism.
+
+## 2. Version history and amendment status
+
+### 2.1 What v2.3 proposes, and the v2.1 basis it builds on
+
+Version 2.3 is a proposed final candidate. It makes no new empirical claim and adopts no new decision. Relative to v2.1 it proposes to: (a) restore, by using the full v2.1 text as its base, detail that the shorter v2.2 patched draft dropped; (b) consolidate the pre-results / $0 / unbuilt status into the ledger above; (c) state a proposed paired log-frequency estimator — with its estimand defined on the log scale, block and missing-epoch rules, and a block-level variance — and a four-outcome TOST/NHST decision rule, all conditional on the unresolved Gate 1 swap-kinematics decision (Sections 3, 4.4); (d) flag the mechanical-envelope clearance constraint and the swap-kinematics ambiguity explicitly instead of treating either as resolved (Section 4.4); (e) close the polymer loophole with a default-deny materials rule covering subcomponents, coatings, adhesives, insulation, and lubricants (Section 4.3); (f) normalize spelling to US English (fiber, center, modeling, neighboring, labeled, analyzed) and correct "peaking" to "peeking" for optional stopping (Section 8); (g) use "nominally identical" wherever sphere/platform identity is a specification rather than a demonstrated property; (h) add a verify-before-publish requirement for all identifiers; and (i) add a null/equivalence publication commitment and dependency ordering of open items (Sections 10, 14.2). Wording such as "exact estimator" or "resolves the clearance constraint" in v2.2 is **not** carried forward: nothing in (a)–(i) is exact or resolved until the relevant gate evidence exists and the author approves a release version.
+
+The v2.1 basis was a correction and geometry-freeze release. In particular, it:
+
+1. supersedes the earlier compact-shell geometry and the earlier higher-frequency selection criterion;
+2. freezes the nominal sphere geometry specified in Section 4, for both spheres in the twin design;
+3. replaces a frequency criterion inherited from an earlier design choice with a measured-mode requirement: the candidate breathing mode must be found, identified, and bounded by qualification measurements;
+4. supersedes any earlier single-sphere, open-air, sequential A-then-B apparatus concept with the planned twin controlled measurement platform of Section 4.3: two nominally identical setups, each with seismic/vibration damping, a fully enclosed double Faraday-layered enclosure, a $10^{-7}$ mbar-class UHV chamber, and a piezo/flexure vacuum positioner, measured simultaneously at synchronized epochs. Any earlier flat-surface apparatus description is historical only and is not the LOC-1 apparatus;
+5. records the architecture decisions approved 2026-12-19 as **FROZEN** (common-frame side-by-side A/B geometry starting at 0.40 m inter-sphere separation; $10^{-7}$ mbar-class matched UHV with metal seals, bakeable materials, and a default-deny in-vacuum polymer rule; double independently closed Faraday enclosures with staggered filtered penetrations and fiber egress; electrostatic non-contact excitation with minimal-contact nominally identical supports; piezo/flexure vacuum positioners with independent metrology and a $\le 1\ \mu$m repeatability requirement; a single simultaneous DAQ, common clock, $\ge 250$ kS/s per channel, GPSDO timestamps; symmetric thermal management; and the ABBA/swap/sham control architecture of Section 7), while marking values that require qualification evidence as **QUALIFICATION-GATED** for LOC-1A (confirmatory separation after 0.2/0.4/0.8 m pilot scaling, pressure and pressure-difference limit, operating frequency and band, $\delta$, sample size, numeric uncertainty budget, skew/drift and gradient limits, and control thresholds); and
+6. corrects archive statements so that the v1.0 Zenodo DOI is not represented as archiving any later version.
+
+### 2.2 Relationship to the OSF registration
+
+The sealed historical LOC-1 registration at osf.io/pd3st remains the historical record of the design as registered. The geometry freeze in this version was decided after that registration. Publishing or circulating any later version does not amend the registration, and no statement here should be read as claiming that the frozen geometry was part of the originally registered design. This v2.3 draft itself must not be published or deposited as a release; if a release is later approved, its identifiers must first be verified as required in the header.
+
+Draft Amendment LOC-1A is pending. Confirmatory data collection under this geometry will not begin until a formal OSF update or amendment (LOC-1A) is filed that freezes, at minimum:
+
+- the as-built geometry and fabrication tolerances of both spheres, and their matching tolerances;
+- the Gate 1 swap-kinematics decision (Section 4.4): what physically moves, transfer/settling procedure, and which sphere/platform/channel identity offsets the final estimator does and does not cancel, re-derived for the chosen kinematics;
+- the twin-platform specification and matching tolerances: damping, double Faraday enclosure, vacuum pressure and stability, positioner repeatability ($\le 1\ \mu$m requirement) and absolute accuracy, and nominally identical measurement hardware;
+- the as-built A/B coordinates in the common laboratory frame and the single confirmatory inter-sphere separation frozen after the 0.2/0.4/0.8 m pilot scaling study (Section 4.4; 0.40 m is the frozen starting separation, not yet the frozen confirmatory separation);
+- the demonstrated synchronization performance of the frozen single-DAQ/common-clock/GPSDO architecture: maximum permitted timestamp skew, drift budget, integration-window mismatch, and the logical epoch sequence;
+- the primary mode as measured in qualification, its identification evidence, and its acceptance band;
+- the primary estimand (log-scale, Section 3.1), the final estimator, its block definition, missing-epoch and incomplete-block rules, and its variance estimator;
+- the smallest effect size of interest, paired-difference variance, design effect, error rates, power, and sample size in epochs;
+- the numeric uncertainty budget;
+- every control acceptance threshold and halt rule; and
+- the randomization, blinding, exclusion, and analysis rules.
+
+Qualification and pilot measurements taken before that filing are for instrument and procedure development. They will be labeled as such and will not be pooled into a confirmatory dataset.
+
+## 3. Hypotheses, estimand, and proposed estimator
+
+**Status of this section: RECOMMENDED FOR SIGN-OFF as the estimator architecture; numeric parameters remain QUALIFICATION-GATED.** The estimator below formalizes the frozen difference-in-differences architecture (Decision D10) under the recommended whole-platform-exchange kinematics (Section 4.4), under which the identity offset $\Delta_k$ is the combined sphere-plus-platform-plus-channel offset that travels with each sealed platform. LOC-1A must still validate the implementation on synthetic data with known offsets, drift, autocorrelation, and missingness, file the numeric parameters ($\delta$, $\alpha$ values, block size/counts, balance tolerance, weights, variance estimator), and freeze the result before confirmatory data. Nothing here is an "exact estimator" for the as-built apparatus, which does not exist.
+
+### 3.1 Estimand on the log scale
+
+Let the primary estimand be the protocol-defined mean log-frequency position contrast
+
+$$
+\lambda \;=\; \mathbb{E}\!\left[\ln f_A - \ln f_B\right],
+$$
+
+where $f_A$ and $f_B$ are resonant frequencies measured under the filed protocol at programmed positions A and B after the corrections frozen in LOC-1A, and the expectation is over the filed epoch sequence (Section 4.5). $\lambda$ is dimensionless and will be reported in parts per billion (ppb), where $1\ \mathrm{ppb} = 10^{-9}$ on the log scale. The corresponding fractional contrast is $\exp(\lambda)-1$, which equals $\lambda$ to error $\mathcal{O}(\lambda^2)$; the two must not be conflated in reporting, and the SESOI $\delta$ (Section 8) is defined on the $\lambda$ (log) scale. Defining the estimand directly on the log scale avoids the mismatch in earlier drafts between a ratio-of-means estimand $(\mu_A-\mu_B)/\mu_B$ and a log-difference estimator, which estimate different quantities in general.
+
+$\lambda$ is estimated from simultaneous paired epochs, not from sequential single-sphere visits. At each epoch, one sphere is assigned to A and the other to B; across epochs the assignments are swapped in a pre-registered ABBA-type sequence (Section 4.5), by whatever physical motion Gate 1 selects.
+
+### 3.2 Proposed paired log-frequency difference-in-differences estimator
+
+For each synchronized paired epoch $k$, let $f_{1,k}$ and $f_{2,k}$ be the simultaneous resonant frequencies of sphere 1 and sphere 2 (each in its platform, as defined by the Gate 1 kinematics) after pre-registered corrections, and define
+
+$$
+d_k = \ln f_{1,k} - \ln f_{2,k}, \qquad
+s_k = \begin{cases} +1 & \text{sphere 1 at A, sphere 2 at B} \\ -1 & \text{sphere 1 at B, sphere 2 at A.} \end{cases}
+$$
+
+Under an additive log-scale model $d_k = s_k\lambda + \Delta_k + \varepsilon_k$, where $\Delta_k$ is the sphere/platform/channel identity offset applicable under the chosen kinematics and $\varepsilon_k$ is epoch noise, a balanced ABBA block cancels a *stable* $\Delta_k = \Delta_0$ and, within each simultaneous pair, epoch-common drift including the common Earth-motion state, to first order. Which physical offsets are inside $\Delta_k$ — sphere only, platform only, sphere-plus-platform, channel — is kinematics-dependent (Section 4.4) and must be stated in LOC-1A; drift in $\Delta_k$ across swaps does not cancel under any kinematics and is a residual systematic bounded by the controls of Section 7. ABBA ordering cancels linear-in-time drift only to the extent epoch timing within the block is symmetric as filed; asymmetric timing, settling, or transfer disturbance reintroduces drift aliasing and must be modeled or bounded, not assumed away.
+
+**Block estimator.** A block $b$ is a pre-registered set of epochs (filed size, assignment pattern, and timing) containing $n_{b,+}$ valid epochs with $s_k=+1$ and $n_{b,-}$ valid epochs with $s_k=-1$. The proposed block estimate is
+
+$$
+\hat{\lambda}_b \;=\; \tfrac{1}{2}\left(\bar{d}_{b,+} - \bar{d}_{b,-}\right),
+$$
+
+where $\bar{d}_{b,+}$ and $\bar{d}_{b,-}$ are the means of $d_k$ over the valid epochs of each assignment in block $b$. (Earlier draft algebra of the form $(1/m)\sum s_k d_k$ is not used: its factor depends on whether $m$ counts epochs or pairs and it silently assumes balance.) The overall estimate is $\hat{\lambda} = \sum_b w_b \hat{\lambda}_b$ over valid blocks, with weights $w_b$ filed in LOC-1A before unblinding: equal block weights are the default proposal. Inverse-variance weights, if used, must be computed only from pre-registered qualification or environmental/SNR quantities, never from confirmatory outcome magnitudes, and their effect must be checked in synthetic validation.
+
+**Missing epochs and incomplete blocks.** If either channel of epoch $k$ fails synchronization, acceptance-band, or halt rules, the whole pair is missing: the surviving channel is never re-paired with another epoch, and no imputation is used in the primary analysis. A block is valid only if both assignments are present at or above filed minimum counts and within a filed balance tolerance; otherwise the block is excluded from the primary estimate under the filed rule, not repaired post hoc. Missingness must be reported by assignment, platform, and cause; differential missingness between assignments, or missingness correlated with environmental or outcome-adjacent quantities, is a gating-control failure (Section 7), because outcome-dependent exclusion can bias $\hat{\lambda}$ even when each exclusion looks individually justified. Replacement epochs, if any, may be collected only under a filed, blinded rule that does not inspect $\hat{\lambda}$ or its sign; optional stopping and peeking are governed by Section 8.
+
+**Variance.** The epoch is the unit of analysis (Section 8), but epochs within a block are not assumed independent. The filed variance estimator must account for within-block autocorrelation, covariance between $\bar{d}_{b,+}$ and $\bar{d}_{b,-}$, swap-to-swap drift of $\Delta_k$, and between-block heterogeneity — for example, a block-level variance from the scatter of $\hat{\lambda}_b$ across blocks (with the number of blocks, not epochs, setting the relevant degrees of freedom), or a filed model/HAC estimator validated on synthetic and qualification data. A naive $\sigma_d/\sqrt{N}$ using a single-epoch paired-difference standard deviation $\sigma_d$ is not sufficient and must not be reported as the standard error unless qualification demonstrates negligible autocorrelation, drift, and block effects. The design effect relative to independent epochs must be reported.
+
+### 3.3 Hypotheses and the four-outcome decision rule
+
+Two distinct questions are pre-registered, with $\delta > 0$ the SESOI on the $\lambda$ scale:
+
+- **Difference (NHST):** $H_0: \lambda = 0$ versus $\lambda \ne 0$, tested two-sided at filed level $\alpha_{\mathrm{NHST}}$.
+- **Equivalence (TOST):** $H_{0,\mathrm{eq}}: |\lambda| \ge \delta$ versus $|\lambda| < \delta$, tested by two one-sided tests at filed level $\alpha_{\mathrm{TOST}}$; equivalently, the $(1-2\alpha_{\mathrm{TOST}})$ confidence interval for $\lambda$ lies strictly inside $(-\delta, +\delta)$.
+
+**RECOMMENDED defaults for LOC-1A:** $\alpha_{\mathrm{NHST}} = 0.05$ two-sided (95% interval) and $\alpha_{\mathrm{TOST}} = 0.05$ (90% interval), with a claim that $|\lambda|$ exceeds $\delta$ requiring the 95% interval to lie entirely beyond $+\delta$ or $-\delta$. LOC-1A may file different values only with derived error rates and power; both intervals, both $\alpha$ values, and the multiplicity/error-rate interpretation must be filed in advance. Crossing the two binary outcomes gives **four** possible results, all of which are reportable outcomes:
+
+| NHST ($\lambda=0$) | TOST ($|\lambda|<\delta$) | Interpretation |
 |---|---|---|
-| **Tier 1** | Immutable OSF Preregistration (`LOC-1`) & Filed Pre-Confirmatory Amendments | Controls confirmatory estimands, exclusions, blinding, and statistical decision rules |
-| **Tier 2** | Archived Raw Data, Environmental Telemetry & Reproducible Analysis Code | Controls empirical claims once confirmatory runs exist (none exist yet) |
-| **Tier 3** | Controlled Technical Specification (`SPHERE-WP-001 v2.0`, this document) | Consolidates metrology architecture, GUM uncertainty, controls, and governance |
-| **Tier 4** | Draft Pre-Confirmatory Amendments (`LOC-1A`, Appendix A) | Proposal-only refinements; take effect only after independent sign-off and OSF filing |
-| **Tier 5** | Proposal-Stage Research Notes & Phase 2 / `ANT-B-01` Drafts | Background engineering analyses; do not amend registered `LOC-1` |
-| **Tier 6** | Educational Explainers (`/learn/`) & Level 0 Simulator (`SPHEREVL`) | Educational outreach only; never scientific measurements or validation |
-| **Tier 7** | Superseded Historical Drafts (`v1.0` Zenodo archive, internal `v1.6`, `$400k` staffing table) | Preserved for historical audit transparency only |
+| Reject | Reject non-equivalence (equivalent) | Statistically distinguishable from zero **and** smaller than $\delta$ in magnitude: a nonzero-but-below-SESOI result. Not a candidate residual at the SESOI scale. |
+| Reject | Do not reject | **Candidate residual only in the weak sense** that zero is excluded and equivalence is not established. This alone does **not** show $|\lambda| > \delta$: the interval may still cross $\pm\delta$. A claim of exceeding the SESOI requires the filed interval to lie entirely above $+\delta$ or entirely below $-\delta$. Any candidate requires artifact challenge and independent replication (Gate 11) before physical interpretation. |
+| Do not reject | Reject non-equivalence (equivalent) | Equivalence established at the $\delta$ scale: $|\lambda| < \delta$ under the filed rule. This is the informative null/equivalence outcome and is published as such (Gate 11). |
+| Do not reject | Do not reject | **Inconclusive:** neither a difference nor equivalence is established (interval too wide). No claim in either direction; reported as inconclusive, not as "no effect." |
 
-<figure class="article-fig"><img src="/assets/diagrams/document-authority-hierarchy.svg" alt="Seven-tier Project S.P.H.E.R.E. document and evidence precedence hierarchy" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 1. Project S.P.H.E.R.E. document authority hierarchy distinguishing immutable OSF preregistration, technical specifications, draft amendments, and Level 0 educational simulation.</figcaption></figure>
+A candidate residual is a position-associated observation requiring artifact challenge and independent replication. It is not, by itself, evidence of a locational variable or of any specific mechanism. No numeric value of $\delta$ is claimed in this candidate; Section 8 states the gate that must be satisfied before $\delta$, the $\alpha$ values, and the sample size can be frozen, including power for *both* the NHST and TOST questions and the probability of the inconclusive outcome.
 
-## 2. Verbatim Scientific Positioning & Evidence Gates
+## 4. Frozen geometry and planned twin platform (swap kinematics unresolved — Gate 1)
 
-- **Program-Level Positioning:** *Project S.P.H.E.R.E. is a staged experimental research program designed to subject unconventional or source-inspired hypotheses to conventional scientific measurement, metrology, uncertainty analysis, adversarial controls, preregistration, reproducible analysis, fresh confirmation, and independent replication. The program does not assume that its motivating hypotheses are correct.*
-- **Phase 1 LOC-1 Positioning:** *LOC-1 is a theory-neutral differential mechanical-resonance experiment testing for a reproducible position-associated residual under controlled conditions. A detected residual would constitute an observation requiring further investigation rather than evidence of a specific mechanism.*
-- **Independent Track ANT-B-01 Positioning:** *ANT-B-01 is a passive electromagnetic resonator experiment designed to characterize the behavior of concentric conductive shells and structured internal geometry against conventional electromagnetic models, matched controls, calibrated network measurements, thermal measurements, and complete energy accounting.*
+**Status labels used throughout this candidate.** **FROZEN** means an approved design decision (2026-12-19) that qualification must implement and demonstrate; it is not a claim that hardware exists or performs to specification. **PROPOSED** means text or a patch direction in this final candidate that the author has not adopted as a decision. **QUALIFICATION-GATED** means the value, threshold, or demonstration must come from qualification evidence and be filed in LOC-1A before confirmatory data collection. No gated value may be chosen after inspecting confirmatory outcomes, and no proposed item may be cited as decided.
 
-### Twelve-Stage Program-Level Evidence Gate
 
-No scientific claim advances without clearing sequential, documented gates: **(1)** Hypothesis operationalization → **(2)** Analytical & FEM modal modeling → **(3)** Experimental modal survey → **(4)** Thermal, timing & Allan deviation qualification → **(5)** Independent 3-reviewer sign-off (≥2 metrology/physics reviewers + 1 distinct statistician) → **(6)** Pre-confirmatory OSF lock (`LOC-1` / filed `LOC-1A`) → **(7)** Blinded pilot stress-test (never pooled into confirmation) → **(8)** Fresh blinded confirmatory execution → **(9)** Frozen deterministic pipeline execution → **(10)** Adversarial artifact-challenge matrix → **(11)** Open archival release (raw data + code + deviations within 60 days) → **(12)** Independent external laboratory replication.
+### 4.1 Sphere geometry (both spheres)
 
-<figure class="article-fig"><img src="/assets/diagrams/stage-gates-qualification-replication.svg" alt="Stage gates separating qualification, blinded pilot, fresh confirmation, and independent replication" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 2. Strict stage separation across qualification, blinded pilot, fresh confirmation, and independent external replication.</figcaption></figure>
+The nominal test-sphere geometry is frozen as follows:
 
-## 3. Motivating Experimental Base & Scope Quarantine
+| Parameter | Frozen nominal value |
+|---|---:|
+| Form | Thin hollow sphere |
+| Material | Copper |
+| Outside diameter | 4 in (101.6 mm) |
+| Wall thickness | 1/16 in (1.5875 mm) |
+| Inside span, derived | 3.875 in (98.425 mm) |
+| Mid-surface span, derived | 100.0125 mm |
+| Mid-surface radius \(R\), derived | 50.00625 mm |
+| Wall-to-mid-surface-radius ratio \(t/R\), derived | 0.0317 |
 
-The experimental question is source-inspired: placing a **very thin hollow copper sphere** (frozen 2026-12-19 at **4 inches (101.6 mm) outer diameter, 1.5875 mm wall**; the range in the v2.0 text below is superseded) in **twin identical controlled measurement platforms (planned, not built; not a table)** — each with seismic/vibration damping, fully enclosed double Faraday-layered shielding, an extremely high vacuum chamber for thermal stability, and precise servo/motor electronic positioning to programmed/calculated coordinates — exciting mechanical vibrations, measuring both spheres synchronously at exact calibrated times in a logical sequence (with sphere/platform swaps, ABBA ordering, and sham moves), and testing whether a differential frequency shift appears.
+This is a single frozen size. It is not a size range, and confirmatory measurements will not mix spheres of different nominal diameters as if they were the same artifact.
 
-1. **Inspiration only, not established physics.** The source-inspired origin implies zero endorsement by any associated person or organization.
-2. **Strict quarantine of speculative extrapolations.** Follow-on claims in the motivating passage — such as acoustic/electromagnetic bombardment causing rolling or instantaneous relocation, mapping a universal vibrational matrix/C-chart, or electromagnetic-gravitational craft bubbles — are **explicitly out of scope** for Phase 1 LOC-1 and treated as untested speculative conjecture.
-3. **Standard physics baseline.** Under established continuum mechanics and local Lorentz invariance, moving a passive hollow copper sphere between two laboratory positions produces zero intrinsic shift (`\Delta f = 0`) once temperature, thermal gradients, mounting compliance, gas loading, gravitational gradient, seismic vibration, and electromagnetic confounders are controlled.
+Using a planning density for copper of \(8{,}940\ \mathrm{kg\,m^{-3}}\), the nominal shell mass is approximately 0.446 kg and, using a planning specific heat of \(385\ \mathrm{J\,kg^{-1}\,K^{-1}}\), its heat capacity is approximately 172 J/K. These are planning calculations from the nominal geometry, not measurements of an existing artifact. No sphere conforming to this specification is claimed to exist or to be owned.
 
-## 4. Artifact & Mode Specification Table (`3–4 in` Motivating Shell vs `9.2 mm` Compact Baseline)
+The following fabrication details are **not** frozen by this candidate and must be specified and recorded before procurement or fabrication is treated as qualification hardware:
 
-Earlier site drafts alternated between a `9.2 mm` compact sphere near `230 kHz`, `"low-kHz"`, and `40–150 mm` spheres without reconciliation. **Version 2.0 reconciles both scales explicitly:** `>230 kHz` is a hypothesis-inherited test band (not a frequency shift and not a recognized physical threshold), and final confirmatory geometry and mode identity are **TBD by analytical elasticity (Lamb 1882), finite-element modeling (FEM), experimental modal survey, and pre-confirmatory qualification**.
+- copper grade, temper, and material certification;
+- forming and joining method, including seam location and azimuth marking;
+- dimensional tolerances for diameter, roundness, wall thickness, and wall-thickness variation;
+- surface finish, cleaning, oxidation control, and any coating or reflective treatment;
+- dimensional and wall-thickness metrology method; and
+- acceptance limits for rejecting a shell as non-conforming.
 
-```math
-f_{\text{breathing}} \approx \frac{1}{2\pi R}\sqrt{\frac{2E}{\rho(1-\nu)}}
-```
+Any surface treatment applied to improve optical readout changes mass and possibly surface stress. If such a treatment is used, it is part of the artifact definition and must be included in the uncertainty and control analysis.
 
-| Parameter | Motivating-Scale Shell (`3–4 in`, Draft `LOC-1A` / Phase 2) | Registered Compact Baseline (`9.2 mm`, OSF `LOC-1`) |
-|---|---|---|
-| **Outer diameter (`2R`)** | `76.2–101.6 mm` (`3–4 in`) | `9.2 mm` (`R = 4.6\,\text{mm}`) |
-| **Wall thickness (`t`)** | Very thin shell (`~0.5–3.0 mm`, TBD by FEM & forming) | `0.3 mm` (`t/R ≈ 0.065`) |
-| **Approx. shell mass** | `~250–830 g` (wall-dependent) | `~0.67 g` (solid 9.2 mm copper sphere is `~3.6 g`, NOT equivalent) |
-| **Heat capacity (`C`)** | `~95–320 J/K` | `~0.26 J/K` (solid 9.2 mm sphere is `~1.4 J/K`) |
-| **Copper alloy & lot** | Single-heat `C10100 OFE` (`≥99.99% Cu`, `O ≤ 5 ppm`) | `99.999% (5N)` proposed; `C10100 OFE` practical fallback |
-| **Breathing mode (`\ell = 0`)** | `~20–28 kHz` (`~21 kHz` at 100 mm) | `~218 kHz` (annealed `E ≈ 117 GPa`) to `~229 kHz` (`E ≈ 130 GPa`) |
-| **Lower flexural modes** | Low-kHz band (`~5–15 kHz`) | `~95 kHz` (`\ell = 2`) and `~160 kHz` |
-| **Spatial separation span** | Twin identical controlled measurement platforms (planned, not built; not a table); A/B `0.40 m` retained pending LOC-1A justification of platform coordinates/separation | `0.40 m` inside one thermally logged, shielded enclosure (superseded single-enclosure framing) |
-| **Nominal thermal sensitivity** | `~2.1 Hz/K` at `21 kHz` (`~−10⁻⁴ K⁻¹`) | `~15–38 Hz/K` (`~23 Hz/K` or `~100 ppb/mK` nominal at `230 kHz`) |
-| **Fabrication route** | Spun/precision-formed hemispheres, vacuum EB weld, vacuum anneal | Machined/drawn halves, vacuum EB weld, vacuum anneal |
-| **Weld seam handling** | Logged seam azimuth; fixed orientation + rotation controls | Logged seam azimuth; fixed orientation + rotation controls |
-| **Optical calibration scope** | Within `ISO 16063-41:2011` (`0.4 Hz–50 kHz`) for fundamental modes | Above `50 kHz` ISO 16063-41 scope; requires custom traceable frequency verification |
-| **GHz thin-film piezo transfer** | **Explicitly prohibited** (`Kramer et al. 2025`, `Diamandi et al. 2025` do not transfer) | **Explicitly prohibited** |
-| **Confirmatory freeze rule** | Frozen via FEM + modal survey + 3-reviewer sign-off before confirmation | Frozen via FEM + modal survey + 3-reviewer sign-off before confirmation |
+Two spheres conforming to this specification are required, one per platform. They must be nominally identical, fabricated to the same specification, and matched within tolerances to be frozen in LOC-1A. Nominal identity does not make their resonant frequencies or systematics nominally identical; residual sphere-to-sphere differences are handled by the swapped-assignment estimator (Section 3) and bounded by the controls of Section 7, not assumed away.
 
-## 5. Primary Endpoint, Estimand & 8-Stage Raw-to-Inference Pipeline
+### 4.2 Twin nominally identical setups
 
-Version 1.0 defined an unnormalized ratio difference `10^9(\bar{r}_A - \bar{r}_B)`, which carries scale bias whenever `f_T \neq f_R`. Version 2.0 (and Draft Amendment `LOC-1A`) specifies a **baseline-normalized primary estimand** comparing moved test sphere `T` against stationary reference sphere `R` across randomized blocks `b`:
+The design uses two nominally identical setups — nominally, not exactly: identity is a specification with matching tolerances to be filed and as-built differences to be measured, never an assumed property. Each setup comprises a nominally identical sphere (Section 4.1), nominally identical measurement hardware, and a nominally identical enclosure and positioning system (Section 4.3). There is no separate stationary reference sphere: each platform serves as the other's simultaneous reference, and the roles of A and B swap between platforms across epochs. This replaces the earlier test-plus-stationary-reference arrangement, in which the reference could not share the test sphere's epoch-by-epoch position assignments.
 
-```math
-r_{p} = \frac{\hat{f}_{T,p}}{\hat{f}_{R,p}}, \qquad \theta = \frac{\mu_A - \mu_B}{\mu_B}, \qquad \Delta_{\text{ppb}} = 10^{9}\,\theta
-```
+**FROZEN:** the two platforms sit side by side in one common laboratory frame (Section 4.4). Sphere 1 occupies A while sphere 2 occupies B in one assignment; the swapped assignment places sphere 1 at B and sphere 2 at A. Both spheres present the same seam azimuth and orientation at A and at B.
 
-A log-ratio contrast is retained as the prespecified sensitivity estimand:
+"Nominally identical" is a specification and qualification requirement, not a demonstrated property. Matching tolerances for the spheres, enclosures, vacuum systems, positioners, excitation, readout channels, and environmental sensors must be specified, and the as-built differences measured, before confirmation. Residual inter-platform differences, and especially gradients between the two enclosures, are a leading systematic of this design (Sections 7, 9, 11).
 
-```math
-z_{p} = \ln\!\left(\frac{\hat{f}_{T,p}}{\hat{f}_{R,p}}\right), \qquad \Delta_{\text{ppb,log}} = 10^{9}\left(e^{\theta_{\log}} - 1\right)
-```
+### 4.3 Controlled measurement platform (planned, not owned or built)
 
-Raw frequencies `\hat{f}_{T,p}` and `\hat{f}_{R,p}` are always archived alongside ratios so single-channel anomalies cannot hide inside a quotient. The block-adjusted primary linear model estimates position contrast `\theta` while controlling for block fixed effects, order/carryover terms, and (in the designated environmental-adjustment model) measured differential temperature `\Delta T_p` and barometric/humidity covariates.
+The apparatus is a controlled measurement platform, duplicated in twin. Each platform is planned to provide:
 
-<figure class="article-fig"><img src="/assets/diagrams/raw-to-inference-pipeline.svg" alt="Eight-stage raw-to-inference deterministic data and blinding pipeline" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 3. Deterministic 8-stage raw-to-inference pipeline from time-stamped LDV acquisition through frozen modal estimation, blind verification, and public archival release.</figcaption></figure>
+- **Seismic and vibration damping:** an isolation/damping stage that attenuates floor and building vibration at the sphere, with its transfer function to be measured in qualification rather than taken from a vendor curve. Damping elements inside or coupled through the vacuum boundary must be assessed for outgassing, creep, and thermal conduction. **QUALIFICATION-GATED:** damping design values and measured transfer functions.
+- **Double Faraday enclosure — FROZEN architecture:** two nested conductive shielding layers, each independently closed (its own continuous conductive boundary, seams, and closures; neither layer relies on the other to complete its enclosure), enclosing the sphere and its measurement volume. Penetrations through the two layers are staggered so that no straight, unfiltered path crosses both layers, and every electrical penetration is filtered at the boundary. Data leave the enclosure by fiber optics, not by conductive data cables. Shielding effectiveness is tested as built following IEEE Std 299.1-2013 (enclosures with all dimensions between 0.1 m and 2 m), including every seam, door, feedthrough, and the optical window. Thin conductive layers are weak against low-frequency magnetic fields, so a high-permeability magnetic-shielding layer or equivalent low-frequency magnetic mitigation is a **QUALIFICATION-GATED** consideration: the ambient low-frequency magnetic spectrum inside and outside each enclosure must be surveyed, and LOC-1A must either include the mitigation or record evidence that residual magnetic coupling is negligible against $\delta$. Shielding does not attenuate acoustic, thermal, gravitational, or Earth-motion effects. **QUALIFICATION-GATED:** numeric shielding-effectiveness acceptance thresholds per layer and as built, and the magnetic-mitigation decision.
+- **Ultra-high vacuum — FROZEN class and materials rules:** each chamber operates in the $10^{-7}$ mbar class (UHV), matched between the two chambers, to remove gas loading and air-current disturbances. The inter-chamber pressure difference $\Delta p$ is logged every epoch. Seals are metal seals; every in-vacuum material is bakeable and entered in a controlled in-vacuum materials inventory. **Polymer rule — PROPOSED default-deny (closing the named-list loophole):** no polymer or organic material is permitted inside the vacuum boundary, on vacuum-facing surfaces, or in a permeation path into the vacuum, unless a specific exception is filed in LOC-1A before confirmatory data. A short banned list (for example Kapton, PTFE, Viton, epoxies, wet lubricants, uncertified adhesives) is illustrative only and is **not** the rule: compliance is determined by the full inventory, not by absence from a list. The inventory must cover subcomponents and hidden materials — piezo stack insulation and bonding, wire and cable insulation/jackets, feedthrough potting, window bonds and coatings, support pads, sensor packaging, adhesives, lubricants, O-rings, thread-locking compounds, labels, and surface treatments — supported by vendor material declarations or certificates; a component of unknown composition is non-compliant until characterized. Each filed exception must state material identity, mass and exposed area, bakeout compatibility, measured or bounded outgassing, creep/thermal behavior, and frequency/$Q$ back-action, with its contribution entered in the uncertainty budget (Section 9). If a required component (for example a piezo actuator or insulated lead) cannot be obtained polymer-free, the options are redesign or a filed exception at Gate 1 — never a silent waiver, and never re-labeling the material as outside the boundary while it outgasses or permeates into the vacuum. Chamber material, surface treatment, bakeout procedure, pumping method, and leak/outgassing budget are specified together, since outgassing — water before bake, hydrogen from bulk metal after bake — sets the achievable pressure for a given pumping speed. **RECOMMENDED vacuum rule:** design and procure for the $10^{-7}$ mbar class (metal seals, bakeable materials, default-deny polymers), but freeze the *operating* pressure in LOC-1A at the highest pressure at which qualification shows the residual gas-loading frequency shift and its differential component are negligible against $\delta$ (comparing, at minimum, $10^{-6}$ and $10^{-7}$ mbar-class operating points), with the permitted inter-chamber $\Delta p$ limit filed alongside. This keeps the UHV design margin without paying operating cost (bake time, pumping, settling) for pressure the measurement does not need. Until qualification, $10^{-7}$ mbar class is a design target, not demonstrated performance.
+- **Piezo/flexure vacuum positioner — FROZEN architecture and requirement:** a piezo-driven flexure positioner, vacuum-compatible with dry lubrication only (no wet lubricants in vacuum), moves the sphere to programmed coordinates. Position is read by independent position metrology, not by commanded steps or actuator voltage alone. **FROZEN requirement, QUALIFICATION-GATED demonstration:** repeatability $\le 1\ \mu$m, demonstrated in vacuum under load, with the same approach direction, same specified motion profile, and same specified settling procedure for every move in both platforms, including heat-matched sham moves (Section 7). Commanded position is not achieved position: absolute accuracy, backlash/hysteresis, settling, metrology calibration, thermal expansion of the positioning chain, and chamber deformation under vacuum load must each be measured. No positioning performance is claimed in this candidate. Note also what the positioner does **not** by itself provide: a positioner inside one platform's enclosure moves its sphere within that enclosure; it does not, without a Gate 1 kinematics decision (Section 4.4), exchange the two spheres between lab-frame positions A and B.
+- **Excitation and support — FROZEN method:** electrostatic non-contact excitation through filtered feedthroughs, with drive-level controls and excitation-off sham epochs; the sphere rests on a minimal-contact support nominally identical in both platforms. Support and excitation back-action on frequency and $Q$ must be measured (Section 6.2), not assumed negligible. **QUALIFICATION-GATED:** electrode geometry, drive level, support contact geometry, and measured back-action magnitudes.
+- **Thermal management — FROZEN approach:** both platforms share a common thermal environment with symmetric, matched heat loads. Heat-producing items (positioner drive, gauges, electronics) are duty-matched between platforms or switched off during measurement epochs under the same specified schedule, so neither platform receives a systematically different heat input. Differential temperature is logged every epoch, and a gradient halt rule applies (Section 6.4). **QUALIFICATION-GATED:** per-sphere temperature coefficients and the numeric gradient halt threshold.
 
-## 6. Operational Placement, Settling, Thermal Model & Mode Identity
+No platform, chamber, enclosure, positioner, or sphere is owned or built. Every performance attribute in this section is a requirement to be demonstrated in qualification. Costing follows design freeze: the completed twin design will be independently re-costed from vendor quotes and staged funding revised accordingly (Sections 10, 11); no earlier funding figure constrains the design in this section.
 
-### 28-Element Operational Placement Specification & Anti-Pseudoreplication
+### 4.4 Positions A and B and inter-sphere separation
 
-Every independent placement `p` in a confirmatory block is governed by a locked 28-field specification covering: (1) placement start event, (2) position A/B coordinate tolerances, (3) sphere & weld-seam azimuth orientation tolerance, (4) kinematic mount seating check, (5) glove/tool handling SOP, (6) thermal settling criteria, (7) environmental sensor lock, (8) excitation waveform & sweep rate, (9) drive amplitude & power cap, (10) excitation duty cycle, (11) fixed acquisition window duration, (12) sample rate & anti-aliasing filter, (13) test–reference timing alignment tolerance, (14) optical spot targeting & return SNR minimum, (15) deterministic frequency estimator version, (16) MAC mode-identity minimum, (17) Q-factor sanity bounds, (18) environmental outlier triggers, (19) acoustic/seismic veto threshold, (20) EM/RF background veto threshold, (21) retry & failed-placement replacement cap, (22) blind coded label assignment, (23) operator identity & log signature, (24) SHA-256 raw-file hash at capture, (25) UTC timestamp & 10 MHz lock flag, (26) mount lift-off / post-placement inspection, (27) immutability lock before next move, and (28) automated deviation record.
+**FROZEN geometry.** Positions A and B are programmed coordinates in a single common laboratory frame. The twin platforms sit side by side. A and B are at the same height, and sphere orientation, seam azimuth, support, excitation geometry, and readout geometry are reproduced to filed tolerances at both positions. In one assignment sphere 1 occupies A and sphere 2 occupies B simultaneously; in the swapped assignment sphere 1 occupies B and sphere 2 occupies A (Sections 4.2, 4.5, 7). The starting inter-sphere separation — center-to-center distance between the two spheres in a simultaneous A/B epoch — is 0.40 m (pilot center; confirmatory separation pending pilot evidence).
 
-**Anti-pseudoreplication rule:** *Repeated sweeps or ring-downs collected within a single placement characterize measurement precision for that placement and do not increase the sample size `N` of independent placements.*
+**Swap kinematics — RECOMMENDED FOR SIGN-OFF: option 1, whole-platform exchange; Gate 1 must still prove it buildable.** The frozen architecture says sphere 1 and sphere 2 exchange assignments between lab-frame positions A and B, each sphere remaining in its own UHV chamber inside its own double Faraday enclosure, with the platforms side by side. As stated, that does not yet describe a physical motion: if the enclosures are fixed side by side, position A lies inside one enclosure and position B inside the other, so an in-enclosure positioner cannot move a sphere from A to B. On author sign-off, option 1 is the selected kinematics; Gate 1 must document, dimension, and cost it before procurement or pilot, and no offset-cancellation claim is demonstrated until sham-move qualification exists. The alternatives are recorded so the choice is auditable:
 
-### Qualification-Derived Thermal Settling & Quadratic Calibration
+1. **Whole-platform exchange:** each complete platform (sphere, chamber, enclosures, positioner, readout) is moved between lab positions A and B. Sphere-plus-platform identity then follows the assignment, so a stable combined offset can cancel in the Section 3 estimator — but moving UHV/Faraday assemblies adds transport disturbance, re-leveling/re-alignment, cable/fiber re-routing, settling, and gradient-history systematics that need sham-move controls.
+2. **Sphere exchange between fixed platforms:** spheres are transferred between the two fixed chambers/enclosures. Sphere identity then swaps while platform identity stays with position, so the estimator cancels stable sphere offsets but **not** platform/enclosure gradients, which alias directly into the A-minus-B contrast and must be bounded independently — and transfer presumably breaks vacuum and/or shielding, adding handling, re-pump/bake, oxidation, and re-seating systematics, plus epoch dead time that weakens simultaneity claims across a swap.
+3. **Common-envelope / shared-wall layout:** both spheres share a partitioned common vacuum/Faraday envelope with two stages that can cross or exchange coordinates inside it. This changes the meaning of "two independently closed enclosures" and of inter-enclosure gradients, and must be reconciled explicitly with Decisions D3–D4 rather than assumed compatible.
+4. **Replicated internal offsets:** A and B are redefined as offset coordinates replicated inside each enclosure. This is **not** the same experiment as exchanging lab-frame positions: the estimand becomes a within-enclosure offset contrast, and adopting it requires an explicit redefinition and amendment, not a reinterpretation of existing text.
 
-Elapsed wait time (e.g., `30 minutes`) serves only as a planning minimum. Confirmatory acquisition begins only when objective, qualification-frozen criteria are jointly met for artifact temperature slope `|dT/dt|`, differential temperature `|T_T - T_R|`, enclosure gradient, reference-sphere drift, drive stability, optical SNR, pressure/vibration/EM bounds, and maximum timeout. **"Frequency stopped changing" is explicitly banned as a sole settling criterion.**
+For the chosen kinematics, Gate 1/LOC-1A must state: the motion sequence and what breaks or stays sealed; transfer, settling, and re-qualification time per swap; which identity offsets cancel in the final estimator (re-derived, Section 3) and which alias into $\lambda$; sham/transfer controls that reproduce every disturbance without a position contrast; and how simultaneity and ABBA timing symmetry are maintained. Under option 1 the estimator's identity offset is the combined sphere-plus-platform-plus-channel offset, which cancels only insofar as it is stable across transport and settling; that stability is a Gate 1/qualification measurement, not an assumed property. If Gate 1 evidence rejects whole-platform exchange, options 2–4 each require a new author decision and, for options 3–4, an explicit estimand/enclosure amendment.
 
-Because copper's elastic moduli soften with temperature at roughly `−10⁻⁴ K⁻¹` (literature span `−0.7` to `−1.7 × 10⁻⁴ K⁻¹`, Ledbetter & Naimon 1974; Overton & Gaffney 1955; NIST OFHC), `±1 mK` enclosure control corresponds to `~100 ppb` single-sphere frequency shift (`~23 Hz/K` at `230 kHz`, `~2.1 Hz/K` at `21 kHz`) and does **not** automatically yield part-per-billion residual uncertainty. Each sphere `i \in \{T, R\}` undergoes direct heating/cooling thermal calibration:
+**Mechanical-envelope clearance — PROPOSED note, not resolved.** At 0.20 m and 0.40 m center-to-center separation, two 0.1016 m-OD spheres leave only about 0.098 m and 0.298 m of surface-to-surface gap, respectively, for both platforms' vacuum walls, flanges, pumps, isolation frames, positioner travel, swap motion (above), and two nested independently closed Faraday layers per platform. Gate 1 must show, with dimensioned layouts for the chosen kinematics, that the pilot separations are physically realizable with all controls intact, or revise the pilot triad to a buildable set in LOC-1A before procurement. This candidate does not resolve the envelope; the v2.2 wording suggesting resolution is not carried forward.
 
-```math
-\ln f_i(T) = a_i + \beta_i (T - T_0) + q_i (T - T_0)^2
-```
+**QUALIFICATION-GATED confirmatory separation.** 0.40 m is the frozen starting and pilot-center separation, not yet the frozen confirmatory separation. Before LOC-1A is filed, a pilot scaling study must qualify the apparatus at buildable separations centered on 0.40 m — nominally 0.2 m, 0.4 m, and 0.8 m, with any separation that the Gate 1 dimensioned envelope shows is not physically realizable with all controls intact replaced by the nearest buildable separation and the substitution recorded before pilot data are taken — measuring at each separation the paired-difference variance, swap drift, inter-enclosure gradients, and control (sham) distributions. Table-scale separations (6–10 ft) are not the primary design: they enlarge inter-enclosure environmental gradients, transport disturbance, and cost without a scaling law predicting a larger residual; a larger separation may be added as a later filed amendment only. Exactly one separation is then frozen in LOC-1A, before any confirmatory data collection, with the pilot evidence and the reason for the choice recorded. The separation may not be changed after inspecting confirmatory outcomes, and pilot data at any separation are qualification data, not confirmatory data, and are not pooled into a confirmatory dataset.
 
-capturing hysteresis, thermal lag, drive heating, and differential mismatch `\beta_T - \beta_R`, with calibration-parameter uncertainty propagated directly into the GUM budget.
+No quantitative scaling law is available that predicts how a hypothesized position-associated residual would vary with separation, so the pilot study qualifies measurement performance versus separation; it cannot identify a separation at which an effect should be largest, and pilot outcomes must not be used to select the separation that maximizes an apparent residual. Accordingly:
 
-### Deterministic Frequency Estimator & Modal Assurance Criterion (MAC)
+- a null or equivalence result at the frozen separation would not rule out a residual at a different separation;
+- a candidate residual at the frozen separation would not establish how the residual scales with separation; and
+- any future change of separation requires a new filed amendment and new confirmatory data.
 
-LNE-CNAM measurements on spherical copper shells (`hal-01511297`) documented up to **10 Hz** discrepancies arising solely from differing manual modal-identification routines. Protocol `LOC-1A` therefore locks **one deterministic estimator** (versioned, containerized ring-down or complex-plane FRF fit) with frozen windowing, initialization, and convergence criteria, coupled with a qualification-frozen **Modal Assurance Criterion (MAC)** threshold (Allemang 2003) verifying identical mode shapes across every placement.
+### 4.5 Earth motion, synchronization, and the logical time sequence
 
-## 7. Instrumentation, 4-Layer Synchronization & GUM Uncertainty
+Earth rotation, orbital motion, and solar-system motion continually change the absolute position of both platforms. Under the hypothesis being tested, a locational frequency could therefore differ at every measurement interval, and no sequential design can hold the epoch fixed while changing position. The twin design responds to this in three ways:
 
-- **Strict optical-primary / VNA-diagnostic separation:** Non-contact Laser Doppler Vibrometry (LDV) is the sole primary mechanical-resonance readout in Phase 1 `LOC-1`. Vector Network Analyzer (VNA) measurements remain strictly diagnostic for fixtures, cables, impedance matching, and RF shielding (see [Appendix C](#appendix-c-galvanic-rf-isolation-lc-impedance-matching-thermal-vacuum-reference-architecture) and [Appendix D](#appendix-d-proposed-hdf5-archival-telemetry-schema-diagnostic-scpi-reference)).
-- **Calibration & scanning limits:** `ISO 16063-41:2011` covers laser vibrometer calibration only from `0.4 Hz` to `50 kHz`. Sequential scanning LDVs cannot serve as simultaneous multi-object comparators. Hardware procurement follows a 5-stage uncertainty-driven gate (indicative vendor models such as Polytec LDV, Keysight E5080B, SRS FS725/PRS10, and NI PXIe DAQ are illustrative examples only; see Appendix B and [`/resources/equipment/`](/resources/equipment/)).
-- **Four-layer synchronization architecture:** Sharing a 10 MHz rubidium or GPSDO reference does **not** by itself synchronize acquisition. Complete timing requires: **(1)** common 10 MHz reference with continuous lock/holdover logging, **(2)** derived simultaneous sample clocks, **(3)** shared hardware start triggers and deterministic UTC timestamps, and **(4)** measured cable, analog front-end, and digital filter delays.
+1. **Simultaneity.** Both spheres are measured over the same, matched integration windows at each epoch, so both share the same Earth-motion state and the same common environmental drift. In the paired difference, common-mode terms cancel to first order.
+2. **Synchronized timestamps — FROZEN architecture.** Both channels are acquired by a single simultaneous-sampling DAQ on a common clock (Section 6.3), so there are not two independent clocks to reconcile; every record carries GPSDO-disciplined timestamps. The maximum permitted residual skew, drift budget, and window mismatch are **QUALIFICATION-GATED** numeric limits filed in LOC-1A and verified by a common-signal test in every block. Synchronization is the design goal, never literally exact; the achieved skew and jitter are finite, must be measured, and enter the uncertainty budget. A timestamp offset between channels reintroduces exactly the epoch confound the design exists to remove, scaled by the rate of change of any epoch-dependent term.
+3. **Logical time sequence.** Epochs carry monotonic sequence numbers in a pre-registered order: simultaneous A/B assignment, swapped B/A assignment, and ABBA repetition, interleaved with sham epochs (Section 7). Assignment order is balanced against time (subject to the Gate 1 kinematics: transfer/settling intervals are not measurement epochs, their duration and disturbance are logged, and any asymmetry they introduce into ABBA timing is filed and bounded) so that linear drift and slow Earth-motion phase change do not alias into the A-minus-B contrast. Records are analyzed in sequence order; epochs may not be reordered, dropped, or re-paired after outcomes are inspected, except under exclusion rules filed in advance.
 
-<figure class="article-fig"><img src="/assets/diagrams/loc1-apparatus-schematic.svg" alt="Protocol LOC-1 differential dual-sphere optical vibrometry and 4-layer synchronization schematic" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 4. Protocol LOC-1 differential dual-sphere apparatus schematic showing non-contact LDV primary readout, VNA diagnostic boundary, thermal/EM telemetry, and 4-layer timing.</figcaption></figure>
+First-order cancellation has stated limits. The two spheres occupy different coordinates, so any genuinely position-dependent term is the signal, not a cancelled common mode; gradients of temperature, pressure, vibration, and electromagnetic field between the two enclosures do not cancel; and averaging over epochs samples a range of Earth-motion phases rather than measuring at one frozen absolute position. The design estimates a position contrast averaged over the sampled epochs under the filed sequence. It does not measure an absolute locational frequency at a single instant, and no result will be described that way.
 
-### GUM Uncertainty Model (34 Contributions) & Allan Deviation
+## 5. Candidate mode and frequency band
 
-Uncertainty evaluation follows the JCGM GUM suite (`JCGM 100:2008`, Monte Carlo `JCGM 101:2008`, multivariate `JCGM 102:2011`, `GUM-1:2023`, `GUM-6:2020`, plus metrologist verification of `JCGM 100:2008/Amd.1:2026` clauses prior to freeze):
+### 5.1 Breathing-mode estimate
 
-```math
-u_c^2(\theta) = \sum_{k=1}^{34} c_k^2\,u^2(x_k) + 2\sum_{k < j} c_k c_j\,u(x_k, x_j)
-```
+The candidate primary mode is the spheroidal breathing mode (\(\ell = 0\)) of the frozen shell. For a thin spherical shell, the classical planning estimate is
 
-The 34 explicit uncertainty components span six domains: **(A) Thermal** (mean temperature, `T–R` gradient, `\beta_i` and `q_i` calibration covariance, hysteresis, thermal lag, drive heating, radiation coupling), **(B) Mechanical & Mounting** (fixture seating repeatability, contact stiffness, weld-seam azimuth error, sphere roundness/doublet splitting, tilt/gravity sag, floor/platform seismic transfer, actuator back-action), **(C) Gas & Surface** (ambient pressure/barometric loading, fluid–structure gas–shell coupling per `hal-01511297`, relative humidity/adsorbed moisture, cavity leak rate, surface oxidation/handling), **(D) Electromagnetic & Electrostatic** (ambient DC/AC magnetic fields, RF pickup, electrostatic charging, patch potentials, ground loops), **(E) Optical & Timing** (LDV spot alignment, optical phase noise, 10 MHz fractional stability, sample-clock jitter, trigger skew, differential channel delay), and **(F) Signal Processing & Statistical** (spectral leakage/windowing, estimator bias/variance, autocorrelation across blocks, missing-placement handling).
+\[
+f_0 \approx \frac{1}{2\pi R}\sqrt{\frac{2E}{\rho(1-\nu)}},
+\]
 
-An explicit **anti-double-counting matrix** separates Type A empirical repeat scatter from Type B systematic bounds, and overlapping **Allan deviation** (`NIST SP 1065`) measured during qualification determines optimal averaging time `\tau_{\text{opt}}` and block duration before confirmatory runs begin.
+where \(R\) is the mid-surface radius, \(E\) is Young's modulus, \(\rho\) is density, and \(\nu\) is Poisson's ratio.
 
-## 8. Statistical Decision Rules, 17-Row Control Matrix & Blinding
+For the frozen geometry, this estimate is near 21 kHz. The estimate is sensitive to the modulus actually realized after forming, joining, and any heat treatment. For illustration, with \(R = 50.00625\) mm, \(\rho = 8{,}940\ \mathrm{kg\,m^{-3}}\), and \(\nu = 0.34\), the formula gives approximately 20.0 kHz at \(E = 117\) GPa and approximately 21.1 kHz at \(E = 130\) GPa. These values are planning estimates only. They are not measurements, and neither value is a promised operating frequency. **PROPOSED audit flag:** the classical thin-shell formula is not to be relied on analytically for the as-built shell — finite wall thickness ($t/R \approx 0.032$), seam stiffness, support coupling, and forming/joining effects shift the eigenfrequency and may split or mix modes — so 3D finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must verify the mode identity, frequency, and coefficient before any band is filed.
 
-### Four-Outcome Difference / Equivalence Decision Matrix
+### 5.2 What is frozen and what is not
 
-Version 2.0 separates three distinct statistical questions using both standard two-sided null-hypothesis testing and **Two One-Sided Tests (TOST)** equivalence bounds `[-\delta, +\delta]` (Schuirmann 1987; Lakens 2017; Simmons et al. 2011). Note that planning values such as `\alpha = 0.01` and `\ge 90\%` power are labeled honestly as *proposed v1.2/LOC-1A planning defaults* pending OSF verification and independent statistician sign-off:
+The geometry is frozen. The operating frequency and acceptance band are not.
 
-| Outcome | Difference Test (`\theta \neq 0`) | Equivalence Test (`|\theta| < \delta`) | Binding Scientific Interpretation |
-|---|---|---|---|
-| **1. Bounded Null (Equivalent)** | Fail to reject `H_0` | Reject non-equivalence (passes TOST) | Quantitative upper bound established: any effect is smaller than `\delta` under tested conditions |
-| **2. Candidate Residual (Difference)** | Reject `H_0` | Fail to establish equivalence | Position-associated residual detected; **not a mechanism** — triggers artifact challenges & replication |
-| **3. Statistically Nonzero but Practically Negligible** | Reject `H_0` | Passes TOST (`|\theta| < \delta`) | Effect statistically distinguishable from zero yet bounded below smallest effect of interest `\delta` |
-| **4. Inconclusive (Underpowered / Noisy)** | Fail to reject `H_0` | Fail to establish equivalence | Noise/uncertainty too large to decide; report transparently without claiming null or discovery |
+Before LOC-1A can be filed, qualification must establish, by finite-element modeling and experimental modal survey:
 
-### Ten Mandatory Requalification Triggers
+- that an isolated breathing mode exists in the as-built artifact;
+- how it is distinguished from neighboring flexural modes and from split or degenerate mode multiplets;
+- its measured frequency, quality factor \(Q\), and linewidth;
+- its sensitivity to support, suspension, excitation, readout spot position, orientation, and seam azimuth;
+- the frequency-estimator bias and variance at the qualification-measured \(Q\) and signal-to-noise ratio; and
+- a numeric acceptance band outside which an epoch is invalid or confirmation halts under a pre-registered rule;
+- the mode frequency, $Q$, and linewidth in the operating vacuum, since removing gas loading changes both frequency and damping relative to air, and the support and positioner become the dominant mechanical loss and conduction paths; and
+- that both spheres exhibit the identified mode within a common acceptance band, since the paired estimator requires the same mode in both platforms at every epoch.
 
-Confirmatory acquisition halts automatically and requires full requalification (with zero silent pooling of pre/post data) upon: (1) sphere drop or physical contact damage, (2) mount/fixture disassembly or replacement, (3) optical head realignment or laser servicing, (4) vacuum/chamber seal break, (5) 10 MHz reference unlock/holdover event, (6) calibration certificate expiration, (7) thermal sensor drift exceeding qualification bound, (8) MAC drop below locked threshold, (9) unscheduled software/firmware change, or (10) failure of any scheduled control below.
+No confirmatory claim will use a mode outside its frozen band. If qualification does not find an isolated, identifiable, support-insensitive-enough breathing mode, the design must be revised and re-filed before confirmation; a different mode will not be substituted after confirmatory data are inspected.
 
-### Seventeen-Row Scheduled Control Matrix
+## 6. Measurement chain requirements
 
-| # | Control Experiment | Schedule | Primary Metric | Acceptance Rule | Binding Failure Action |
-|---|---|---|---|---|---|
-| 1 | Stationary reference stability (`R` only) | Continuous | ADEV & drift rate | TBD by qualification | Suspend block & diagnose timebase/enclosure |
-| 2 | Zero-move repeatability (`A → A` no lift) | Every block | Within-position `\Delta f` | TBD by qualification | Invalidate block; check optical/drive noise |
-| 3 | Sham move (`A → lift → A`, `B → lift → B`) | Interleaved | Handling-induced `\Delta f` | TBD by qualification | Requalify fixture seating & SOP |
-| 4 | 90° / 180° weld-seam rotation | Pre/mid/post | Azimuthal `\Delta f` | TBD by qualification | Restrict seam tolerance or abandon mode |
-| 5 | Sphere-role swap (`T ↔ R`) | Dedicated block | Contrast sign inversion | TBD by qualification | Flag artifact-specific bias; do not claim location |
-| 6 | Optical-channel / DAQ-input swap | Dedicated block | Channel-bias residual | TBD by qualification | Requalify front-end & delay calibration |
-| 7 | Dummy non-resonant / solid comparator | Scheduled block | Differential shift | TBD by qualification | Flag non-modal readout/EMI artifact |
-| 8 | Controlled thermal step (`\pm\Delta T`) | Qualification + check | Fitted `\beta_i, q_i` stability | TBD by qualification | Re-run full thermal calibration |
-| 9 | Deliberate enclosure thermal gradient | Qualification | Residual vs `\Delta T_{AB}` | TBD by qualification | Re-engineer baffling / gradient control |
-| 10 | Drive-amplitude linearity sweep (`0.5×, 1×, 2×`) | Qualification + check | Amplitude-dependent `\Delta f` | TBD by qualification | Lower drive below Duffing/heating onset |
-| 11 | Excitation-off background noise floor | Every block | Ambient PSD & EMI spurs | TBD by qualification | Veto noisy window; inspect shielding |
-| 12 | Magnetic / RF perturbation injection | Qualification | Sensitivity `df/dB`, `df/dE` | TBD by qualification | Add shielding or widen Type B uncertainty |
-| 13 | Barometric / pressure sensitivity test | Qualification | `df/dP` gas–shell loading | TBD by qualification | Stabilize pressure/vacuum before confirmation |
-| 14 | Floor vibration / shaker perturbation | Qualification | Seismic transfer to `\Delta f` | TBD by qualification | Upgrade isolation or veto seismic events |
-| 15 | Cable & trigger delay loopback check | Daily | Differential skew `\Delta\tau` | TBD by qualification | Re-lock 4-layer timing chain |
-| 16 | Blinding integrity & key-custody audit | Pre-unblinding | Cryptographic hash & zero leak | 100% pass | Disqualify confirmatory claim; label exploratory |
-| 17 | Synthetic-data null & injection pipeline check | Pre-registration lock | False-positive rate & power | FPR `\le \alpha`, power `\ge` target | Patch & refreeze pipeline prior to unblinding |
+No instrument is owned or selected, and no platform is built. Vendor or model names, if mentioned in project materials outside this document, are illustrative only unless a procurement record states otherwise. This section states requirements that a future measurement chain must demonstrate in qualification. The chain is duplicated in nominally identical form in both platforms, and "full-scope" measurement at each epoch means, for both spheres simultaneously: resonant frequency, $Q$, amplitude and phase; sphere, chamber, and positioner temperatures; chamber pressure; vibration at the platform; electromagnetic environment inside and outside the enclosure; commanded and independently measured position; excitation level; and synchronized timestamps with sequence number. A channel that records only frequency, without the environmental and positioning record needed to challenge it, does not meet this specification.
 
-<figure class="article-fig"><img src="/assets/diagrams/control-matrix-overview.svg" alt="Seventeen-row adversarial control matrix organized by confounder domain and binding failure action" width="960" height="520" loading="lazy" decoding="async"><figcaption>Figure 5. Overview of the 17 scheduled adversarial controls and binding failure actions governing Protocol LOC-1A.</figcaption></figure>
+### 6.1 Readout
 
-## 9. Phase 2 Extensions & Independent Track `ANT-B-01`
+Laser Doppler vibrometry (LDV) is the proposed primary readout, with any electrical or acoustic channel treated as diagnostic unless LOC-1A states otherwise.
 
-### Phase 2 Extensions (*Draft / Proposed — Not Part of Registered LOC-1*)
+A candidate mode near 21 kHz lies within the typical 0.4 Hz to 50 kHz scope of ISO 16063-41:2011 for calibration of vibration and shock measuring instruments. That removes the standards-scope gap that would apply to a substantially higher operating frequency, but it does not by itself confer traceability on a future LOC-1 measurement. Qualification must still demonstrate:
 
-1. **Twin-platform confirmatory campaign** (two identical damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms with synchronized exact-time measurement; planned, not built; LOC-1A formal update pending).
-2. **Synchronized four-object measurement array** (`S1–S4` concurrent optical channels, rotating assignments, 6-pair covariance; see [`/protocol/synchronized-four-object-frequency-measurement/`](/protocol/synchronized-four-object-frequency-measurement/)).
-3. **Closed-loop site-environment record-and-replay** (shaker + Helmholtz coil replay; see [`/research/environment-replay-copper-sphere-relocation/`](/research/environment-replay-copper-sphere-relocation/)).
-4. **MOD-1 modal reconstruction & A1–B–A2 excitation-off persistence tests** ([`/research/resonance-change-verification-protocol/`](/research/resonance-change-verification-protocol/)).
-5. **Appendix K celestial-motion & sidereal reference-frame metadata logging** (passive metadata only unless separately preregistered).
-6. **Multi-site independent laboratory replication.**
+- calibration of the complete readout chain at or near the operating frequency;
+- velocity or displacement amplitude calibration and demodulator verification, including synthetic-Doppler or equivalent known-signal injection where applicable;
+- noise floor and speckle behavior on the curved copper surface at the actual spot size, angle, and standoff;
+- sensitivity to spot position, sphere orientation, and surface condition;
+- channel-to-channel gain, phase, and delay differences, tested by channel swap; and
+- a known-frequency phantom or equivalent end-to-end check of the frequency estimator.
 
-### Independent Track `ANT-B-01` (*Draft / Proposed / Unregistered*)
+Frequency traceability through the timebase and amplitude calibration of the vibrometer are separate requirements. An accurate clock does not by itself validate mode identification or estimator bias.
 
-Track `ANT-B-01` is a **scientifically and inferentially independent** passive electromagnetic resonator program characterizing concentric conductive shells and structured internal geometry against conventional Maxwell/FEM models, matched reference geometries, calibrated VNA S-parameter sweeps, thermal calorimetry, and **complete closed-boundary energy accounting**. **Resonance and stored energy are not energy generation.** Evidence from `LOC-1` never supports `ANT-B-01` and vice versa.
+Optical access is in direct tension with the enclosure design, and its resolution is **FROZEN** as follows. Each platform has one small, thick, wedged optical window for the LDV beam: small aperture to minimize the shielding and vacuum-boundary opening, thick for stiffness against pressure load and vibration, wedged to suppress etalon reflections, with a conductive coating bonded through 360° to the enclosure layer it penetrates so the coating continues the shielding boundary. A reference beam measures window motion, and window-motion subtraction is applied to the sphere channel; the residual after subtraction, not the raw window motion, enters the uncertainty budget. The two platforms' windows, coatings, bonds, and reference-beam geometry are matched within filed tolerances. **PROPOSED caveat:** reference-beam subtraction cancels window motion only to the extent the reference and interrogation beams share footprint, incidence angle, and optical path; non-common-path speckle, angular leverage, and coating/bond differences leave a residual that must be measured and budgeted, not assumed to vanish. **QUALIFICATION-GATED:** window dimensions, material, coating sheet resistance and bond method, reference-beam implementation, and the demonstrated window-motion subtraction residual, each verified in the as-built IEEE Std 299.1-2013 shielding test and in modal qualification. Readout electronics remain outside the shielded vacuum volume; data egress is by fiber (Section 4.3).
 
-## 10. Digital Twin VVUQ Capability Ladder & AI Governance Firewall
+### 6.2 Excitation and support
 
-### Five-Level VVUQ Capability Ladder (`ASME VVUQ`, Taylor & Francis 2026)
+The breathing mode displaces the shell surface radially everywhere; it has no nodal point at which the sphere can be supported without perturbing the mode. Excitation and support are therefore part of the measurement, not neutral accessories. The support is also part of the positioning chain: whatever holds the sphere is what the piezo/flexure positioner moves, so support stiffness, contact geometry, and settling after each move directly affect both achieved position and measured frequency.
 
-| Level | Classification | Definition & Evidence Boundary | Project S.P.H.E.R.E. Status |
-|---|---|---|---|
-| **Level 0** | **Educational Simulator** | Interactive browser illustration of concepts; no physical calibration or validation | **Current `SPHEREVL` Control Room status** (not measurements or validation) |
-| **Level 1** | Verified Forward Model | Analytical/FEM code verified against closed-form solutions (code V&V) | Planned in Stage 0 Readiness |
-| **Level 2** | Calibrated Lab Model | Fitted against physical artifact qualification data with residual UQ | Planned post-qualification |
-| **Level 3** | Validated Predictive Model | Independently validated on held-out apparatus configurations | Contingent Phase 2 |
-| **Level 4** | Coupled Metrology Digital Twin | Bidirectional calibrated state estimation with propagated ASME VVUQ bounds | Contingent Phase 2/3 |
+**FROZEN excitation and support.** Excitation is electrostatic and non-contact: electrodes drive the shell through filtered feedthroughs, so no contacting actuator mass-loads or stiffness-loads the mode and no acoustic path is needed inside the vacuum. Drive level is controlled and logged, drive-level dependence is measured, and excitation-off sham epochs are part of every block (Section 7), so any drive-correlated frequency shift is measured rather than assumed absent. The sphere rests on a minimal-contact support, nominally identical in geometry and material in both platforms and at both positions (matched within filed tolerances; as-built differences measured); because the support is also what the positioner moves, its contact geometry, stiffness, and settling after each move are part of the measurement. Support and excitation back-action on frequency and $Q$ — including electrode forces, charging, alignment sensitivity, electromagnetic leakage through the filtered feedthroughs, and support contact repeatability across moves, epochs, and platforms — must be measured in qualification and entered in the uncertainty budget. **QUALIFICATION-GATED:** electrode geometry and gap, drive level and linearity limits, support contact design, settling time, and the measured back-action magnitudes, all frozen numerically in LOC-1A.
 
-### AI Governance Firewall (`Shilina 2025`)
+Vacuum operation changes the mode itself. Removing gas loading shifts the resonant frequency and raises $Q$ by removing gas damping, leaving support, material, and thermoelastic losses dominant; a higher $Q$ narrows the linewidth and lengthens ring-down and settling times, which interacts with epoch duration and the logical sequence. Vacuum also removes convective thermal coupling, so the sphere exchanges heat mainly by radiation and by conduction through its support, slowing thermal equilibration after handling, positioner motion, and excitation. Mode frequency, $Q$, and thermal behavior measured in air therefore do not qualify the vacuum operating point; qualification measurements must be made at the operating pressure.
 
-AI coding and research tools may assist with documentation, software engineering, and exploratory literature triage under human review, **subject to a strict firewall**: autonomous AI agents are **prohibited** from altering raw measurement files, choosing outlier exclusions, tuning peak-fitting parameters, breaking blinding keys, or generating confirmatory statistical inference.
+### 6.3 Data acquisition and timing
 
-## 11. Accountable Governance, Canonical Budget Reconciliation & Open Licensing
+At a planning frequency near 21 kHz, one period is approximately 47.6 µs. The Nyquist floor for sampling a 21 kHz signal is therefore above 42 kS/s, but that floor is not an adequate design specification.
 
-Project S.P.H.E.R.E. is operated by **SPHERE Research, LLC** (Delaware LLC formed October 23, 2026; Rochester, NY; Sole Managing Member: Michael P. Goodman). Contributions **never** purchase equity, tokens, royalties, or a financial return; **no DAO, token sale, or IP-NFT commitment exists**, and no tax-deductibility claim is made.
+**FROZEN acquisition architecture:** a single DAQ samples both platform channels simultaneously on one common clock, at no less than 250 kS/s per channel (approximately 11.9 samples per cycle at 21 kHz), with matched integration windows and GPSDO-disciplined timestamps on every record. A common-signal test — the same known signal injected into both channels — is run in every block to measure residual inter-channel skew and drift in situ. Raw time-series records are retained for every epoch (below). **QUALIFICATION-GATED:** the sample rate at or above the 250 kS/s floor, resolution, input range, anti-alias filter, record length, and the numeric maximum-skew and drift budgets, frozen in LOC-1A from measured signal-to-noise ratio, linewidth, estimator performance, common-signal results, and alias testing. None of this is claimed as a property of owned equipment.
 
-### Reconciled Canonical Budget Hierarchy (`$0` Raised as of 2026-11-24)
+Qualification must measure, rather than assume, with timebase stability reported by an appropriate measure such as Allan deviation following NIST SP 1065, and any distributed-clock implementation (e.g. IEEE 1588 Precision Time Protocol with hardware timestamping, or a GPS-disciplined/atomic reference) verified end-to-end for sample-window alignment, not merely clock agreement:
 
-| Budget Tier | Status | Range (USD) | Scope & Boundary Notes |
-|---|---|---|---|
-| **Active Readiness (Stage 0)** | **Canonical active planning scope** | **`$10,000` ceiling within `$50,000` staged target** | Technical feasibility, FEM/modal survey, GUM/statistical review, 3-reviewer sign-off, facility scoping, compliance, and 20% (`$2,000`) reserve. **Excludes founder salary and historical reimbursement.** |
-| **Phase 1 Founding Pilot** | Historical contingent planning scenario | `$27,053` Lean / `$86,151` Standard | Rented/partner-lab optical access, enclosures, blinded pilot, and open reporting. Excludes salaried staff and dedicated lab rent. |
-| **Contingent Laboratory MVP / Phase 2** | Historical contingent planning scenario | `$350,000–$520,000` (or `$450k–$1.2M` dedicated-lab estimate) | Refurbished/leased diagnostics or dedicated facility expansion; contingent on passing readiness & Phase 1 qualification gates. |
-| **Contingent Turnkey Facility / Phase 3** | Historical contingent planning scenario | `$969,000–$1,732,000` itemized (`~$2.1M` historical cumulative ceiling) | Dedicated shielded/thermal facility, new diagnostics, and first-year specialist personnel. Planning illustration only; not an active campaign target. |
+- simultaneous-sampling skew between the two channels of the single DAQ, end to end, including cable, filter, and timestamping delays, measured by the per-block common-signal test against the LOC-1A maximum-skew and drift budgets;
+- integration-window alignment and duration match between platforms at each epoch;
+- anti-alias filter cutoff, passband ripple, and group delay;
+- trigger delay and jitter;
+- timebase accuracy and stability over an epoch and over a full block, reported with an appropriate stability measure such as Allan deviation;
+- alias response to out-of-band excitation and environmental signals; and
+- end-to-end estimator bias on synthetic signals with known frequency, linewidth, noise, and drift.
 
-The earlier `$400,000` launch / `$179,600` Year-1 salaried staffing model on [`/careers/`](/careers/) is explicitly **superseded for Phase 1**.
+Raw time-series records, acquisition settings, environmental and positioning logs, synchronized timestamps, epoch sequence numbers, and estimator code version will be retained for every epoch and both platforms so that the primary analysis can be reproduced and audited. Any epoch in which either platform's record is missing, unsynchronized beyond the filed tolerance, or out of its acceptance band is handled only under the exclusion rules filed in advance; the surviving platform's record may not be re-paired with a different epoch.
 
-## Appendix A: Draft Amendment `LOC-1A`
+### 6.4 Thermal sensitivity
 
-**Status: DRAFT — NOT YET REGISTERED OR SUBMITTED TO OSF.** Registered Protocol `LOC-1` ([`osf.io/5b6mj/overview`](https://osf.io/5b6mj/overview), October 23, 2026) remains the governing Phase 1 baseline unless and until `LOC-1A` receives written sign-off from at least two independent metrology/physics reviewers and one distinct statistician, replaces every `"TBD by qualification"` placeholder with measured qualification thresholds, passes synthetic-data false-positive/power validation, and is formally filed on OSF **before** confirmatory data collection.
+Temperature is expected to be a dominant systematic. For planning, the fractional temperature coefficient of the breathing-mode frequency is taken to be of order (copper-class value: half the modulus temperature coefficient, approximately $-3.6\times10^{-4}\,\mathrm{K^{-1}}$, minus the linear expansion coefficient, approximately $1.65\times10^{-5}\,\mathrm{K^{-1}}$; an earlier $-1.0\times10^{-4}\,\mathrm{K^{-1}}$ planning value understated this and is superseded; each sphere's coefficient is measured in qualification regardless)
 
-Key pre-confirmatory refinements isolated in `LOC-1A`:
-1. Baseline-normalized primary estimand `\theta = (\mu_A - \mu_B)/\mu_B`, `\Delta_{\text{ppb}} = 10^9\theta` (with log-ratio sensitivity and raw `f_T, f_R` archival).
-2. Explicit artifact geometry reconciliation (`3–4 in` motivating shell vs `9.2 mm` compact baseline) frozen only after analytical/FEM modeling and modal survey.
-3. Complete 28-element operational placement specification and anti-pseudoreplication rule.
-4. Qualification-derived objective settling acceptance criteria (banning elapsed-time-only or "frequency stopped changing" rules) and artifact-specific quadratic thermal calibration.
-5. One locked deterministic frequency estimator + numerical MAC mode-identity threshold.
-6. 34-component JCGM GUM uncertainty budget, anti-double-counting matrix, and Allan deviation (`NIST SP 1065`).
-7. 4-outcome difference/equivalence (TOST) decision matrix, fixed sample size `N`, and 17-row scheduled control matrix with binding failure actions.
-8. Strict optical-primary / VNA-diagnostic separation and 10 mandatory requalification triggers.
+\[
+\frac{1}{f}\frac{df}{dT} \approx -2.0 \times 10^{-4}\ \mathrm{K^{-1}},
+\]
 
-## Appendix B: Indicative Instrumentation Categories
+equivalent to approximately \(-200\) ppb per millikelvin of differential temperature change. At 21 kHz this is approximately \(-4.2\) Hz/K.
 
-Illustrative equipment categories (Polytec single-point/scanning LDVs, Keysight E5080B VNA, SRS FS725/PRS10 10 MHz rubidium references, NI PXIe simultaneous-sampling DAQs, ETS-Lindgren Series 81 RF enclosures, ESPEC climate chambers, seismic/vibration-damping platforms) are cataloged strictly as unquoted technical reference examples on [`/resources/equipment/`](/resources/equipment/) and [`/resources/synchronized-resonance-measurement-hardware/`](/resources/synchronized-resonance-measurement-hardware/). No vendor is selected or endorsed, and no commercial rental business is bundled with scientific procurement.
+The scale of the problem follows directly. Without correction, a differential temperature error of 0.01 mK corresponds to approximately 2 ppb, 0.1 mK to approximately 20 ppb, 1 mK to approximately 200 ppb, and 10 mK to approximately 2 ppm. These are planning equivalences, not a demonstrated thermal performance.
 
-## Appendix C: Galvanic RF Isolation, LC Impedance Matching & Thermal-Vacuum Reference Architecture
+The larger frozen shell has greater thermal mass than a compact shell and will therefore respond more slowly to some disturbances, but that does not remove differential gradients, handling heat, drive heating, or lag between a temperature sensor and the shell. Chamber-wall or mount temperature is not shell temperature. The vacuum chamber is intended to improve thermal stability by removing air currents and convective coupling, but it also slows equilibration: heat deposited by positioner motion, excitation, and any in-vacuum electronics leaves mainly by radiation and support conduction, so thermal settling after each position change may be long and may differ between the two enclosures. A temperature difference between the two enclosures, or between the two spheres at the same epoch, maps directly into a false paired difference at approximately 200 ppb per millikelvin; inter-enclosure thermal gradients are therefore a first-order systematic of the twin design, not a detail.
 
-**Status: DRAFT ENGINEERING REFERENCE — DOES NOT AMEND REGISTERED `LOC-1`.** This appendix consolidates electrical-isolation, impedance-matching, and optional thermal-vacuum (TVAC) optical-viewport reference designs for pre-confirmatory engineering review and contingent Phase 2 isolation upgrades. No apparatus described here has been built or tested, and VNA measurements remain strictly diagnostic (never replacing non-contact LDV mechanical readout). An interactive LC matching calculator and grounding schematic are published on [`/resources/rf-isolation-and-telemetry/`](/resources/rf-isolation-and-telemetry/).
+Qualification must therefore measure, for each artifact:
 
-### C.1 Single-Point Star Grounding & Dual-Faraday Galvanic Isolation
+- its own frequency-versus-temperature coefficient over the operating range;
+- thermal settling time after handling, positioning, and excitation;
+- the relationship between shell temperature and every temperature sensor used for correction;
+- gradients between positions A and B, between the two enclosures, and between the two spheres at simultaneous epochs, including positioner and excitation heat loads; and
+- the residual thermal contribution to \(\lambda\) after the pre-registered correction.
 
-To prevent `50/60 Hz` mains ground loops and common-mode RF injection between the instrument rack and the test enclosure, the drive chain separates rack ground from chamber ground:
+**FROZEN thermal approach** (Section 4.3): a common thermal environment for both platforms, symmetric construction, and matched heat loads — positioner drive, pressure gauges, and electronics are duty-matched between platforms or off during measurement epochs on the same specified schedule, with heat-matched sham moves so a move deposits the same heat in both platforms. Each sphere's own frequency-versus-temperature coefficient is measured in qualification and used for its correction; differential temperature between the spheres and between the enclosures is logged every epoch; and confirmation halts when the differential gradient exceeds the **QUALIFICATION-GATED** halt threshold filed in LOC-1A.
 
-1. **Rack isolation:** The diagnostic VNA and linear RF drive amplifier (`50\,\Omega` output, `THD < -60 dB`) operate behind a `1:1` mains AC isolation transformer.
-2. **Coaxial shield break:** RF drive travels over double-shielded coax (e.g., Belden 9223 RG-223) with the outer shield terminated only at the rack end into a `1:1` dual-Faraday-shielded toroidal RF isolation transformer (`>3.5 kV` galvanic barrier). Its primary Faraday shield drains to rack ground; its secondary shield bonds directly to the enclosure's single-point technical star ground bus (e.g., `25 mm × 3 mm` OFHC copper).
-3. **Feedthrough separation:** High-level actuator drive lines and low-level environmental telemetry use physically separated vacuum/enclosure flanges:
-   - **Flange 1 (Actuator Drive, e.g., NW40 CF 4-Pin MHV):** Four isolated floating-return coaxial drive lines (UHV PTFE RG-178) feeding equatorial PZT transducers.
-   - **Flange 2 (Telemetry, e.g., NW40 CF 9-Pin Instrumentation):** Four-wire Pt100 RTD1 (sphere/mount reference), four-wire Pt100 RTD2 (thermal stage/enclosure), and dedicated Faraday shield ground.
+No ppb-scale claim will be made unless the demonstrated differential thermal uncertainty supports it.
 
-### C.2 L-Network LC Impedance Matching for Capacitive PZT Loads
+## 7. Controls
 
-Piezoelectric drive transducers (e.g., PZT-8 discs with aggregate array capacitance `C_{\text{piezo}} \approx 6.0\,\text{nF}` and low series resistance `R_L < Z_0 = 50\,\Omega`) present a strongly capacitive unmatched load `Z_L = R_L + j X_C` where `X_C = -1/(\omega C_{\text{piezo}})`. At `230 kHz` with `R_L = 5.2\,\Omega`, this yields `Z_L \approx 5.2 - j115.3\,\Omega` (`S_{11} \approx -1.5\,\text{dB}`, `VSWR > 11:1`), reflecting most amplifier power unless matched. For `R_L < Z_0`, an L-network placing series inductance `L_s` on the transducer branch and shunt trimming capacitance `C_p` across the `50\,\Omega` source side achieves a resistive `50\,\Omega` match at `\omega = 2\pi f_r`:
+**FROZEN control architecture; QUALIFICATION-GATED numeric acceptance rules.** The control set below is part of the design, not an optional menu. Its numeric acceptance thresholds remain gated on qualification data and the frozen $\delta$. Controls to be specified in LOC-1A include, as applicable:
 
-```math
-Q = \sqrt{\frac{Z_0}{R_L} - 1}, \qquad L_s = \frac{|X_C| + Q R_L}{\omega}, \qquad C_p = \frac{Q}{\omega Z_0}
-```
+- **Simultaneous A/B and swapped B/A epochs** in ABBA order, the core assignment sequence of Section 4.5;
+- **same-position sham epochs:** both spheres assigned to the same nominal coordinate (A/A and B/B), for which the paired difference must be consistent with the residual sphere-plus-platform offset and its drift;
+- **move-and-return sham:** each positioner executes a full move away and back to the same coordinate, testing positioner repeatability, hysteresis, settling, and move-induced heating without a position contrast;
+- zero-move repeats without a position change;
+- rotation of each sphere, including seam-azimuth variation, in both platforms;
+- **assignment swap** (which platform holds A) as part of every block, and, where hardware permits, **physical sphere swap** between platforms and readout channel swap, to separate sphere identity, platform identity, and channel identity;
+- dummy or non-resonant artifact checks in each platform;
+- excitation-off sham epochs and drive-level checks in both platforms (electrostatic drive, Section 6.2);
+- heat-matched sham moves and gauge/electronics duty-matched or off epochs, so thermal load is matched when no position contrast is present (Sections 4.3, 6.4);
+- per-block common-signal synchronization test on the single DAQ (Section 6.3);
+- vacuum pressure, temperature, vibration, acoustic, and electromagnetic environment logging inside and outside each enclosure, with inter-enclosure differences reported per epoch;
+- synchronization checks: injected common timing signals and known-frequency phantom signals recorded simultaneously by both platforms; and
+- synthetic-signal and known-frequency phantom checks of the full analysis pipeline, including known-offset/drift/missingness simulations for the Section 3 estimator;
+- **swap/transfer shams matched to the Gate 1 kinematics** (Section 4.4): every motion, transfer, re-seating, re-pump, or re-alignment disturbance reproduced without a position contrast, so transfer disturbance is measured rather than aliased into $\lambda$; and
+- missing-epoch monitoring by assignment, platform, and cause, with a filed differential-missingness halt rule (Section 3.2).
 
-Any contact or near-contact piezoelectric excitation assembly (such as low-expansion Invar-36 spring-preloaded gimbals with `10\,\mu\text{m}` dry indium/gold foil coupling to avoid organic epoxy damping or vacuum outgassing) must be quantified in the Section 7 GUM budget for actuator back-action, contact stiffness, and drive-induced self-heating (Control 10).
+Each control must have a pre-registered numeric acceptance rule tied to $\delta$, a stated consequence for failure, and a rule for whether data may be pooled after requalification. Failure of a gating control halts confirmation. Data collected before and after a failed control and requalification will not be pooled unless the filed protocol explicitly permits pooling under stated conditions.
 
-### C.3 Optional Thermal-Vacuum (TVAC) & Tri-Axial Optical Viewport Concept
+All control acceptance thresholds remain **TBD**. This candidate does not invent numeric thresholds for them. They must be set from qualification data and the frozen $\delta$, then filed in LOC-1A before confirmatory data collection.
 
-For contingent Phase 2 campaigns requiring suppression of viscous gas damping and acoustic radiation loading (`Q_{\text{viscous}} \to \infty`), an electro-polished `SS316L` thermal-vacuum chamber evacuated below `1.0 \times 10^{-6}\,\text{Torr}` by an oil-free turbomolecular and dry-scroll pumping stack eliminates hydrocarbon contamination on optical surfaces. Optional subsystems include dual Mu-Metal magnetic shielding, low-loss suspension (e.g., `50\,\mu\text{m}` fused-silica filaments), cryogenic/thermal cold-finger stabilization with Pt100 RTD logging, and three double-side AR-coated HPFS 7980 fused-silica viewports (`\lambda = 1550\,\text{nm}`, transmittivity `>99.2\%`, flatness `<\lambda/10`) arranged at orthogonal lines of sight (`0^\circ` and `90^\circ` equatorial NW100 CF; `45^\circ` elevation NW63 CF).
+**FROZEN:** epoch order is randomized within the ABBA/block constraints, assignments are concealed from the analyst, and analysis is blinded until the filed unblinding step. **QUALIFICATION-GATED (filed in LOC-1A):** the randomization procedure and seed custody, allocation concealment mechanism, analyst blinding implementation, key custody, and the unblinding log. The operator and the analyst roles, and any case in which the same person holds both, must be disclosed in the filed protocol.
 
-Each optical LDV head measures a line-of-sight Doppler shift `f_D = 2 v_{\text{LOS}} / \lambda`; combining three non-coplanar beams reconstructs orthogonal velocity vectors `\mathbf{v}(t) = [v_x, v_y, v_z]^T` via the calibrated geometric transformation matrix `\mathbf{M}_{\text{geo}}`, with band-limited integration yielding surface displacement `\mathbf{u}(t) = \int_0^t \mathbf{v}(\tau)\,d\tau`. As noted in Section 4 and Section 7: (a) a sequential scanning 3D LDV cannot perform simultaneous multi-object comparison, (b) `ISO 16063-41:2011` calibration covers `0.4 Hz–50 kHz` only, and (c) thin-shell breathing frequency scales inversely with radius (Lamb 1882) — a `150 mm` hollow OFHC copper shell (`2 mm` wall) has its fundamental radial breathing mode near `~13.5 kHz`, whereas `~218–229 kHz` corresponds to the `9.2 mm` compact baseline (or higher-order modes on macroscopic shells).
+## 8. SESOI, power, and sample size
 
-### C.4 Reference Physical Constants & OFHC Copper (`UNS C10100`) Parameters
+No numeric SESOI, paired-difference variance, design effect, or final sample size is frozen in this candidate.
 
-| Parameter | Symbol | Reference Value | Notes |
-|---|---|---|---|
-| Speed of light in vacuum | `c` | `299,792,458 m/s` | Exact SI / CODATA |
-| Planck constant | `h` | `6.62607015 \times 10^{-34}\,\text{J}\cdot\text{s}` | Exact SI / CODATA |
-| Vacuum permittivity | `\varepsilon_0` | `8.8541878 \times 10^{-12}\,\text{F/m}` | CODATA |
-| OFHC Cu density (`293.15 K`) | `\rho` | `8,940 kg/m³` | UNS C10100 nominal (`8,960 kg/m³` pure Cu) |
-| Annealed Young's modulus | `E` | `~117 GPa` | Lot-dependent; must be measured per heat |
-| Shear modulus / Poisson's ratio | `\mu, \nu` | `~45 GPa`, `0.34` | Handbook nominal for annealed C10100 |
-| Longitudinal / shear wave speeds | `c_L, c_S` | `~4,700 m/s`, `~2,260 m/s` | Bulk copper nominal |
-| Electrical conductivity (`20 °C`) | `\sigma` | `~5.96 \times 10^7\,\text{S/m}` | `101% IACS` nominal |
+Confirmatory data collection will not begin until \(\delta\) in ppb, paired-difference standard deviation \(\sigma\) from qualification epochs, the design effect from ABBA blocking and autocorrelation, the significance level \(\alpha\), power, and the number of paired epochs \(N\) are frozen in a filed OSF amendment. $\delta$ is **not frozen** in this candidate and no numeric value is asserted. **QUALIFICATION-GATED route to $\delta$:** qualification must first measure the paired-difference variance across epochs and the swap-to-swap drift of sphere and platform offsets, and demonstrate the systematics floor from the numeric uncertainty budget (Section 9) and control distributions (Section 7). Only then is $\delta$ set, in LOC-1A, with its justification and the factor by which it exceeds the demonstrated systematics floor stated explicitly. A $\delta$ below or comparable to the systematics floor cannot support a confirmatory claim and must not be filed as if it could.
 
-## Appendix D: Proposed HDF5 Archival Telemetry Schema & Diagnostic SCPI Reference
+The synchronized paired epoch, not the individual sweep or spectrum within an epoch and not either platform's record alone, is the unit of analysis. Repeated sweeps within an epoch are subsamples and will not be counted as independent epochs. The relevant variance is therefore the variance of the paired, assignment-aligned difference across epochs, including swap-to-swap drift of sphere and platform offsets, which qualification must measure directly; single-platform variance does not determine it.
 
-**Status: PRE-DATA-COLLECTION SPECIFICATION — NO DATASETS EXIST YET.** All future qualification and confirmatory runs will be archived in open, non-proprietary HDF5 (`.h5`) containers accompanied by `SHA-256` checksum manifests and deposited in public scientific archives (OSF / Zenodo) under `CC BY 4.0` / `CC0 1.0`.
+For scale only, under a simple two-sample normal approximation at two-sided \(\alpha = 0.01\) and 90% power, the required number of observations per position is approximately
 
-### D.1 Proposed HDF5 Container Structure
+\[
+n \approx 29.8 \left(\frac{\sigma}{\delta}\right)^2.
+\]
 
-```text
-loc1_run_YYYYMMDD_HHMMSS.h5
-├── /metadata (Attributes)
-│   ├── operator_id          : "OP-XXXX"
-│   ├── placement_label_code : "BLIND-XXXX"
-│   ├── rubidium_lock_state  : true (10.000000 MHz, holdover_s = 0)
-│   ├── enclosure_pressure   : float64 (Pa or Torr)
-│   ├── rtd_temperatures_k   : [T_sphere_mount, T_enclosure, T_ref]
-│   └── sha256_manifest      : "<64-hex-char digest>"
-├── /raw_telemetry
-│   ├── /ldv_optical (simultaneous float64 time-series, UTC-stamped)
-│   │   ├── velocity_x_mps, velocity_y_mps, velocity_z_mps
-│   │   └── optical_snr_db
-│   └── /rf_drive_diagnostic (strictly diagnostic; never primary readout)
-│       ├── vna_s11_complex (complex128, 1601 pts)
-│       └── pzt_voltage_v, pzt_current_a (float32)
-└── /derived_metrics
-    ├── displacement_xyz_m
-    ├── modal_freq_hz, modal_q_factor, mac_score
-    └── environmental_veto_mask (uint8 QC flags)
-```
+On that approximation, 40 observations per position would detect only an effect of approximately \(0.86\sigma\); detecting \(0.5\sigma\) would require approximately 119 observations per position, and detecting \(0.25\sigma\) would require approximately 477 observations per position. This two-sample form is illustrative only: the twin paired design has a different variance structure: for a paired-difference test the leading factor is $1\times$, not $2\times$ — illustratively $N_{\mathrm{eff}} \approx 14.9\,(\sigma_d/\delta)^2$ effective paired epochs at the same $\alpha$ and power, where $\sigma_d$ is the paired-difference standard deviation — **before** inflation for ABBA blocking, autocorrelation/design effect, block-level variance (Section 3.2), missing epochs, and TOST power. The filed calculation must use the measured paired-difference and block-level variance, the ABBA structure, and its autocorrelation, not either illustration. Power must be computed for both questions in Section 3.3 (NHST and TOST) across plausible true values of $\lambda$, including the probability of the inconclusive outcome; equivalence testing may require as many or more epochs depending on the true value of $\lambda$. These numbers illustrate why an epoch count cannot be justified before \(\sigma\) and \(\delta\) are known. They are not a sample-size commitment for LOC-1.
 
-### D.2 Diagnostic IEEE 488.2 / SCPI Command Reference
+Earlier planning values for \(\alpha\), power, block structure, settling time, and epoch counts do not carry over automatically to the frozen geometry and twin design. Each must be re-justified from qualification data at the qualification-measured mode and filed in LOC-1A. No sequential peeking at confirmatory outcomes and no optional stopping will be used to decide whether to continue sampling unless an alpha-spending or equivalent rule, covering both the NHST and TOST decisions, is filed in advance.
 
-Diagnostic VNA fixture checks (e.g., verifying `S_{11}` return loss and L-network impedance tuning prior to mechanical ring-down runs) use standard IEEE 488.2 / SCPI commands (`:SENS1:FREQ:CENT`, `:SENS1:FREQ:SPAN`, `:SENS1:SWE:POIN`, `:CALC1:PAR1:DEF 'S11'`, `:CALC1:DATA? SDATA`). A complete, open-source Python / PyVISA diagnostic reference script (`loc1_vna_lc_calibrator.py`) implementing the exact L-network equations from Appendix C.2 is published on [`/resources/rf-isolation-and-telemetry/#scpi-automation`](/resources/rf-isolation-and-telemetry/#scpi-automation).
+## 9. Uncertainty budget
 
-## Appendix E: Entity Separation, Domain Hygiene & Conflict-of-Interest Policy
+No numeric combined uncertainty is claimed in this candidate.
 
-- **Operating entity:** SPHERE Research, LLC (Delaware LLC formed October 23, 2026; Rochester, NY). Corporate certificates and private tax identifiers (EIN) are maintained privately and not published on public HTML.
-- **Commercial consulting separation:** Michael P. Goodman's separate commercial consulting and portfolio site (`michaelpgoodman.com`) is independent of Project S.P.H.E.R.E. and does not constitute scientific evidence or endorsement.
-- **Unrelated hosted pages:** Legacy non-research pages temporarily hosted under `/projects/` and `/projects/panton/` (Panton Bros, LLC) are marked `noindex`, stripped of Project S.P.H.E.R.E. schema/analytics/footer badges, removed from `sitemap.xml` and `robots.txt` AI allowlists, and queued for off-domain migration (see [`/about/#entity-separation`](/about/#entity-separation)).
+Before confirmation, LOC-1A must publish a numeric uncertainty budget for \(\lambda\) following the Guide to the Expression of Uncertainty in Measurement (GUM), with each component's magnitude in ppb, sensitivity coefficient, distribution, Type A or Type B classification, correlation with the paired platform channel, and evidence source. The budget must state the combined standard uncertainty \(u(\lambda)\) at \(k = 1\), the expanded uncertainty \(U\) at \(k = 2\), and the dominant terms. Type A scatter must not be double-counted as Type B uncertainty, and common-mode cancellation may be claimed only for terms demonstrated to be correlated between channels.
 
-## Appendix F: Exploratory Governance & Funding Options (Quarantined — Not Active Commitments)
+At minimum, the budget must address:
 
-*Notice: This appendix records exploratory decentralized-science mechanisms discussed in broader DeSci literature strictly for historical completeness. **None of the items below are active commitments, planned fundraising vehicles, or approved legal structures for Project S.P.H.E.R.E.***
+- differential temperature between the two spheres and enclosures, and thermal correction residuals, including positioner and excitation heating in vacuum;
+- positioner repeatability ($\le 1\ \mu$m requirement) and absolute accuracy, backlash, settling, and chamber deformation under vacuum load;
+- support, orientation, and seam-azimuth repeatability in each platform;
+- excitation level, heating, electromagnetic leakage, and back-action;
+- readout calibration, noise, speckle, spot-position sensitivity, and optical-window motion;
+- mode identification, neighboring modes, and estimator bias, in both spheres;
+- timebase, inter-platform synchronization skew, integration-window mismatch, filtering, and aliasing;
+- chamber pressure level and per-epoch inter-chamber pressure difference $\Delta p$, residual gas loading against the $10^{-7}$ mbar-class target, and outgassing drift;
+- window-motion subtraction residual and conductive-coating bond integrity (Section 6.1);
+- low-frequency magnetic coupling and any high-permeability mitigation residual (Section 4.3);
+- gauge/electronics duty and heat-load asymmetry between platforms (Sections 4.3, 6.4);
+- Faraday shielding effectiveness as built, including feedthrough and window penetrations, and residual electromagnetic coupling;
+- vibration and seismic-isolation performance of each platform, and differences between them;
+- residual Earth-motion and epoch effects after first-order common-mode cancellation, including assignment-order aliasing;
+- inter-enclosure gradients of every logged environmental quantity, which do not cancel in the paired difference;
+- sphere and platform offset drift between assignment swaps;
+- artifact drift, oxidation, and surface change; and
+- swap/transfer disturbance under the Gate 1 kinematics (motion, re-seating, re-pump/bake, re-alignment, settling), including any component correlated with assignment;
+- outgassing, creep, and back-action from any filed polymer/organic exception (Section 4.3);
+- estimator variance components: within-block autocorrelation, between-block heterogeneity, and missing-epoch effects (Section 3.2), without double-counting Type A scatter; and
+- imperfect common-mode rejection generally, demonstrated rather than asserted.
 
-- Any future consideration of decentralized governance wrappers (DAOs), tokenized funding, IP-NFTs, or specialized offshore/onshore entity structures is explicitly excluded from active operations and **prohibited** without prior written securities, tax, intellectual-property, and governance counsel review.
+Common-mode cancellation of Earth-motion, thermal, and environmental drift may be claimed only to first order and only for terms shown in qualification to be common to both platforms at the same epoch, with correlated terms handled through covariance in the GUM budget rather than assumed to vanish. Gradient terms between enclosures are differential by construction and must appear in the budget at their measured magnitude.
 
-## Verified Claim-Matched Bibliography
+Until that budget exists and is supported by qualification measurements, statements about achievable ppb sensitivity are planning targets, not demonstrated performance.
 
-1. **JCGM 100:2008(E)** — *Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)*. [`https://doi.org/10.59161/JCGM100-2008E`](https://doi.org/10.59161/JCGM100-2008E)
-2. **JCGM 101:2008** — *Supplement 1 to the GUM — Propagation of distributions using a Monte Carlo method*. [`https://doi.org/10.59161/JCGM101-2008`](https://doi.org/10.59161/JCGM101-2008)
-3. **JCGM 102:2011** — *Supplement 2 to the GUM — Extension to any number of output quantities*. [`https://doi.org/10.59161/JCGM102-2011`](https://doi.org/10.59161/JCGM102-2011)
-4. **JCGM GUM-1:2023** — *Guide to the expression of uncertainty in measurement — Part 1: Introduction*. [`https://doi.org/10.59161/JCGMGUM-1-2023`](https://doi.org/10.59161/JCGMGUM-1-2023)
-5. **JCGM GUM-6:2020** — *Guide to the expression of uncertainty in measurement — Part 6: Developing and using measurement models*. [`https://doi.org/10.59161/JCGMGUM-6-2020`](https://doi.org/10.59161/JCGMGUM-6-2020)
-6. **JCGM 100:2008/Amd.1:2026** — *Amendment 1: Non-linearity in measurement models* (BIPM catalog-verified; clause verification pending independent metrologist review). [`https://www.bipm.org/en/committees/jc/jcgm/publications`](https://www.bipm.org/en/committees/jc/jcgm/publications)
-7. **Riley, W. J. (2008)** — *Handbook of Frequency Stability Analysis*, NIST Special Publication 1065. [`https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf`](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication1065.pdf)
-8. **ISO 16063-41:2011** — *Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers* (scope 0.4 Hz–50 kHz; iTeh Standards preview). [`https://cdn.standards.iteh.ai/samples/40381/8d5e16a050cb42c783fb9039735479de/ISO-16063-41-2011.pdf`](https://cdn.standards.iteh.ai/samples/40381/8d5e16a050cb42c783fb9039735479de/ISO-16063-41-2011.pdf)
-9. **Lamb, H. (1882)** — *On the Vibrations of a Spherical Shell*, Proc. London Math. Soc. s1-14(1), 50–56. [`https://doi.org/10.1112/plms/s1-14.1.50`](https://doi.org/10.1112/plms/s1-14.1.50)
-10. **Ledbetter, H. M. & Naimon, E. R. (1974)** — *Elastic Properties of Metals and Alloys. II. Copper*, J. Phys. Chem. Ref. Data 3, 897. [`https://doi.org/10.1063/1.3253150`](https://doi.org/10.1063/1.3253150)
-11. **Overton, W. C. Jr. & Gaffney, J. (1955)** — *Temperature Variation of the Elastic Constants of Cubic Elements. I. Copper*, Phys. Rev. 98, 969. [`https://doi.org/10.1103/PhysRev.98.969`](https://doi.org/10.1103/PhysRev.98.969)
-12. **NIST Cryogenic Technologies Group** — *Material Properties: OFHC Copper (UNS C10100/C10200)*. [`https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm`](https://trc.nist.gov/cryogenics/materials/OFHC%20Copper/OFHC_Copper_rev1.htm)
-13. **LNE-CNAM (2018)** — *Measuring shell resonances of spherical acoustic resonators*, HAL `hal-01511297`. [`https://hal.science/hal-01511297/document`](https://hal.science/hal-01511297/document)
-14. **Allemang, R. J. (2003)** — *The Modal Assurance Criterion — Twenty Years of Use and Abuse*, Sound and Vibration 37(8), 14–21. [`https://www.semanticscholar.org/paper/50ea282b109aa89258ad4b65e3f429cbaec2588f`](https://www.semanticscholar.org/paper/50ea282b109aa89258ad4b65e3f429cbaec2588f)
-15. **Schuirmann, D. J. (1987)** — *A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability*, J. Pharmacokinet. Biopharm. 15(6), 657–680. [`https://pubmed.ncbi.nlm.nih.gov/3450848/`](https://pubmed.ncbi.nlm.nih.gov/3450848/)
-16. **Lakens, D. (2017)** — *Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses*, Soc. Psychol. Personal. Sci. 8(4), 355–362. [`https://doi.org/10.1177/1948550617697177`](https://doi.org/10.1177/1948550617697177)
-17. **Simmons, J. P., Nelson, L. D., & Simonsohn, U. (2011)** — *False-Positive Psychology*, Psychol. Sci. 22(11), 1359–1366. [`https://doi.org/10.1177/0956797611417632`](https://doi.org/10.1177/0956797611417632)
-18. **Munafò, M. R. et al. (2017)** — *A manifesto for reproducible science*, Nat. Hum. Behav. 1, 0021. [`https://doi.org/10.1038/s41562-016-0021`](https://doi.org/10.1038/s41562-016-0021)
-19. **Baker, M. (2016)** — *1,500 scientists lift the lid on reproducibility*, Nature 533, 452–454. [`https://doi.org/10.1038/533452a`](https://doi.org/10.1038/533452a)
-20. **Klein, J. R. & Roodman, A. (2005)** — *Blind Analysis in Nuclear and Particle Physics*, Annu. Rev. Nucl. Part. Sci. 55, 141–163. [`https://doi.org/10.1146/annurev.nucl.55.090704.151521`](https://doi.org/10.1146/annurev.nucl.55.090704.151521)
-21. **Brack, T. et al. (2023)** — *Dynamic measurement of gravitational coupling between resonating beams in the hertz regime*, Commun. Phys. [`https://www.nature.com/articles/s42005-023-01389-5`](https://www.nature.com/articles/s42005-023-01389-5)
-22. **Kramer, J. et al. (2025)** — *Acoustic resonators above 100 GHz*, Appl. Phys. Lett. 127, 012204 (thin-film piezo; not transferable to macroscopic copper shells). [`https://doi.org/10.1063/5.0275691`](https://doi.org/10.1063/5.0275691)
-23. **Diamandi, H. H. et al. (2025)** — *Optomechanical control of long-lived bulk acoustic phonons in the quantum regime*, Nat. Phys. 21, 1482–1488. [`https://doi.org/10.1038/s41567-025-02989-4`](https://doi.org/10.1038/s41567-025-02989-4)
-24. **Sensors (2025)** — *Resonant Ultrasound Spectroscopy Detection Using a Non-Contact Optomechanical Ultrasound Microphone*, Sensors 25(19), 6154. [`https://doi.org/10.3390/s25196154`](https://doi.org/10.3390/s25196154)
-25. **Phil. Trans. R. Soc. A (2026)** — *Challenges of primary thermometry above 300 K*, 384(2312), 20240449. [`https://doi.org/10.1098/rsta.2024.0449`](https://doi.org/10.1098/rsta.2024.0449)
-26. **Spengler, F. et al. (2022)** — *Influence of cosmological expansion in local experiments*, Class. Quantum Grav. 39, 055005. [`https://doi.org/10.1088/1361-6382/ac4954`](https://doi.org/10.1088/1361-6382/ac4954)
-27. **Wilkinson, M. D. et al. (2016)** — *The FAIR Guiding Principles for scientific data management and stewardship*, Sci. Data 3, 160018. [`https://doi.org/10.1038/sdata.2016.18`](https://doi.org/10.1038/sdata.2016.18)
-28. **W3C (2013)** — *PROV-DM: The PROV Data Model*. [`https://www.w3.org/TR/prov-dm/`](https://www.w3.org/TR/prov-dm/)
-29. **ASME** — *Verification, Validation, and Uncertainty Quantification (VVUQ)*. [`https://www.asme.org/codes-standards/publications-information/verification-validation-uncertainty`](https://www.asme.org/codes-standards/publications-information/verification-validation-uncertainty)
-30. **Taylor & Francis (2026)** — *Identifying and characterising uncertainty in digital twin engineering*. [`https://doi.org/10.1080/27525783.2026.2668886`](https://doi.org/10.1080/27525783.2026.2668886)
-31. **Shilina, S. (2025)** — *DeScAI: the convergence of decentralized science and artificial intelligence*, Front. Blockchain 8, 1657050. [`https://doi.org/10.3389/fbloc.2025.1657050`](https://doi.org/10.3389/fbloc.2025.1657050)
-32. **White House OSTP (2022)** — *Ensuring Free, Immediate, and Equitable Access to Federally Funded Research*. [`https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/08/08-2022-OSTP-Public-Access-Memo.pdf`](https://bidenwhitehouse.archives.gov/wp-content/uploads/2022/08/08-2022-OSTP-Public-Access-Memo.pdf)
-33. **Project S.P.H.E.R.E. (2026-10-23)** — *Protocol LOC-1 Preregistration (OSF)*. [`https://osf.io/5b6mj/overview`](https://osf.io/5b6mj/overview)
-34. **Goodman, M. P. (2026-10-22)** — *Project S.P.H.E.R.E. Technical Whitepaper v1.0 (Zenodo archive; superseded by v2.0)*. [`https://doi.org/10.5281/zenodo.23583932`](https://doi.org/10.5281/zenodo.23583932)
+## 10. Qualification gates
+
+The project proceeds in gated stages. A later stage does not begin until the gate for the earlier stage is met and recorded.
+
+1. **Specification gate (whole-platform exchange recommended for sign-off; buildability proven here).** The architecture is FROZEN (Section 4) except as noted; this gate must first document the whole-platform rail-exchange kinematics and mechanical envelope (Section 4.4) — dimensioned layouts showing the pilot separations are buildable or the nearest buildable substitutions recorded — and the default-deny polymer inventory/exception list (Section 4.3), since procurement, costing, controls, and the estimator all depend on those choices. It then freezes the remaining numeric specifications: fabrication, damping, enclosure shielding thresholds, vacuum operating point, positioner demonstration protocol, support/excitation parameters, readout, synchronization budgets, and environmental limits, including matching tolerances between nominally identical platforms and acceptance limits.
+2. **Re-costing gate (after design freeze).** The twin design is the design. Once the design is frozen at the specification gate, independently re-cost the full twin build as designed from vendor quotes, by category: two $10^{-7}$ mbar-class UHV chambers with metal seals, bakeout, and pumping; two double independently closed Faraday enclosures including windows, filtered feedthroughs, and fiber egress; seismic damping; two piezo/flexure vacuum positioners with independent metrology; electrostatic excitation; duplicated LDV readout; the single simultaneous DAQ with GPSDO timing; thermal management and environmental logging; calibration; facility requirements; qualification program including the 0.2/0.4/0.8 m separation pilot; operations; replication reserve; and contingency. Vendor quotes, not catalog estimates, are the basis for each category, and quote dates and validity are recorded. The budget is then adjusted to the completed design, and the readiness plan, staging, and staged funding requirement are revised to the re-costed figure before procurement. Earlier $10k readiness and $50k staged figures are superseded planning figures: they are not a budget cap, not a design constraint, and must not be used to block, shrink, or de-scope the twin design, nor assumed to cover it. The only price figure asserted is the $105,000–$123,000 public-price floor excluding quote-only items (ledger), which is not a total or an ask; no procurement or funding claim may be made from the superseded figures or from the floor alone. Single-platform work, if staged first for cash-flow, is development only: it is not partial confirmatory data, satisfies no part of the twin confirmatory design, and its measurements are never pooled into a confirmatory dataset.
+3. **Modeling gate.** Complete finite-element modal analysis of the as-specified shell, including seam, support, and tolerance sensitivity, and identify the candidate breathing mode and its neighbors, verifying the classical estimate of Section 5.1 rather than assuming it.
+4. **Artifact gate.** Fabricate or procure both spheres to specification and record dimensional, wall-thickness, mass, and surface metrology. No artifact is claimed to exist before this gate.
+5. **Platform gate.** Build or procure both platforms and demonstrate, as built: $10^{-7}$ mbar-class pressure, stability, per-epoch $\Delta p$, and negligible gas loading against the proposed $\delta$; IEEE Std 299.1-2013 shielding effectiveness of each independently closed layer and of the assembly, including staggered filtered penetrations, fiber egress, and the bonded conductive-coated window, plus the low-frequency magnetic survey and mitigation decision; seismic/vibration damping transfer functions; piezo/flexure positioner repeatability $\le 1\ \mu$m in vacuum under load with the same specified approach/profile/settling, absolute accuracy, and hysteresis; electrostatic excitation and minimal-contact support back-action; and inter-platform matching of every logged environmental quantity. The buildable-separation pilot scaling study centered on 0.40 m (nominally 0.2/0.4/0.8 m, Section 4.4) is completed in this gate and the following gates, before LOC-1A freezes one separation.
+6. **Modal gate.** Measure, in qualification, the mode spectrum, $Q$, linewidth, support and excitation sensitivity, and estimator performance in both spheres at operating vacuum. Freeze the operating band from measured evidence.
+7. **Metrology gate.** Demonstrate readout calibration including window-motion subtraction residual, single-DAQ common-clock timing with per-block common-signal skew/drift within budget, per-sphere thermal coefficients, differential-gradient behavior and halt threshold, and the numeric uncertainty budget.
+8. **Control gate.** Measure sham (A/A, B/B, move-and-return), rotation, swap, dummy, and other control distributions and set numeric acceptance thresholds tied to a proposed $\delta$.
+9. **Statistical gate.** Justify $\delta$ on the log scale, estimate paired-difference and block-level variance and the design effect from qualification epochs, and freeze $\alpha_{\mathrm{NHST}}$, $\alpha_{\mathrm{TOST}}$, power for both decisions (including inconclusive-outcome probability), $N$ in epochs and blocks, estimand, final kinematics-specific estimator with missing/incomplete-block and variance rules, and analysis code validated on synthetic data.
+10. **Amendment gate.** File the formal LOC-1A OSF update containing every frozen item in Section 2.2, including the single confirmatory separation chosen from the buildable-separation pilot evidence (Section 4.4) and the $\delta$ justification against the demonstrated systematics floor (Section 8). Only after this gate may confirmatory data collection begin.
+11. **Replication and publication gate.** The complete LOC-1A result will be published regardless of outcome — candidate residual, equivalence, below-SESOI nonzero, or inconclusive (Section 3.3) — to prevent publication bias; a null/equivalence/inconclusive result is a result, not a reason to withhold. Any candidate residual must additionally survive artifact challenge and independent replication, with different artifacts and preferably a different laboratory and operator, before any physical interpretation is proposed.
+
+Funding, laboratory access, and instrument access are readiness requirements for these gates. None is claimed in this candidate beyond the status statement in Section 1.
+
+## 11. Limitations
+
+- **Pre-results.** There are no LOC-1 measurements, no laboratory, no platform, chamber, or instrument, and no raised funds as of the date of this version. The twin platform is planned, not owned or built. Every performance figure in this document is a planning estimate or a requirement to be demonstrated.
+- **Costing follows design.** The twin design is not constrained by the previously discussed $10k readiness or $50k staged figures; those are superseded planning figures, not a cap. The completed design — two $10^{-7}$ mbar-class UHV chambers with double independently closed Faraday enclosures, seismic damping, piezo/flexure vacuum positioners with independent metrology, electrostatic excitation, and duplicated readout on a single simultaneous DAQ — will be independently re-costed from vendor quotes by category after design freeze, the budget adjusted accordingly, and staged funding revised to the re-costed figure before any procurement or funding claim. Until that re-costing exists, the required total funding is unknown: the $105,000–$123,000 figure is a public-price floor excluding quote-only items, not a total, quote, or ask; no vendor capability is assumed, and $0 has been raised.
+- **Unmeasured mode.** The breathing-mode frequency of approximately 21 kHz (planning estimate) is calculated, not observed. The as-built mode may differ, may be split or obscured by neighboring modes, or may prove too sensitive to support and excitation for the intended estimand, in either sphere.
+- **Confirmatory separation gated.** A/B geometry is FROZEN (common frame, same height, matched seam azimuth, side-by-side twin, sphere 1/2 assignment swap, 0.40 m starting inter-sphere separation), but the single confirmatory separation is QUALIFICATION-GATED on the buildable-separation pilot scaling study centered on 0.40 m and LOC-1A (Section 4.4). Results at the eventual frozen separation will not generalize across separations without a scaling law or additional pre-registered separations, and pilot data must not be used to pick the separation maximizing an apparent residual.
+- **Earth motion is controlled, not removed.** Simultaneous twin measurement cancels the common Earth-motion state and common drift to first order. It does not hold absolute position fixed, shield Earth motion, or measure an absolute locational frequency at a single instant. Residual epoch effects from synchronization skew, window mismatch, assignment-order aliasing, and gradients remain and must be bounded.
+- **Nominally identical is not identical.** Two nominally identical platforms will differ in thermal gradients, pressure, vibration, shielding leakage, positioning error, and drift. Inter-enclosure gradients enter the paired difference directly and may dominate it. Swapped assignments cancel only stable offsets.
+- **Vacuum and enclosure trade-offs.** $10^{-7}$ mbar-class UHV removes gas loading but changes mode frequency and $Q$, slows thermal equilibration, traps positioner and electronics heat, and is limited by outgassing of everything inside the chamber — hence metal seals, bakeable materials, a controlled materials inventory, and the default-deny in-vacuum polymer rule with filed exceptions only (Section 4.3). The double independently closed Faraday enclosure attenuates electromagnetic interference, but its window and filtered feedthroughs remain potential leaks, the window is a vibrating element in the readout path (mitigated, not eliminated, by the small thick wedged conductive-coated bonded window and reference-beam subtraction), and thin conductive layers are weak at low-frequency magnetic fields pending the gated magnetic survey/mitigation decision. Electrostatic excitation avoids contact and acoustic paths but introduces electrode-force and charging systematics. Each mitigation creates a new systematic that qualification must measure.
+- **Positioning accuracy unproven.** Programmed coordinates are not achieved coordinates. The piezo/flexure positioner architecture, independent metrology, and $\le 1\ \mu$m repeatability requirement are FROZEN, but demonstration in vacuum under load, absolute accuracy, hysteresis, settling, thermal expansion, and chamber deformation under vacuum load are QUALIFICATION-GATED, and position error that correlates with assignment is indistinguishable from a position effect.
+- **Thermal dominance.** The planning thermal coefficient implies that sub-millikelvin differential temperature knowledge between the two spheres is required for ppb-scale inference. That capability has not been demonstrated.
+- **Unfrozen inference.** Without numeric $\delta$, paired-difference variance, $N$, estimator, uncertainty budget, and control thresholds, no confirmatory conclusion of any sign is currently available from this design.
+- **Single-pair risk.** A residual observed with one sphere pair and one platform pair in one laboratory could reflect artifact or platform identity, fabrication asymmetry, or local environment. Role swaps, additional artifacts, and independent replication are therefore mandatory, not optional enhancements.
+- **Prior physical constraints.** Established physics predicts no intrinsic effect of the kind sought and places very tight bounds on several related classes of anisotropy. A small residual would be an extraordinary observation and must be treated first as a likely systematic until the control and replication gates are passed.
+- **Swap kinematics recommended, not yet demonstrated.** Whole-platform rail exchange is recommended for sign-off (Section 4.4) because it never breaks vacuum/shielding and keeps the combined sphere-plus-platform offset with the assignment. Transport disturbance, settling, re-leveling, service-loop behavior, and envelope buildability at the pilot separations are Gate 1 evidence; no cancellation or feasibility claim is established until sham-move qualification exists.
+- **Final candidate, not published.** This v2.3 text becomes a release only on recorded author exact-text sign-off. Its identifiers must pass the header verify-before-publish check, and until release it must not be cited as a published version.
+- **Registration status.** The geometry and twin-platform design are not part of the sealed historical registration. Until LOC-1A is filed, work under this design is qualification and protocol development, not confirmatory testing.
+
+## 12. Data, code, and materials availability
+
+No LOC-1 dataset exists at the date of this candidate. When qualification or confirmatory data are collected, the project intends to release epoch-level paired data for both platforms, raw time-series records or a stated reason they cannot be released, acquisition settings, environmental logs, analysis code with version identifiers, and the randomization and unblinding records after any pre-registered blinding period ends. The release schedule and repository must be stated in LOC-1A.
+
+Simulation inputs, modal-survey records, calibration records, and fabrication metrology produced during qualification should be released with the qualification report so that the frozen band, uncertainty budget, and thresholds can be audited.
+
+## 13. Author contributions, conflicts, and disclosures
+
+Michael P. Goodman is the author of this version and the founder of SPHERE Research, LLC. That dual role is a conflict of interest for any future confirmatory claim and is the reason independent replication and, where practicable, independent analysis and key custody are required by Sections 7 and 10.
+
+No funder, partner, reviewer, laboratory, or instrument provider is claimed for LOC-1 in this candidate. Any such relationship must be added by dated amendment when, and only when, it exists in writing.
+
+AI tools assisted with drafting and audit of this candidate, including model reviews of the v2.2 patched draft; model-review output was treated as critique to be checked, not as evidence. The author is responsible for its contents, including every frozen value, limitation, and unresolved item.
+
+## 14. Decision and open-items register
+
+### 14.1 Decided — FROZEN (approved 2026-12-19; closed as decisions, demonstration still gated where stated)
+
+| # | Frozen decision | Where |
+|---:|---|---|
+| D1 | Sphere geometry, both spheres: 4 in (101.6 mm) OD, 1/16 in (1.5875 mm) wall, thin hollow copper; candidate breathing mode approximately 21 kHz (planning estimate), mode identity qualification-gated | §4.1, §5 |
+| D2 | Twin nominally identical side-by-side platforms in a common laboratory frame; A/B same height, matched seam azimuth/orientation; sphere 1 at A / sphere 2 at B, then swapped (whole-platform rail exchange recommended for sign-off — Gate 1 buildability, §4.4); starting inter-sphere separation 0.40 m (pilot center, pending pilot) | §4.2, §4.4 |
+| D3 | Vacuum: $10^{-7}$ mbar-class UHV, matched chambers, $\Delta p$ logged every epoch; metal seals; bakeable in-vacuum materials inventory; default-deny in-vacuum polymer rule, filed exceptions only (§4.3); operating pressure gated by the §4.3 vacuum rule | §4.3 |
+| D4 | Faraday: double, independently closed layers; staggered, filtered penetrations; fiber-optic data egress; IEEE Std 299.1-2013 as-built test | §4.3 |
+| D5 | LDV window: small, thick, wedged, conductive-coated, 360° bonded; reference-beam window-motion subtraction | §6.1 |
+| D6 | Excitation electrostatic non-contact via filtered feedthroughs, drive controls and excitation-off shams; minimal-contact nominally identical supports; back-action measured | §4.3, §6.2 |
+| D7 | Positioner: piezo/flexure, vacuum dry lubrication, independent position metrology; repeatability requirement $\le 1\ \mu$m demonstrated in vacuum under load; same specified approach/profile/heat shams/settling | §4.3 |
+| D8 | Acquisition: single simultaneous DAQ, common clock, $\ge 250$ kS/s per channel, GPSDO timestamps, per-block common-signal skew test, raw records retained | §6.3 |
+| D9 | Thermal: common environment, symmetric matched heat loads, gauge/electronics duty matched or off, per-sphere coefficients, differential logging, gradient halt rule | §4.3, §6.4 |
+| D10 | Controls/estimator architecture: ABBA assignment swap per block, A/A and B/B shams, move-and-return, channel and physical sphere swaps, difference-in-differences on paired log-frequency differences, randomization and analyst blinding. **§3 formalization (log-scale estimand, block/missing/variance rules, four-outcome TOST/NHST, α defaults) recommended for sign-off; numeric parameters gated for LOC-1A** | §3, §7 |
+| D11 | Budget route: $105,000–$123,000 public-price floor excl. quote-only items (not a total/quote/ask); independent re-costing from vendor quotes by category after design freeze; staged qualification-first funding; earlier readiness/staging figures superseded, not a constraint; single-platform work is development only, never partial confirmatory data | Ledger, §10 |
+| R1 | **RECOMMENDED FOR SIGN-OFF:** whole-platform rail exchange; buildable-separation pilot centered on 0.40 m (nominal 0.2/0.4/0.8 m, substitutions recorded pre-pilot); table-scale not primary | §4.4 |
+| R2 | **RECOMMENDED FOR SIGN-OFF:** vacuum design target $10^{-7}$ mbar class; operating pressure frozen at highest pressure with negligible differential gas loading vs $\delta$ | §4.3 |
+| R3 | **RECOMMENDED FOR SIGN-OFF:** estimator defaults — log estimand, equal block weights, whole-pair missing rule, block-level variance, four-outcome rule, $\alpha_{\mathrm{NHST}}=\alpha_{\mathrm{TOST}}=0.05$ defaults | §3 |
+
+### 14.2 Open — QUALIFICATION-GATED (must be evidenced and filed in LOC-1A before confirmatory data)
+
+Dependency order: kinematics/envelope proof and materials inventory (Gate 1) precede re-costing (Gate 2), modeling (Gate 3), build/platform/modal/metrology qualification (Gates 4–7), controls and statistics (Gates 8–9), LOC-1A filing (Gate 10), and replication/publication (Gate 11). An item whose inputs are undecided cannot be closed by assertion; in particular the estimator, control thresholds, $\delta$, and $N$ cannot be finalized before the kinematics and qualification variance exist.
+
+| # | Open item | Required before |
+|---:|---|---|
+| 0a | **Whole-platform exchange buildability** (§4.4): dimensioned rail/translation design, transport/settling, service loops, re-leveling, sham-move controls; author sign-off adopts the kinematics | Gate 1, before procurement/pilot |
+| 0b | Mechanical-envelope layouts proving nominal 0.2/0.4/0.8 m pilot separations buildable, or nearest buildable substitutions recorded pre-pilot (§4.4) | Gate 1 |
+| 0c | Default-deny polymer inventory incl. subcomponents/coatings/adhesives/insulation/lubricants; filed exceptions with outgassing/back-action (§4.3) | Gate 1 / LOC-1A |
+| 0d | Verify-before-publish check of ORCID, OSF, Zenodo, and reference identifiers (header); checker/date recorded | Before any publication |
+| 1 | Copper grade, temper, joining method, seam treatment, tolerances, surface finish, for both spheres, plus sphere matching tolerances | Fabrication |
+| 2 | Inter-platform matching tolerances and as-built differences for every logged quantity | Qualification |
+| 3 | UHV operating pressure and permitted $\Delta p$ limit, after gas loading shown negligible against $\delta$; pumping, leak/outgassing budget, bakeout procedure | LOC-1A filing |
+| 4 | Numeric shielding-effectiveness thresholds (each layer and as built, IEEE Std 299.1-2013); low-frequency magnetic survey and high-permeability mitigation decision | Platform gate / LOC-1A |
+| 5 | Seismic/vibration damping design values and measured transfer functions, per platform | Platform gate |
+| 6 | Demonstrated positioner repeatability $\le 1\ \mu$m in vacuum under load; absolute accuracy, hysteresis, settling, metrology calibration, chamber-deformation correction | Platform gate |
+| 7 | Pilot scaling at buildable separations centered on 0.40 m (nominal 0.2/0.4/0.8 m) and the single confirmatory separation frozen in LOC-1A, chosen on measurement performance, never on apparent residual | LOC-1A filing |
+| 8 | Numeric maximum synchronization skew, drift budget, and window-mismatch limit, verified by per-block common-signal test | Metrology gate / LOC-1A |
+| 9 | Support contact geometry and measured frequency/$Q$ back-action, integrated with the positioner | Modal gate |
+| 10 | Electrode geometry/gap, drive level, linearity, charging, heating, electromagnetic leakage of the electrostatic excitation | Modal gate |
+| 11 | Measured breathing-mode frequency, $Q$, linewidth, neighboring modes, acceptance band, in both spheres at operating vacuum (FEM + modal survey) | LOC-1A filing |
+| 12 | LDV selection, window dimensions/material/coating/bond, window-motion subtraction residual, calibration at operating frequency, speckle and spot sensitivity | Metrology gate |
+| 13 | Sample rate ($\ge 250$ kS/s floor frozen), resolution, anti-alias design, timing measurements | Metrology gate |
+| 14 | Per-sphere thermal coefficients, settling times in vacuum, sensor-to-shell relationships, numeric differential-gradient halt threshold | Metrology gate / LOC-1A |
+| 15 | Numeric GUM uncertainty budget for $\lambda$, including gradient, synchronization, positioning, $\Delta p$, window-subtraction, magnetic, and residual epoch terms | LOC-1A filing |
+| 16 | Numeric acceptance thresholds for every control in §7, including all thresholds carried as TBD from the prior draft | LOC-1A filing |
+| 17 | SESOI $\delta$ — not frozen — set only after qualification paired-difference variance, swap drift, and demonstrated systematics floor are known, with justification and margin over that floor | LOC-1A filing |
+| 18 | Paired-difference and block-level variance, design effect, $\alpha_{\mathrm{NHST}}$/$\alpha_{\mathrm{TOST}}$, power for both decisions incl. inconclusive probability, final $N$ in epochs and blocks | LOC-1A filing |
+| 19 | Final kinematics-specific estimator implementation, block/missing/incomplete-block/variance rules, fit bounds, exclusion rules, synthetic-data validation (architecture and §3 defaults recommended for sign-off; implementation/numerics gated) | LOC-1A filing |
+| 20 | Randomization procedure/seed custody, allocation concealment, blinding implementation, key custody, operator/analyst roles (randomization/blinding architecture frozen, §7) | LOC-1A filing |
+| 21 | Independent re-costing from vendor quotes by category after design freeze; budget adjusted to the design and staged funding revised (earlier $10k/$50k figures superseded, not a design constraint) | Procurement |
+| 22 | Formal LOC-1A OSF update filing | Confirmatory data collection |
+| 23 | Laboratory, platform, instrument, and funding access in writing ($0 raised, none owned or built) | Relevant qualification gate |
+| 24 | Independent replication plan, artifacts, and site; null/equivalence/inconclusive publication commitment (§10 Gate 11) | Interpretation of any candidate residual; publication regardless of outcome |
+
+## References
+
+- Lamb, H. (1882). On the vibrations of an elastic sphere. *Proceedings of the London Mathematical Society*, s1-14, 50–56. DOI: 10.1112/plms/s1-14.1.50.
+- JCGM 100:2008. *Evaluation of measurement data — Guide to the expression of uncertainty in measurement.* Joint Committee for Guides in Metrology.
+- Lakens, D. (2017). Equivalence tests: A practical primer for t tests, correlations, and meta-analyses. *Social Psychological and Personality Science*, 8(5), 503–513. DOI: 10.1177/1948550617697177.
+- Lakens, D., Scheel, A. M., & Isager, P. M. (2018). Equivalence testing for psychological research: A tutorial. *Advances in Methods and Practices in Psychological Science*, 1(2), 259–269. DOI: 10.1177/2515245918770963.
+- Hurlbert, S. H. (1984). Pseudoreplication and the design of ecological field experiments. *Ecological Monographs*, 54(2), 187–211.
+- IEEE Std 299-2006. *IEEE Standard Method for Measuring the Effectiveness of Electromagnetic Shielding Enclosures.* https://standards.ieee.org/ieee/299/493
+- IEEE Std 299.1-2013. *IEEE Standard Method for Measuring the Shielding Effectiveness of Enclosures and Boxes Having All Dimensions between 0.1 m and 2 m.* https://standards.ieee.org/ieee/299.1/4061
+- ISO 16063-41:2011. *Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers.* https://www.iso.org/standard/40381.html
+- Riley, W. J., & Howe, D. A. (2008). *Handbook of Frequency Stability Analysis.* NIST Special Publication 1065. https://www.nist.gov/publications/handbook-frequency-stability-analysis
+- Outgassing rate comparison of seven geometrically similar vacuum chambers of different materials and heat treatments. *Journal of Vacuum Science and Technology A* (2021), via NIST. https://www.NIST.gov/publications/outgassing-rate-comparison-seven-geometrically-similar-vacuum-chambers-different
+- Sefa, M., Fedchak, J., & Scherschligt, J. (2017). Investigations of medium-temperature bakes to achieve low outgassing rates in stainless steel ultra-high vacuum chambers. *Journal of Vacuum Science and Technology A*, via NIST. https://www.nist.gov/node/1258496
+- Chiggiato, P. (CERN). *Outgassing of vacuum materials and its reduction.* https://indico.cern.ch/event/264020/attachments/467855/648233/SEMINAR_OUTGASSING-2004-06-17-PChiggiato.pdf
+- Baglin, V. (CERN). *Vacuum Systems* lecture. https://indico.cern.ch/event/977332/contributions/4116423/attachments/2189661/3702937/Lecture%202%20Vacuum%20Systems%20-%20V%20Baglin%20-%20JUAS%202021%20-%2017%20feb%202021%20with%20complementary%20info.pdf
+- Passive performance, analysis, and upgrades of a 1-ton seismic attenuation system. *Classical and Quantum Gravity.* https://iopscience.iop.org/article/10.1088/1361-6382/aa5e1f
+- IEEE Technology Navigator. *Synchronization* (IEEE 1588 Precision Time Protocol; GPS-disciplined oscillators). https://technav.ieee.org/topic/synchronization/
+
+---
+
+**End of SPHERE-WP-001 v2.3 final candidate — pending author exact-text sign-off; not yet a release.**
