@@ -9,7 +9,7 @@ Items below require human verification, legal/statistical sign-off, external cre
 ## Priority 0 — Verification Required Before Public Release / Merge
 
 1. **Delaware LLC File Number & Public EIN Check (`transparency/index.html` history)**:
-   - Commit `74401d71` (2026-10-24) published `File No. 2358393; EIN 43-2602592` on `/transparency/`.
+   - Commit `74401d71` (2026-10-24) published `File No. 2358393; EIN [REDACTED-TAX-ID]` on `/transparency/`.
    - **Red flag 1**: `2358393` is identically the first 7 digits of Zenodo DOI `10.5281/zenodo.23583932`, strongly suggesting a copy-paste error rather than an authenticated Delaware Division of Corporations file number.
    - **Red flag 2**: `SPHERE-WP-001-v1.6.docx` explicitly states corporate records were not agency-authenticated and keeps the IRS CP575G EIN private (`AGENTS.md` Rule 5 also bars publishing sensitive identifiers).
    - **Action taken in PR**: Removed the unverified File No. and EIN from public HTML while retaining `SPHERE Research, LLC (Delaware LLC, formed October 23, 2026)`.

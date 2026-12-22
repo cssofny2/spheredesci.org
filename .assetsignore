@@ -47,3 +47,14 @@ templates
 # Exact-match template test route must be published (noindex via _headers)
 !temp2/
 !temp2/index.html
+# Legacy staging/internal artifacts — never publish if restored locally
+reva
+revb
+revc
+revd
+cybo
+SEO
+project_sphere_landing_page*.html
+locational_variable_empirical_analysis.html
+DeSci Implementation Roadmap.md
+@spheredesci.org primary website @spheredesci.org.pdf
