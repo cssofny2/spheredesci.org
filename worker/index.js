@@ -434,6 +434,7 @@ export default {
         return fail(500, "Unable to load analytics.");
       }
     }
+    if (url.pathname === "/vote" || url.pathname.startsWith("/vote/") || url.pathname.startsWith("/api/vote/")) return fail(410, "Logo voting is closed.");
     const m = url.pathname.match(/^\/api\/vote\/([a-z0-9-]+)\/(state|ballot|remix\/generate|remix\/submit)$/);
     if (m && PROJECTS[m[1]]) {
       const [, project, action] = m;
