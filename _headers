@@ -64,3 +64,7 @@
 # Temp template test — never index.
 /temp/*
   X-Robots-Tag: noindex, nofollow
+
+# Temp2 exact-match template test — never index.
+/temp2/*
+  X-Robots-Tag: noindex, nofollow

@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://spheredesci.org";
 const FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml" />';
-const SKIP = new Set(["node_modules", ".git", ".github", "tools", "data", "content", "worker", "migrations", "admin", "docs"]);
+const SKIP = new Set(["node_modules", ".git", ".github", "tools", "data", "content", "worker", "migrations", "admin", "docs", "temp2"]);
 
 // The site is published in one language. Each indexable page declares itself as
 // the English version and as the x-default fallback, pointing at its canonical

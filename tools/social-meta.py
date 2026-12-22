@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://spheredesci.org"
 DEFAULT_IMAGE = SITE + "/assets/brand/og-image.png?v=2"
 DEFAULT_ALT = "Project S.P.H.E.R.E. copper sphere resonance research"
-SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs"}
+SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs", "temp2"}
 
 
 def social_tags(title, description, url, image=DEFAULT_IMAGE, og_type="website", alt=DEFAULT_ALT):

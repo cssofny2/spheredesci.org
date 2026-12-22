@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SKIP = new Set(['.git', '.github', '.impeccable', '.wrangler', 'node_modules', 'tools', 'data', 'content', 'worker', 'migrations', 'docs', 'panton.html']);
+const SKIP = new Set(['.git', '.github', '.impeccable', '.wrangler', 'node_modules', 'tools', 'data', 'content', 'worker', 'migrations', 'docs', 'temp2', 'panton.html']);
 
 const meta = JSON.parse(fs.readFileSync(path.join(root, 'data', 'program-metadata.json'), 'utf8'));
 const profiles = JSON.parse(fs.readFileSync(path.join(root, 'data', 'entity-profiles.json'), 'utf8'));
