@@ -43,7 +43,7 @@ a{color:var(--cyan)}a:hover{color:#8ff7e6}:focus-visible{outline:3px solid var(-
 header.site{position:sticky;top:0;z-index:50;background:rgba(5,7,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:1.2rem;padding:.65rem 0}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.14em}
-.brand img{width:44px;height:44px;object-fit:contain}
+.brand img{width:41px;height:44px;object-fit:contain;flex:0 0 auto}
 .brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--faint);font-size:.68rem}
 nav.pillars{margin-left:auto;display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap}
 nav.pillars a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
@@ -117,7 +117,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 .foot-brand img{width:120px;height:auto}
 .legal{color:var(--faint);font-size:.88rem;margin-top:2.4rem;border-top:1px solid rgba(148,197,255,.12);padding-top:1.4rem}
 @media (max-width:980px){.hero-grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.steps{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}nav.pillars{display:none}details.mob{display:block}}
-@media (max-width:600px){.grid3,.grid2,.steps,.form-row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:2.6rem}.brand small{display:none}}
+@media (max-width:600px){.grid3,.grid2,.steps,.form-row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:2.6rem}.brand small{display:none}.brand{min-height:44px;gap:.55rem}.nav{gap:.7rem}details.mob summary{min-height:44px;display:flex;align-items:center}details.mob a{display:flex;align-items:center;min-height:44px;padding:.5rem 0}.foot-brand img{width:150px;max-width:60vw}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 <script type="application/ld+json">
@@ -139,7 +139,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 <header class="site">
   <div class="wrap nav">
     <a class="brand" href="/" aria-label="Project S.P.H.E.R.E. home">
-      <img src="/favicon.svg" alt="" width="44" height="44">
+      <img src="/assets/brand/sphere-cube-transparent.svg" alt="" width="41" height="44">
       <span>S.P.H.E.R.E.<small>SPHERE Research, LLC</small></span>
     </a>
     <nav class="pillars" aria-label="Primary">
@@ -364,7 +364,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E. — Spatial Positioning Harmonic Empirical Resonance Experiment" width="240" height="126" loading="lazy">
+        <img src="/assets/brand/sphere-lockup-cube-dark.svg" alt="S.P.H.E.R.E. — Spatial Positioning Harmonic Empirical Resonance Experiment" width="240" height="126" loading="lazy">
         <p class="note">Project S.P.H.E.R.E. is operated by SPHERE Research, LLC, Rochester, NY. Founder: Michael P. Goodman (<a href="https://orcid.org/0009-0008-3796-5857">ORCID 0009-0008-3796-5857</a>).</p>
       </div>
       <nav aria-label="Explore">
