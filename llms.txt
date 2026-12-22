@@ -13,7 +13,7 @@
 
 ## Core Experiment & Specification
 
-- [Home](https://spheredesci.org/): Plain-language overview, readiness roadmap, FAQ, and expression-of-interest form.
+- [Home](https://spheredesci.org/): "Does every object contain its location?" Plain-language overview with six ways in — Understand, Virtual Lab simulator (lab.spheredesci.org, synthetic), Protocol LOC-1, whitepaper v2.3.1, Learn, and Project — plus FAQ and review-request form.
 - [Protocol LOC-1](https://spheredesci.org/protocol/): Registered dual-sphere Phase 1 differential resonance design, endpoints, and OSF record.
 - [Synchronized Four-Object Measurement Proposal](https://spheredesci.org/protocol/synchronized-four-object-frequency-measurement/): Proposed Phase 2 simultaneous readout and shared timebase extension.
 - [Technical Whitepaper v2.3.1](https://spheredesci.org/whitepaper/): Full metrology, GUM uncertainty analysis, control matrix, Draft Amendment LOC-1A, independent Track ANT-B-01, and appendices. Archived at Zenodo DOI 10.5281/zenodo.25469288.
