@@ -1,3 +1,5 @@
+![Project S.P.H.E.R.E.](assets/brand/sphere-banner-navy.svg)
+
 # Project S.P.H.E.R.E.
 
 **Spatial Positioning Harmonic Empirical Resonance Experiment**
