@@ -521,7 +521,10 @@
     .hero__emblem-wrap::before {
       content: "";
       position: absolute;
-      inset: 14px;
+      /* Cube apex sits 3.54% below the loop frame top (17/480px measured);
+         inset the background sphere glow by the same amount so the top of
+         the cube logo lines up exactly with the top of the sphere graphic. */
+      inset: 3.54%;
       border-radius: 50%;
       background: radial-gradient(circle, var(--glow-a), var(--glow-b) 60%, transparent 100%);
       filter: blur(34px);
