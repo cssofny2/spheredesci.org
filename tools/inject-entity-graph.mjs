@@ -188,7 +188,9 @@ function injectRecordsCss(html) {
 for (const file of walk(root)) {
   const before = fs.readFileSync(file, 'utf8');
   if (!before.includes('</head>')) continue;
-  const after = injectRecordsCss(injectFooter(injectLd(before)));
+  const rel = path.relative(root, file).split(path.sep).join('/');
+  // Interactive audit dashboard has its own light footer; dark footer-records chrome breaks its layout.
+  const after = rel === 'research/loc-1-audit/index.html' ? injectLd(before) : injectRecordsCss(injectFooter(injectLd(before)));
   if (after !== before) {
     fs.writeFileSync(file, after);
     changed++;

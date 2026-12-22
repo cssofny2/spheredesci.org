@@ -1045,7 +1045,7 @@ async function readLegacyResearch(generatedSlugs) {
   const entries = await readdir(dir, { withFileTypes: true });
   const pages = [];
   for (const entry of entries.filter((item) => item.isDirectory()).sort((a, b) => a.name.localeCompare(b.name))) {
-    if (["archive", "authors", "category", "library", "tag"].includes(entry.name)) continue;
+    if (["archive", "authors", "category", "library", "tag", "loc-1-audit"].includes(entry.name)) continue; // interactive dashboard, not a legacy article: no article chrome injection
     if (generatedSlugs.has(entry.name)) continue;
     const file = path.join(dir, entry.name, "index.html");
     let html;
