@@ -4,7 +4,7 @@ Publication SEO is generated from MDX frontmatter and verified during `npm run v
 
 ## Per-article output
 
-The build emits a unique title, description, canonical URL, robots directive, Open Graph and Twitter metadata, article dates and authors, publication image, keywords, and JSON-LD. Research articles include Article and BlogPosting types, WebPage, BreadcrumbList, Organization, WebSite/SearchAction, author identity, and FAQPage only when FAQ content is present.
+The build emits a unique title, description, canonical URL, robots directive, Open Graph and Twitter metadata, article dates and authors, publication image, keywords, and JSON-LD. Research articles include Article and BlogPosting types, WebPage, BreadcrumbList, Organization, WebSite/SearchAction, author identity. FAQ content renders as visible text only — no `FAQPage` JSON-LD is emitted (owner gate; rich results deprecated).
 
 Set `seoTitle`, `seoDescription`, and `seoKeywords` when a focused search snippet is useful. Keep descriptions accurate, readable, and consistent with the page. The canonical URL must equal the page's official URL; alternate canonical destinations are rejected to avoid accidental duplicate or off-site canonicals. Use local images so the build remains deterministic and rights can be reviewed.
 
@@ -39,7 +39,7 @@ If translated sections launch, add their language codes to `HREFLANG` in the scr
 
 ## GEO blocks, FAQ schema and social tags
 
-- `data/geo.json` + `python3 tools/build-geo.py` inject the key-facts summary (`.geo-summary`) and the reusable FAQ section (`faq_section()` emits visible `<details>` plus a matching `FAQPage` node). `faqs_from_page` derives the schema from a page's existing `faq-item` blocks. Keep every bullet hypothesis/proposal framed.
+- `data/geo.json` + `python3 tools/build-geo.py` inject the key-facts summary (`.geo-summary`) and the reusable FAQ section (`faq_section()` emits visible `<details>` only, no `FAQPage` node). `faqs_from_page` derives visible FAQs from a page's existing `faq-item` blocks and strips any legacy `FAQPage` node. Keep every bullet hypothesis/proposal framed.
 - `python3 tools/social-meta.py` fills any missing Open Graph / Twitter Card tags and falls back to `assets/brand/og-image.png`; existing values are never overwritten. `social_tags()` can be imported by other generators.
 - `npm run build` runs all three in order. Run them after `build-directory.py`, `build-vl.py` and `build-whitepaper.mjs`, which regenerate pages.
 - Interaction analytics (whitepaper, GitHub, SPHEREVL, outbound links, FAQ opens) are aggregate daily counts in `analytics_events` (migration 0004); add `data-track=\"event-name\"` to a link to override its classification.

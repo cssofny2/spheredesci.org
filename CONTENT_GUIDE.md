@@ -62,7 +62,7 @@ Suggested categories: Research Updates, Experimental Protocols, Metrology, Physi
 
 ## Writing and research integrity
 
-Describe pre-launch work as a hypothesis, proposal, plan, or educational explainer. Do not report measurements, datasets, preregistrations, reviews, or funding totals unless the corresponding record exists. The published LOC-1 preregistration is at [OSF](https://osf.io/5b6mj/overview); its existence does not imply measurements or results. Keep protocol and research pages labeled Draft or Proposed where appropriate. SPHEREVL is an educational simulation and must not be described as measurements or scientific validation.
+Describe pre-launch work as a hypothesis, proposal, plan, or educational explainer. Do not report measurements, datasets, preregistrations, reviews, or funding totals unless the corresponding record exists. The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj/overview) and the actual LOC-1 preregistration is [osf.io/pd3st](https://osf.io/pd3st) — do not cite the project page as the preregistration; its existence does not imply measurements or results. Whitepaper v2.3.1: Zenodo DOI 10.5281/zenodo.25469288 (10.5281/zenodo.23583932 is v1.0 only). Keep protocol and research pages labeled Draft or Proposed where appropriate. SPHEREVL is an educational simulation and must not be described as measurements or scientific validation.
 
 Use original prose and cite sources next to the claims they support. Never fabricate citations, authors, instrument specifications, results, or quotations. Link only to HTTPS or site-relative citation URLs. Do not submit production forms as part of testing.
 
@@ -112,3 +112,21 @@ npm run verify
 ```
 
 The build reports the source file for invalid frontmatter, citation references, component usage, or generated output. Verify local links and visible copy in the preview; never submit site forms in tests.
+
+## MDX math and braces (build-breaking — read before writing equations)
+
+Start from `templates/research-article.mdx.template`. MDX parses `{...}` in
+prose as a JavaScript expression. TeX-style subscripts in prose such as
+`R_{fluid(omega)` or a bare `frac{...}` make the acorn parser fail
+(`tools/build-publication.mjs`, Cloudflare build, 2026-12-21; fixed in
+PR #145). Rules:
+
+- Prose and code spans: plain subscripts only, e.g. `` `R_fluid(omega)` ``,
+  `` `Q_rad` ``, `` `f_0` ``. No `_{...}` outside an `Equation` component.
+- TeX belongs only inside `<Equation latex="..." label="..." />`, with
+  backslashes escaped for MDX attributes as in existing articles.
+- Never write bare `frac{`; use `\\frac{...}{...}` inside `Equation` only.
+- `faqs` frontmatter renders visible FAQ text only. Never emit `FAQPage`
+  JSON-LD (owner gate in AGENTS.md).
+- `tools/publication/mdx-braces.test.mjs` (part of `npm test`) fails on
+  `_{` outside `Equation`/code fences and on bare `frac{` in publication MDX.
