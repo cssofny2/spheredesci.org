@@ -43,3 +43,7 @@ GEMINI.md
 .mcp.json
 .editorconfig
 templates
+
+# Exact-match template test route must be published (noindex via _headers)
+!temp2/
+!temp2/index.html
