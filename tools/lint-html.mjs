@@ -118,7 +118,7 @@ export function lintPage(html, rel) {
       const inner = linkMatch[2];
       const href = (attr(`<a ${attrs}>`, "href") || "").trim();
       if (!href || /^(?:mailto:|tel:|javascript:|#)/i.test(href)) continue;
-      if (/^https?:\/\//i.test(href) && !href.startsWith("https://spheredesci.org")) continue;
+      if (/^https?:\/\//i.test(href) && (() => { try { return new URL(href).hostname !== "spheredesci.org"; } catch { return true; } })()) continue;
       if (href.startsWith("//")) continue;
       const text = inner.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
       const imgAlt = [...inner.matchAll(/<img\b[^>]*>/gi)].map((m) => (attr(m[0], "alt") || "").trim()).find(Boolean) || "";
@@ -187,7 +187,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       const isNoindex = /<meta\b[^>]*name=["']robots["'][^>]*noindex/i.test(html);
       if (!isNoindex) {
         const h1 = stripNonContent(html).match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]
-          ?.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/gi, " ")
+          ?.replace(/<[^>]+>/g," ").replace(/&nbsp;/gi," ").replace(/&amp;/g,"&")
           .replace(/\s+/g, " ").trim().toLowerCase();
         if (h1) {
           if (seenH1s.has(h1)) errors.push(`${rel}: duplicate <h1> also used by ${seenH1s.get(h1)}`);
