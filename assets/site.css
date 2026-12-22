@@ -619,3 +619,15 @@ body{background:var(--paper);color:var(--ink)}
 
 
 .footer-logo{width:56px;height:auto;display:block;margin-bottom:.75rem}
+
+/* Mobile logo/touch targets (2026-12-22): official twin-cube lockup, navy-text variant via bright.css on light nav */
+@media(max-width:640px){
+  .site-nav-inner{padding:.5rem 1rem;gap:.6rem}
+  .nav-brand{min-height:44px}
+  .site-nav .nav-logo{width:min(138px,44vw);height:auto}
+  .nav-icon-btn{width:44px;height:44px}
+  .mobile-actions{gap:.4rem}
+  .footer-logo{width:64px;height:auto}
+}
+
+.footer-logo{content:url("/assets/brand/sphere-cube-transparent.svg")}
