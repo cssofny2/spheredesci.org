@@ -420,6 +420,8 @@ export default {
       return Response.redirect(new URL("/resources/equipment/", url.origin), 301);
     }
     if (url.pathname.startsWith(MEDIA_PREFIX)) return serveMedia(req, env);
+    // Logo voting closed 2026-12-21: concept archive is not served.
+    if (url.pathname.startsWith("/assets/vote/")) return fail(410, "Logo voting is closed.");
     const cubeLoop = serveCubeLoop(req, url.pathname);
     if (cubeLoop) return cubeLoop;
     const brand = serveBrandAsset(url.pathname);

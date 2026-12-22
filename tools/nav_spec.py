@@ -341,7 +341,7 @@ def render_nav(current: str | None = None, include_skip: bool = True) -> str:
         '<nav class="site-nav" aria-label="Main navigation">\n'
         '<div class="site-nav-inner">\n'
         '<a class="nav-brand" href="/" aria-label="Project S.P.H.E.R.E. home">'
-        '<img class="nav-logo" src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E." width="435" height="136"></a>\n'
+        '<img class="nav-logo" src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E." width="420" height="176"></a>\n'
         f'<div class="nav-links">{"".join(desktop_groups)}'
         f'<a class="nav-vl" href="/vl/"{vl_cur}>{_ico("ni-vl", 20, "ni nav-vl-ico")}<span>Visual Lab</span></a>'
         '</div>\n'
@@ -376,7 +376,7 @@ def render_nav(current: str | None = None, include_skip: bool = True) -> str:
 
 
 FOOTER_HTML = '''<footer class="site-footer"><div class="footer-inner"><div class="footer-grid">
-<div><p class="footer-name">Project S.P.H.E.R.E.</p><p>Spatial Positioning Harmonic Empirical Resonance Experiment</p>
+<div><img class="footer-logo" src="/assets/brand/sphere-mark-transparent.webp" alt="" width="56" height="60" loading="lazy"><p class="footer-name">Project S.P.H.E.R.E.</p><p>Spatial Positioning Harmonic Empirical Resonance Experiment</p>
 <p>Staged, open experimental research program.<br>Protocol LOC-1 registered on OSF; pre-results.</p><p>Operated by SPHERE Research, LLC &middot; Founded by Michael P. Goodman</p></div>
 <div><h3>Experiment &amp; Library</h3><a href="/protocol/">Protocol LOC-1</a><a href="/whitepaper/">Whitepaper (v2.3.1)</a><a href="/research/independent-reviewer-brief/">For Physicists &amp; Reviewers</a><a href="/resources/">Resources &amp; hardware</a><a href="/vl/">Visual Lab (SPHEREVL)</a><a href="/research/">Research journal</a><a href="/research/library/">Research Library</a><a href="/knowledge/">Knowledge base</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a></div>
 <div><h3>Governance</h3><a href="/about/">About S.P.H.E.R.E.</a><a href="/transparency/">Budget &amp; transparency</a><a href="/charter/">Research charter</a><a href="/updates/">Project updates</a><a href="/changelog/">Site changelog</a><a href="/faq/">Questions &amp; answers</a><a href="/privacy/">Privacy notice</a><a href="https://github.com/cssofny2/spheredesci.org" rel="noopener noreferrer">GitHub repository</a></div>

@@ -118,8 +118,12 @@ This is a pre-launch research project. Copy must stay honest about that.
   [`SPHERE-ADDRESS-STANDARD.md`](SPHERE-ADDRESS-STANDARD.md):
   `https://spheredesci.org`, `https://spheredesci.org/vl`, `https://lab.spheredesci.org`.
 - Contact address used by the forms: `contact@spheredesci.org`.
-- Palette: Deep Space `#05070a`, Copper `#c86b3c` / `#e49b73`, Signal Cyan
-  `#22d3ee`, Frost `#e2e8f0`. Brand files are in `assets/brand/`.
+- Palette: Deep Space `#05070a`, Signal Cyan `#22d3ee`, Frost `#e2e8f0`.
+  Official logo (2026-12-22): twin wireframe spheres in a glass cube;
+  brand files in `assets/brand/`, rasters Worker-served from
+  `worker/brand.js`. Use the transparent lockup/mark where the
+  background varies (white text on dark, navy text on light); the
+  retired copper-cube mark must not reappear.
 
 ## Where things come from
 

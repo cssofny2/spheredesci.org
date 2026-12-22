@@ -18,7 +18,7 @@ SITE = "https://spheredesci.org"
 TZ = ZoneInfo("America/New_York")
 MAIL = "contact@spheredesci.org"
 PUBLISHED = "2026-10-09"
-OG = f"{SITE}/assets/brand/og-image.png?v=2"
+OG = f"{SITE}/assets/brand/sphere-og-card-1200x630-navy.webp"
 
 
 def esc(s): return html.escape(str(s), quote=True)
