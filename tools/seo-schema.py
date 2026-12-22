@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://spheredesci.org"
-SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "docs"}
+SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "docs", "temp2"}
 
 _META = json.loads((ROOT / "data" / "program-metadata.json").read_text(encoding="utf-8"))
 _PROFILES = json.loads((ROOT / "data" / "entity-profiles.json").read_text(encoding="utf-8"))

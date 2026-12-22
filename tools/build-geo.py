@@ -132,7 +132,7 @@ def process(route, cfg, check):
 
 def ensure_analytics(check):
     changed = 0
-    skip = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs"}
+    skip = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs", "temp2"}
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT)
         if rel.parts[0].startswith(".") or rel.parts[0] in skip or rel.name == "panton.html" or rel.parts[:2] == ("projects", "panton"):
