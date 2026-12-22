@@ -1,0 +1,30 @@
+---
+title: "Vibration isolation"
+description: "Passive and active mechanical decoupling systems that attenuate seismic motion, floor vibrations, and acoustic noise from coupling into precision metrology apparatus."
+slug: vibration-isolation
+category: Instrumentation
+tags: [vibration isolation, seismic noise, instrumentation, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-22
+updated: 2026-12-22
+related: [mounting-compliance, contact-stiffness, ldv, metrology, common-mode-rejection]
+keywords:
+  - vibration isolation
+  - seismic noise
+  - active damping
+  - platform isolation
+  - precision metrology
+---
+
+**Vibration isolation** is the process of decoupling a sensitive experimental apparatus from dynamic mechanical disturbances in its surrounding environment. These disturbances include floor vibrations, low-frequency seismic waves (such as ocean-driven microseisms between 0.1 Hz and 1 Hz), acoustic sound pressure, and cultural vibration from building utilities or personnel motion.
+
+In precision resonance metrology, unmitigated vibration degrades measurement fidelity through multiple coupling pathways. Base acceleration modulates normal contact forces at the mechanical supports holding a test specimen, dynamically varying localized [contact stiffness](/glossary/contact-stiffness/) and perturbing natural eigenfrequencies. Furthermore, relative motion between an optical readout sensor—such as a [Laser Doppler Vibrometer (LDV)](/glossary/ldv/)—and the test body introduces spurious Doppler velocity signals and optical speckle phase noise.
+
+Vibration isolation systems fall into two primary classes:
+
+1. **Passive Isolation:** Utilizes elastic compliant elements (springs, pendulums, elastomeric dampers, or negative-stiffness mechanisms) that act as mechanical low-pass filters. Above the system natural frequency `f_n`, vibration transmission rolls off at -40 dB per decade for a single stage. However, passive stages amplify ground motion at their own suspension resonance.
+2. **Active Isolation:** Employs inertial sensors (geophones, seismometers, or low-noise accelerometers) and feedback actuators (voice coils or piezo transducers) to measure platform motion and apply equal-and-opposite counter-forces. Active control damps suspension resonances without stiffening the high-frequency isolation slope.
+
+In Protocol LOC-1, the proposed twin controlled experimental platforms incorporate multi-stage seismic isolation and in-vacuum active damping. Synchronized triaxial vibration logging monitors residual motion at both platform stations to ensure common-mode rejection and enforce pre-registered seismic veto criteria. See our research article on [seismic vibration isolation and active platform damping in resonator metrology](/research/seismic-vibration-isolation-resonator-metrology/) and our analysis of [mounting compliance](/research/mounting-compliance-spherical-resonator-metrology/).
+
+Related: [Mounting compliance](/glossary/mounting-compliance/), [Contact stiffness](/glossary/contact-stiffness/), [Laser Doppler vibrometer (LDV)](/glossary/ldv/), and [Common-mode rejection](/glossary/common-mode-rejection/).

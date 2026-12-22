@@ -28,10 +28,11 @@ seoKeywords:
   - thermal drift suppression
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-17
-updatedDate: 2026-12-20
+updatedDate: 2026-12-22
 status: proposed
 canonicalUrl: https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/
 relatedArticles:
+  - seismic-vibration-isolation-resonator-metrology
   - rf-galvanic-isolation-resonator-metrology
   - gas-loading-spherical-resonator-damping
   - mounting-compliance-spherical-resonator-metrology
@@ -192,7 +193,7 @@ To systematically control ambient drift, the measurement design must evaluate ta
 | --- | --- | --- | --- | --- | --- |
 | Ambient enclosure temperature | `0.20 K` (peak-to-peak) | `-100 ppm/K` (modulus softening) | `20 ppm` (`2 × 10^(-5)`) | `≥ 50 dB` (`316×`) | `≤ 0.063 ppm` (`6.3 × 10^(-8)`) |
 | Barometric pressure / gas loading | `± 1.5 kPa` (weather front) | `+0.15 ppm/kPa` (air mass loading) | `0.23 ppm` (`2.3 × 10^(-7)`) | `≥ 34 dB` (`50×`) | `≤ 0.005 ppm` (`4.6 × 10^(-9)`) |
-| Enclosure floor vibration | `5 × 10^(-3) m/s^2` (microseisms) | Support coupling dependent | `0.05 ppm` (`5 × 10^(-8)`) | `≥ 40 dB` (`100×`) | `≤ 0.0005 ppm` (`5 × 10^(-10)`) |
+| Enclosure floor vibration | `5 × 10^(-3) m/s^2` ([seismic noise](/research/seismic-vibration-isolation-resonator-metrology/)) | Support coupling dependent | `0.05 ppm` (`5 × 10^(-8)`) | `≥ 40 dB` (`100×`) | `≤ 0.0005 ppm` (`5 × 10^(-10)`) |
 | Shared reference clock drift | `1 × 10^(-9)` (uncalibrated base) | `1.0 ppm/ppm` (direct timebase) | `0.001 ppm` (`1 × 10^(-9)`) | `≥ 60 dB` (`1000×`) | `≤ 1 × 10^(-12)` |
 
 As the budget demonstrates, temperature drift is the overwhelming contributor to unmitigated resonance instability. Suppressing temperature drift to the parts-per-billion regime requires both aggressive thermal enclosure isolation (reducing `X_(cm)`) and tight sensitivity matching (ensuring `CMRR ≥ 50 dB`).
@@ -230,6 +231,8 @@ Temperature and handling can affect several contributions together, so their cov
 In the SPHEREVL interactive 3D simulator, virtual dual-sphere resonators can be modeled with mathematically perfect symmetry and zero spatial gradient. In physical laboratory metrology, however, symmetry is always approximate, and every claimed rejection ratio must be demonstrated through empirical calibration data.
 
 Project S.P.H.E.R.E. remains strictly at the readiness and proposal stage. No physical measurements, calibration datasets, stability curves, or experimental results currently exist. The registered [Protocol LOC-1 on OSF](https://osf.io/5b6mj/overview) remains the governing baseline for any confirmatory campaign. By formalizing common-mode rejection, identifying its physical failure modes, and specifying rigorous qualification protocols, the project ensures that any future empirical test will stand on sound metrological foundations.
+
+Related research: [Seismic vibration isolation and active platform damping in precision resonator metrology](/research/seismic-vibration-isolation-resonator-metrology/).
 
 Related research: [Mounting compliance and contact mechanics in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/).
 
