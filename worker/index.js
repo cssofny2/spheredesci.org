@@ -4,6 +4,7 @@
 import { MEDIA_PREFIX, serveMedia } from "./media.js";
 import { PROJECTS } from "./projects.js";
 import { sanitizeSvg } from "./sanitize.js";
+import { serveBrandAsset } from "./brand.js";
 
 export const LAB_TARGET = "https://sphere-control-room-v2.vercel.app/#/dashboard";
 
@@ -418,6 +419,8 @@ export default {
       return Response.redirect(new URL("/resources/equipment/", url.origin), 301);
     }
     if (url.pathname.startsWith(MEDIA_PREFIX)) return serveMedia(req, env);
+    const brand = serveBrandAsset(url.pathname);
+    if (brand) return brand;
     if (url.pathname === "/api/analytics/event") {
       try {
         return await analyticsEvent(req, env);

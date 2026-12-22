@@ -16,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://spheredesci.org"
-DEFAULT_IMAGE = SITE + "/assets/brand/og-image.png?v=2"
-DEFAULT_ALT = "Project S.P.H.E.R.E. copper sphere resonance research"
+DEFAULT_IMAGE = SITE + "/assets/brand/sphere-og-card-1200x630-navy.webp"
+DEFAULT_ALT = "S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"
 SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs", "temp2"}
 
 
@@ -52,9 +52,16 @@ def get_meta(page, key):
     return m.group(1) if m else None
 
 
+LEGACY_IMAGE = SITE + "/assets/brand/og-image.png?v=2"
+LEGACY_ALT = "Project S.P.H.E.R.E. copper sphere resonance research"
+
+
 def process(path):
     page = path.read_text(encoding="utf-8")
     original = page
+    # Brand refresh 2026-12-22: point legacy default share image/alt at the
+    # twin-cube OG card. Page-specific images are untouched.
+    page = page.replace(LEGACY_IMAGE, DEFAULT_IMAGE).replace(LEGACY_ALT, DEFAULT_ALT)
     title = re.search(r"<title>(.*?)</title>", page, re.S)
     desc = get_meta(page, "description")
     canonical = re.search(r'<link rel="canonical" href="([^"]+)"', page)

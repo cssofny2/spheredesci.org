@@ -31,7 +31,7 @@ const NODES = [
     url: 'https://spheredesci.org/',
     logo: {
       '@type': 'ImageObject',
-      url: 'https://spheredesci.org/assets/brand/sphere-icon-512.png',
+      url: 'https://spheredesci.org/assets/brand/sphere-icon-512.webp',
       width: 512,
       height: 512,
     },
