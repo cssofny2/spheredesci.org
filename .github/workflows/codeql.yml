@@ -1,18 +1,37 @@
 name: CodeQL
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/codeql.yml"
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
   pull_request:
     branches:
       - main
     paths:
       - ".github/workflows/codeql.yml"
-      - "tools/**"
-      - "worker/**"
+      - "**/*.js"
+      - "**/*.mjs"
+      - "**/*.cjs"
+      - "**/*.jsx"
+      - "**/*.ts"
+      - "**/*.tsx"
   schedule:
     - cron: "23 7 * * 1"
 
 permissions:
   contents: read
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   analyze:
