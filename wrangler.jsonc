@@ -5,7 +5,14 @@
   "compatibility_date": "2026-09-30",
   "preview_urls": true,
   "observability": {
-    "enabled": true
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": true,
+      "persist": true
+    }
   },
   "build": {
     "command": "npm ci && npm run build"
