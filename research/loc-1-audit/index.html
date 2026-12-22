@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOC-1 Theory Audit (internal draft review, 2026-12-22) | Project S.P.H.E.R.E.</title>
+<meta name="description" content="Internal audit of the LOC-1 location-frequency theory draft: fabrication HOLD, pre-results, zero physical data, exclusion bounds, confounds, and interactive metrology tools.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://spheredesci.org/research/loc-1-audit/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Project S.P.H.E.R.E.">
+<meta property="og:title" content="LOC-1 Theory Audit (internal draft review, 2026-12-22)">
+<meta property="og:description" content="Fabrication HOLD. Pre-results, zero physical data. Internal audit lenses, exclusion bounds, and metrology tools.">
+<meta property="og:url" content="https://spheredesci.org/research/loc-1-audit/">
+<meta property="og:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LOC-1 Theory Audit (internal draft review, 2026-12-22)","url":"https://spheredesci.org/research/loc-1-audit/","isPartOf":{"@type":"WebSite","name":"Project S.P.H.E.R.E.","url":"https://spheredesci.org/"},"about":{"@type":"ResearchProject","name":"Protocol LOC-1"},"citation":["https://doi.org/10.5281/zenodo.25469288","https://osf.io/5b6mj/","https://osf.io/pd3st/"]}</script>
+
+
+<script src="chart.umd.min.js"></script>
+
+
+
+
+<style>
+html, body {
+    background-color: #F7F5F0;
+    color: #1E2326;
+    font-family: Inter, system-ui, sans-serif;
+    overflow-x: hidden;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 300px;
+    max-height: 400px;
+}
+.chart-container-tall {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 340px;
+    max-height: 400px;
+}
+.chart-container-radar {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+    height: 310px;
+    max-height: 390px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 340px;
+    }
+    .chart-container-tall {
+        height: 375px;
+    }
+    .chart-container-radar {
+        height: 350px;
+    }
+}
+.nav-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+.nav-scroll::-webkit-scrollbar-thumb {
+    background-color: #D2CBC0;
+    border-radius: 4px;
+}
+.tab-panel {
+    display: none;
+    animation: fadeSlide 0.24s ease-out;
+}
+.tab-panel.active {
+    display: block;
+}
+@keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.shell-ring {
+    border-radius: 9999px;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.formula-box {
+    font-family: "Source Serif 4", Georgia, serif;
+    letter-spacing: 0.01em;
+}
+input[type="range"] {
+    accent-color: #2A5C6B;
+}
+/* Static utility CSS generated for LOC-1 audit dashboard (no CDN). */
+*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}button,input,select{font:inherit;min-height:44px}button{cursor:pointer}a{color:#2A5C6B}:focus-visible{outline:3px solid #2A5C6B;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#1E2326;color:#fff;padding:.75rem 1rem;z-index:100}.skip-link:focus{left:0}
+.site-audit-header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:.6rem 1rem;background:#0B1220;color:#fff}
+.site-audit-header .brand{display:flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-weight:700;min-height:44px}
+.site-audit-header nav{display:flex;flex-wrap:wrap;gap:.25rem}.site-audit-header nav a{color:#E6EFF2;text-decoration:none;padding:.65rem .7rem;min-height:44px;display:inline-flex;align-items:center}
+.audit-banner{max-width:80rem;margin:1rem auto;padding:1rem 1.25rem;background:#FBF3E2;border:2px solid #8A6214;border-radius:1rem;color:#1E2326;line-height:1.6}
+.site-audit-footer{padding:1.5rem 1rem;text-align:center;color:#4B555B}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:640px){.audit-banner{margin:.5rem}table{display:block;overflow-x:auto}}
+.-mx-1{margin-left:-0.25rem;margin-right:-0.25rem}
+.accent-tealprof{accent-color:#2A5C6B}
+.antialiased{-webkit-font-smoothing:antialiased}
+.backdrop-blur-md{backdrop-filter:blur(12px)}
+.bg-alabaster{background-color:#FFFFFF}
+.bg-alabaster\/95{background-color:rgba(255,255,255,0.95)}
+.bg-copper\/20{background-color:rgba(156,74,46,0.2)}
+.bg-copperlight{background-color:#F9ECE7}
+.bg-linen{background-color:#EFECE5}
+.bg-linen\/70{background-color:rgba(239,236,229,0.7)}
+.bg-ochrelight{background-color:#FBF3E2}
+.bg-ochrelight\/70{background-color:rgba(251,243,226,0.7)}
+.bg-sagelight{background-color:#E8F2EC}
+.bg-slatequiet{background-color:#5F686E}
+.bg-teallight{background-color:#E6EFF2}
+.bg-teallight\/50{background-color:rgba(230,239,242,0.5)}
+.bg-teallight\/55{background-color:rgba(230,239,242,0.55)}
+.bg-teallight\/60{background-color:rgba(230,239,242,0.6)}
+.bg-tealprof{background-color:#2A5C6B}
+.bg-transparent{background-color:transparent}
+.bg-white\/15{background-color:rgba(255,255,255,0.15)}
+.border{border-width:1px;border-style:solid}
+.border-b{border-bottom-width:1px;border-bottom-style:solid}
+.border-b-2{border-bottom-width:2px;border-bottom-style:solid}
+.border-collapse{border-collapse:collapse}
+.border-copper\/30{border-color:rgba(156,74,46,0.3)}
+.border-copper\/35{border-color:rgba(156,74,46,0.35)}
+.border-copper\/40{border-color:rgba(156,74,46,0.4)}
+.border-copper\/70{border-color:rgba(156,74,46,0.7)}
+.border-l-4{border-left-width:4px;border-left-style:solid}
+.border-ochre\/30{border-color:rgba(138,98,20,0.3)}
+.border-ochre\/35{border-color:rgba(138,98,20,0.35)}
+.border-sage\/30{border-color:rgba(63,112,86,0.3)}
+.border-sandline{border-color:#E0DBD0}
+.border-sandline\/70{border-color:rgba(224,219,208,0.7)}
+.border-t{border-top-width:1px;border-top-style:solid}
+.border-t-2{border-top-width:2px;border-top-style:solid}
+.border-tealprof{border-color:#2A5C6B}
+.border-tealprof\/20{border-color:rgba(42,92,107,0.2)}
+.border-tealprof\/25{border-color:rgba(42,92,107,0.25)}
+.border-tealprof\/35{border-color:rgba(42,92,107,0.35)}
+.border-transparent{border-color:transparent}
+.cursor-pointer{cursor:pointer}
+.divide-sandline\/70>*+*{border-color:rgba(224,219,208,0.7)}
+.divide-y>*+*{border-top-width:1px;border-top-style:solid}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.focus\:border-tealprof:focus{border-color:#2A5C6B}
+.focus\:outline-none:focus{outline:none}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.font-normal{font-weight:400}
+.font-sans{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.font-semibold{font-weight:600}
+.font-serif{font-family:Georgia,"Times New Roman",serif}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-2\.5{gap:0.625rem}
+.gap-3{gap:0.75rem}
+.gap-4{gap:1.0rem}
+.gap-5{gap:1.25rem}
+.gap-6{gap:1.5rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.group:hover .group-hover\:text-copper{color:#9C4A2E}
+.group:hover .group-hover\:text-sage{color:#3F7056}
+.group:hover .group-hover\:text-tealprof{color:#2A5C6B}
+.h-2{height:.5rem}
+.h-24{height:6rem}
+.h-9{height:2.25rem}
+.hidden{display:none}
+.hover\:bg-linen:hover{background-color:#EFECE5}
+.hover\:bg-linen\/60:hover{background-color:rgba(239,236,229,0.6)}
+.hover\:bg-white:hover{background-color:#FFFFFF}
+.hover\:border-copper\/50:hover{border-color:rgba(156,74,46,0.5)}
+.hover\:border-sage\/50:hover{border-color:rgba(63,112,86,0.5)}
+.hover\:border-tealprof\/50:hover{border-color:rgba(42,92,107,0.5)}
+.hover\:opacity-95:hover{opacity:.95}
+.hover\:text-ink:hover{color:#1E2326}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.italic{font-style:italic}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.leading-none{line-height:1}
+.leading-relaxed{line-height:1.625}
+.leading-snug{line-height:1.375}
+.leading-tight{line-height:1.25}
+.list-disc{list-style-type:disc}
+.max-h-60{max-height:15rem}
+.max-w-3xl{max-width:48rem}
+.max-w-4xl{max-width:56rem}
+.max-w-7xl{max-width:80rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.min-w-0{min-width:0}
+.min-w-\[460px\]{min-width:460px}
+.min-w-\[680px\]{min-width:680px}
+.min-w-\[780px\]{min-width:780px}
+.min-w-\[820px\]{min-width:820px}
+.min-w-\[900px\]{min-width:900px}
+.mr-1{margin-right:0.25rem}
+.mt-0\.5{margin-top:0.125rem}
+.mt-1{margin-top:0.25rem}
+.mt-1\.5{margin-top:0.375rem}
+.mt-2{margin-top:0.5rem}
+.mt-2\.5{margin-top:0.625rem}
+.mt-3{margin-top:0.75rem}
+.mt-4{margin-top:1.0rem}
+.mt-6{margin-top:1.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.p-2{padding:0.5rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1.0rem}
+.p-5{padding:1.25rem}
+.p-6{padding:1.5rem}
+.pb-1\.5{padding-bottom:0.375rem}
+.pb-2\.5{padding-bottom:0.625rem}
+.pl-2{padding-left:0.5rem}
+.pl-3{padding-left:0.75rem}
+.pl-5{padding-left:1.25rem}
+.pr-3{padding-right:0.75rem}
+.pr-4{padding-right:1.0rem}
+.pt-1{padding-top:0.25rem}
+.pt-2{padding-top:0.5rem}
+.pt-2\.5{padding-top:0.625rem}
+.px-1{padding-left:0.25rem;padding-right:0.25rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1.0rem;padding-right:1.0rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+.ring-2{box-shadow:0 0 0 2px var(--ring,#2A5C6B)}
+.ring-tealprof\/15{box-shadow:0 0 0 2px rgba(42,92,107,0.15)}
+.rounded{border-radius:.25rem}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-md{border-radius:.375rem}
+.rounded-r-lg{border-top-right-radius:.5rem;border-bottom-right-radius:.5rem}
+.rounded-xl{border-radius:.75rem}
+.selection\:bg-teallight::selection{background-color:#E6EFF2}
+.selection\:text-tealprof::selection{color:#2A5C6B}
+.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.shrink-0{flex-shrink:0}
+.space-y-1>*+*{margin-top:0.25rem}
+.space-y-1\.5>*+*{margin-top:0.375rem}
+.space-y-2>*+*{margin-top:0.5rem}
+.space-y-2\.5>*+*{margin-top:0.625rem}
+.space-y-3>*+*{margin-top:0.75rem}
+.space-y-4>*+*{margin-top:1.0rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.sticky{position:sticky}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-\[10px\]{font-size:10px}
+.text-\[11px\]{font-size:11px}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-center{text-align:center}
+.text-copper{color:#9C4A2E}
+.text-ink{color:#1E2326}
+.text-left{text-align:left}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-ochre{color:#8A6214}
+.text-right{text-align:right}
+.text-sage{color:#3F7056}
+.text-slatebody{color:#4B555B}
+.text-slatequiet{color:#5F686E}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-tealprof{color:#2A5C6B}
+.text-white{color:#FFFFFF}
+.text-white\/85{color:rgba(255,255,255,0.85)}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.top-0{top:0}
+.tracking-wider{letter-spacing:.05em}
+.transition-all{transition:all .15s}
+.transition-colors{transition:color .15s,background-color .15s,border-color .15s}
+.transition-opacity{transition:opacity .15s}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uppercase{text-transform:uppercase}
+.w-2{width:.5rem}
+.w-24{width:6rem}
+.w-9{width:2.25rem}
+.w-full{width:100%}
+.whitespace-nowrap{white-space:nowrap}
+.whitespace-pre-wrap{white-space:pre-wrap}
+.z-40{z-index:40}
+@media (min-width:640px){.sm\:flex-row{flex-direction:row}
+.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sm\:inline-flex{display:inline-flex}
+.sm\:items-center{align-items:center}
+.sm\:items-start{align-items:flex-start}
+.sm\:p-5{padding:1.25rem}
+.sm\:p-6{padding:1.5rem}
+.sm\:p-7{padding:1.75rem}
+.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}
+.sm\:py-8{padding-top:2.0rem;padding-bottom:2.0rem}
+.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}
+.sm\:text-base{font-size:1rem;line-height:1.5rem}
+.sm\:text-sm{font-size:.875rem;line-height:1.25rem}
+.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}
+.sm\:text-xs{font-size:.75rem;line-height:1rem}}
+@media (min-width:768px){.md\:flex{display:flex}
+.md\:flex-row{flex-direction:row}
+.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.md\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.md\:hidden{display:none}
+.md\:items-center{align-items:center}
+.md\:items-start{align-items:flex-start}
+.md\:justify-between{justify-content:space-between}
+.md\:max-w-md{max-width:28rem}
+.md\:w-72{width:18rem}}
+@media (min-width:1024px){.lg\:col-span-5{grid-column:span 5 / span 5}
+.lg\:col-span-6{grid-column:span 6 / span 6}
+.lg\:col-span-7{grid-column:span 7 / span 7}
+.lg\:flex-row{flex-direction:row}
+.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}
+.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.lg\:items-center{align-items:center}
+.lg\:items-start{align-items:flex-start}
+.lg\:px-8{padding-left:2.0rem;padding-right:2.0rem}
+.lg\:w-80{width:20rem}}
+</style>
+</head>
+<body class="antialiased selection:bg-teallight selection:text-tealprof">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-audit-header"><a class="brand" href="/"><img src="/assets/brand/sphere-cube-transparent.svg" alt="" width="41" height="44"><span>Project S.P.H.E.R.E.</span></a>
+<nav aria-label="Primary"><a href="/">Home</a><a href="/protocol/">Protocol</a><a href="/transparency/">Transparency</a><a href="/research/">Research</a><a href="https://lab.spheredesci.org/">Virtual Lab</a></nav></header>
+<main id="main-content">
+<section class="audit-banner" aria-label="Plain-English summary and status">
+<h2>Plain-English summary</h2>
+<p>This page audits a draft theory asking whether an object's resonant frequency could depend on its location. <strong>HOLD means: do not build the proposed copper sphere yet.</strong> There is no physical data — zero measurements, pre-results, $0 raised, no apparatus built. A null result (no effect found) would still be publishable and useful. Next step is a small bench qualification of the measurement method before any confirmatory experiment is preregistered.</p>
+<p><strong>Canon records:</strong> whitepaper v2.3.1, DOI <a href="https://doi.org/10.5281/zenodo.25469288">10.5281/zenodo.25469288</a>; OSF project <a href="https://osf.io/5b6mj/">osf.io/5b6mj</a>; preregistration <a href="https://osf.io/pd3st/">osf.io/pd3st</a>. The LOC-1A amendment is <strong>staged, not filed</strong>. This dashboard audited an internal theory draft dated 2026-12-22, not the archived whitepaper.</p>
+<p><strong>Review provenance:</strong> scores below are <strong>internal audit lenses</strong> (self-audit), not independent peer review. Separately, five external AI reviews were completed 2026-12-22 (Claude D+, ChatGPT B−, Perplexity C+, Gemini C+, Grok B−; mean plausibility 2.1/10) — summary in the project library entry; they are not the scores on this page.</p>
+<p><strong>Sensitivity reality check:</strong> a swapped room-temperature copper breathing mode is realistically <strong>1–50 ppm</strong>, not ppb. Any ppb figure here is an aspirational bound, not demonstrated capability. The smallest effect size of interest (SESOI δ) is <strong>not yet set</strong> — it must come from measured mount/reseat scatter. Quartz oscillator stability specifications are not system sensitivity.</p>
+<p><strong>Geometry:</strong> 101.6 mm × 1.5875 mm was formerly frozen, is now under audit, and no fabrication is authorized; ~21 kHz has modal-crowding risk. <strong>Roadmap</strong> items are an illustrative, unfunded sequence — no procurement authorized. Speculative applications are excluded from this public audit.</p>
+</section>
+
+
+<header class="sticky top-0 z-40 bg-alabaster/95 backdrop-blur-md border-b border-sandline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2">
+            <div class="flex items-center justify-between gap-3 min-w-0">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-full bg-copperlight border border-copper/40 flex items-center justify-center shrink-0">
+                        <span class="text-copper font-mono font-bold text-sm" aria-hidden="true">◎</span>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="font-serif font-bold text-lg sm:text-xl text-ink leading-tight truncate">Protocol LOC-1 Audit</h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono font-medium bg-linen text-slatebody border border-sandline">SPHERE-LIB-2026-LOC1-REV01</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-slatequiet truncate">SPHERE Research, LLC · Pre-Results Draft v1.0 → revised draft Review · 2026-12-22</p>
+                    </div>
+                </div>
+                <div class="flex md:hidden items-center shrink-0">
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-semibold bg-copperlight text-copper border border-copper/30">▲ HOLD 1.5875 mm</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline">
+                    <span class="w-2 h-2 rounded-full bg-slatequiet inline-block"></span> Zero Physical Data
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold bg-copperlight text-copper border border-copper/30">
+                    <span aria-hidden="true">▲</span> HOLD Cu 1.5875 mm Shell
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-teallight text-tealprof border border-tealprof/25">
+                    67.8/100 (C−)
+                </span>
+            </div>
+        </div>
+        <nav aria-label="Primary sections" class="nav-scroll flex items-center gap-1 overflow-x-auto pb-2.5 -mx-1 px-1">
+            <button type="button" data-tab="overview" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-tealprof text-white border-tealprof">⊞ Overview &amp; Scorecard</button>
+            <button type="button" data-tab="reviews" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen">◈ 5-Entity Audit (§§0–10)</button>
+            <button type="button" data-tab="physics" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen">⚖ Physics &amp; Bounds</button>
+            <button type="button" data-tab="hardware" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen">◎ Resonator &amp; Metrology</button>
+            <button type="button" data-tab="stats" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen">⇄ Protocol &amp; Statistics</button>
+            <button type="button" data-tab="library" class="nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen">≡ Amendments & Library &amp; Roadmap</button>
+        </nav>
+    </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <section id="tab-overview" class="tab-panel active space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-7 shadow-sm">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+                <div class="space-y-3 max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-teallight text-tealprof text-xs font-medium border border-tealprof/20">
+                        <span>◆</span> Executive Synthesis · Interactive Audit Dossier
+                    </div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight">Strong experimental discipline in search of an unexcluded physical target and a redesigned resonator.</h2>
+                    <p class="text-sm sm:text-base text-slatebody leading-relaxed">
+                        This section synthesizes our deep technical audit of <em>Location-Dependent Resonant Frequency: A Testable Formulation</em> (<code>THEORY.md</code>, Protocol LOC-1, dated 2026-12-22). Here you can inspect the overall consensus scorecard from our five independent disciplinary review entities, understand the two decisive vulnerabilities that trigger an immediate fabrication hold, and jump directly into section-by-section critiques, EFT exclusion calculations, shell elastodynamics, statistical tools, and the revised draft strategic roadmap.
+                    </p>
+                </div>
+                <div class="bg-linen border border-sandline rounded-xl p-4 lg:w-80 shrink-0 space-y-2.5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slatequiet">Action Directive</div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-copper text-base leading-none mt-0.5">▲</span>
+                        <p class="text-sm font-medium text-ink">HOLD fabrication of 101.6 mm OD × 1.5875 mm hollow copper shells.</p>
+                    </div>
+                    <p class="text-xs text-slatebody leading-relaxed">Release revised draft incorporating Amendments A–D and evaluate a commercial SC-cut quartz BAW pivot (<strong>LOC-1A</strong>) before custom vacuum procurement.</p>
+                    <button type="button" data-jump="library" class="w-full mt-1 px-3 py-2 rounded-lg bg-tealprof text-white text-xs font-semibold hover:opacity-95 transition-opacity">View Phased Roadmap →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-ochrelight/70 border border-ochre/35 rounded-xl p-4 flex items-start gap-3">
+            <span class="text-ochre font-bold text-base leading-none mt-0.5 shrink-0">ℹ</span>
+            <div class="text-xs sm:text-sm text-ink leading-relaxed">
+                <strong class="font-semibold">Methodological Transparency Note on the Five-Entity Review:</strong> This environment cannot call external third-party AI APIs or solicit live outputs from five separate commercial AI platforms, and fabricating vendor transcripts would compromise scientific integrity. To fulfill your request for five independent, verbose, graded section-by-section critiques without invention, this report executes a <strong>five-entity disciplinary peer-review panel</strong>—five analytically isolated scientific review lenses scored on an identical 100-point rubric. Use <strong>Amendment E</strong> in the <em>Amendments &amp; Library</em> tab to copy a blinded rubric prompt directly into five external AI vendors if you also want live multi-vendor runs.
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-alabaster border border-sandline rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs font-medium text-slatequiet">
+                    <span>5-ENTITY CONSENSUS</span>
+                    <span class="font-mono text-tealprof">C−</span>
+                </div>
+                <div class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-ink">67.8<span class="text-base font-normal text-slatequiet"> / 100</span></div>
+                <p class="mt-2 text-xs text-slatebody leading-relaxed">High epistemic hygiene (<strong>88.0</strong>) &amp; design (<strong>76.4</strong>) offset by theoretical viability (<strong>51.0</strong>) &amp; metrology (<strong>55.8</strong>).</p>
+            </div>
+            <div class="bg-alabaster border border-copper/35 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs font-medium text-copper">
+                    <span>WEP / EFT VIOLATION</span>
+                    <span class="font-mono">R-02</span>
+                </div>
+                <div class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-copper">2.7×10¹⁰×</div>
+                <p class="mt-2 text-xs text-slatebody leading-relaxed">Minimum excess over ground WEP (10⁻¹³ g) for linear cohesive 1 ppb/0.4 m; jumps to <strong>2.8×10¹⁷×</strong> via α coupling.</p>
+            </div>
+            <div class="bg-alabaster border border-copper/35 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs font-medium text-copper">
+                    <span>MODE CROSSING GAP</span>
+                    <span class="font-mono">R-01</span>
+                </div>
+                <div class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-ink">+108.0 <span class="text-base font-normal text-slatequiet">Hz</span></div>
+                <p class="mt-2 text-xs text-slatebody leading-relaxed">25-fold <em>n</em>=12 flexural multiplet crosses at <strong>1.5751 mm</strong> (−0.78% from frozen 1.5875 mm wall, +0.514% away).</p>
+            </div>
+            <div class="bg-alabaster border border-sandline rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+                <div class="flex items-center justify-between text-xs font-medium text-slatequiet">
+                    <span>VACUUM CONFOUND PEAK</span>
+                    <span class="font-mono text-ochre">R-03</span>
+                </div>
+                <div class="mt-2 font-mono text-2xl sm:text-3xl font-bold text-ink">8,109 <span class="text-base font-normal text-slatequiet">ppb</span></div>
+                <p class="mt-2 text-xs text-slatebody leading-relaxed">1 mW 633 nm LDV absorption on Cu (τ<sub>rad</sub> = 6.3–8.4 h). Self-heating hits 363–423 ppb; 1 mK brick = 3.72 ppb.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-alabaster border border-sandline rounded-2xl p-5 flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-ink">Four-Pillar Rubric Profile</h3>
+                        <p class="text-xs text-slatequiet">Toggle individual entities or inspect the 5-entity mean (0–100 scale, 25% weight each).</p>
+                    </div>
+                    <select id="overviewRadarSelect" aria-label="Select entity to highlight on radar chart" class="text-xs bg-linen border border-sandline rounded-lg px-2.5 py-1.5 text-ink font-medium">
+                        <option value="all">Panel Mean vs. All Extremes</option>
+                        <option value="0">Entity 1 — Theoretical Physics &amp; EFT (D+)</option>
+                        <option value="1">Entity 2 — Elastodynamics &amp; Acoustics (D)</option>
+                        <option value="2">Entity 3 — Precision Metrology (D+)</option>
+                        <option value="3">Entity 4 — Design &amp; Statistics (C)</option>
+                        <option value="4">Entity 5 — Philosophy &amp; Strategy (C+)</option>
+                    </select>
+                </div>
+                <div class="chart-container-radar">
+                    <canvas id="chartOverviewRadar" role="img" aria-label="chartOverviewRadar chart. Data values are also described in surrounding text and tables."></canvas>
+                </div>
+                <p class="mt-3 text-xs text-slatebody bg-linen/70 border border-sandline rounded-lg p-3">
+                    <strong>Key Takeaway:</strong> Every entity agrees independently on the exact same structural asymmetry—<strong>Epistemic Hygiene (88.0)</strong> exceeds <strong>Theoretical Viability (51.0)</strong> by <strong>+37.0 points</strong>, showing disciplined framing around a target that needs EFT reformulation.
+                </p>
+            </div>
+
+            <div class="lg:col-span-6 bg-alabaster border border-sandline rounded-2xl p-5 flex flex-col">
+                <div class="mb-3">
+                    <h3 class="font-serif text-lg font-bold text-ink">Entity Composite Grades &amp; Consensus</h3>
+                    <p class="text-xs text-slatequiet">Unweighted composite out of 100 across all 11 sections (§§0–10). Hover bars for pillar details.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chartOverviewBars" role="img" aria-label="chartOverviewBars chart. Data values are also described in surrounding text and tables."></canvas>
+                </div>
+                <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                    <div class="bg-linen rounded-lg p-2 border border-sandline">
+                        <div class="text-[11px] text-slatequiet">Hygiene Mean</div>
+                        <div class="font-mono font-bold text-sage text-sm">88.0 (B+)</div>
+                    </div>
+                    <div class="bg-linen rounded-lg p-2 border border-sandline">
+                        <div class="text-[11px] text-slatequiet">Theory Mean</div>
+                        <div class="font-mono font-bold text-copper text-sm">51.0 (F/D−)</div>
+                    </div>
+                    <div class="bg-linen rounded-lg p-2 border border-sandline">
+                        <div class="text-[11px] text-slatequiet">Metrology Mean</div>
+                        <div class="font-mono font-bold text-copper text-sm">55.8 (F/D−)</div>
+                    </div>
+                    <div class="bg-linen rounded-lg p-2 border border-sandline">
+                        <div class="text-[11px] text-slatequiet">Design Mean</div>
+                        <div class="font-mono font-bold text-tealprof text-sm">76.4 (C+)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5">
+            <h3 class="font-serif text-lg font-bold text-ink mb-3">Quick Master Scorecard Matrix</h3>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]">
+                    <thead>
+                        <tr class="border-b-2 border-sandline text-slatequiet text-[11px] uppercase tracking-wider">
+                            <th class="py-2.5 pr-4">Review Entity</th>
+                            <th class="py-2.5 px-2 text-center">Hygiene</th>
+                            <th class="py-2.5 px-2 text-center">Theory</th>
+                            <th class="py-2.5 px-2 text-center">Metrology</th>
+                            <th class="py-2.5 px-2 text-center">Design</th>
+                            <th class="py-2.5 px-3 text-center">Score</th>
+                            <th class="py-2.5 px-2 text-center">Grade</th>
+                            <th class="py-2.5 pl-3">Core Verdict</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scorecardTableBody" class="divide-y divide-sandline/70"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button type="button" data-jump="reviews" class="text-left bg-alabaster border border-sandline hover:border-tealprof/50 rounded-xl p-4 transition-colors group">
+                <div class="text-xs font-mono text-tealprof font-semibold">01 · FULL PEER REVIEW</div>
+                <div class="font-serif font-bold text-base text-ink mt-1 group-hover:text-tealprof">Explore All 55 Critiques (§§0–10) →</div>
+                <p class="text-xs text-slatebody mt-1.5">Toggle between Entity-by-Entity deep reads and Section-by-Section side-by-side comparisons with live keyword search.</p>
+            </button>
+            <button type="button" data-jump="hardware" class="text-left bg-alabaster border border-sandline hover:border-copper/50 rounded-xl p-4 transition-colors group">
+                <div class="text-xs font-mono text-copper font-semibold">02 · HARDWARE &amp; CONFOUNDS</div>
+                <div class="font-serif font-bold text-base text-ink mt-1 group-hover:text-copper">Test Shell Thickness &amp; Materials →</div>
+                <p class="text-xs text-slatebody mt-1.5">Inspect the <em>n</em>=12 flexural mode crossing, corrected copper TCF sign, 8,109 ppb LDV heating, and 7-material benchmark.</p>
+            </button>
+            <button type="button" data-jump="stats" class="text-left bg-alabaster border border-sandline hover:border-sage/50 rounded-xl p-4 transition-colors group">
+                <div class="text-xs font-mono text-sage font-semibold">03 · DESIGN &amp; POWER TOOLS</div>
+                <div class="font-serif font-bold text-base text-ink mt-1 group-hover:text-sage">Run Drift &amp; TOST Calculators →</div>
+                <p class="text-xs text-slatebody mt-1.5">Compare ABBA vs Thue–Morse <code>ABBABAAB</code> bias live, compute required cycle counts, and review the 11-row matrix.</p>
+            </button>
+        </div>
+    </section>
+
+    <section id="tab-reviews" class="tab-panel space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-ink">Five-Entity Section-by-Section Internal Audit Lenses (§§0–10)</h2>
+            <p class="mt-2 text-sm text-slatebody leading-relaxed max-w-4xl">
+                This workspace gives you full access to every verbose critique, finding, and actionable suggestion across all eleven numbered sections of <code>THEORY.md</code> (§0 through §10) from each of the five isolated review entities. Switch between <strong>By Entity</strong> (to read one specialist's complete audit top-to-bottom) and <strong>By Section</strong> (to compare all five lenses side-by-side on any section of your draft), or use the keyword filter to locate topics such as <em>dislocation</em>, <em>MICROSCOPE</em>, <em>ABBABAAB</em>, or <em>Lakatos</em>.
+            </p>
+            <div class="mt-4 flex flex-col md:flex-row gap-3 md:items-center justify-between bg-linen rounded-xl p-3 border border-sandline">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-semibold text-slatequiet mr-1">View Mode:</span>
+                    <button type="button" id="modeByEntity" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealprof text-white transition-colors">By Review Entity (1–5)</button>
+                    <button type="button" id="modeBySection" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-alabaster text-slatebody border border-sandline hover:bg-white transition-colors">By Manuscript Section (§0–§10)</button>
+                </div>
+                <div class="flex items-center gap-2 w-full md:w-72">
+                    <input type="text" id="reviewSearch" placeholder="Filter critiques (e.g., thermal, WEP, n=12)..." class="w-full px-3 py-1.5 rounded-lg text-xs bg-alabaster border border-sandline focus:outline-none focus:border-tealprof text-ink" aria-label="reviewSearch">
+                    <button type="button" id="clearReviewSearch" class="px-2 py-1.5 rounded-lg text-xs bg-alabaster border border-sandline text-slatequiet hover:text-ink" title="Clear search">✕</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="entitySelectorBar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+        <div id="sectionSelectorBar" class="hidden flex flex-wrap gap-1.5 bg-alabaster border border-sandline rounded-xl p-3"></div>
+
+        <div id="activeReviewHeader" class="bg-alabaster border border-sandline rounded-2xl p-5"></div>
+
+        <div id="reviewCardsContainer" class="space-y-4"></div>
+    </section>
+
+    <section id="tab-physics" class="tab-panel space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-ink">Theoretical Physics, EFT Scaling &amp; Exclusion Bounds</h2>
+            <p class="mt-2 text-sm text-slatebody leading-relaxed max-w-4xl">
+                This section unpacks the central theoretical finding of the audit: confronting <code>THEORY.md</code>'s linear <strong>H-A</strong> and <strong>H-B</strong> formulations with Damour–Donoghue Effective Field Theory scaling and Dicke–Haugan–Schiff energy conservation. Explore how static frequency gradients mandate anomalous forces, why linear brick fields are tightly excluded across 10–17 orders of magnitude, which two contemporary BSM escape hatches (<strong>H-A2</strong> screened scalars and <strong>H-A3</strong> quadratically coupled dark matter) salvage the brick-stack intuition, and filter nine landmark precision-physics experiments.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-alabaster border border-sandline rounded-2xl p-5 flex flex-col">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-ink">WEP &amp; Energy-Conservation Exclusion Gap (log₁₀ g)</h3>
+                        <p class="text-xs text-slatequiet">Static acceleration forced by a 1 ppb linear shift across 0.40 m versus empirical WEP limits.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-md bg-copperlight text-copper font-mono text-[11px] font-semibold shrink-0">Log₁₀ Scale (32 orders)</span>
+                </div>
+                <div class="chart-container-tall">
+                    <canvas id="chartWepExclusion" role="img" aria-label="chartWepExclusion chart. Data values are also described in surrounding text and tables."></canvas>
+                </div>
+                <p class="mt-3 text-xs text-slatebody bg-linen/70 border border-sandline rounded-lg p-3 leading-relaxed">
+                    <strong>How to read:</strong> Each unit on the axis is a factor of <strong>10×</strong>. Even if a static field perturbs <em>exclusively</em> copper's cohesive bond energy (<em>f</em><sub>coh</sub> = 5.90×10⁻¹¹, 3.49 eV/atom), a 1 ppb shift over 0.40 m forces <strong>2.65×10⁻² m/s² (2.70×10⁻³ g)</strong>—<strong>2.7×10¹⁰×</strong> above ground WEP limits (~10⁻¹³ g) and <strong>2.7×10¹²×</strong> above MICROSCOPE (1.5×10⁻¹⁵). Via fine-structure coupling (<em>Q</em><sub>e</sub> = 2.47×10⁻³), acceleration jumps to <strong>2.83×10⁴ g</strong>!
+                </p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+                <div class="bg-alabaster border border-sandline rounded-2xl p-5">
+                    <h3 class="font-serif text-lg font-bold text-ink">Damour–Donoghue Mechanical Scaling</h3>
+                    <p class="text-xs text-slatequiet mt-1">Exact fractional frequency response of any solid elastic resonator (up to relativistic (Zα)² terms):</p>
+                    <div class="formula-box mt-3 bg-linen border border-sandline rounded-xl p-3.5 text-center text-sm sm:text-base text-ink overflow-x-auto">
+                        Δf<sub>mech</sub> / f<sub>mech</sub> = 2(Δα/α) + (3/2)(Δm<sub>e</sub>/m<sub>e</sub>) − (1/2)(Δm<sub>N</sub>/m<sub>N</sub>)
+                    </div>
+                    <div class="mt-3 space-y-2 text-xs text-slatebody">
+                        <div class="flex justify-between py-1.5 border-b border-sandline/70"><span>Bohr radius a<sub>B</sub></span><span class="font-mono text-ink">∝ (α m<sub>e</sub>)⁻¹</span></div>
+                        <div class="flex justify-between py-1.5 border-b border-sandline/70"><span>Elastic modulus E</span><span class="font-mono text-ink">∝ Ry / a<sub>B</sub>³ ∝ α⁵ m<sub>e</sub>⁴</span></div>
+                        <div class="flex justify-between py-1.5 border-b border-sandline/70"><span>Sound speed c<sub>s</sub></span><span class="font-mono text-ink">∝ α (m<sub>e</sub> / m<sub>N</sub>)<sup>1/2</sup></span></div>
+                        <div class="flex justify-between py-1.5 border-b border-sandline/70"><span>GR redshift (Δh = 0.40 m)</span><span class="font-mono text-ink">4.37 × 10⁻¹⁷</span></div>
+                        <div class="flex justify-between py-1.5 border-b border-sandline/70"><span>H-B |β<sub>LPI</sub>| for 1 ppb / 0.4 m</span><span class="font-mono text-copper font-semibold">2.29 × 10⁷ vs 2.5 × 10⁻⁷</span></div>
+                        <div class="flex justify-between py-1.5"><span>Linear 10 kg brick @ 0.20 m</span><span class="font-mono text-copper font-semibold">≤ 6.7 × 10⁻²⁶</span></div>
+                    </div>
+                </div>
+
+                <div class="bg-teallight/60 border border-tealprof/25 rounded-2xl p-4">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-tealprof">Heterogeneous Clock Diagnostic</div>
+                    <p class="text-xs text-slatebody mt-1.5 leading-relaxed">
+                        Comparing a mechanical resonator (<code>α² m<sub>e</sub><sup>3/2</sup> m<sub>N</sub><sup>−1/2</sup></code>) against a co-located <strong>optical cavity</strong> (<code>α m<sub>e</sub></code>) or <strong>hyperfine microwave clock</strong> (<code>α⁴ m<sub>e</sub>² / m<sub>p</sub></code>) cleanly fingerprints <em>which</em> fundamental constants shift—closing a major blind spot in v1.0 §6.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <div>
+                <h3 class="font-serif text-xl font-bold text-ink">Tripartite Reformulation of Hypothesis H-A (revised draft Amendment A)</h3>
+                <p class="text-xs sm:text-sm text-slatebody mt-1">Select a sub-hypothesis below to inspect its governing equation, brick-stack interpretation, standing against fifth-force tests, and experimental signature.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="haCards"></div>
+            <div id="haDetailBox" class="bg-linen border border-sandline rounded-xl p-4 text-sm text-ink"></div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-ink">Empirical Prior-Art Constraint Table (9 Landmark Benchmarks)</h3>
+                    <p class="text-xs text-slatequiet mt-0.5">Verified precision-physics bounds positioned directly against LOC-1 hypotheses.</p>
+                </div>
+                <div class="flex flex-wrap gap-1.5" id="priorArtFilters">
+                    <button type="button" data-pa="All" class="pa-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-tealprof text-white">All (9)</button>
+                    <button type="button" data-pa="WEP & ISL" class="pa-btn px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline">WEP &amp; ISL</button>
+                    <button type="button" data-pa="Screened" class="pa-btn px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline">Screened</button>
+                    <button type="button" data-pa="LPI & Redshift" class="pa-btn px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline">LPI &amp; Redshift</button>
+                    <button type="button" data-pa="LIV & DM" class="pa-btn px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline">LIV &amp; DM</button>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs min-w-[780px]">
+                    <thead>
+                        <tr class="border-b-2 border-sandline text-slatequiet uppercase tracking-wider text-[11px]">
+                            <th class="py-2.5 pr-3">Experiment &amp; Reference</th>
+                            <th class="py-2.5 px-2">Category</th>
+                            <th class="py-2.5 px-2">Observable &amp; Apparatus</th>
+                            <th class="py-2.5 px-2">Published Constraint</th>
+                            <th class="py-2.5 pl-3">Implication for LOC-1</th>
+                        </tr>
+                    </thead>
+                    <tbody id="priorArtTableBody" class="divide-y divide-sandline/70"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-hardware" class="tab-panel space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-ink">Resonator Elastodynamics, Copper Confounds &amp; Material Lab</h2>
+            <p class="mt-2 text-sm text-slatebody leading-relaxed max-w-4xl">
+                This hardware engineering lab exposes why the frozen 101.6 mm OD × 1.5875 mm wall copper sphere fails ppb metrology: exact 3D Navier–Cauchy analysis puts a 25-fold <em>n</em>=12 flexural multiplet just 108.0 Hz above the breathing mode, copper's thermal-expansion sign is reversed in draft v1.0 §3.1, and vacuum radiative isolation turns small laser, acoustic, and brick-temperature mismatches into 3.7–8,109 ppb confounds. Use the interactive wall-thickness slider and material metric selector to inspect the exact engineering upgrades.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-7 bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <div>
+                        <h3 class="font-serif text-lg font-bold text-ink">Exact 3D Shell Mode Clearance &amp; Wall Thickness</h3>
+                        <p class="text-xs text-slatequiet">101.6 mm OD annealed Cu (E = 128 GPa, ρ = 8,930 kg/m³). Compare exact clearance milestones against nearby multiplets.</p>
+                    </div>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-copperlight text-copper font-semibold shrink-0">Crossing @ 1.5751 mm</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="chartModeClearance" role="img" aria-label="chartModeClearance chart. Data values are also described in surrounding text and tables."></canvas>
+                </div>
+                <div class="bg-linen border border-sandline rounded-xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <label for="wallSlider" class="text-xs font-semibold text-ink">Interactive Exact Breathing Mode Calculator — Wall Thickness <em>t</em> (mm)</label>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" data-wall="1.5751" class="wall-preset px-2 py-0.5 rounded text-[11px] font-mono bg-copperlight text-copper border border-copper/30">1.5751</button>
+                            <button type="button" data-wall="1.5875" class="wall-preset px-2 py-0.5 rounded text-[11px] font-mono bg-ochrelight text-ochre border border-ochre/30">1.5875 (Nom)</button>
+                            <button type="button" data-wall="2.50" class="wall-preset px-2 py-0.5 rounded text-[11px] font-mono bg-sagelight text-sage border border-sage/30">2.50</button>
+                            <button type="button" data-wall="3.175" class="wall-preset px-2 py-0.5 rounded text-[11px] font-mono bg-sagelight text-sage border border-sage/30">3.175 (1/8&quot;)</button>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center gap-4">
+                        <div class="shell-ring w-24 h-24 shrink-0 bg-copper/20 border-copper/70" id="shellVisual" style="border-width: 6px;">
+                            <div class="text-center leading-tight">
+                                <div class="font-mono text-[11px] font-bold text-ink" id="shellThicknessLbl">1.59 mm</div>
+                                <div class="text-[10px] text-slatequiet">OD 101.6</div>
+                            </div>
+                        </div>
+                        <div class="flex-1 w-full space-y-2">
+                            <input type="range" id="wallSlider" min="1.20" max="4.00" step="0.0025" value="1.5875" class="w-full" aria-label="wallSlider">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <label class="inline-flex items-center gap-1.5 text-slatebody cursor-pointer">
+                                    <input type="checkbox" id="poissonToggle" class="accent-tealprof" aria-label="poissonToggle">
+                                    <span>Test ν = 0.350 (vs nominal 0.343)</span>
+                                </label>
+                                <span id="wallStatusBadge" class="px-2 py-0.5 rounded font-semibold text-[11px]"></span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                                <div class="bg-alabaster rounded-lg p-2 border border-sandline">
+                                    <div class="text-[10px] text-slatequiet">Exact f₀ (Hz)</div>
+                                    <div class="font-mono text-xs sm:text-sm font-bold text-ink" id="calcF0">21,026.4 Hz</div>
+                                </div>
+                                <div class="bg-alabaster rounded-lg p-2 border border-sandline">
+                                    <div class="text-[10px] text-slatequiet">t / R<sub>mid</sub></div>
+                                    <div class="font-mono text-xs sm:text-sm font-bold text-ink" id="calcTR">0.03175</div>
+                                </div>
+                                <div class="bg-alabaster rounded-lg p-2 border border-sandline">
+                                    <div class="text-[10px] text-slatequiet">Finite-Thick Corr.</div>
+                                    <div class="font-mono text-xs sm:text-sm font-bold text-tealprof" id="calcCorr">+133.4 ppm</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-5">
+                <div class="bg-alabaster border border-sandline rounded-2xl p-5 flex-1 flex flex-col">
+                    <div class="mb-3">
+                        <h3 class="font-serif text-lg font-bold text-ink">Corrected Copper TCF Sign (§3.1 Fix)</h3>
+                        <p class="text-xs text-slatequiet">Draft v1.0 implied thermal expansion lowers f₀. Mass conservation (ρ ∝ V⁻¹) makes it <strong>positive</strong> (+8.25 ppb/mK).</p>
+                    </div>
+                    <div class="chart-container" style="height:240px;">
+                        <canvas id="chartTcfDecomp" role="img" aria-label="chartTcfDecomp chart. Data values are also described in surrounding text and tables."></canvas>
+                    </div>
+                    <p class="mt-2.5 text-xs text-slatebody bg-linen/70 border border-sandline rounded-lg p-2.5">
+                        Net copper TCF = <strong>−171.5 ppb/mK</strong> (−186.8 omitting ν(T)) → <strong>1 ppb = 5.4–5.8 µK</strong> differential temperature!
+                    </p>
+                </div>
+
+                <div class="bg-alabaster border border-sandline rounded-2xl p-4 space-y-2.5">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slatequiet">Critical Copper Solid-State Hazards</div>
+                    <div class="grid grid-cols-2 gap-2.5 text-xs">
+                        <div class="bg-linen rounded-lg p-2.5 border border-sandline">
+                            <div class="font-semibold text-ink">Zener Anisotropy</div>
+                            <div class="font-mono font-bold text-copper text-sm mt-0.5">3.209 (2.87× E)</div>
+                            <div class="text-[11px] text-slatebody mt-0.5">⟨100⟩ 66.7 vs ⟨111⟩ 191.1 GPa; texture breaks symmetry.</div>
+                        </div>
+                        <div class="bg-linen rounded-lg p-2.5 border border-sandline">
+                            <div class="font-semibold text-ink">Zero-Node Antinode</div>
+                            <div class="font-mono font-bold text-copper text-sm mt-0.5">1–100 ppm shift</div>
+                            <div class="text-[11px] text-slatebody mt-0.5"><em>n</em>=0 has zero displacement nodes; re-seating kills ppb.</div>
+                        </div>
+                        <div class="bg-linen rounded-lg p-2.5 border border-sandline">
+                            <div class="font-semibold text-ink">Skin Depth / EM Regime</div>
+                            <div class="font-mono font-bold text-tealprof text-sm mt-0.5">ωτ<sub>em</sub> = 261.8</div>
+                            <div class="text-[11px] text-slatebody mt-0.5">δ = 0.450 mm (t/δ = 3.53). Flux-frozen magnetic spring!</div>
+                        </div>
+                        <div class="bg-linen rounded-lg p-2.5 border border-sandline">
+                            <div class="font-semibold text-ink">Vacuum τ<sub>rad</sub> (445.5 g)</div>
+                            <div class="font-mono font-bold text-ochre text-sm mt-0.5">6.3–8.4 hours</div>
+                            <div class="text-[11px] text-slatebody mt-0.5">28.3 nW shifts 5 µK (~1 ppb) at ε = 0.03.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-ink">Vacuum Confounds Magnitude Audit (log₁₀ ppb)</h3>
+                    <p class="text-xs text-slatequiet">Four unbudgeted copper vacuum confounds exceed the 1 ppb target by up to nearly four orders of magnitude.</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-linen border border-sandline font-mono text-[11px] text-slatebody">Target Line: 1.0 ppb (10⁰)</span>
+            </div>
+            <div class="chart-container-tall">
+                <canvas id="chartConfounds" role="img" aria-label="chartConfounds chart. Data values are also described in surrounding text and tables."></canvas>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-ink">Seven-Material Resonator Benchmark (295 K)</h3>
+                    <p class="text-xs text-slatequiet">Identical 101.6 mm × 1.5875 mm shell geometry plus 10 MHz SC-cut quartz BAW reference benchmark.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <label for="materialMetricSelect" class="text-xs font-medium text-slatequiet">Plot Metric:</label>
+                    <select id="materialMetricSelect" class="text-xs bg-linen border border-sandline rounded-lg px-2.5 py-1.5 text-ink font-medium" aria-label="materialMetricSelect">
+                        <option value="q">Quality Factor Q (log₁₀)</option>
+                        <option value="tcf">|TCF| Magnitude (ppb/mK)</option>
+                        <option value="tau">Vacuum τ_rad (hours, shells)</option>
+                        <option value="selfheat">Self-Heat @ 10 nm Drive (log₁₀ ppb)</option>
+                        <option value="split">Linewidth Split for 1 ppb (log₁₀×)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chartMaterials" role="img" aria-label="chartMaterials chart. Data values are also described in surrounding text and tables."></canvas>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs min-w-[820px]">
+                    <thead>
+                        <tr class="border-b-2 border-sandline text-slatequiet uppercase tracking-wider text-[11px]">
+                            <th class="py-2.5 pr-3">Material (295 K)</th>
+                            <th class="py-2.5 px-2 text-right">f₀ (kHz)</th>
+                            <th class="py-2.5 px-2 text-right">Mass (g)</th>
+                            <th class="py-2.5 px-2 text-right">Q (300 K)</th>
+                            <th class="py-2.5 px-2 text-right">FWHM (Hz)</th>
+                            <th class="py-2.5 px-2 text-right">TCF (ppb/mK)</th>
+                            <th class="py-2.5 px-2 text-right">ΔT/ppb (µK)</th>
+                            <th class="py-2.5 px-2 text-right">τ<sub>rad</sub> (h)</th>
+                            <th class="py-2.5 px-2 text-right">Self-Heat (ppb)</th>
+                            <th class="py-2.5 pl-3">Key Trade-Off</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materialTableBody" class="divide-y divide-sandline/70"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-stats" class="tab-panel space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-ink">Experimental Design, Drift Rejection &amp; TOST Power Lab</h2>
+            <p class="mt-2 text-sm text-slatebody leading-relaxed max-w-4xl">
+                Protocol LOC-1's strongest pillar is its experimental discipline—blinding, sham moves, and equivalence testing (TOST) rather than naive <em>p</em> &gt; 0.05. Here you can inspect why standard 4-step <code>ABBA</code> leaks 17–44 ppb curved thermal bias (and how upgrading to 8-step Thue–Morse <code>ABBABAAB</code> cuts it 4.1–8.6×), compute required independent swap cycles interactively under verified white noise, and examine the enhanced 11-row hypothesis discriminator matrix.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-ink">ABBA vs. Thue–Morse (ABBABAAB) Drift Bias</h3>
+                    <p class="text-xs text-slatequiet">Verified benchmark contrasts (left) and interactive exponential settling bias explorer (right control).</p>
+                </div>
+                <div class="chart-container" style="height:260px;">
+                    <canvas id="chartDriftBias" role="img" aria-label="chartDriftBias chart. Data values are also described in surrounding text and tables."></canvas>
+                </div>
+                <div class="bg-linen border border-sandline rounded-xl p-4 space-y-3">
+                    <div class="text-xs font-semibold text-ink">Live Exponential Thermal Settling Bias Explorer (A₀ = 2,000 ppb / 10 mK)</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Dwell per step</span><span class="font-mono font-semibold" id="dwellVal">30 min</span></div>
+                            <input type="range" id="dwellSlider" min="5" max="60" step="5" value="30" class="w-full" aria-label="dwellSlider">
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-1"><span>Thermal τ</span><span class="font-mono font-semibold" id="tauVal">3.0 h</span></div>
+                            <input type="range" id="tauSlider" min="0.5" max="10" step="0.5" value="3.0" class="w-full" aria-label="tauSlider">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="bg-alabaster border border-sandline rounded-lg p-2">
+                            <div class="text-[10px] text-slatequiet">ABBA Bias</div>
+                            <div class="font-mono font-bold text-copper text-sm" id="liveAbbaBias">+43.52 ppb</div>
+                        </div>
+                        <div class="bg-alabaster border border-sandline rounded-lg p-2">
+                            <div class="text-[10px] text-slatequiet">ABBABAAB Bias</div>
+                            <div class="font-mono font-bold text-tealprof text-sm" id="liveTmBias">+10.59 ppb</div>
+                        </div>
+                        <div class="bg-alabaster border border-sandline rounded-lg p-2">
+                            <div class="text-[10px] text-slatequiet">Reduction Factor</div>
+                            <div class="font-mono font-bold text-sage text-sm" id="liveReduction">4.1×</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-ink">Interactive TOST Equivalence Power Calculator</h3>
+                    <p class="text-xs text-slatequiet">One-sided α = 0.05, 90% power: <code>N ≥ [(z₀.₉₅ + z₀.₉₅) σ / δ]²</code> (Lakens et al. 2018). Assumes verified white cycle noise.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-linen border border-sandline rounded-xl p-4 text-xs">
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Noise σ (ppb)</span><span class="font-mono font-bold" id="tostSigmaLbl">10.0</span></div>
+                        <input type="range" id="tostSigma" min="0.5" max="50" step="0.5" value="10" class="w-full" aria-label="tostSigma">
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>SESOI δ (ppb)</span><span class="font-mono font-bold" id="tostDeltaLbl">5.0</span></div>
+                        <input type="range" id="tostDelta" min="0.5" max="50" step="0.5" value="5" class="w-full" aria-label="tostDelta">
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1"><span>Hours / cycle</span><span class="font-mono font-bold" id="tostHrsLbl">2.0 h</span></div>
+                        <input type="range" id="tostHrs" min="0.5" max="6" step="0.5" value="2" class="w-full" aria-label="tostHrs">
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-teallight border border-tealprof/25 rounded-xl p-3">
+                        <div class="text-[11px] text-tealprof font-medium">Required Cycles N</div>
+                        <div class="font-mono text-2xl font-bold text-ink mt-0.5" id="tostOutN">44</div>
+                    </div>
+                    <div class="bg-linen border border-sandline rounded-xl p-3">
+                        <div class="text-[11px] text-slatequiet font-medium">Total Runtime</div>
+                        <div class="font-mono text-2xl font-bold text-ink mt-0.5" id="tostOutDays">3.7 d</div>
+                    </div>
+                    <div class="rounded-xl p-3 border" id="tostFeasCard">
+                        <div class="text-[11px] font-medium" id="tostFeasTitle">Feasibility</div>
+                        <div class="font-mono text-sm font-bold mt-1" id="tostFeasVal">Practical</div>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center border-collapse text-xs font-mono min-w-[460px]">
+                        <thead>
+                            <tr class="border-b-2 border-sandline text-slatequiet text-[11px] font-sans">
+                                <th class="py-2 text-left">σ (ppb)</th>
+                                <th class="py-2">δ = 1 ppb</th>
+                                <th class="py-2">δ = 5 ppb</th>
+                                <th class="py-2">δ = 10 ppb</th>
+                                <th class="py-2">δ = 50 ppb</th>
+                                <th class="py-2 text-left pl-2">Benchmark Feasibility</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tostMatrixBody" class="divide-y divide-sandline/70"></tbody>
+                    </table>
+                </div>
+                <p class="text-[11px] text-slatebody leading-relaxed">
+                    <strong>IEEE Std 1139 Prerequisite:</strong> Log a 48–72 h stationary baseline Overlapping Allan Deviation (ADEV) first. If flicker FM dominates, <code>σ/√N</code> fails! Freeze <code>δ = max(δ<sub>theory</sub>, 3.5 σ<sub>flicker</sub>, 3.3 σ<sub>cycle</sub>/√N<sub>max</sub>)</code> before confirmatory data.
+                </p>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-ink">11-Row Hypothesis Discriminator Matrix (v1.0 + revised draft Audit Notes)</h3>
+                    <p class="text-xs text-slatebody mt-1">Original <code>THEORY.md</code> §6 predictions enriched with peer-review warnings (highlighted in amber/teal badges).</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-md bg-copperlight text-copper border border-copper/30 text-[11px] font-semibold shrink-0">⚠ 11 tests @ α=0.05 → 43.1% FWER!</span>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs min-w-[900px]">
+                    <thead>
+                        <tr class="border-b-2 border-sandline text-slatequiet uppercase tracking-wider text-[11px]">
+                            <th class="py-2.5 pr-3">Manipulation</th>
+                            <th class="py-2.5 px-2">Standard Null</th>
+                            <th class="py-2.5 px-2">H-A (Constituent)</th>
+                            <th class="py-2.5 px-2">H-B (Potential)</th>
+                            <th class="py-2.5 px-2">H-C (Absolute)</th>
+                            <th class="py-2.5 pl-3">revised draft Audit Amendment</th>
+                        </tr>
+                    </thead>
+                    <tbody id="discriminatorBody" class="divide-y divide-sandline/70"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-alabaster border border-sandline rounded-xl p-4">
+                <div class="text-xs font-mono text-copper font-semibold">ERRORS-IN-VARIABLES HAZARD</div>
+                <h4 class="font-serif font-bold text-base text-ink mt-1">Avoid Post-Hoc Regression</h4>
+                <p class="text-xs text-slatebody mt-1.5 leading-relaxed">Regressing out noisy thermometry (e.g., 0.2 mK noise at −187 ppb/mK) causes attenuation bias—under-correcting real temperature differences and manufacturing fake Φ residuals. Rely on physical nulling + Type-B uncertainty budgets.</p>
+            </div>
+            <div class="bg-alabaster border border-sandline rounded-xl p-4">
+                <div class="text-xs font-mono text-ochre font-semibold">ALIASED MODULATION HAZARD</div>
+                <h4 class="font-serif font-bold text-base text-ink mt-1">Solar vs. Sidereal Leakage</h4>
+                <p class="text-xs text-slatebody mt-1.5 leading-relaxed">The sidereal day (23.934 h) and solar HVAC cycle (24.000 h) differ by just 1 cycle/year. Testing H-C cleanly requires continuous phase-coherent data spanning ≥3–6 months to separate sidereal drift from solar heating.</p>
+            </div>
+            <div class="bg-alabaster border border-sandline rounded-xl p-4">
+                <div class="text-xs font-mono text-sage font-semibold">MECHANICAL FIX (§7)</div>
+                <h4 class="font-serif font-bold text-base text-ink mt-1">Stop Lifting the Spheres</h4>
+                <p class="text-xs text-slatebody mt-1.5 leading-relaxed">Because the <em>n</em>=0 mode has no displacement nodes, hold Twin Resonators A &amp; B undisturbed on fixed mounts and translate the external brick stacks symmetrically—or move the entire sealed rigid stage as one unit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tab-library" class="tab-panel space-y-6">
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 sm:p-6">
+            <h2 class="font-serif text-2xl font-bold text-ink">Amendment Package, Library Entry &amp; Illustrative Roadmap</h2>
+            <p class="mt-2 text-sm text-slatebody leading-relaxed max-w-4xl">
+                This closing section archives the complete SPHERE Research library record (<code>SPHERE-LIB-2026-LOC1-REV01</code>), packages all five structured amendments (A–E) including a copy-ready blinded external AI prompt, catalogs the prioritized risk register (<code>R-01</code> to <code>R-05</code>), compares your three strategic trajectories, and lays out a five-step execution roadmap from Week 1 through illustrative phase (TBD).
+            </p>
+        </div>
+
+        <div class="bg-alabaster border border-tealprof/35 rounded-2xl overflow-hidden shadow-sm">
+            <div class="bg-tealprof text-white px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="font-mono text-xs bg-white/15 px-2 py-0.5 rounded">SPHERE-LIB-2026-LOC1-REV01</span>
+                    <span class="font-serif font-semibold text-sm sm:text-base">Archival Research Library Entry</span>
+                </div>
+                <span class="text-xs font-mono text-white/85">Audit Date: 2026-12-22</span>
+            </div>
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-5 space-y-2.5 text-xs">
+                    <div class="flex justify-between gap-2 border-b border-sandline/70 pb-1.5"><span class="text-slatequiet">Document Title</span><span class="text-ink font-medium text-right">LDRFS: A Testable Formulation (v1.0)</span></div>
+                    <div class="flex justify-between gap-2 border-b border-sandline/70 pb-1.5"><span class="text-slatequiet">Originating Entity</span><span class="text-ink font-medium text-right">SPHERE Research, LLC / LOC-1</span></div>
+                    <div class="flex justify-between gap-2 border-b border-sandline/70 pb-1.5"><span class="text-slatequiet">Epistemic Status</span><span class="text-ink font-medium text-right">Pre-experimental · 0 measurements</span></div>
+                    <div class="flex justify-between gap-2 border-b border-sandline/70 pb-1.5"><span class="text-slatequiet">Consensus Rating</span><span class="font-mono font-bold text-ink text-right">67.8 / 100 (C−)</span></div>
+                    <div class="flex justify-between gap-2 border-b border-sandline/70 pb-1.5"><span class="text-slatequiet">Directive</span><span class="font-semibold text-copper text-right">HOLD 1.5875 mm Cu Fabrication</span></div>
+                    <div class="pt-1">
+                        <div class="text-slatequiet mb-1.5">APS PhySH Subject Headings</div>
+                        <div class="flex flex-wrap gap-1">
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Tests of GR</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Equivalence Principle</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Fifth Forces</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Precision Measurements</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Acoustic Resonators</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Ultralight Dark Matter</span>
+                            <span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] text-slatebody">Screened Modified Gravity</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-3 text-xs sm:text-sm text-slatebody leading-relaxed">
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slatequiet">Archival Abstract &amp; Verified Quantitative Digest</div>
+                    <p>This record archives a multi-disciplinary technical audit of SPHERE Research, LLC's Protocol LOC-1 draft (<code>THEORY.md</code>), which tests whether a hollow copper sphere's ~21 kHz breathing mode shows a reproducible location-dependent resonant frequency shift (LDRFS). Five independent disciplinary audits uncover four high-severity findings: linear H-A/H-B shifts exceed ground WEP bounds by <strong>2.7×10¹⁰–2.8×10¹⁷×</strong>; nonlinearly screened scalars (<strong>H-A2</strong>) and quadratically coupled ULDM (<strong>H-A3</strong>) preserve the brick-stack intuition legitimately; the frozen 1.5875 mm wall sits 0.78% from an <em>n</em>=12 flexural crossing; and vacuum radiative isolation injects <strong>3.7–8,109 ppb</strong> confounds while ABBA leaks <strong>17–44 ppb</strong> curved drift.</p>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 font-mono text-[11px]">
+                        <div class="bg-linen rounded-lg p-2 border border-sandline"><div class="text-slatequiet font-sans text-[10px]">Exact f₀ (1.5875 mm)</div><div class="font-bold text-ink mt-0.5">21,026.42 Hz</div></div>
+                        <div class="bg-linen rounded-lg p-2 border border-sandline"><div class="text-slatequiet font-sans text-[10px]">Upgraded Wall Gap</div><div class="font-bold text-sage mt-0.5">1,516.7 Hz (1/8&quot;)</div></div>
+                        <div class="bg-linen rounded-lg p-2 border border-sandline"><div class="text-slatequiet font-sans text-[10px]">Copper TCF</div><div class="font-bold text-ink mt-0.5">−171.5 to −186.8</div></div>
+                        <div class="bg-linen rounded-lg p-2 border border-sandline"><div class="text-slatequiet font-sans text-[10px]">ABBABAAB Gain</div><div class="font-bold text-tealprof mt-0.5">4.1× / 8.6× cut</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-ink">Theory Augmentation &amp; Amendment Package (Draft v1.0 → revised draft)</h3>
+            <div class="flex flex-wrap gap-2" id="amendmentTabs">
+                <button type="button" data-am="A" class="am-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealprof text-white">Amendment A · EFT &amp; H-A1/2/3</button>
+                <button type="button" data-am="B" class="am-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-linen text-slatebody border border-sandline">Amendment B · Prior-Art Benchmarks</button>
+                <button type="button" data-am="C" class="am-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-linen text-slatebody border border-sandline">Amendment C · Shell &amp; Materials</button>
+                <button type="button" data-am="D" class="am-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-linen text-slatebody border border-sandline">Amendment D · Controls &amp; Stats</button>
+                <button type="button" data-am="E" class="am-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-linen text-slatebody border border-sandline">Amendment E · Live 5-AI Prompt</button>
+            </div>
+            <div id="amendmentBody" class="bg-linen border border-sandline rounded-xl p-4 sm:p-5 text-sm text-ink"></div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h3 class="font-serif text-xl font-bold text-ink">Archival Risk Register (R-01 to R-05)</h3>
+                <div class="flex gap-1.5" id="riskFilters">
+                    <button type="button" data-rk="All" class="rk-btn px-2.5 py-1 rounded text-xs font-semibold bg-tealprof text-white">All (5)</button>
+                    <button type="button" data-rk="Critical" class="rk-btn px-2.5 py-1 rounded text-xs font-medium bg-linen text-slatebody border border-sandline">Critical (2)</button>
+                    <button type="button" data-rk="High" class="rk-btn px-2.5 py-1 rounded text-xs font-medium bg-linen text-slatebody border border-sandline">High (2)</button>
+                    <button type="button" data-rk="Medium-High" class="rk-btn px-2.5 py-1 rounded text-xs font-medium bg-linen text-slatebody border border-sandline">Medium-High (1)</button>
+                </div>
+            </div>
+            <div id="riskList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <div>
+                <h3 class="font-serif text-xl font-bold text-ink">Strategic Direction: Where You Should Go With This</h3>
+                <p class="text-xs sm:text-sm text-slatebody mt-1">Compare the three trajectories across sensitivity, null-result publishability, and capital burden. Click a card to inspect full rationale.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-3" id="trajectoryCards"></div>
+                <div class="lg:col-span-5">
+                    <div class="chart-container" style="height:260px;">
+                        <canvas id="chartTrajectories" role="img" aria-label="chartTrajectories chart. Data values are also described in surrounding text and tables."></canvas>
+                    </div>
+                </div>
+            </div>
+            <div id="trajectoryDetail" class="bg-linen border border-sandline rounded-xl p-4 text-xs sm:text-sm text-ink"></div>
+        </div>
+
+        <div class="bg-alabaster border border-sandline rounded-2xl p-5 space-y-4">
+            <div>
+                <h3 class="font-serif text-xl font-bold text-ink">Five-Step Phased Execution Roadmap</h3>
+                <p class="text-xs text-slatequiet mt-0.5">Select any phase to inspect deliverables, exit gates, and risk retirements.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2" id="roadmapSteps"></div>
+            <div id="roadmapDetail" class="bg-teallight/50 border border-tealprof/25 rounded-xl p-4 text-sm text-ink"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-sandline mt-6 text-xs text-slatequiet flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+    <div>Protocol LOC-1 Deep Research Audit · Record <span class="font-mono text-slatebody">SPHERE-LIB-2026-LOC1-REV01</span> · Pre-results (zero physical data)</div>
+    <div>Canvas visualizations via Chart.js · Zero SVG · Zero Mermaid JS</div>
+</footer>
+
+<script>
+const ENTITIES = [
+    {
+        id: 'e1',
+        short: 'Entity 1 · EFT Referee',
+        name: 'Entity 1: Theoretical Physics & EFT Referee',
+        mandate: 'Audit every section (§§0–10) against relativistic field theory, energy conservation (Schiff / Haugan formalism), Einstein Equivalence Principle bounds, short-range fifth-force limits, and BSM scalar phenomenology.',
+        scores: { hygiene: 88, theory: 36, metrology: 62, design: 76, composite: 65.5 },
+        grade: 'D+',
+        color: '#B85A3A',
+        verdict: 'Epistemically honest framing, but linear H-A and H-B collide with Dicke–Haugan–Schiff energy conservation and WEP bounds by >10 orders of magnitude; requires nonlinear screening or quadratic dark-matter reformulation.',
+        sections: {
+            0: {
+                critique: 'The tripartite taxonomy ([Established], [Hypothesis], [Speculation]) is remarkably disciplined and avoids category conflation. However, omitting a fourth category—[Prior Excluded Parameter Space]—creates a blind spot: labeling a claim merely "not established" obscures the gap between an open frontier and a linear regime already excluded by >10 orders of magnitude.',
+                suggestion: 'Append a concise prior-constraints summary in §0 noting current WEP, Local Position Invariance (LPI), and short-range Yukawa fifth-force bounds at centimeter-to-meter distances.'
+            },
+            1: {
+                critique: 'Contrasting absolute coordinates against a comoving local matter stack ("ground → yellow → blue → orange → space above") produces a crisp question in the lineage of Mach\'s principle vs. preferred-frame theories. Yet §1 treats "what the object is made of" separately from the hypothesized shift; in low-energy QFT any matter-sourced elastic shift must enter the Lagrangian via gμν, fundamental constants (α, me, mq, ΛQCD), or binding energies—triggering strict conservation laws.',
+                suggestion: 'Frame the brick-stack intuition explicitly as a test of Machian scalar-tensor or effective-medium couplings to fundamental constants.'
+            },
+            2: {
+                critique: 'Operationalizing LDRFS (§2.1) is rigorously sound. Calling Φ(x,t) a "spatial eigenfrequency field" (§2.2) is dimensionally loose because fields are classified by Lorentz structure whereas an eigenfrequency is an emergent eigenvalue of a composite solid. In §2.3, the three causal tiers overlook the Dicke–Haugan–Schiff law: any static shift in internal binding or elastic energy forces a macroscopic static force F = −∇E_int(x).',
+                suggestion: 'Rename Φ to a local constitutive/dilaton-like scalar field φ(x,t) and note explicitly in §2.3 that frequency causation cannot occur independently of force causation in energy-conserving Lagrangians.'
+            },
+            3: {
+                critique: 'Sections 3.1–3.3 survey couplings well and §3.4 accurately computes Earth\'s GR redshift across 0.40 m (ΔU/c² ≈ 4.37×10⁻¹⁷). However, §3.4 understates existing mechanical-resonator Lorentz invariance tests: Lo et al. (2016) bounded rotating SC-cut quartz BAW oscillators to (−2.0 ± 2.4)×10⁻¹⁵; Nagel et al. (2015) bounded cryogenic sapphire to (9.2 ± 10.7)×10⁻¹⁹; Hughes–Drever bounds anisotropy to 10⁻²⁷–10⁻³¹. It also omits LPI null-redshift bounds (Ashby et al. 2018: |ε| < 2.5×10⁻⁷; Tobar et al. 2013: |βH−βCs| ≤ 4.8×10⁻⁶; Galileo & Skytree redshift tests).',
+                suggestion: 'Add an explicit LPI and mechanical-resonator LIV subsection to §3.4.'
+            },
+            4: {
+                critique: 'This is the sharpest point of physical friction. Under Damour–Donoghue (2010) EFT, mechanical modes scale as f_mech ∝ α² me^(3/2) mN^(−1/2). Even if Φ shifted only copper\'s metallic cohesive energy (3.49 eV/atom, f_coh = 5.90×10⁻¹¹), 1 ppb across 0.40 m forces 2.65×10⁻² m/s² (2.70×10⁻³ g)—exceeding ground WEP by 2.7×10¹⁰× and MICROSCOPE (1.5×10⁻¹⁵) by 2.7×10¹²×. Via α (Qe = 2.47×10⁻³), acceleration hits 2.83×10⁴ g (>10¹⁷× WEP). Linear H-B needs |β_LPI| = 2.29×10⁷ (13+ orders beyond Ashby), and a 10 kg brick at 0.20 m is Yukawa-capped near 6.7×10⁻²⁶. Two genuine escape hatches rescue the brick stack: nonlinearly screened scalars (Chameleon/Symmetron) and quadratically coupled ultralight scalar dark matter (⟨φ²(x)⟩).',
+                suggestion: 'Replace §4\'s single linear convolution integral with a tripartite split: H-A1 (linear), H-A2 (nonlinearly screened), and H-A3 (quadratically coupled dark matter).'
+            },
+            5: {
+                critique: 'The separation between comoving H-A constancy and cosmic H-C sidereal/annual modulation is conceptually sharp, and the warning on differential ABBA blindness to common-mode Φ is theoretically vital.',
+                suggestion: 'Add one nuance: in quadratically coupled dark-matter models (H-A3), Earth\'s rotation sweeps asymmetric lab/building shielding through the galactic DM wind (~200–230 km/s), generating both a static local gradient and a secondary sidereal modulation.'
+            },
+            6: {
+                critique: 'The 11-row discriminator matrix is a standout asset, cleanly separating constituent manipulation from enclosure transport. Two rows need tightening: under Shielding, thick metal vacuum walls and double-Faraday shields are dense surrounding matter that actively screen or reshape screened/quadratic fields; under Different resonator material/mode, heterogeneous constant fingerprints are missing.',
+                suggestion: 'Note active wall screening in the Shielding row and add a co-located mechanical vs. optical cavity (α me) or hyperfine clock (α⁴ me²/mp) comparison.'
+            },
+            7: {
+                critique: 'Bounding κ·∇Φ over 0.40 m is stated with commendable modesty.',
+                suggestion: 'Note explicitly that twin spheres 0.40 m apart inside a symmetric enclosure band-limit spatial sensitivity to λ ≈ 0.1–2 m—the exact meter-scale band tightly constrained by Hoskins (1985) and Moody & Paik (1993).'
+            },
+            8: {
+                critique: 'Quarantining speculative applications strictly as [Speculation] protects scientific credibility effectively.',
+                suggestion: 'Reinforce that matching an external scalar value Φ(x₁) = Φ(x₂) in local field theory never equates spacelike-separated events or bypasses local stress-energy conservation (∇μ T^μν = 0).'
+            },
+            9: {
+                critique: 'Clear, faithful, and unexaggerated plain-language summary.',
+                suggestion: 'After amending §4, add one sentence to items 2 and 4 explaining why linear brick fields are tightly bounded by free-fall tests unless screened or quadratic.'
+            },
+            10: {
+                critique: 'Honestly flagging κ, K/λ, SESOI δ, and material scaling as unknown is scientifically disciplined.',
+                suggestion: 'Replace "Currently: unknown" for linear κ·∇Φ with explicit empirical upper ceilings derived from WEP and fifth-force data.'
+            }
+        }
+    },
+    {
+        id: 'e2',
+        short: 'Entity 2 · Elastodynamics',
+        name: 'Entity 2: Continuum Elastodynamics & Acoustics Specialist',
+        mandate: 'Audit exact 3D Navier–Cauchy shell elasticity, modal density, crossing hazards, crystallographic anisotropy, dislocation damping, and mechanical support boundary conditions across §§0–10.',
+        scores: { hygiene: 82, theory: 55, metrology: 41, design: 68, composite: 61.5 },
+        grade: 'D',
+        color: '#2A5C6B',
+        verdict: 'Frozen 1.5875 mm copper shell sits 0.78% from a 25-mode n=12 flexural crossing; copper\'s 3.21 Zener anisotropy and dislocation damping make ppb shell metrology severely under-engineered.',
+        sections: {
+            0: {
+                critique: 'Exact 3D Navier–Cauchy modeling reveals a critical geometry hazard at 101.6 mm OD × 1.5875 mm wall (t/R_mid = 0.03175). For annealed Cu (E = 128 GPa, ν = 0.343, ρ = 8,930 kg/m³), exact breathing f₀ = 21,026.42 Hz (20,045.64 Hz at 117 GPa to 21,154.55 Hz at 130 GPa), and the 25-fold degenerate n=12 flexural multiplet sits at 21,134.45 Hz—just +108.03 Hz (+0.514%) above! A wall of 1.5751 mm (−0.78%, inside normal spinning/hydroforming tolerance) hits an exact crossing; at ν = 0.350 the gap collapses to +29.38 Hz (+0.139%). Real Cu acoustic-thermometry shells (BCU2v2, LCU) documented this exact breakdown: clusters of 5+ coupled peaks across 18.2–20.0 kHz, Q ≈ 120–1,250, modal phase collinearity down to 28.8%.',
+                suggestion: 'Immediately unfreeze the 1.5875 mm wall in §0 and shift to 2.50 mm (1,379 Hz clearance) or standard 3.175 mm / 1/8-inch wall (1,517 Hz clearance, breathing f₀ = 21.37 kHz).'
+            },
+            1: {
+                critique: 'The constitutive-probe framing is physically intuitive in acoustics, but a hollow sphere integrates elastic stiffness across a full 3D shell. Single-crystal copper has an extreme Zener anisotropy factor of 3.209 at 300 K (C₁₁ = 168.4, C₁₂ = 121.4, C₄₄ = 75.4 GPa), giving a 2.87× Young\'s modulus swing (66.7 GPa ⟨100⟩ vs. 191.1 GPa ⟨111⟩). Spun or drawn shells acquire texture that couples self-weight sag anisotropically to orientation.',
+                suggestion: 'Specify isotropic amorphous materials (fused silica) or fine-grained, stress-relieved, texture-audited alloys rather than commercial spun copper.'
+            },
+            2: {
+                critique: 'Same elastodynamic caveat applies to constitutive labeling: copper\'s anisotropic crystallographic texture acts as an intrinsic symmetry-breaking medium inside the shell wall before any external field is invoked.',
+                suggestion: 'Pair the constitutive framing with an explicit isotropy and weld/seam uniformity qualification standard.'
+            },
+            3: {
+                critique: 'Two precision errors and one major omission appear in §3.1–3.2: (1) Evaluating the thin-shell formula at R_outer instead of mid-radius R_mid = (a+b)/2 introduces a +15,756 ppm (+1.58%) error; R_mid reduces this to +133.4 ppm via 1 + [(9ν−1)/(24(1−ν))](t/R_mid)². (2) Pure annealed OFHC copper suffers Granato–Lücke dislocation internal friction and modulus defect: minor strains (10⁻⁶–10⁻⁵) or handling unpin dislocations, causing 10⁻⁵–10⁻³ (10,000–1,000,000 ppb) hysteretic shifts and capping Q ~ 10³–10⁴. MiniGRAIL rejected pure Cu for CuAl6% bronze; room-temp ultra-high-Q metrology uses fused silica (Q = 5.7×10⁷–2×10⁸) or sapphire/Si (up to 10⁸).',
+                suggestion: 'Fix §3.1 to R_mid with the finite-thickness term, and add Granato–Lücke dislocation hysteresis to the §3.1–3.2 confound budget.'
+            },
+            4: {
+                critique: 'Treating κ as potentially mode-dependent is elastodynamically perceptive.',
+                suggestion: 'Split elastic modulus response explicitly into bulk-modulus (K) versus shear-modulus (G) sensitivities, because different shell modes weight K and G differently.'
+            },
+            5: {
+                critique: 'Correctly recognizes that a comoving local elastic environment produces stable internal gradients across the apparatus.',
+                suggestion: 'Track orientation-dependent gravitational sag separately during rotation controls so static shell ovality is not confused with environmental gradient shifts.'
+            },
+            6: {
+                critique: 'The cross-material and cross-mode row ("Cu vs Al vs fused silica; breathing vs flexural") is one of the strongest ideas in the manuscript.',
+                suggestion: 'Promote dual-mode tracking into baseline Phase 1: simultaneously reading the n=0 breathing mode (E/(1−ν)) and the n=3 toroidal shear mode at ~23.2 kHz (pure G = E/[2(1+ν)]) gives a real-time, co-located differential strain and temperature diagnostic.'
+            },
+            7: {
+                critique: 'Section 7 warns that mounting repeatability is "the usual killer." For the n=0 breathing mode it is even harsher: it has ZERO displacement nodes anywhere on the sphere. Every millimeter expands and contracts radially in unison, so any physical mount touches an antinode directly—routinely causing 1–100 ppm (1,000–100,000 ppb) re-seating shifts in Resonant Ultrasound Spectroscopy (RUS), unlike nodal-supported quadrupole or sapphire modes.',
+                suggestion: 'Never lift and re-seat a breathing sphere between runs; translate the rigidly mounted sphere-plus-stage as one sealed unit, or hold both spheres untouched and move the surrounding mass stack.'
+            },
+            8: {
+                critique: 'Appropriately quarantines speculative extrapolation from continuum mechanics claims.',
+                suggestion: 'Maintain strict demarcation between elastic mode eigenvalue perturbations and spacetime transport speculation.'
+            },
+            9: {
+                critique: 'Faithfully summarizes the elastic resonance concept for non-specialists.',
+                suggestion: 'Update the plain-language summary once wall thickness and material specifications are revised away from 1.5875 mm pure copper.'
+            },
+            10: {
+                critique: 'Correctly flags mode and material scaling of κ as open parameters.',
+                suggestion: 'Add verified modal separation (>1 kHz from nearest flexural multiplet) and empirically measured room-temperature Q as mandatory Stage 0 hardware gates in §10.'
+            }
+        }
+    },
+    {
+        id: 'e3',
+        short: 'Entity 3 · Metrology',
+        name: 'Entity 3: Precision Frequency Metrology & Confounds Auditor',
+        mandate: 'Audit the ppb-level error budget, thermometry, vacuum radiative heat transfer, optical readout heating, electromagnetic interactions, and NIST/BIPM-grade benchmarks across §§0–10.',
+        scores: { hygiene: 86, theory: 52, metrology: 46, design: 74, composite: 64.5 },
+        grade: 'D+',
+        color: '#B37E22',
+        verdict: 'Correctly flags temperature as dominant, but misstates thermal expansion\'s sign and overlooks 3.7–8,109 ppb vacuum self-heating, optical laser absorption, and brick view-factor confounds.',
+        sections: {
+            0: {
+                critique: 'Targeting 1 ppb at 21.03 kHz sets an absolute frequency resolution target of 21.03 µHz. On a room-temperature Cu shell with Q = 3,000 (FWHM = 7.01 Hz), resolving 1 ppb requires splitting the linewidth by 333,333× (and 1,000,000× if Q = 1,000).',
+                suggestion: 'Quote the absolute linewidth (Hz) and required linewidth-splitting ratio upfront in §0 so the metrological bar is visible immediately.'
+            },
+            1: {
+                critique: 'Clear physical question framing, though achieving sub-ppb stability across mechanically handled room-temperature metal shells demands sub-nanowatt thermal control and extreme phase-slope stability.',
+                suggestion: 'Anchor the opening framing to the actual thermal sensitivity scale (5.4–5.8 µK per ppb for copper).'
+            },
+            2: {
+                critique: 'Operational LDRFS definition is clean, provided "after correction for environmental variables" includes quantifiable radiative, optical, and inductive coupling terms.',
+                suggestion: 'Explicitly bind LDRFS precision claims to absolute linewidth splitting and calibrated nW/µK/mT limits.'
+            },
+            3: {
+                critique: 'CRITICAL SIGN ERROR + 4 UNBUDGETED CONFOUNDS: (a) §3.1 implies growing R and softening E pull f₀ down together. Actually, mass conservation makes ρ ∝ (1+αLΔT)⁻³, so R⁻¹ρ⁻¹/² scales as (1+αLΔT)^(+1/2)—thermal expansion INCREASES f₀ by +8.25 ppb/mK! With E(T) at −195.0 and ν(T) at +15.2 ppb/mK, net Cu TCF is −171.5 ppb/mK (−186.8 omitting ν), so 1 ppb = 5.4–5.8 µK. (b) Vacuum radiative τ_rad = 6.3–8.4 h (ε = 0.03–0.04; 445.5 g, 171.5 J/K, 324.3 cm²; 28.3 nW = 1 ppb). Continuous 10 nm drive dissipates 17.1 µW → 363–423 ppb self-heating; dropping to 0.5 nm raises LDV noise (100 s) to 3.33 ppb! (c) 1 mW 1064 nm laser (4% abs = 40 µW) heats 5.30 mK (926.8 ppb); 1 mW 633 nm HeNe (35% abs = 350 µW) heats 46.34 mK (8,109.1 ppb). (d) At 21.03 kHz, δ = 0.450 mm (t/δ = 3.53), ωτ_em = 261.8 ≫ 1 (flux-frozen inductive spring!): Earth 50 µT = +0.0002 ppb, lab 200 µT = +0.0026 ppb, but a 10 mT stray servo magnet = +6.43 ppb!',
+                suggestion: 'Correct the thermal-expansion sign in §3.1, quantify radiative τ_rad, optical absorption, self-heating, and flux-frozen magnetic spring stiffness explicitly.'
+            },
+            4: {
+                critique: 'The linear measurement model in §4 omits spatial temperature gradients (∇T across the shell wall, driving thermoelastic stress and splitting degeneracy) and excitation backaction.',
+                suggestion: 'Add ∇T_wall and drive-amplitude / readout-power backaction terms to the §4 measurement model.'
+            },
+            5: {
+                critique: 'Separating lab-frame stability from cosmic modulation is sensible, but diurnal external HVAC cycling interacts with copper\'s 6–8 h radiative lag through slow low-pass phase lag.',
+                suggestion: 'Model enclosure thermal transfer functions explicitly before interpreting long-term time series.'
+            },
+            6: {
+                critique: 'Brick manipulation (§6) carries a hidden radiative view-factor confound: a 10×10 cm brick face at 0.20 m inside vacuum subtends 1.99% of the sphere\'s radiative sky. A 50 mK mismatch generates 995 µK = 186.0 ppb fake H-A signal; even a tightly controlled 1.0 mK mismatch injects 3.72 ppb! External bricks still perturb chamber wall convection/radiation without an isothermal inner baffle.',
+                suggestion: 'Separate electrostatic, magnetic, and radiative thermal shielding in §6, and follow NIST AGT practice (Moldover et al. 2014): multi-stage isothermal shields (0.04 mK uniformity) plus internal microwave TM/TE triplets as zero-contact dimensional thermometers.'
+            },
+            7: {
+                critique: 'Section 7\'s candor—"the experiment is a metrology challenge first and a theory test second"—is exemplary. However, continuous-drive copper shells lack a viable SNR-vs-self-heating operating window.',
+                suggestion: 'Replace continuous excitation with low-duty-cycle free-decay ring-downs (<100 nW mean dissipation), cap 1064 nm readout below 50 µW (or use capacitive pickup), and turn §7\'s bullet list into a quantitative µK/nW/mT budget.'
+            },
+            8: {
+                critique: 'Restraint in §8 accurately matches the scale of the metrology problem.',
+                suggestion: 'Keep all extraordinary extrapolations outside technical instrumentation documents.'
+            },
+            9: {
+                critique: 'Plain-language summary reflects metrological realism cleanly.',
+                suggestion: 'Note in item 4 that optical heating and brick thermal view factors rival ambient drift in vacuum.'
+            },
+            10: {
+                critique: 'Open-parameter honesty is strong, though key qualification metrics remain unstated.',
+                suggestion: 'Add empirically verified differential thermometry (σ_ΔT) and mounting repeatability (σ_mount) as mandatory §10 qualification gates before locking SESOI δ.'
+            }
+        }
+    },
+    {
+        id: 'e4',
+        short: 'Entity 4 · Design & Stats',
+        name: 'Entity 4: Experimental Design, Statistics & Time-Series Analyst',
+        mandate: 'Audit causal identification, randomization, drift-rejection filters, noise-process classification (IEEE Std 1139), equivalence-testing power (Lakens TOST), and blinding protocols across §§0–10.',
+        scores: { hygiene: 90, theory: 58, metrology: 66, design: 79, composite: 73.3 },
+        grade: 'C',
+        color: '#3F7056',
+        verdict: 'Strong commitment to blinding, controls, and TOST equivalence testing, but ABBA leaks 17–44 ppb quadratic/exponential drift bias; requires ABBABAAB, IEEE 1139 ADEV profiling, and fixed SESOI power tables.',
+        sections: {
+            0: {
+                critique: 'Clean framing of pre-results status prevents HARKing (Hypothesizing After Results are Known).',
+                suggestion: 'Link §0 directly to a timestamped preregistration repository hash before any confirmatory data collection.'
+            },
+            1: {
+                critique: 'Causal question cleanly separates position effect from material identity and local environment.',
+                suggestion: 'Define the target causal estimand mathematically (average treatment contrast over balanced block sequences).'
+            },
+            2: {
+                critique: 'Causal tier separation (§2.3) is excellent. However, §2.1 defines LDRFS "after correction for all measured environmental variables." Post-hoc linear regression on noisy covariates (e.g., 0.2 mK readout noise at −187 ppb/mK) suffers attenuation bias (errors-in-variables), systematically under-correcting temperature differences and leaving fake correlated Φ residuals!',
+                suggestion: 'Mandate physical symmetry/nulling plus pre-specified Type-B covariate uncertainty propagation rather than uncalibrated post-hoc regression subtraction.'
+            },
+            3: {
+                critique: 'Formulating the standard-physics null via a preregistered equivalence bound (SESOI) rather than naive p > 0.05 (§3.5) is top-tier statistical methodology.',
+                suggestion: 'Pair the SESOI null with explicit Type-I (α) and Type-II (β) error targets.'
+            },
+            4: {
+                critique: 'Under H-C (sidereal/annual modulation), §§4–5 omit solar-vs-sidereal frequency aliasing and the look-elsewhere effect.',
+                suggestion: 'Specify phase-coherent search frequencies upfront and correct for multiple-frequency trials across time-series scans.'
+            },
+            5: {
+                critique: 'Flagging differential blindness to common-mode Φ is statistically vital. Because the sidereal day (23.934 h) and solar diurnal HVAC cycle (24.000 h) differ by only 1 cycle/year, solar thermal leakage bleeds directly into the sidereal bin without long runs.',
+                suggestion: 'Require continuous phase-coherent data spanning ≥3–6 months to resolve sidereal H-C modulation from solar diurnal drift.'
+            },
+            6: {
+                critique: 'Running all 11 discriminator experiments sequentially at α = 0.05 inflates the family-wise false-positive probability to 1 − 0.95¹¹ = 43.1%!',
+                suggestion: 'Restructure into Stage 1 (single preregistered confirmatory endpoint with strict Type-I control) and Stage 2 (conditional discriminators triggered only after Stage 1 clears a pre-set threshold such as 5σ plus synthetic injection).'
+            },
+            7: {
+                critique: 'Two concrete statistical vulnerabilities: (1) ABBA cancels linear drift (c₁t), but its contrast ½(y₀−y₁−y₂+y₃) leaks +2c₂Δt² quadratic drift! A 10 mK (2,000 ppb) exponential transient (τ = 3.0 h, 30 min dwell) injects +43.52 ppb false bias; a 5 mK diurnal cosine at peak curvature injects −16.75 ppb. (2) Classical σ/√N fails completely if flicker FM (τ⁰) or random-walk FM (τ^(+1/2)) dominates; no ADEV audit or TOST cycle-count table is provided.',
+                suggestion: 'Upgrade to randomized-polarity 8-step Thue–Morse (ABBABAAB) plus Swanson–Schlamminger order-p filters (cuts exponential bias 4.1× to +10.59 ppb and diurnal bias 8.6× to −1.95 ppb). Mandate a 48–72 h IEEE Std 1139 Overlapping ADEV baseline and publish the exact TOST power table (e.g., 1 ppb @ σ=1 needs N=11; @ σ=10 needs N=1,083 cycles!).'
+            },
+            8: {
+                critique: 'Statistical restraint in §8 properly prevents overclaiming.',
+                suggestion: 'Keep exploratory speculative ideas strictly quarantined from confirmatory hypothesis trees.'
+            },
+            9: {
+                critique: 'Plain-language summary explains ABBA logic and equivalence nulls accurately.',
+                suggestion: 'Update item 5 to describe ABBABAAB drift-canceling balance and empirical noise-floor qualification.'
+            },
+            10: {
+                critique: 'Calling SESOI δ "the decisive blank" is spot-on.',
+                suggestion: 'Codify a two-phase gate: run blinded sham moves + remove-and-replace + 72 h ADEV to measure σ_cycle and σ_flicker; set δ = max(δ_theory, 3.5·σ_flicker, 3.3·σ_cycle/√N_max); freeze the timestamped analysis hash with automated hash-salted blinding and synthetic-signal injection before confirmatory swaps.'
+            }
+        }
+    },
+    {
+        id: 'e5',
+        short: 'Entity 5 · Philosophy & Strategy',
+        name: 'Entity 5: Philosophy of Science & Research-Program Strategist',
+        mandate: 'Evaluate conceptual demarcation, Lakatosian progressive vs. degenerating dynamics, scientific credibility, and institutional research strategy for SPHERE Research, LLC across §§0–10.',
+        scores: { hygiene: 94, theory: 54, metrology: 64, design: 85, composite: 74.3 },
+        grade: 'C+',
+        color: '#5B4E77',
+        verdict: 'Exemplary boundary-setting (§0 status labels, §8 speculative-applications quarantine, §2.3 causal tiers); needs explicit falsification limits on H-A\'s kernel and a stronger scientific value proposition for a null outcome.',
+        sections: {
+            0: {
+                critique: 'Sets an exceptional standard for independent exploratory physics. Explicitly applying status tags, declaring zero physical measurements, and keeping claims grounded earns genuine peer-review respect.',
+                suggestion: 'Preserve the status taxonomy permanently across all public SPHERE technical notes and preprints.'
+            },
+            1: {
+                critique: 'The brick-stack thought experiment is remarkably lucid scientific communication—translating relational space versus absolute space into an image any experimentalist grasps immediately.',
+                suggestion: 'Continue using the brick stack strictly as an intuition bridge into formal scalar-field equations.'
+            },
+            2: {
+                critique: 'Section 2\'s operationalism prevents confusing an artifact with a fundamental entity. Slightly subtle philosophical trap: calling Φ a "spatial eigenfrequency field" reifies an instrumental response into an intrinsic property of empty space; an eigenfrequency belongs to a resonator in boundary conditions, not to empty space.',
+                suggestion: 'Adopt "local constitutive scalar field" to sharpen both philosophical accuracy and alignment with mainstream physics.'
+            },
+            3: {
+                critique: 'Properly grounds what established physics predicts before introducing novel claims.',
+                suggestion: 'Make existing equivalence-principle triumphs part of the narrative—framing LOC-1 as advancing a demanding experimental tradition.'
+            },
+            4: {
+                critique: 'Under Imre Lakatos\'s methodology, H-B and H-C are crisply falsifiable, whereas H-A contains a serious Lakatosian degeneracy loophole: because κ, ρ_eff, and kernel K / length λ remain completely unconstrained, ANY null result over 0.40 m could be rationalized post hoc (λ ≫ 0.40 m, λ ≪ 0.40 m, Cu κ ≈ 0, or symmetry cancellation).',
+                suggestion: 'Commit in advance to the exact (κ, λ) parameter window LOC-1 tests and pre-committed stop/pivot criteria if TOST confirms equivalence to zero.'
+            },
+            5: {
+                critique: 'Candidly addressing common-mode blindness protects against post-hoc over-interpretation.',
+                suggestion: 'Define a clean boundary condition distinguishing what a null gradient bound closes versus what requires separate-site transport.'
+            },
+            6: {
+                critique: 'Factorial discriminator predictions demonstrate strong scientific maturity.',
+                suggestion: 'Highlight which single discriminator delivers the highest diagnostic leverage per dollar before funding secondary rows.'
+            },
+            7: {
+                critique: 'Candid inventory of limitations is admirable. Confront the hard strategic question before capital spend: what is the scientific value of LOC-1 if null? Given WEP bounds, a null copper bound of |Δf/f| < 10 ppb over 0.40 m will be politely ignored because torsion balances, clocks, and quartz BAW oscillators beat linear limits by 6–15 orders of magnitude. Pivoting to SC-cut quartz BAW / fused silica (10⁻¹²–10⁻¹⁵) targeting quadratically coupled ULDM turns even a null into a publishable Physical Review contribution!',
+                suggestion: 'Reframe capital allocation toward the proposed quartz bench qualification (commercial quartz BAW; oscillator stability specs are not system sensitivity) before custom vacuum copper shells.'
+            },
+            8: {
+                critique: 'Quarantining speculative applications is intellectually courageous and crucial for credibility.',
+                suggestion: 'Move §8 into an internal governance memo rather than any external technical preprint or collaboration prospectus—even a disciplined disclaimer about speculative applications can trigger reflex dismissal among busy journal editors.'
+            },
+            9: {
+                critique: 'Distills the argument cleanly without sensationalism.',
+                suggestion: 'Lead public summaries with the metrology value and dark-matter/screened-field context.'
+            },
+            10: {
+                critique: 'Closing line—"making the hypothesis sharp enough that measurement can kill it — which is the compliment science pays to an idea it takes seriously"—exemplifies Popperian integrity.',
+                suggestion: 'Convert §10 from a list of unknowns into a staged go/no-go decision charter linking each open parameter to a specific qualification test.'
+            }
+        }
+    }
+];
+
+const SECTION_TITLES = [
+    '§0 · Status Labels & Geometry',
+    '§1 · The Question, Precisely',
+    '§2 · Naming & Causal Tiers',
+    '§3 · Established Physics',
+    '§4 · Hypothesis (H-A, H-B, H-C)',
+    '§5 · Earth\'s Motion',
+    '§6 · Discriminator Matrix',
+    '§7 · LOC-1 Test & Budget',
+    '§8 · Speculative Applications (excluded)',
+    '§9 · Plain-Language Summary',
+    '§10 · Open Parameters'
+];
+
+const HA_MODELS = [
+    {
+        id: 'ha1',
+        code: 'H-A1',
+        title: 'Linear Yukawa-Dilaton Convolution',
+        badge: 'Legacy v1.0 · Excluded',
+        badgeClass: 'bg-copperlight text-copper border-copper/30',
+        eq: 'Φ(x) = ∫ [exp(−|x−x′|/λ) / (4π|x−x′|)] ρ_eff(x′) d³x′',
+        brick: 'Each brick adds linearly like Newtonian gravity or electrostatics with finite range λ.',
+        status: 'Severely excluded at ppb scale: capped at Δf/f ≲ 6.7×10⁻²⁶ from a 10 kg brick at 0.20 m by Irvine/Maryland ISL tests and >10¹⁰× by WEP energy conservation.',
+        sig: 'Strict linear superposition: doubling brick mass strictly doubles frequency shift.'
+    },
+    {
+        id: 'ha2',
+        code: 'H-A2',
+        title: 'Nonlinearly Screened Scalar (Chameleon / Symmetron)',
+        badge: 'Amended revised draft · Open Pockets',
+        badgeClass: 'bg-ochrelight text-ochre border-ochre/30',
+        eq: '∇²φ = V′(φ) + [β(φ)/M_P] ρ(x)',
+        brick: 'Dense bricks and chamber walls pin φ to a density-dependent minimum; thin-shell screening hides fifth forces between thick solids while leaving chamber-scale vacuum gradients.',
+        status: 'Canonical dark-energy chameleon tightly bounded by atom interferometry (a < 81 nm/s², βm ≲ 360 for n=1); non-minimal and symmetron pockets remain open.',
+        sig: 'Strongly nonlinear in mass/wall thickness; metal vacuum chamber walls actively screen external bricks!'
+    },
+    {
+        id: 'ha3',
+        code: 'H-A3',
+        title: 'Quadratically Coupled Ultralight Scalar Dark Matter',
+        badge: 'Amended revised draft · Frontier Target',
+        badgeClass: 'bg-sagelight text-sage border-sage/30',
+        eq: 'L_int ∝ −½ d_X^(2) φ² O_X,   m_eff²(x) = m_DM² + ρ(x)/Λ_eff²',
+        brick: 'Matter does not linearly source φ, but raises its effective mass—reflecting/refracting the ambient galactic scalar wave around Earth, walls, and bricks into a static profile ⟨φ²(x)⟩.',
+        status: 'Active peer-reviewed Physical Review frontier; completely evades linear Yukawa fifth-force bounds; cavity/wall distortion profiles actively investigated.',
+        sig: 'Geometry-dependent spatial profile inside enclosures PLUS weak sidereal modulation from the galactic DM wind (~200–230 km/s).'
+    }
+];
+
+const PRIOR_ART = [
+    { name: 'MICROSCOPE Final Results', ref: 'Touboul et al. 2022, PRL 129, 121102', cat: 'WEP & ISL', obs: 'Differential orbital free-fall, coaxial TiAlV vs PtRh', bound: 'η(Ti,Pt) = [−1.5 ± 2.3(stat) ± 1.5(syst)]×10⁻¹⁵', imp: 'Via Dicke–Haugan–Schiff, caps unscreened scalar gradients far below 10⁻¹⁹ over 0.40 m.' },
+    { name: 'Eöt-Wash Short-Range ISL', ref: 'Lee et al. 2020, PRL; Kapner et al. 2007', cat: 'WEP & ISL', obs: 'Torsion pendulum vs rotating attractor (52 µm–3.0 mm)', bound: '|α_Yuk| ≥ 1 excluded for λ ≥ 38.6 µm (95% C.L.)', imp: 'Closes sub-millimeter linear fifth-force windows; H-A1 cannot hide at mm range.' },
+    { name: 'Irvine & Maryland ISL Tests', ref: 'Spero 1980; Hoskins 1985; Moody & Paik 1993', cat: 'WEP & ISL', obs: 'Torsion balances (2–105 cm) & 3-axis superconducting gradiometer (1,500 kg Pb)', bound: '|α_Yuk| ≲ 10⁻⁴–10⁻³ across λ ≈ 0.03–1 m', imp: 'Covers LOC-1\'s exact 0.40 m band; caps linear brick shifts near 6.7×10⁻²⁶.' },
+    { name: 'Chameleon Atom Interferometry', ref: 'Hamilton et al. 2015, Science; Jaffe et al. 2017, Nat. Phys. (corrected)', cat: 'Screened', obs: 'Cold ¹³³Cs atoms near in-vacuum Al/W source mass', bound: 'a < 81 nm/s² (95% C.L.); excludes βm ≳ 360 (n=1, Λ=2.4 meV)', imp: 'Constrains canonical dark-energy chameleons; non-minimal & symmetron pockets persist.' },
+    { name: 'Galileo & Tokyo Skytree Redshift', ref: 'Delva 2018; Herrmann 2018; Takamoto 2020, Nat. Photonics', cat: 'LPI & Redshift', obs: 'Eccentric-orbit H-masers & 450 m transportable Sr optical clocks', bound: 'α = (+0.19±2.48)×10⁻⁵ (Galileo); (1.4±9.1)×10⁻⁵ (Skytree)', imp: 'Confirms universal GR redshift ΔU/c² to 2.5×10⁻⁵; rules out large universal H-B.' },
+    { name: 'NIST & SYRTE Null-Redshift LPI', ref: 'Ashby et al. 2018, Nat. Phys.; Tobar et al. 2013', cat: 'LPI & Redshift', obs: 'H-maser vs Cs/Rb fountain & cryogenic sapphire ratios across orbit', bound: '|ε| < 2.5×10⁻⁷ (Ashby); |βH−βCs| ≤ 4.8×10⁻⁶ (Tobar)', imp: 'Excludes H-B potential-coupled shifts at 1 ppb/0.4 m by >13 orders of magnitude.' },
+    { name: 'Rotating Acoustic & Cavity LIV', ref: 'Nagel et al. 2015, Nat. Commun.; Lo et al. 2016, PRX 6, 011018', cat: 'LIV & DM', obs: 'Cryogenic sapphire oscillators & rotating SC-cut quartz BAW resonators', bound: 'Δν/ν = (9.2±10.7)×10⁻¹⁹ (sapphire); (−2.0±2.4)×10⁻¹⁵ (quartz)', imp: 'Directly bounds H-C preferred-frame anomalies in acoustic modes 6 orders below 1 ppb.' },
+    { name: 'Scalar Dark-Matter Resonators', ref: 'Branca 2017; Kennedy 2020; Campbell 2021, PRL 126, 071301', cat: 'LIV & DM', obs: 'AURIGA bar, Sr–Si optical cavity, quartz BAW vs CSO/H-maser', bound: 'Bounds oscillating (de, dme, dg) across 10⁻²⁴–10⁻⁶ eV', imp: 'Blueprints modern mechanical-oscillator searches for BSM scalar fields.' },
+    { name: 'Cassini Shapiro Time Delay', ref: 'Bertotti, Iess & Tortora 2003, Nature 425, 374', cat: 'LPI & Redshift', obs: 'Multi-frequency Ka/X-band solar conjunction tracking', bound: 'Brans–Dicke ω_BD > 40,000 (2σ)', imp: 'Tightly constrains massless Machian scalar-tensor modifications of gravity.' }
+];
+
+const MATERIALS = [
+    { name: 'OFHC Copper (C10100)', f0: 21.03, mass: 445.5, q: 3000, qTxt: '3.0×10³', fwhm: '7.01', tcfAbs: 179.2, tcfTxt: '−172 to −187', dT: '5.4–5.8', tau: 6.31, tauTxt: '6.31', selfHeat: 410, shTxt: '397–423', split: 333333, splitTxt: '333,333×', note: 'Severe dislocation hysteresis, 6–8 h radiative lag, high laser abs, flux-frozen EM.' },
+    { name: 'CuAl6% Bronze (MiniGRAIL)', f0: 21.54, mass: 406.6, q: 100000, qTxt: '~10⁵ (10⁷@4K)', fwhm: '0.215', tcfAbs: 177.0, tcfTxt: '−177', dT: '5.7', tau: 2.39, tauTxt: '2.39', selfHeat: 4.72, shTxt: '4.72', split: 10000, splitTxt: '10,000×', note: 'Preserves copper-family metallurgy while solute Al pins dislocations.' },
+    { name: 'Fused Silica (Corning 7980)', f0: 28.45, mass: 109.8, q: 20000000, qTxt: '2.0×10⁷', fwhm: '0.0014', tcfAbs: 56.0, tcfTxt: '+37 to +75', dT: '13.3–27', tau: 0.14, tauTxt: '0.14 (8.4 m)', selfHeat: 0.001, shTxt: '0.001', split: 50, splitTxt: '50×', note: 'Amorphous (zero anisotropy), insulating (no eddy currents), ultra-high Q, fast τ_rad; brittle.' },
+    { name: 'ULE Glass (Corning 7972)', f0: 27.32, mass: 110.3, q: 60000, qTxt: '6.0×10⁴', fwhm: '0.455', tcfAbs: 70.0, tcfTxt: '+70 (mod.)', dT: '14.3', tau: 0.15, tauTxt: '0.15 (9.0 m)', selfHeat: 0.203, shTxt: '0.203', split: 16667, splitTxt: '16,667×', note: 'Zero CTE near 22 °C, but positive SiO₂ dE/dT dominates elastic TCF; lower Q than pure silica.' },
+    { name: 'Single-Crystal Silicon', f0: 42.90, mass: 116.2, q: 2000000, qTxt: '2.0×10⁶', fwhm: '0.021', tcfAbs: 31.0, tcfTxt: '−31', dT: '32.1', tau: 0.19, tauTxt: '0.19 (11.4 m)', selfHeat: 0.014, shTxt: '0.014', split: 500, splitTxt: '500×', note: 'Low TCF, high thermal conductivity, zero-CTE at 120/18 K; cubic anisotropy splits modes.' },
+    { name: 'Single-Crystal Sapphire', f0: 51.76, mass: 198.6, q: 100000000, qTxt: '1.0×10⁸', fwhm: '0.0005', tcfAbs: 55.0, tcfTxt: '−55', dT: '18.2', tau: 0.28, tauTxt: '0.28 (16.8 m)', selfHeat: 0.001, shTxt: '0.001', split: 10, splitTxt: '10×', note: 'Record room-temp Q, insulating; expensive hollow-shell machining; anisotropic.' },
+    { name: 'SC-Cut Quartz BAW (10 MHz)', f0: 10000, mass: 1.0, q: 1000000, qTxt: '~10⁶ (>10⁹@4K)', fwhm: '10.0', tcfAbs: 0.05, tcfTxt: '~0 @ ~80 °C', dT: 0, tau: 0, tauTxt: 'Ovenized', selfHeat: 0.0005, shTxt: 'Negligible', split: 1000, splitTxt: '1,000×', note: 'Commercial 2×10⁻¹² stability (0.002 ppb!), zero-slope thermal turnover, PRX/PRL proven.' }
+];
+
+const DISCRIMINATOR = [
+    { m: 'Swap spheres A↔B (ABBA)', std: 'No change', ha: 'Follows position; reverses in sphere frame', hb: 'Follows position (if ΔU≠0)', hc: 'Follows position', note: 'Upgrade to randomized ABBABAAB; avoid lifting spheres off antinode.' },
+    { m: 'Sham move (lift, return)', std: 'No change', ha: 'No change', hb: 'No change', hc: 'No change', note: 'Directly measures 1–100 ppm n=0 antinode re-seating repeatability.' },
+    { m: 'Rotate sphere in place', std: 'No change (after mount)', ha: 'No change (positional)', hb: 'No change', hc: 'Possible directional term', note: 'Cu Zener 3.21 texture couples sag anisotropically to angle.' },
+    { m: 'Change nearby matter (bricks)', std: 'No change (modeled)', ha: 'Shift changes with kernel (signature test)', hb: 'Tiny via ΔU only', hc: 'No change', note: 'HIGH RISK: add fixed isothermal baffle (<0.1 mK) to stop 3.7–186 ppb view-factor error!' },
+    { m: 'Move enclosure to new floor', std: 'No change', ha: 'Tracks new surroundings', hb: 'Tracks altitude ΔU', hc: 'Tracks absolute position', note: 'Run only after Stage 1 clears Discovery threshold.' },
+    { m: 'Vertical vs. horizontal 0.40 m', std: 'No change', ha: 'Depends on geometry', hb: 'Vertical ≫ horizontal', hc: 'Depends on gradient dir.', note: 'GR vertical redshift = 4.37×10⁻¹⁷ across 0.40 m.' },
+    { m: 'Increase separation 0.4→4→40 m', std: 'No change', ha: 'Grows, saturates at λ', hb: 'Grows with ΔU', hc: 'Grows with field gradient', note: '0.40 m alone band-limits sensitivity to λ ≈ 0.1–2 m.' },
+    { m: 'Shielding (Faraday, mu-metal, thermal, vac)', std: 'Removes known couplings', ha: 'Persists if non-EM/thermal', hb: 'Persists', hc: 'Persists', note: 'For H-A2/H-A3, dense metal walls themselves actively screen/reshape φ!' },
+    { m: 'Time series in fixed lab', std: 'Tidal/orientation only', ha: 'Constant (fixed stack)', hb: 'Tidal modulation', hc: 'Sidereal + annual mod.', note: 'Needs ≥3–6 mo phase-coherent run to split 23.934 h from 24.000 h HVAC; H-A3 adds weak sidereal.' },
+    { m: 'Different material/mode (Cu/Al/silica)', std: 'No residual for any', ha: 'κ scales w/ material/mode', hb: 'Universal or not', hc: 'Unknown scaling', note: 'Promote n=0 + n=3 toroidal dual-mode AND optical/hyperfine clock comparison!' },
+    { m: 'Identical enclosures, diff. cities', std: 'No difference', ha: 'Tracks surroundings', hb: 'Tracks alt./lat./geology', hc: 'Tracks absolute position', note: 'Required to bound common-mode Φ invisible to differential ABBA.' }
+];
+
+const RISKS = [
+    { id: 'R-01', sev: 'Critical', cls: 'bg-copperlight text-copper border-copper/35', desc: 'n=12 flexural 25-mode hybridization across 21 kHz breathing mode (+108 Hz / 0.78% margin).', mit: 'Change wall thickness from 1.5875 mm to 2.50 mm (1,379 Hz gap) or 3.175 mm (1,517 Hz gap); verify via 3D FEA & impact-LDV modal scan.' },
+    { id: 'R-02', sev: 'Critical', cls: 'bg-copperlight text-copper border-copper/35', desc: 'Linear H-A/H-B excluded by >10¹⁰× (up to 2.8×10¹⁷×) via WEP/EFT energy conservation.', mit: 'Reframe theory around nonlinear screened scalars (H-A2) and quadratically coupled ULDM (H-A3); anchor to empirical prior-art table.' },
+    { id: 'R-03', sev: 'High', cls: 'bg-ochrelight text-ochre border-ochre/35', desc: 'Vacuum self-heating (363–423 ppb), LDV laser absorption (927–8,109 ppb), & brick view-factor confounds (3.7–186 ppb).', mit: 'Pulsed free-decay ring-downs (<100 nW mean), <50 µW 1064 nm or capacitive pickup, fixed isothermal baffle (<0.1 mK), material upgrade.' },
+    { id: 'R-04', sev: 'High', cls: 'bg-ochrelight text-ochre border-ochre/35', desc: 'Copper Granato–Lücke dislocation hysteresis & mounting non-repeatability on node-free n=0 antinode (1–100 ppm).', mit: 'Never lift/re-seat breathing spheres; translate external masses instead (or sealed rigid stage); upgrade to CuAl6%, fused silica, or SC-cut quartz.' },
+    { id: 'R-05', sev: 'Medium-High', cls: 'bg-teallight text-tealprof border-tealprof/30', desc: 'Quadratic/exponential thermal drift aliasing into ABBA contrast (+43.52 ppb settling, −16.75 ppb diurnal).', mit: 'Switch to randomized ABBABAAB + Swanson–Schlamminger order-p filters + 72 h IEEE Std 1139 ADEV baseline.' }
+];
+
+const TRAJECTORIES = [
+    {
+        id: 'p1',
+        title: 'Path 1: Hardened LOC-1',
+        sub: 'Thickened Metal Shell',
+        tag: 'Internal Bench Only',
+        tagCls: 'bg-linen text-slatebody border-sandline',
+        hardware: '101.6 mm OD × 3.175 mm CuAl6% bronze, fixed baffle, pulsed ring-down, moving-mass H-A test.',
+        sens: '5–25 ppb',
+        value: 'Low for fundamental physics (linear bounds beaten 10⁶–10¹⁵×); moderate internal metrology milestone.',
+        burden: 'Moderate–High (custom machining, vacuum chamber, mK thermometry).',
+        rec: 'Viable only if explicitly scoped as an internal instrumentation & blinding validation bench.'
+    },
+    {
+        id: 'p2',
+        title: 'Path 2: Quartz BAW / Silica Pivot',
+        sub: 'LOC-1A · Highest Immediate ROI',
+        tag: '★ Recommended First',
+        tagCls: 'bg-sagelight text-sage border-sage/35',
+        hardware: 'Dual commercial ovenized 10 MHz SC-cut quartz BAW oscillators (2×10⁻¹² stability) or fused silica (Q ~ 2×10⁷) + movable external W/Pb bricks.',
+        sens: '0.001–0.01 ppb',
+        value: 'High! Reaches competitive tabletop scalar-gradient regimes at 1,000–100,000× better precision than copper shells.',
+        burden: 'Low–Moderate (commercial OCXOs + dual-mixer phase counter cost far less than vacuum servo stages).',
+        rec: 'Strongly recommended immediate first experiment (proposed quartz bench qualification) to prove software, blinding, and H-A brick protocol at oscillator-spec stability.'
+    },
+    {
+        id: 'p3',
+        title: 'Path 3: Frontier BSM ULDM',
+        sub: 'Flagship Peer-Review Program',
+        tag: '◆ Long-Term Flagship',
+        tagCls: 'bg-teallight text-tealprof border-tealprof/35',
+        hardware: 'Heterogeneous comparison (quartz BAW vs. ultrastable optical/microwave cavity) inside asymmetric high/low-density enclosures.',
+        sens: '10⁻¹³–10⁻¹⁶',
+        value: 'Very High (Physical Review frontier): probes unexcluded quadratically coupled ULDM spatial screening around laboratory matter.',
+        burden: 'Moderate–High (Phase 2 SPHERE build or academic lab collaboration).',
+        rec: 'Recommended long-term flagship—preserves 100% of the brick-stack intuition while targeting active frontier physics.'
+    }
+];
+
+const ROADMAP = [
+    { step: 'Step 1', time: 'Week 1', title: 'HOLD & Issue Revised Draft', detail: 'HOLD: formerly frozen geometry (101.6 mm × 1.5875 mm) now under audit; no fabrication authorized for copper spheres immediately. Release THEORY.md revised draft incorporating Amendments A–D: shift shell wall specs to 2.50–3.175 mm, fix §3.1\'s thermal-expansion sign (+8.25 ppb/mK), embed the Dicke–Haugan–Schiff & 9-experiment prior-art tables, and partition H-A into H-A1/H-A2/H-A3.' },
+    { step: 'Step 2', time: 'Week 2', title: 'Invert Manipulation Architecture', detail: 'Redesign primary H-A testing so resonators are NEVER lifted or re-mounted during confirmatory runs. Hold Twin Resonators A and B undisturbed inside a fixed, actively stabilized isothermal baffle (<0.1 mK), translating external high-density vs emissivity-matched low-density brick stacks symmetrically in a blinded ABBABAAB schedule.' },
+    { step: 'Step 3', time: 'Illustrative phase (TBD)', title: 'Quartz bench qualification (proposed)', detail: 'Illustrative only, unfunded, no procurement authorized: two matched commercial 10 MHz SC-cut quartz BAW oscillators (zero-slope ~80 °C turnover, 2×10⁻¹² out-of-the-box stability—500× better than 1 ppb). Run a 72-hour IEEE Std 1139 ADEV baseline, validate blinded ABBABAAB + TOST pipelines, and run the brick-stack constituent test at part-per-trillion sensitivity in weeks.' },
+    { step: 'Step 4', time: 'illustrative phase (TBD)', title: 'Optional LOC-1B Macroscopic Shells', detail: 'If testing a 20–30 kHz hollow breathing sphere specifically, machine 3.175 mm (1/8 in) CuAl6% bronze or fused-silica shells—never 1.5875 mm pure Cu. Verify >1.3 kHz spectral clearance via benchtop impact-LDV modal scan, co-monitor n=3 toroidal shear or internal TM microwave triplets, and use low-duty-cycle free-decay ring-downs (<0.05 ppb self-heat).' },
+    { step: 'Step 5', time: 'Later phase (TBD, gated)', title: 'Preregister SESOI & Publish', detail: 'Complete sham moves, brick thermal-mismatch injections, magnetic-field calibrations, and 72 h ADEV. Compute and timestamp preregistered SESOI δ and cycle count N directly from the TOST table; execute the blinded confirmatory campaign; publish the full open dataset—delivering either a credible H-A2/H-A3 bound or a replicable candidate residual.' }
+];
+
+const EXTERNAL_PROMPT = `You are acting as an independent, rigorous scientific internal auditer. Conduct a blinded, verbose, section-by-section (§§0–10) audit of the attached THEORY.md manuscript (Protocol LOC-1, SPHERE Research, LLC) without assuming any prior critique exists.
+
+For EVERY section (§0 through §10), provide:
+1. Detailed technical critique checking:
+   (a) 3D Navier–Cauchy shell elastodynamics (mode crossings, anisotropy, dislocation damping, mounting nodes),
+   (b) Relativistic EFT, Damour–Donoghue scaling, Dicke–Haugan–Schiff energy conservation, WEP/LPI/LIV/ISL bounds, and screened/quadratic scalar alternatives,
+   (c) Precision frequency metrology (TCF signs, vacuum radiative time constants, laser absorption, acoustic self-heating, flux-frozen EM, radiative view factors),
+   (d) Experimental design & statistics (errors-in-variables, ABBA vs ABBABAAB drift rejection, IEEE Std 1139 ADEV, TOST power, multiple testing, solar-vs-sidereal aliasing),
+   (e) Philosophy of science & falsifiability (Lakatosian criteria, value of a null result).
+2. Concrete actionable suggestions for revision.
+3. Verify any quantitative formula or bound explicitly (and flag assumptions so we can double-check independently in Python/FEA).
+
+Finally, score the manuscript (0–100) on four equally weighted pillars (25% each):
+- Conceptual & Epistemic Hygiene
+- Theoretical & Physical Viability
+- Elastodynamic & Metrological Rigor
+- Experimental Design & Falsifiability
+Report the composite score, letter grade, risk register, and strategic recommendation.`;
+
+const charts = {};
+const state = {
+    tab: 'overview',
+    reviewMode: 'entity',
+    selectedEntity: 0,
+    selectedSection: 4,
+    search: '',
+    haModel: 'ha3',
+    priorFilter: 'All',
+    materialMetric: 'q',
+    amendment: 'A',
+    riskFilter: 'All',
+    trajectory: 'p2',
+    roadmapStep: 0
+};
+
+function wrapLabel(label, maxLen = 16) {
+    if (Array.isArray(label)) return label;
+    const str = String(label);
+    if (str.length <= maxLen) return str;
+    const words = str.split(' ');
+    const lines = [];
+    let current = '';
+    words.forEach(w => {
+        if ((current + ' ' + w).trim().length <= maxLen) {
+            current = (current + ' ' + w).trim();
+        } else {
+            if (current) lines.push(current);
+            current = w;
+        }
+    });
+    if (current) lines.push(current);
+    return lines;
+}
+
+Chart.defaults.font.family = 'Inter, system-ui, sans-serif';
+Chart.defaults.color = '#4B555B';
+
+function initStaticTables() {
+    const scBody = document.getElementById('scorecardTableBody');
+    scBody.innerHTML = ENTITIES.map(e => `
+        <tr class="hover:bg-linen/60 transition-colors">
+            <td class="py-2.5 pr-4 font-medium text-ink">${e.name}</td>
+            <td class="py-2.5 px-2 text-center font-mono">${e.scores.hygiene}</td>
+            <td class="py-2.5 px-2 text-center font-mono ${e.scores.theory < 55 ? 'text-copper font-semibold' : ''}">${e.scores.theory}</td>
+            <td class="py-2.5 px-2 text-center font-mono ${e.scores.metrology < 55 ? 'text-copper font-semibold' : ''}">${e.scores.metrology}</td>
+            <td class="py-2.5 px-2 text-center font-mono">${e.scores.design}</td>
+            <td class="py-2.5 px-3 text-center font-mono font-bold text-ink">${e.scores.composite.toFixed(1)}</td>
+            <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold ${e.scores.composite >= 70 ? 'bg-sagelight text-sage' : 'bg-copperlight text-copper'}">${e.grade}</span></td>
+            <td class="py-2.5 pl-3 text-xs text-slatebody">${e.verdict}</td>
+        </tr>
+    `).join('') + `
+        <tr class="bg-linen font-semibold border-t-2 border-sandline">
+            <td class="py-2.5 pr-4 text-ink">Five-Entity Panel Mean (Consensus)</td>
+            <td class="py-2.5 px-2 text-center font-mono text-sage">88.0</td>
+            <td class="py-2.5 px-2 text-center font-mono text-copper">51.0</td>
+            <td class="py-2.5 px-2 text-center font-mono text-copper">55.8</td>
+            <td class="py-2.5 px-2 text-center font-mono text-tealprof">76.4</td>
+            <td class="py-2.5 px-3 text-center font-mono text-ink">67.8</td>
+            <td class="py-2.5 px-2 text-center"><span class="px-2 py-0.5 rounded font-mono text-xs font-bold bg-teallight text-tealprof">C−</span></td>
+            <td class="py-2.5 pl-3 text-xs text-ink">Strong experimental methodology in search of a physically unexcluded target &amp; redesigned resonator.</td>
+        </tr>
+    `;
+
+    const matBody = document.getElementById('materialTableBody');
+    matBody.innerHTML = MATERIALS.map((m, i) => `
+        <tr class="${i === 0 ? 'bg-copperlight/35' : i === 2 || i === 6 ? 'bg-sagelight/30' : 'hover:bg-linen/60'}">
+            <td class="py-2.5 pr-3 font-medium text-ink">${m.name}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.f0.toLocaleString()}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.mass}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.qTxt}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.fwhm}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.tcfTxt}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.dT === 0 ? 'Turnover' : m.dT}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.tauTxt}</td>
+            <td class="py-2.5 px-2 text-right font-mono">${m.shTxt}</td>
+            <td class="py-2.5 pl-3 text-slatebody">${m.note}</td>
+        </tr>
+    `).join('');
+
+    const discBody = document.getElementById('discriminatorBody');
+    discBody.innerHTML = DISCRIMINATOR.map((d, i) => `
+        <tr class="${i === 3 || i === 7 || i === 9 ? 'bg-ochrelight/30' : 'hover:bg-linen/50'}">
+            <td class="py-2.5 pr-3 font-semibold text-ink">${d.m}</td>
+            <td class="py-2.5 px-2 text-slatebody">${d.std}</td>
+            <td class="py-2.5 px-2 text-ink">${d.ha}</td>
+            <td class="py-2.5 px-2 text-slatebody">${d.hb}</td>
+            <td class="py-2.5 px-2 text-slatebody">${d.hc}</td>
+            <td class="py-2.5 pl-3 text-tealprof font-medium">${d.note}</td>
+        </tr>
+    `).join('');
+
+    const tostSigmas = [
+        { s: 0.5, note: 'Fused silica / SC-cut quartz (<1 d)' },
+        { s: 1.0, note: 'Cu needs <5 µK (~1 d)' },
+        { s: 2.0, note: '1 ppb feasible (~3.7 d) if flicker <0.3' },
+        { s: 5.0, note: '1 ppb ~23 d; 5–10 ppb easy' },
+        { s: 10.0, note: '1 ppb ~90 d; realistic: 5–10 ppb' },
+        { s: 25.0, note: 'No-cryo Cu; realistic: 10–50 ppb' },
+        { s: 50.0, note: 'Needs mount/thermal redesign' }
+    ];
+    const deltas = [1, 5, 10, 50];
+    document.getElementById('tostMatrixBody').innerHTML = tostSigmas.map(row => {
+        const cells = deltas.map(d => {
+            const n = calcTostN(row.s, d);
+            const cls = n <= 15 ? 'text-sage bg-sagelight/50' : n <= 300 ? 'text-tealprof' : 'text-copper bg-copperlight/40';
+            return `<td class="py-2 px-1.5 font-semibold ${cls}">${n.toLocaleString()}</td>`;
+        }).join('');
+        return `<tr><td class="py-2 text-left font-semibold text-ink">${row.s.toFixed(1)}</td>${cells}<td class="py-2 pl-2 text-left font-sans text-[11px] text-slatebody">${row.note}</td></tr>`;
+    }).join('');
+}
+
+function calcTostN(sigma, delta) {
+    const z = 1.6448536269514722;
+    return Math.max(1, Math.ceil(Math.pow((2 * z * sigma) / delta, 2)));
+}
+
+function renderOverviewCharts() {
+    const sel = document.getElementById('overviewRadarSelect').value;
+    const radarCtx = document.getElementById('chartOverviewRadar');
+    const meanData = [88.0, 51.0, 55.8, 76.4];
+    const datasets = [
+        {
+            label: '5-Entity Mean',
+            data: meanData,
+            borderColor: '#2A5C6B',
+            backgroundColor: 'rgba(42, 92, 107, 0.18)',
+            borderWidth: 2.5,
+            pointRadius: 4
+        }
+    ];
+    if (sel === 'all') {
+        datasets.push({
+            label: 'Entity 1 (EFT)',
+            data: [88, 36, 62, 76],
+            borderColor: '#B85A3A',
+            backgroundColor: 'rgba(184, 90, 58, 0.08)',
+            borderDash: [4, 3],
+            borderWidth: 1.8,
+            pointRadius: 3
+        });
+        datasets.push({
+            label: 'Entity 5 (Strategy)',
+            data: [94, 54, 64, 85],
+            borderColor: '#3F7056',
+            backgroundColor: 'rgba(63, 112, 86, 0.07)',
+            borderDash: [4, 3],
+            borderWidth: 1.8,
+            pointRadius: 3
+        });
+    } else {
+        const e = ENTITIES[Number(sel)];
+        datasets.push({
+            label: e.short + ' (' + e.grade + ')',
+            data: [e.scores.hygiene, e.scores.theory, e.scores.metrology, e.scores.design],
+            borderColor: e.color,
+            backgroundColor: e.color + '26',
+            borderWidth: 2.2,
+            pointRadius: 4
+        });
+    }
+
+    if (charts.overviewRadar) charts.overviewRadar.destroy();
+    charts.overviewRadar = new Chart(radarCtx, {
+        type: 'radar',
+        data: {
+            labels: ['Epistemic Hygiene', 'Theoretical Viability', 'Elastodyn. & Metrology', 'Design & Falsifiability'].map(l => wrapLabel(l, 15)),
+            datasets
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                r: {
+                    min: 0,
+                    max: 100,
+                    ticks: { stepSize: 20, backdropColor: 'transparent', font: { size: 10 } },
+                    grid: { color: '#E0DBD0' },
+                    angleLines: { color: '#E0DBD0' },
+                    pointLabels: { color: '#1E2326', font: { size: 11, weight: '600' } }
+                }
+            },
+            plugins: {
+                legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => ` ${ctx.dataset.label}: ${ctx.raw}/100`
+                    }
+                }
+            }
+        }
+    });
+
+    if (!charts.overviewBars) {
+        const barCtx = document.getElementById('chartOverviewBars');
+        charts.overviewBars = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Entity 1: EFT Referee',
+                    'Entity 2: Elastodynamics',
+                    'Entity 3: Metrology',
+                    'Entity 4: Design & Stats',
+                    'Entity 5: Strategy',
+                    'Panel Mean (C−)'
+                ].map(l => wrapLabel(l, 18)),
+                datasets: [{
+                    label: 'Composite Score (/100)',
+                    data: [65.5, 61.5, 64.5, 73.3, 74.3, 67.8],
+                    backgroundColor: ['#B85A3A', '#B85A3A', '#B37E22', '#3F7056', '#3F7056', '#2A5C6B'],
+                    borderRadius: 6,
+                    barPercentage: 0.68
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { min: 0, max: 100, grid: { color: '#EFECE5' }, title: { display: true, text: 'Composite Rubric Score (/100)', font: { size: 11 } } },
+                    y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const idx = ctx.dataIndex;
+                                if (idx < 5) {
+                                    const s = ENTITIES[idx].scores;
+                                    return [` Score: ${ctx.raw}/100 (${ENTITIES[idx].grade})`, ` Hygiene ${s.hygiene} · Theory ${s.theory} · Metrology ${s.metrology} · Design ${s.design}`];
+                                }
+                                return [` Consensus: 67.8/100 (C−)`, ' Hygiene 88.0 · Theory 51.0 · Metrology 55.8 · Design 76.4'];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        charts.overviewBars.resize();
+    }
+}
+
+function renderReviewsTab() {
+    const eBar = document.getElementById('entitySelectorBar');
+    const sBar = document.getElementById('sectionSelectorBar');
+    const btnEnt = document.getElementById('modeByEntity');
+    const btnSec = document.getElementById('modeBySection');
+
+    if (state.reviewMode === 'entity') {
+        btnEnt.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealprof text-white transition-colors';
+        btnSec.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-alabaster text-slatebody border border-sandline hover:bg-white transition-colors';
+        eBar.classList.remove('hidden');
+        sBar.classList.add('hidden');
+    } else {
+        btnSec.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealprof text-white transition-colors';
+        btnEnt.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-alabaster text-slatebody border border-sandline hover:bg-white transition-colors';
+        eBar.classList.add('hidden');
+        sBar.classList.remove('hidden');
+    }
+
+    eBar.innerHTML = ENTITIES.map((e, i) => `
+        <button type="button" data-eidx="${i}" class="text-left p-3 rounded-xl border transition-all ${state.selectedEntity === i ? 'bg-alabaster border-tealprof ring-2 ring-tealprof/15 shadow-sm' : 'bg-linen/60 border-sandline hover:bg-alabaster'}">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold text-slatequiet">ENTITY ${i + 1}</span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[11px] font-bold ${e.scores.composite >= 70 ? 'bg-sagelight text-sage' : 'bg-copperlight text-copper'}">${e.grade} · ${e.scores.composite}</span>
+            </div>
+            <div class="font-semibold text-xs text-ink mt-1 leading-snug">${e.short.replace(/^Entity \d+ · /, '')}</div>
+        </button>
+    `).join('');
+
+    sBar.innerHTML = SECTION_TITLES.map((t, i) => `
+        <button type="button" data-sidx="${i}" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${state.selectedSection === i ? 'bg-tealprof text-white border-tealprof' : 'bg-linen text-slatebody border-sandline hover:bg-white'}">§${i}</button>
+    `).join('');
+
+    eBar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.selectedEntity = Number(b.dataset.eidx);
+        renderReviewsTab();
+    }));
+    sBar.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.selectedSection = Number(b.dataset.sidx);
+        renderReviewsTab();
+    }));
+
+    const hdr = document.getElementById('activeReviewHeader');
+    const container = document.getElementById('reviewCardsContainer');
+    const q = state.search.trim().toLowerCase();
+
+    if (state.reviewMode === 'entity') {
+        const e = ENTITIES[state.selectedEntity];
+        hdr.innerHTML = `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1.5 max-w-3xl">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-linen border border-sandline text-slatebody">Independent Lens</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded font-bold ${e.scores.composite >= 70 ? 'bg-sagelight text-sage' : 'bg-copperlight text-copper'}">${e.grade} (${e.scores.composite.toFixed(1)} / 100)</span>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-ink">${e.name}</h3>
+                    <p class="text-xs text-slatequiet italic">${e.mandate}</p>
+                    <p class="text-xs sm:text-sm text-ink pt-1"><strong>Verdict:</strong> ${e.verdict}</p>
+                </div>
+                <div class="grid grid-cols-4 gap-2 shrink-0 text-center">
+                    <div class="bg-linen rounded-lg px-2.5 py-2 border border-sandline"><div class="text-[10px] text-slatequiet">Hygiene</div><div class="font-mono font-bold text-sm text-ink">${e.scores.hygiene}</div></div>
+                    <div class="bg-linen rounded-lg px-2.5 py-2 border border-sandline"><div class="text-[10px] text-slatequiet">Theory</div><div class="font-mono font-bold text-sm ${e.scores.theory < 55 ? 'text-copper' : 'text-ink'}">${e.scores.theory}</div></div>
+                    <div class="bg-linen rounded-lg px-2.5 py-2 border border-sandline"><div class="text-[10px] text-slatequiet">Metrology</div><div class="font-mono font-bold text-sm ${e.scores.metrology < 55 ? 'text-copper' : 'text-ink'}">${e.scores.metrology}</div></div>
+                    <div class="bg-linen rounded-lg px-2.5 py-2 border border-sandline"><div class="text-[10px] text-slatequiet">Design</div><div class="font-mono font-bold text-sm text-tealprof">${e.scores.design}</div></div>
+                </div>
+            </div>
+        `;
+        const matches = [];
+        for (let s = 0; s <= 10; s++) {
+            const item = e.sections[s];
+            const hay = (SECTION_TITLES[s] + ' ' + item.critique + ' ' + item.suggestion).toLowerCase();
+            if (!q || hay.includes(q)) matches.push({ s, item });
+        }
+        container.innerHTML = matches.length ? matches.map(({ s, item }) => `
+            <article class="bg-alabaster border border-sandline rounded-xl p-4 sm:p-5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-serif font-bold text-base text-ink">${SECTION_TITLES[s]}</h4>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-linen text-slatequiet border border-sandline">THEORY.md</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slatebody leading-relaxed">${item.critique}</p>
+                <div class="bg-teallight/55 border-l-4 border-tealprof rounded-r-lg p-3 text-xs sm:text-sm text-ink leading-relaxed">
+                    <strong class="text-tealprof">Actionable Suggestion:</strong> ${item.suggestion}
+                </div>
+            </article>
+        `).join('') : `<div class="bg-linen border border-sandline rounded-xl p-6 text-center text-sm text-slatequiet">No critiques in ${e.short} match "<strong>${q}</strong>". Clear search or try By Section mode.</div>`;
+    } else {
+        const s = state.selectedSection;
+        hdr.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <div class="text-xs font-mono text-tealprof font-semibold">SIDE-BY-SIDE CROSS-ENTITY COMPARISON</div>
+                    <h3 class="font-serif text-xl font-bold text-ink mt-0.5">${SECTION_TITLES[s]}</h3>
+                </div>
+                <span class="text-xs text-slatequiet">All 5 independent disciplinary lenses</span>
+            </div>
+        `;
+        const matches = ENTITIES.filter(e => {
+            const item = e.sections[s];
+            const hay = (e.name + ' ' + item.critique + ' ' + item.suggestion).toLowerCase();
+            return !q || hay.includes(q);
+        });
+        container.innerHTML = matches.length ? matches.map(e => {
+            const item = e.sections[s];
+            return `
+            <article class="bg-alabaster border border-sandline rounded-xl p-4 sm:p-5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h4 class="font-serif font-bold text-base text-ink">${e.name}</h4>
+                    <span class="font-mono text-xs px-2 py-0.5 rounded font-semibold ${e.scores.composite >= 70 ? 'bg-sagelight text-sage' : 'bg-copperlight text-copper'}">${e.grade} · ${e.scores.composite}</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slatebody leading-relaxed">${item.critique}</p>
+                <div class="bg-teallight/55 border-l-4 border-tealprof rounded-r-lg p-3 text-xs sm:text-sm text-ink leading-relaxed">
+                    <strong class="text-tealprof">Suggestion:</strong> ${item.suggestion}
+                </div>
+            </article>
+            `;
+        }).join('') : `<div class="bg-linen border border-sandline rounded-xl p-6 text-center text-sm text-slatequiet">No entities match "<strong>${q}</strong>" on ${SECTION_TITLES[s]}.</div>`;
+    }
+}
+
+function renderPhysicsTab() {
+    if (!charts.wepExclusion) {
+        const ctx = document.getElementById('chartWepExclusion');
+        charts.wepExclusion = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: [
+                    'MICROSCOPE Orbital Limit',
+                    'Ground WEP Limit (~10⁻¹³ g)',
+                    '1 ppb Cohesive-Only (Forced)',
+                    '1 ppb α-Coupling (Forced)'
+                ].map(l => wrapLabel(l, 18)),
+                datasets: [{
+                    label: 'log₁₀(Acceleration in g)',
+                    data: [-14.82, -13.0, -2.57, 4.45],
+                    backgroundColor: ['#3F7056', '#2A5C6B', '#B37E22', '#B85A3A'],
+                    borderRadius: 6,
+                    barPercentage: 0.62
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        min: -17,
+                        max: 7,
+                        grid: { color: '#EFECE5' },
+                        title: { display: true, text: 'log₁₀(Static Acceleration / g) — Each tick = 10×', font: { size: 11 } }
+                    },
+                    y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const vals = [
+                                    '1.5 × 10⁻¹⁵ g — Touboul et al. 2022 (Ti vs Pt)',
+                                    '~1.0 × 10⁻¹³ g — Torsion-balance ground WEP bound',
+                                    '2.70 × 10⁻³ g (2.65×10⁻² m/s²) — 2.7×10¹⁰× above ground WEP!',
+                                    '2.83 × 10⁴ g — 2.8×10¹⁷× above ground WEP!'
+                                ];
+                                return ' ' + vals[ctx.dataIndex];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        charts.wepExclusion.resize();
+    }
+
+    const haWrap = document.getElementById('haCards');
+    haWrap.innerHTML = HA_MODELS.map(m => `
+        <button type="button" data-ha="${m.id}" class="text-left rounded-xl p-4 border transition-all ${state.haModel === m.id ? 'bg-alabaster border-tealprof ring-2 ring-tealprof/15 shadow-sm' : 'bg-linen/60 border-sandline hover:bg-alabaster'}">
+            <div class="flex items-center justify-between gap-2">
+                <span class="font-mono font-bold text-sm text-ink">${m.code}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${m.badgeClass}">${m.badge}</span>
+            </div>
+            <div class="font-serif font-bold text-sm text-ink mt-1.5">${m.title}</div>
+        </button>
+    `).join('');
+    haWrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.haModel = b.dataset.ha;
+        renderPhysicsTab();
+    }));
+
+    const active = HA_MODELS.find(m => m.id === state.haModel);
+    document.getElementById('haDetailBox').innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+                <div class="text-xs font-mono uppercase text-slatequiet">Governing Equation (${active.code})</div>
+                <div class="formula-box bg-alabaster border border-sandline rounded-lg p-3 text-sm text-ink overflow-x-auto">${active.eq}</div>
+                <p class="text-xs text-slatebody"><strong>Brick-Stack Interpretation:</strong> ${active.brick}</p>
+            </div>
+            <div class="space-y-2">
+                <div class="text-xs font-mono uppercase text-slatequiet">Empirical Status &amp; Signature</div>
+                <p class="text-xs text-ink leading-relaxed"><strong>Standing vs. Bounds:</strong> ${active.status}</p>
+                <p class="text-xs text-tealprof leading-relaxed"><strong>Key Signature:</strong> ${active.sig}</p>
+            </div>
+        </div>
+    `;
+
+    renderPriorArtTable();
+}
+
+function renderPriorArtTable() {
+    const filtered = state.priorFilter === 'All' ? PRIOR_ART : PRIOR_ART.filter(p => p.cat === state.priorFilter);
+    document.getElementById('priorArtTableBody').innerHTML = filtered.map(p => `
+        <tr class="hover:bg-linen/60">
+            <td class="py-2.5 pr-3"><div class="font-semibold text-ink">${p.name}</div><div class="text-[11px] text-slatequiet">${p.ref}</div></td>
+            <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded bg-linen border border-sandline text-[10px] font-medium whitespace-nowrap">${p.cat}</span></td>
+            <td class="py-2.5 px-2 text-slatebody">${p.obs}</td>
+            <td class="py-2.5 px-2 font-mono text-[11px] text-ink">${p.bound}</td>
+            <td class="py-2.5 pl-3 text-slatebody">${p.imp}</td>
+        </tr>
+    `).join('');
+}
+
+function updateWallCalculator() {
+    const t = parseFloat(document.getElementById('wallSlider').value);
+    const highNu = document.getElementById('poissonToggle').checked;
+    const nu = highNu ? 0.350 : 0.343;
+    const E = 128e9;
+    const rho = 8930;
+    const R_out = 0.0508;
+    const R_mid = R_out - t / 2000;
+    const c_shell = Math.sqrt((2 * E) / (rho * (1 - nu)));
+    const f_thin = c_shell / (2 * Math.PI * R_mid);
+    const t_over_r = (t / 1000) / R_mid;
+    const c_nu = (9 * nu - 1) / (24 * (1 - nu));
+    const corrFrac = c_nu * t_over_r * t_over_r;
+    const f0 = f_thin * (1 + corrFrac);
+
+    document.getElementById('shellThicknessLbl').textContent = t.toFixed(3) + ' mm';
+    document.getElementById('calcF0').textContent = f0.toLocaleString(undefined, { maximumFractionDigits: 1 }) + ' Hz';
+    document.getElementById('calcTR').textContent = t_over_r.toFixed(5);
+    document.getElementById('calcCorr').textContent = '+' + (corrFrac * 1e6).toFixed(1) + ' ppm';
+    const pxBorder = Math.max(3, Math.min(18, Math.round(t * 4.2)));
+    document.getElementById('shellVisual').style.borderWidth = pxBorder + 'px';
+
+    const badge = document.getElementById('wallStatusBadge');
+    if (Math.abs(t - 1.5751) < 0.05 || (highNu && t < 1.75)) {
+        badge.className = 'px-2 py-0.5 rounded font-semibold text-[11px] bg-copperlight text-copper border border-copper/35';
+        badge.textContent = highNu && Math.abs(t - 1.5875) < 0.02 ? '▲ Hazard: +29.4 Hz (+0.139%) at ν=0.350!' : '▲ Hazard: Near exact n=12 crossing!';
+    } else if (t < 2.2) {
+        badge.className = 'px-2 py-0.5 rounded font-semibold text-[11px] bg-ochrelight text-ochre border border-ochre/35';
+        badge.textContent = '⚠ Tight margin to 25-mode n=12 multiplet';
+    } else {
+        badge.className = 'px-2 py-0.5 rounded font-semibold text-[11px] bg-sagelight text-sage border border-sage/35';
+        badge.textContent = '✓ Safe regime (>1.3 kHz clearance near 2.5–3.2 mm)';
+    }
+}
+
+function renderHardwareTab() {
+    if (!charts.modeClearance) {
+        charts.modeClearance = new Chart(document.getElementById('chartModeClearance'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    '1.5751 mm (Crossing)',
+                    '1.5875 mm (ν=0.350)',
+                    '1.5875 mm (Nominal)',
+                    '2.50 mm (Upgraded)',
+                    '3.175 mm (1/8-in Std)'
+                ].map(l => wrapLabel(l, 15)),
+                datasets: [{
+                    label: 'Spectral Clearance to Nearest Multiplet (Hz)',
+                    data: [0, 29.38, 108.03, 1379.3, 1516.7],
+                    backgroundColor: ['#B85A3A', '#B85A3A', '#B37E22', '#3F7056', '#2A5C6B'],
+                    borderRadius: 6,
+                    barPercentage: 0.62
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#EFECE5' }, title: { display: true, text: 'Clearance (Hz)', font: { size: 11 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const notes = [
+                                    '0 Hz — Exact n=12 crossing (−0.78% from nominal)',
+                                    '+29.38 Hz (+0.139%) if ν=0.350',
+                                    '+108.03 Hz (+0.514%) — Frozen v1.0 wall!',
+                                    '+1,379.3 Hz clearance (f₀ ≈ 21.22 kHz)',
+                                    '+1,516.7 Hz from n=8 below; 1,757 Hz to n=9 above (f₀ ≈ 21.37 kHz)'
+                                ];
+                                return ' ' + notes[ctx.dataIndex];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        charts.tcfDecomp = new Chart(document.getElementById('chartTcfDecomp'), {
+            type: 'bar',
+            data: {
+                labels: ['Thermal Exp. + ρ', 'Young\'s Mod. E(T)', 'Poisson ν(T)', 'Net Cu TCF'].map(l => wrapLabel(l, 13)),
+                datasets: [{
+                    label: 'ppb / mK',
+                    data: [8.25, -195.0, 15.2, -171.5],
+                    backgroundColor: ['#3F7056', '#B85A3A', '#2A5C6B', '#1E2326'],
+                    borderRadius: 5,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { grid: { color: '#EFECE5' }, title: { display: true, text: 'ppb / mK', font: { size: 11 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { label: ctx => ` ${ctx.raw > 0 ? '+' : ''}${ctx.raw} ppb/mK` } }
+                }
+            }
+        });
+
+        charts.confounds = new Chart(document.getElementById('chartConfounds'), {
+            type: 'bar',
+            data: {
+                labels: [
+                    'Earth DC Mag (50 µT)',
+                    'Lab DC Mag (200 µT)',
+                    'Target Unit (1 ppb)',
+                    'Brick 1.0 mK View',
+                    'Stray Servo (10 mT)',
+                    'Brick 50 mK View',
+                    'Self-Heat (10 nm)',
+                    '1 mW 1064 nm Laser',
+                    '1 mW 633 nm HeNe'
+                ].map(l => wrapLabel(l, 19)),
+                datasets: [{
+                    label: 'log₁₀(Shift in ppb)',
+                    data: [
+                        Math.log10(0.0002),
+                        Math.log10(0.0026),
+                        0,
+                        Math.log10(3.72),
+                        Math.log10(6.43),
+                        Math.log10(186.0),
+                        Math.log10(393.0),
+                        Math.log10(926.8),
+                        Math.log10(8109.1)
+                    ],
+                    backgroundColor: ['#3F7056', '#3F7056', '#2A5C6B', '#B37E22', '#B37E22', '#B85A3A', '#B85A3A', '#B85A3A', '#8C2F1C'],
+                    borderRadius: 5,
+                    barPercentage: 0.68
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { min: -4.2, max: 4.5, grid: { color: '#EFECE5' }, title: { display: true, text: 'log₁₀(Equivalent Shift in ppb) · 0 = 1.0 ppb target', font: { size: 11 } } },
+                    y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const exact = [
+                                    '+0.0002 ppb (flux-frozen regime)',
+                                    '+0.0026 ppb (flux-frozen regime)',
+                                    '1.00 ppb (LOC-1 reference benchmark)',
+                                    '3.72 ppb (1.99% view factor, 1 mK mismatch)',
+                                    '+6.43 ppb (10 mT stray magnet, ωτ_em = 261.8)',
+                                    '186.0 ppb (995 µK shift, 50 mK mismatch)',
+                                    '363–423 ppb (17.1 µW internal friction @ ε=0.04–0.05)',
+                                    '926.8 ppb (4% abs → 40.0 µW, 5.30 mK)',
+                                    '8,109.1 ppb (35% abs → 350.0 µW, 46.34 mK)'
+                                ];
+                                return ' ' + exact[ctx.dataIndex];
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        charts.modeClearance.resize();
+        charts.tcfDecomp.resize();
+        charts.confounds.resize();
+    }
+    updateWallCalculator();
+    renderMaterialsChart();
+}
+
+function renderMaterialsChart() {
+    const metric = state.materialMetric;
+    const labels = MATERIALS.map(m => wrapLabel(m.name.split(' (')[0], 14));
+    let data = [], title = '', colors = [];
+
+    if (metric === 'q') {
+        data = MATERIALS.map(m => Math.log10(m.q));
+        title = 'log₁₀(Room-Temp Quality Factor Q) — Higher is Better';
+        colors = ['#B85A3A', '#B37E22', '#3F7056', '#2A5C6B', '#3F7056', '#3F7056', '#2A5C6B'];
+    } else if (metric === 'tcf') {
+        data = MATERIALS.map(m => m.tcfAbs);
+        title = '|TCF| Magnitude (ppb / mK) — Lower is Better';
+        colors = ['#B85A3A', '#B85A3A', '#2A5C6B', '#B37E22', '#3F7056', '#2A5C6B', '#3F7056'];
+    } else if (metric === 'tau') {
+        data = MATERIALS.map(m => m.tau);
+        title = 'Vacuum Radiative τ_rad (hours; 0 = Ovenized BAW) — Lower is Faster';
+        colors = ['#B85A3A', '#B37E22', '#3F7056', '#3F7056', '#3F7056', '#2A5C6B', '#2A5C6B'];
+    } else if (metric === 'selfheat') {
+        data = MATERIALS.map(m => Math.log10(m.selfHeat));
+        title = 'log₁₀(Self-Heat @ 10 nm Drive in ppb) — Lower is Better';
+        colors = ['#B85A3A', '#B37E22', '#3F7056', '#2A5C6B', '#3F7056', '#3F7056', '#3F7056'];
+    } else {
+        data = MATERIALS.map(m => Math.log10(m.split));
+        title = 'log₁₀(Linewidth Split Factor for 1 ppb) — Lower is Easier';
+        colors = ['#B85A3A', '#B37E22', '#3F7056', '#B37E22', '#2A5C6B', '#3F7056', '#2A5C6B'];
+    }
+
+    if (charts.materials) charts.materials.destroy();
+    charts.materials = new Chart(document.getElementById('chartMaterials'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: title, data, backgroundColor: colors, borderRadius: 6, barPercentage: 0.65 }] },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: { grid: { color: '#EFECE5' }, title: { display: true, text: title, font: { size: 11 } } },
+                x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: ctx => {
+                            const m = MATERIALS[ctx.dataIndex];
+                            if (metric === 'q') return ` Q ≈ ${m.qTxt}`;
+                            if (metric === 'tcf') return ` TCF: ${m.tcfTxt} ppb/mK`;
+                            if (metric === 'tau') return ` τ_rad: ${m.tauTxt}`;
+                            if (metric === 'selfheat') return ` Self-Heat: ${m.shTxt} ppb`;
+                            return ` Linewidth Split: ${m.splitTxt}`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+}
+
+function updateLiveDrift() {
+    const dwellMin = parseFloat(document.getElementById('dwellSlider').value);
+    const tauH = parseFloat(document.getElementById('tauSlider').value);
+    document.getElementById('dwellVal').textContent = dwellMin + ' min';
+    document.getElementById('tauVal').textContent = tauH.toFixed(1) + ' h';
+    const r = Math.exp(-(dwellMin / 60) / tauH);
+    const A0 = 2000;
+    const abba = 0.5 * A0 * (1 - r - r * r + r * r * r);
+    const tm = 0.25 * A0 * (1 - r) * (1 - r * r) * (1 - Math.pow(r, 4));
+    document.getElementById('liveAbbaBias').textContent = '+' + abba.toFixed(2) + ' ppb';
+    document.getElementById('liveTmBias').textContent = '+' + tm.toFixed(2) + ' ppb';
+    document.getElementById('liveReduction').textContent = (abba / Math.max(tm, 1e-6)).toFixed(1) + '×';
+}
+
+function updateTostCalc() {
+    const s = parseFloat(document.getElementById('tostSigma').value);
+    const d = parseFloat(document.getElementById('tostDelta').value);
+    const hrs = parseFloat(document.getElementById('tostHrs').value);
+    document.getElementById('tostSigmaLbl').textContent = s.toFixed(1);
+    document.getElementById('tostDeltaLbl').textContent = d.toFixed(1);
+    document.getElementById('tostHrsLbl').textContent = hrs.toFixed(1) + ' h';
+    const n = calcTostN(s, d);
+    const days = (n * hrs) / 24;
+    document.getElementById('tostOutN').textContent = n.toLocaleString();
+    document.getElementById('tostOutDays').textContent = days < 1 ? (days * 24).toFixed(1) + ' h' : days.toFixed(1) + ' d';
+
+    const card = document.getElementById('tostFeasCard');
+    const title = document.getElementById('tostFeasTitle');
+    const val = document.getElementById('tostFeasVal');
+    if (days <= 7) {
+        card.className = 'rounded-xl p-3 border bg-sagelight border-sage/35';
+        title.className = 'text-[11px] font-medium text-sage';
+        val.className = 'font-mono text-sm font-bold mt-1 text-sage';
+        val.textContent = 'Highly Feasible';
+    } else if (days <= 30) {
+        card.className = 'rounded-xl p-3 border bg-ochrelight border-ochre/35';
+        title.className = 'text-[11px] font-medium text-ochre';
+        val.className = 'font-mono text-sm font-bold mt-1 text-ochre';
+        val.textContent = 'Extended Campaign';
+    } else {
+        card.className = 'rounded-xl p-3 border bg-copperlight border-copper/35';
+        title.className = 'text-[11px] font-medium text-copper';
+        val.className = 'font-mono text-sm font-bold mt-1 text-copper';
+        val.textContent = 'Impractical (>30 d)';
+    }
+}
+
+function renderStatsTab() {
+    if (!charts.driftBias) {
+        charts.driftBias = new Chart(document.getElementById('chartDriftBias'), {
+            type: 'bar',
+            data: {
+                labels: ['Exp. Settling (10 mK, τ=3 h)', 'Diurnal Cosine (5 mK Peak)'].map(l => wrapLabel(l, 18)),
+                datasets: [
+                    { label: 'ABBA (|bias| ppb)', data: [43.52, 16.75], backgroundColor: '#B85A3A', borderRadius: 6, barPercentage: 0.72 },
+                    { label: 'ABBABAAB (|bias| ppb)', data: [10.59, 1.95], backgroundColor: '#2A5C6B', borderRadius: 6, barPercentage: 0.72 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, grid: { color: '#EFECE5' }, title: { display: true, text: 'Residual False-Positive |Bias| (ppb)', font: { size: 11 } } },
+                    x: { grid: { display: false } }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => {
+                                const signed = ctx.datasetIndex === 0 ? ['+43.52 ppb', '−16.75 ppb'] : ['+10.59 ppb (4.1× cut)', '−1.95 ppb (8.6× cut)'];
+                                return ` ${ctx.dataset.label}: ${signed[ctx.dataIndex]}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        charts.driftBias.resize();
+    }
+    updateLiveDrift();
+    updateTostCalc();
+}
+
+function renderAmendmentContent() {
+    document.querySelectorAll('.am-btn').forEach(b => {
+        const active = b.dataset.am === state.amendment;
+        b.className = active
+            ? 'am-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-tealprof text-white'
+            : 'am-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-linen text-slatebody border border-sandline hover:bg-alabaster';
+    });
+    const body = document.getElementById('amendmentBody');
+    if (state.amendment === 'A') {
+        body.innerHTML = `
+            <h4 class="font-serif font-bold text-base text-ink">Amendment A · Relativistic EFT Embedding &amp; Tripartite H-A (Amends §§2.2, 4, 10)</h4>
+            <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slatebody list-disc pl-5 leading-relaxed">
+                <li><strong>Microscopic Anchoring:</strong> Express mechanical shift via Damour–Donoghue (2010) couplings: <code class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-sandline">(Δf/f)_mech = (2 d_e + 1.5 d_me − 0.5 d_g) Δφ/M_P</code>.</li>
+                <li><strong>Energy-Conservation Law:</strong> Insert Dicke–Haugan–Schiff constraint capping unscreened linear shifts on Cu at <code class="font-mono text-xs bg-alabaster px-1.5 py-0.5 rounded border border-sandline">|Δf/f| ≤ 3.7×10⁻²⁰</code> across 0.40 m under 10⁻¹³ g WEP limits.</li>
+                <li><strong>Tripartite H-A Split:</strong> Separate <strong>H-A1</strong> (linear Yukawa — excluded), <strong>H-A2</strong> (Chameleon/Symmetron screened), and <strong>H-A3</strong> (quadratically coupled ULDM ⟨φ²(x)⟩).</li>
+            </ul>
+        `;
+    } else if (state.amendment === 'B') {
+        body.innerHTML = `
+            <h4 class="font-serif font-bold text-base text-ink">Amendment B · Empirical Prior-Art Constraint Table (Amends §3.4 &amp; §4)</h4>
+            <p class="mt-2 text-xs sm:text-sm text-slatebody leading-relaxed">Embed all 9 published precision benchmarks (MICROSCOPE 2022, Eöt-Wash 2020, Irvine/Maryland ISL, Hamilton/Jaffe Chameleon, Galileo/Skytree Redshift, Ashby/Tobar LPI, Nagel/Lo LIV, Branca/Kennedy/Campbell ULDM, Cassini 2003) directly inside §§3.4–4 so every LOC-1 target is benchmarked against nature. Jump to the <em>Physics &amp; Bounds</em> tab to filter and inspect all 9 entries.</p>
+        `;
+    } else if (state.amendment === 'C') {
+        body.innerHTML = `
+            <h4 class="font-serif font-bold text-base text-ink">Amendment C · Elastodynamic Geometry &amp; Material Upgrade (Amends §0, §3.1, §7)</h4>
+            <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slatebody list-disc pl-5 leading-relaxed">
+                <li><strong>Unfreeze 1.5875 mm Wall:</strong> Replace immediately with <strong>2.50 mm</strong> (21.22 kHz, 1,379 Hz gap) or standard <strong>3.175 mm / 1/8-in</strong> stock (21.37 kHz, 1,517 Hz gap) to eliminate the 0.78% <em>n</em>=12 flexural crossing hazard.</li>
+                <li><strong>Fix §3.1 Formula &amp; Sign:</strong> Use mid-radius <code class="font-mono text-xs">R_mid</code> plus <code class="font-mono text-xs">1 + [(9ν−1)/(24(1−ν))](t/R_mid)²</code>; state thermal expansion is <strong>+8.25 ppb/mK (positive)</strong>, net Cu TCF = <strong>−171.5 to −186.8 ppb/mK</strong>.</li>
+                <li><strong>Staged Material Path:</strong> Phase 1 metal → <strong>CuAl6% bronze</strong> (dislocation pinning); true sub-ppb → <strong>fused silica</strong> (Q ~ 2×10⁷, τ<sub>rad</sub> = 8.4 min) or <strong>dual SC-cut quartz BAW</strong> (2×10⁻¹²).</li>
+            </ul>
+        `;
+    } else if (state.amendment === 'D') {
+        body.innerHTML = `
+            <h4 class="font-serif font-bold text-base text-ink">Amendment D · Quantified Confound Controls &amp; Statistical Upgrade (Amends §§3.2–3.3, 6, 7, 10)</h4>
+            <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-slatebody list-disc pl-5 leading-relaxed">
+                <li><strong>Power &amp; Thermal Caps:</strong> Pulsed free-decay ring-downs (&lt;100 nW mean vacuum dissipation) and &lt;50 µW 1064 nm laser (or capacitive pickup / high-ε coating cutting τ<sub>rad</sub> to ~30 min).</li>
+                <li><strong>Isothermal Baffle:</strong> Permanently fixed opaque Cu radiation shield (ΔT &lt; 0.1 mK) between sphere and movable bricks so view factor F₁₂ ≡ 0.</li>
+                <li><strong>Drift &amp; Noise Discipline:</strong> Randomized 8-step <code>ABBABAAB</code> + Swanson–Schlamminger filters + 72 h IEEE Std 1139 Overlapping ADEV before locking SESOI δ.</li>
+                <li><strong>Zero Re-Seating:</strong> Keep resonators untouched on fixed mounts and translate external mass stacks symmetrically—eliminating n=0 antinode handling shifts.</li>
+            </ul>
+        `;
+    } else {
+        body.innerHTML = `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
+                <h4 class="font-serif font-bold text-base text-ink">Amendment E · Blinded External 5-Platform AI Audit Prompt</h4>
+                <button type="button" id="copyPromptBtn" class="px-3 py-1.5 rounded-lg bg-tealprof text-white text-xs font-semibold hover:opacity-95 shrink-0">⧉ Copy Blinded Prompt</button>
+            </div>
+            <p class="text-xs text-slatebody mb-2.5">Paste this identical prompt into fresh, memory-cleared sessions across five separate commercial AI platforms with your amended manuscript attached. Independently verify every numerical claim in Python or FEA before integrating.</p>
+            <pre class="bg-alabaster border border-sandline rounded-lg p-3.5 text-[11px] font-mono text-ink whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto">${EXTERNAL_PROMPT}</pre>
+        `;
+        document.getElementById('copyPromptBtn').addEventListener('click', () => {
+            navigator.clipboard.writeText(EXTERNAL_PROMPT).then(() => {
+                const btn = document.getElementById('copyPromptBtn');
+                btn.textContent = '✓ Copied to Clipboard';
+                setTimeout(() => btn.textContent = '⧉ Copy Blinded Prompt', 2000);
+            });
+        });
+    }
+}
+
+function renderRisks() {
+    const filtered = state.riskFilter === 'All' ? RISKS : RISKS.filter(r => r.sev === state.riskFilter);
+    document.getElementById('riskList').innerHTML = filtered.map(r => `
+        <div class="bg-linen/70 border border-sandline rounded-xl p-3.5 flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-xs text-ink">${r.id}</span>
+                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold ${r.cls}">${r.sev}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-ink">${r.desc}</p>
+            </div>
+            <div class="md:max-w-md bg-alabaster border border-sandline rounded-lg p-2.5 text-xs text-slatebody shrink-0">
+                <strong class="text-tealprof">revised draft Mitigation:</strong> ${r.mit}
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderLibraryTab() {
+    renderAmendmentContent();
+    renderRisks();
+
+    const tCards = document.getElementById('trajectoryCards');
+    tCards.innerHTML = TRAJECTORIES.map(t => `
+        <button type="button" data-tr="${t.id}" class="text-left rounded-xl p-4 border transition-all flex flex-col justify-between ${state.trajectory === t.id ? 'bg-alabaster border-tealprof ring-2 ring-tealprof/15 shadow-sm' : 'bg-linen/60 border-sandline hover:bg-alabaster'}">
+            <div>
+                <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full border ${t.tagCls}">${t.tag}</span>
+                <div class="font-serif font-bold text-base text-ink mt-2">${t.title}</div>
+                <div class="text-xs text-slatequiet mt-0.5">${t.sub}</div>
+            </div>
+            <div class="mt-3 pt-2 border-t border-sandline/70 flex items-center justify-between text-xs">
+                <span class="text-slatequiet">Floor:</span>
+                <span class="font-mono font-bold text-ink">${t.sens}</span>
+            </div>
+        </button>
+    `).join('');
+    tCards.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.trajectory = b.dataset.tr;
+        renderLibraryTab();
+    }));
+
+    const tr = TRAJECTORIES.find(t => t.id === state.trajectory);
+    document.getElementById('trajectoryDetail').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><strong>Core Hardware:</strong> ${tr.hardware}</div>
+            <div><strong>Sensitivity Floor:</strong> <span class="font-mono font-semibold">${tr.sens}</span></div>
+            <div><strong>Null-Result Publishability:</strong> ${tr.value}</div>
+            <div><strong>Engineering / Capital Burden:</strong> ${tr.burden}</div>
+        </div>
+        <div class="mt-2.5 pt-2.5 border-t border-sandline text-tealprof font-medium"><strong>Strategic Recommendation:</strong> ${tr.rec}</div>
+    `;
+
+    if (!charts.trajectories) {
+        charts.trajectories = new Chart(document.getElementById('chartTrajectories'), {
+            type: 'bar',
+            data: {
+                labels: ['Path 1: CuAl6%', 'Path 2: Quartz BAW', 'Path 3: BSM ULDM'],
+                datasets: [
+                    { label: 'log₁₀ Sensitivity Gain vs 10 ppb', data: [0, 3.5, 5.5], backgroundColor: '#2A5C6B', borderRadius: 5 },
+                    { label: 'Publishability Score (0–5)', data: [1.5, 4.0, 5.0], backgroundColor: '#3F7056', borderRadius: 5 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 6, grid: { color: '#EFECE5' }, title: { display: true, text: 'Relative Strategic Index', font: { size: 11 } } },
+                    x: { grid: { display: false }, ticks: { font: { size: 10.5 } } }
+                },
+                plugins: {
+                    legend: { position: 'bottom', labels: { boxWidth: 11, font: { size: 10.5 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: ctx => ctx.datasetIndex === 0
+                                ? ` Sensitivity Gain: ~10^${ctx.raw}× vs 10 ppb baseline`
+                                : ` Null-Result Value: ${ctx.raw}/5`
+                        }
+                    }
+                }
+            }
+        });
+    } else {
+        charts.trajectories.resize();
+    }
+
+    const rSteps = document.getElementById('roadmapSteps');
+    rSteps.innerHTML = ROADMAP.map((s, i) => `
+        <button type="button" data-rs="${i}" class="text-left p-3 rounded-xl border transition-all ${state.roadmapStep === i ? 'bg-tealprof text-white border-tealprof shadow-sm' : 'bg-linen/70 text-ink border-sandline hover:bg-alabaster'}">
+            <div class="text-[10px] font-mono ${state.roadmapStep === i ? 'text-white/80' : 'text-slatequiet'}">${s.step} · ${s.time}</div>
+            <div class="font-semibold text-xs mt-1 leading-snug">${s.title}</div>
+        </button>
+    `).join('');
+    rSteps.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        state.roadmapStep = Number(b.dataset.rs);
+        renderLibraryTab();
+    }));
+    const rs = ROADMAP[state.roadmapStep];
+    document.getElementById('roadmapDetail').innerHTML = `
+        <div class="flex items-center gap-2 text-xs font-mono text-tealprof font-semibold mb-1"><span>${rs.step}</span><span>·</span><span>${rs.time}</span></div>
+        <h4 class="font-serif font-bold text-base text-ink">${rs.title}</h4>
+        <p class="text-xs sm:text-sm text-slatebody mt-1.5 leading-relaxed">${rs.detail}</p>
+    `;
+}
+
+function switchTab(tabId) {
+    state.tab = tabId;
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = active
+            ? 'nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-tealprof text-white border-tealprof'
+            : 'nav-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors border bg-transparent text-slatebody border-transparent hover:bg-linen';
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+        if (tabId === 'overview') renderOverviewCharts();
+        if (tabId === 'reviews') renderReviewsTab();
+        if (tabId === 'physics') renderPhysicsTab();
+        if (tabId === 'hardware') renderHardwareTab();
+        if (tabId === 'stats') renderStatsTab();
+        if (tabId === 'library') renderLibraryTab();
+    }, 30);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    initStaticTables();
+    renderOverviewCharts();
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+
+    document.getElementById('overviewRadarSelect').addEventListener('change', renderOverviewCharts);
+
+    document.getElementById('modeByEntity').addEventListener('click', () => { state.reviewMode = 'entity'; renderReviewsTab(); });
+    document.getElementById('modeBySection').addEventListener('click', () => { state.reviewMode = 'section'; renderReviewsTab(); });
+    document.getElementById('reviewSearch').addEventListener('input', e => { state.search = e.target.value; renderReviewsTab(); });
+    document.getElementById('clearReviewSearch').addEventListener('click', () => {
+        state.search = '';
+        document.getElementById('reviewSearch').value = '';
+        renderReviewsTab();
+    });
+
+    document.querySelectorAll('.pa-btn').forEach(b => b.addEventListener('click', () => {
+        state.priorFilter = b.dataset.pa;
+        document.querySelectorAll('.pa-btn').forEach(x => {
+            x.className = x.dataset.pa === state.priorFilter
+                ? 'pa-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-tealprof text-white'
+                : 'pa-btn px-2.5 py-1 rounded-md text-xs font-medium bg-linen text-slatebody border border-sandline';
+        });
+        renderPriorArtTable();
+    }));
+
+    document.getElementById('wallSlider').addEventListener('input', updateWallCalculator);
+    document.getElementById('poissonToggle').addEventListener('change', updateWallCalculator);
+    document.querySelectorAll('.wall-preset').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('wallSlider').value = b.dataset.wall;
+        updateWallCalculator();
+    }));
+    document.getElementById('materialMetricSelect').addEventListener('change', e => {
+        state.materialMetric = e.target.value;
+        renderMaterialsChart();
+    });
+
+    document.getElementById('dwellSlider').addEventListener('input', updateLiveDrift);
+    document.getElementById('tauSlider').addEventListener('input', updateLiveDrift);
+    document.getElementById('tostSigma').addEventListener('input', updateTostCalc);
+    document.getElementById('tostDelta').addEventListener('input', updateTostCalc);
+    document.getElementById('tostHrs').addEventListener('input', updateTostCalc);
+
+    document.querySelectorAll('.am-btn').forEach(b => b.addEventListener('click', () => {
+        state.amendment = b.dataset.am;
+        renderAmendmentContent();
+    }));
+    document.querySelectorAll('.rk-btn').forEach(b => b.addEventListener('click', () => {
+        state.riskFilter = b.dataset.rk;
+        document.querySelectorAll('.rk-btn').forEach(x => {
+            x.className = x.dataset.rk === state.riskFilter
+                ? 'rk-btn px-2.5 py-1 rounded text-xs font-semibold bg-tealprof text-white'
+                : 'rk-btn px-2.5 py-1 rounded text-xs font-medium bg-linen text-slatebody border border-sandline';
+        });
+        renderRisks();
+    }));
+});
+</script>
+</main>
+<footer class="site-audit-footer"><p>© 2026 SPHERE Research, LLC · <a href="/protocol/">Protocol LOC-1</a> · <a href="/transparency/">Transparency</a> · Corrections: <a href="mailto:contact@spheredesci.org">contact@spheredesci.org</a></p></footer>
+</body>
+</html>
