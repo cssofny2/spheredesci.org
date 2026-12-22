@@ -60,3 +60,7 @@
 # Test landing preview — never index.
 /test/*
   X-Robots-Tag: noindex, nofollow
+
+# Temp template test — never index.
+/temp/*
+  X-Robots-Tag: noindex, nofollow
