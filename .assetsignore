@@ -41,3 +41,5 @@ SECURITY.md
 GEMINI.md
 .vscode
 .mcp.json
+.editorconfig
+templates

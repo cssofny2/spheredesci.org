@@ -93,27 +93,27 @@ This article details why a rigorous experimental modal survey paired with 3D fin
 
 The elastic vibrations of a spherical shell divide into two broad mathematical families: torsional modes and spheroidal modes. Torsional modes involve purely tangential, divergence-free shear displacements with zero radial deflection and zero volume change. Because they produce no normal surface displacement, torsional modes cannot be efficiently excited or detected by normal-incidence non-contact optical probes.
 
-Spheroidal modes involve both radial and tangential motion and are indexed by radial order $n$ and spherical harmonic degree $l$. For an isotropic hollow sphere:
-- **Flexural Modes ($l \ge 2$):** The lowest-frequency spheroidal modes ($l = 2$) are flexural bending modes, in which the sphere deforms into an oblate-prolate spheroid. In a thin shell, these bending-dominated modes sit at lower frequencies (typically several kilohertz for a 100 mm shell) and feature distinct nodal circles on the surface.
-- **The Fundamental Breathing Mode ($n = 0, l = 0$):** The breathing mode represents pure radial expansion and contraction. Every point on the sphere surface moves radially in phase, with zero nodal lines, zero shear, and maximum volumetric dilation.
+Spheroidal modes involve both radial and tangential motion and are indexed by radial order *n* and spherical harmonic degree *l*. For an isotropic hollow sphere:
+- **Flexural Modes (*l* ≥ 2):** The lowest-frequency spheroidal modes (*l* = 2) are flexural bending modes, in which the sphere deforms into an oblate-prolate spheroid. In a thin shell, these bending-dominated modes sit at lower frequencies (typically several kilohertz for a 100 mm shell) and feature distinct nodal circles on the surface.
+- **The Fundamental Breathing Mode (*n* = 0, *l* = 0):** The breathing mode represents pure radial expansion and contraction. Every point on the sphere surface moves radially in phase, with zero nodal lines, zero shear, and maximum volumetric dilation.
 
-In classical membrane thin-shell theory, where wall thickness $h$ is assumed infinitesimally small compared to radius $R$, the fundamental breathing mode frequency $f_0$ is governed by Young's modulus $E$, Poisson's ratio $\nu$, material density $\rho$, and outer radius $R$:
+In classical membrane thin-shell theory, where wall thickness *h* is assumed infinitesimally small compared to radius *R*, the fundamental breathing mode frequency f₀ is governed by Young's modulus *E*, Poisson's ratio ν, material density ρ, and outer radius *R*:
 
 <Equation latex="f_0 = \frac{1}{2\pi R} \sqrt{\frac{2E}{\rho(1-\nu)}}" label="Idealized thin-shell breathing mode frequency" />
 
-For oxygen-free high-conductivity (OFHC) copper with nominal room-temperature properties ($\rho \approx 8940\text{ kg/m}^3$, $\nu \approx 0.34$, and $E \approx 117\text{--}130\text{ GPa}$) and a 101.6 mm outer diameter ($R \approx 50.8\text{ mm}$), this formula evaluates to approximately 20.0 to 21.1 kHz.
+For oxygen-free high-conductivity (OFHC) copper with nominal room-temperature properties (ρ ≈ 8940 kg/m³, ν ≈ 0.34, and *E* ≈ 117–130 GPa) and a 101.6 mm outer diameter (*R* ≈ 50.8 mm), this formula evaluates to approximately 20.0 to 21.1 kHz.
 
 <WarningBox title="The thin-shell formula is a planning estimate, not a measurement">
-The classical formula assumes zero bending stiffness, infinitesimal thickness ratio ($h/R \to 0$), and perfect spherical symmetry. For the frozen 4-inch shell with a 1.5875 mm wall, the thickness-to-radius ratio is $h/R \approx 0.031$, placing it where transverse shear deformation and rotary inertia introduce measurable shifts. Finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must establish the true as-built frequency.
+The classical formula assumes zero bending stiffness, infinitesimal thickness ratio (*h*/*R* → 0), and perfect spherical symmetry. For the frozen 4-inch shell with a 1.5875 mm wall, the thickness-to-radius ratio is *h*/*R* ≈ 0.031, placing it where transverse shear deformation and rotary inertia introduce measurable shifts. Finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must establish the true as-built frequency.
 </WarningBox>
 
 ## Symmetry Breaking and Split Doublets
 
-In an ideal, stress-free isotropic sphere, every spheroidal mode of degree $l$ is $(2l + 1)$-fold degenerate. For the quadrupole mode ($l = 2$), five distinct orthogonal mode shapes share the exact same eigenfrequency. For the breathing mode ($l = 0$), the mode is spatially non-degenerate: because $2l + 1 = 1$, there is only a single spheroidal breathing shape.
+In an ideal, stress-free isotropic sphere, every spheroidal mode of degree *l* is (2*l* + 1)-fold degenerate. For the quadrupole mode (*l* = 2), five distinct orthogonal mode shapes share the exact same eigenfrequency. For the breathing mode (*l* = 0), the mode is spatially non-degenerate: because 2*l* + 1 = 1, there is only a single spheroidal breathing shape.
 
 However, real manufacturing processes violate ideal symmetry in three primary ways:
 
-1. **Geometric Out-of-Roundness:** Spun, hydroformed, or deep-drawn copper hemispheres exhibit dimensional ovality. An ellipticity as small as $\Delta R / R \sim 10^{-4}$ lifts the $(2l + 1)$-fold degeneracy of flexural modes, splitting single resonance peaks into multiplets or closely spaced "split doublets." While the $l=0$ mode has no spatial degeneracy to split, ellipticity couples the radial breathing mode weakly to adjacent even-degree flexural modes.
+1. **Geometric Out-of-Roundness:** Spun, hydroformed, or deep-drawn copper hemispheres exhibit dimensional ovality. An ellipticity as small as Δ*R*/*R* ~ 10⁻⁴ lifts the (2*l* + 1)-fold degeneracy of flexural modes, splitting single resonance peaks into multiplets or closely spaced "split doublets." While the *l* = 0 mode has no spatial degeneracy to split, ellipticity couples the radial breathing mode weakly to adjacent even-degree flexural modes.
 2. **Equatorial Seam and Wall Thickness Gradients:** Fabricating a hollow metal sphere typically requires joining two stamped hemispheres using electron-beam welding or brazing. The resulting equatorial seam introduces a localized band of altered thickness and stiffness. This axial anisotropy breaks spherical symmetry into axisymmetric spheroid symmetry, defining a permanent polar axis.
 3. **Mounting Compliance and Gravity:** Supporting the sphere against gravity requires physical contact. As analyzed in our [mounting compliance study](/research/mounting-compliance-spherical-resonator-metrology/), contact stiffness at kinematic contact points acts as a localized restoring spring, shifting resonance frequencies upward and breaking spatial degeneracy along the support axes <Citation id="yoneda2002" />.
 
@@ -158,21 +158,21 @@ For precision metrology, Protocol LOC-1 replaces physical contact transducers wi
 
 ### Spatial Mapping and Deflection Shape Verification
 
-A single-point LDV measurement cannot verify a mode shape; it only records velocity at one surface coordinate. An experimental modal survey requires measuring the complex transfer function $H(\omega, \theta, \phi)$ across a grid of polar angles $\theta$ and azimuthal angles $\phi$:
-- **Radial Uniformity:** For the fundamental breathing mode, measured velocity amplitude $|v(\theta, \phi)|$ must be uniform across all coordinates within wall thickness tolerances.
-- **Phase Coherence:** The phase $\angle H(\omega, \theta, \phi)$ must remain identical across the entire sphere. Flexural modes ($l \ge 2$) exhibit 180° phase transitions across nodal boundaries; the breathing mode exhibits zero nodal crossings.
+A single-point LDV measurement cannot verify a mode shape; it only records velocity at one surface coordinate. An experimental modal survey requires measuring the complex transfer function *H*(ω, θ, φ) across a grid of polar angles θ and azimuthal angles φ:
+- **Radial Uniformity:** For the fundamental breathing mode, measured velocity amplitude |*v*(θ, φ)| must be uniform across all coordinates within wall thickness tolerances.
+- **Phase Coherence:** The phase ∠*H*(ω, θ, φ) must remain identical across the entire sphere. Flexural modes (*l* ≥ 2) exhibit 180° phase transitions across nodal boundaries; the breathing mode exhibits zero nodal crossings.
 - **Seam Characterization:** Measurements aligned parallel, perpendicular, and at 45° to the equatorial weld seam quantify the exact mechanical perturbation introduced by the joint.
 
 ## The Modal Assurance Criterion (MAC)
 
-To establish mathematical traceability between analytical models and measured hardware, structural dynamicists rely on the Modal Assurance Criterion (MAC) <Citation id="allemang2003" />. MAC computes a normalized scalar correlation coefficient comparing an experimental modal deflection vector $\psi_{\text{exp}}$ against an analytical finite-element eigenvector $\psi_{\text{fem}}$:
+To establish mathematical traceability between analytical models and measured hardware, structural dynamicists rely on the Modal Assurance Criterion (MAC) <Citation id="allemang2003" />. MAC computes a normalized scalar correlation coefficient comparing an experimental modal deflection vector ψ_exp against an analytical finite-element eigenvector ψ_fem:
 
 <Equation latex="\text{MAC}(\psi_{\text{exp}}, \psi_{\text{fem}}) = \frac{|\psi_{\text{exp}}^H \psi_{\text{fem}}|^2}{(\psi_{\text{exp}}^H \psi_{\text{exp}})(\psi_{\text{fem}}^H \psi_{\text{fem}})}" label="Modal Assurance Criterion definition" />
 
-Where superscript $H$ denotes the complex conjugate transpose (Hermitian) operator. The resulting MAC value is bounded between 0 and 1:
-- $\text{MAC} = 1.0$: Perfect spatial correlation between experimental vibration shape and theoretical mode shape.
-- $\text{MAC} = 0.0$: Orthogonal mode shapes with zero spatial correlation.
-- In modal testing practice, $\text{MAC} \ge 0.90\text{--}0.95$ indicates consistent mode identification, while off-diagonal terms between distinct modes should remain below $0.10$ <Citation id="allemang2003" />.
+Where superscript *H* denotes the complex conjugate transpose (Hermitian) operator. The resulting MAC value is bounded between 0 and 1:
+- MAC = 1.0: Perfect spatial correlation between experimental vibration shape and theoretical mode shape.
+- MAC = 0.0: Orthogonal mode shapes with zero spatial correlation.
+- In modal testing practice, MAC ≥ 0.90–0.95 indicates consistent mode identification, while off-diagonal terms between distinct modes should remain below 0.10 <Citation id="allemang2003" />.
 
 ```
                   Theoretical FEM Modes
@@ -187,7 +187,7 @@ Where superscript $H$ denotes the complex conjugate transpose (Hermitian) operat
                Measured Experimental Modes (LDV Grid)
 ```
 
-In Protocol LOC-1, tracking algorithms must enforce a pre-registered MAC threshold before and after every platform relocation. If thermal expansion, mounting relaxation, or acoustic coupling causes the measured deflection shape to degrade below $\text{MAC} = 0.95$, the run is flagged as an ambiguous mode event and excluded by pre-registered stop rules.
+In Protocol LOC-1, tracking algorithms must enforce a pre-registered MAC threshold before and after every platform relocation. If thermal expansion, mounting relaxation, or acoustic coupling causes the measured deflection shape to degrade below MAC = 0.95, the run is flagged as an ambiguous mode event and excluded by pre-registered stop rules.
 
 ## Protocol LOC-1 Qualification Sequence
 
@@ -195,9 +195,9 @@ The verification of mode identity is organized under the staged qualification ar
 
 <ProtocolBlock title="Qualification Gate Sequence: Mode Verification">
 1. **Gate 3 (3D Finite-Element Modeling):** Construct a 3D elastodynamic model of the 101.6 mm OD, 1.5875 mm wall copper sphere, incorporating measured wall-thickness variations, equatorial seam thickness, and three-point kinematic mount boundaries. Compute eigenfrequencies, spatial mode shapes, and temperature derivatives.
-2. **Gate 6 (Experimental Modal Survey):** Mount the qualified copper spheres in the vacuum test chamber ($10^{-7}\text{ mbar}$ design target). Perform a multi-point FRF sweep across the 10 kHz to 35 kHz spectrum using electrostatic excitation and laser Doppler vibrometry.
-3. **Doublet Resolution:** Identify all resonance peaks within $\pm 20\%$ of the ~21 kHz planning band. Measure full width at half maximum (FWHM) and Q factor for each peak. Confirm that the candidate breathing mode peak is separated from adjacent flexural doublets by at least five linewidths ($\Delta f \ge 5\times \text{FWHM}$).
-4. **MAC Verification:** Compute the MAC matrix between experimental grid velocities and Gate 3 eigenvectors. Confirm $\text{MAC} \ge 0.95$ for the breathing mode and off-diagonal cross-orthogonality $< 0.10$.
+2. **Gate 6 (Experimental Modal Survey):** Mount the qualified copper spheres in the vacuum test chamber (10⁻⁷ mbar design target). Perform a multi-point FRF sweep across the 10 kHz to 35 kHz spectrum using electrostatic excitation and laser Doppler vibrometry.
+3. **Doublet Resolution:** Identify all resonance peaks within ±20% of the ~21 kHz planning band. Measure full width at half maximum (FWHM) and Q factor for each peak. Confirm that the candidate breathing mode peak is separated from adjacent flexural doublets by at least five linewidths (Δ*f* ≥ 5 × FWHM).
+4. **MAC Verification:** Compute the MAC matrix between experimental grid velocities and Gate 3 eigenvectors. Confirm MAC ≥ 0.95 for the breathing mode and off-diagonal cross-orthogonality below 0.10.
 5. **Freeze Acceptance Band:** Lock the verified breathing mode center frequency, acceptance bandwidth, and quadratic temperature coefficients into the formal LOC-1A preregistration filing on OSF before initiating confirmatory data runs.
 </ProtocolBlock>
 
@@ -205,14 +205,14 @@ The verification of mode identity is organized under the staged qualification ar
 
 A credible experimental design must specify the conditions under which it will declare itself baffled. In accordance with the proposed [LOC-1 failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/), mode identification triggers three explicit halt conditions:
 
-1. **Doublet Skirt Overlap:** If manufacturing ovality or seam asymmetry splits a flexural mode such that its resonance skirt overlaps the breathing mode within the operating Q-bandwidth ($\Delta f < 3\times \text{FWHM}$), the artifact is rejected. Overlapping skirts generate phase distortion and amplitude-dependent frequency pulling that cannot be modeled to parts-per-billion precision.
-2. **MAC Degradation:** If the Modal Assurance Criterion drops below $0.95$ during baseline monitoring, thermal cycling, or post-swap verification, data acquisition halts immediately. A drop in MAC indicates boundary-condition relaxation, localized slip on the kinematic mount, or optical misalignment.
-3. **Q-Factor Discrepancy:** The breathing mode in vacuum exhibits a characteristic intrinsic quality factor dominated by copper thermoelastic damping and mounting losses. If the measured Q factor deviates by more than $20\%$ between spheres or between swapped positions, the run is invalidated until the loss mechanism is resolved.
+1. **Doublet Skirt Overlap:** If manufacturing ovality or seam asymmetry splits a flexural mode such that its resonance skirt overlaps the breathing mode within the operating Q-bandwidth (Δ*f* below 3 × FWHM), the artifact is rejected. Overlapping skirts generate phase distortion and amplitude-dependent frequency pulling that cannot be modeled to parts-per-billion precision.
+2. **MAC Degradation:** If the Modal Assurance Criterion drops below 0.95 during baseline monitoring, thermal cycling, or post-swap verification, data acquisition halts immediately. A drop in MAC indicates boundary-condition relaxation, localized slip on the kinematic mount, or optical misalignment.
+3. **Q-Factor Discrepancy:** The breathing mode in vacuum exhibits a characteristic intrinsic quality factor dominated by copper thermoelastic damping and mounting losses. If the measured Q factor deviates by more than 20% between spheres or between swapped positions, the run is invalidated until the loss mechanism is resolved.
 
 ## Conclusion and Research Integrity
 
 The fundamental breathing mode of a thin hollow copper sphere is an attractive candidate for precision metrology: its high volumetric dilation and radial symmetry make it an exceptionally clean dynamical system. But cleanliness on paper is not cleanliness in the laboratory.
 
-SPHERE Research, LLC operates strictly under a pre-results governance framework. No laboratory apparatus has been constructed, $0 has been raised as of 2026-12-20, and no physical measurement has been performed. The ~21 kHz breathing mode frequency is an unmeasured theoretical planning estimate; earlier compact 9.2 mm shells (~218–229 kHz) and historical $>230\text{ kHz}$ criteria are superseded and do not reflect the current design.
+SPHERE Research, LLC operates strictly under a pre-results governance framework. No laboratory apparatus has been constructed, $0 has been raised as of 2026-12-20, and no physical measurement has been performed. The ~21 kHz breathing mode frequency is an unmeasured theoretical planning estimate; earlier compact 9.2 mm shells (~218–229 kHz) and historical >230 kHz criteria are superseded and do not reflect the current design.
 
-Before Protocol LOC-1 can collect a single byte of confirmatory data, 3D finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must independently verify the mode identity, resolve all neighboring split doublets, and confirm a Modal Assurance Criterion of $\text{MAC} \ge 0.95$. Bounding systematic error before claiming a signal is not an administrative delay; it is the entire difference between science and self-deception.
+Before Protocol LOC-1 can collect a single byte of confirmatory data, 3D finite-element modeling (Gate 3) and an experimental modal survey (Gate 6) must independently verify the mode identity, resolve all neighboring split doublets, and confirm a Modal Assurance Criterion of MAC ≥ 0.95. Bounding systematic error before claiming a signal is not an administrative delay; it is the entire difference between science and self-deception.

@@ -43,9 +43,9 @@
   },
   "records": {
     "osfLoc1": {
-      "label": "Protocol LOC-1 Preregistration (OSF)",
-      "url": "https://osf.io/5b6mj/overview",
-      "status": "Registered and live (immutable governing baseline; pre-results)",
+      "label": "Protocol LOC-1 Registration (OSF)",
+      "url": "https://osf.io/pd3st/",
+      "status": "Registered (immutable; LOC-1A amendment staged, not filed)",
       "date": "2026-10-23"
     },
     "zenodoWhitepaperV1": {
@@ -54,7 +54,7 @@
       "url": "https://doi.org/10.5281/zenodo.23583932",
       "version": "1.0",
       "date": "2026-10-22",
-      "status": "Superseded by Version 2.0 on spheredesci.org; Zenodo v2.0 deposit pending manual release"
+      "status": "Superseded by Version 2.3.1 on spheredesci.org (Zenodo DOI 10.5281/zenodo.25469288)"
     },
     "repository": {
       "url": "https://github.com/cssofny2/spheredesci.org",
@@ -64,10 +64,10 @@
   "whitepaper": {
     "documentId": "SPHERE-WP-001",
     "title": "Project S.P.H.E.R.E. Whitepaper: Open Resonance Metrology, Experimental Controls, and Accountable Research Infrastructure",
-    "shortTitle": "Project S.P.H.E.R.E. Technical Whitepaper (v2.0)",
-    "version": "2.0",
-    "date": "2026-11-24",
-    "status": "Controlled versioned specification — pre-results; proposal and readiness stage",
+    "shortTitle": "Project S.P.H.E.R.E. Technical Whitepaper (v2.3.1)",
+    "version": "2.3.1",
+    "date": "2026-12-20",
+    "status": "Controlled versioned specification \u2014 pre-results; proposal and readiness stage",
     "canonicalUrl": "https://spheredesci.org/whitepaper/",
     "markdownUrl": "/assets/whitepaper/SPHERE-WP-001-v2.0.md",
     "supersedes": [
@@ -75,7 +75,8 @@
       "Version 1.6 unpublished internal compilation (2026-10-30)"
     ],
     "priorArchiveDoi": "10.5281/zenodo.23583932",
-    "v2DoiStatus": "Pending manual Zenodo new-version deposit upon release approval"
+    "v2DoiStatus": "Archived at Zenodo DOI 10.5281/zenodo.25469288",
+    "doi": "10.5281/zenodo.25469288"
   },
   "motivatingExperimentBase": {
     "source": "Source-inspired hypothesis only; not established physics and no implied endorsement",
@@ -103,12 +104,12 @@
       },
       {
         "tier": "Contingent Laboratory MVP (Historical Planning Scenario)",
-        "range": "$350,000–$520,000 (or $450,000–$1.2M Phase 2 dedicated-lab estimate)",
+        "range": "$350,000\u2013$520,000 (or $450,000\u2013$1.2M Phase 2 dedicated-lab estimate)",
         "notes": "Refurbished/leased diagnostics or dedicated facility expansion; contingent on verified readiness and Phase 1 qualification outcomes."
       },
       {
         "tier": "Contingent Turnkey Facility (Historical Planning Scenario)",
-        "range": "$969,000–$1,732,000 itemized (up to ~$2.1M historical cumulative 3-phase ceiling)",
+        "range": "$969,000\u2013$1,732,000 itemized (up to ~$2.1M historical cumulative 3-phase ceiling)",
         "notes": "Dedicated shielded/thermal facility, new diagnostics, integration, and first-year specialist personnel. Planning estimate only; not an active campaign target."
       }
     ],
@@ -132,19 +133,19 @@
     },
     "phase2": {
       "id": "Phase 2 Extensions",
-      "status": "Draft / Proposed — not part of registered LOC-1",
+      "status": "Draft / Proposed \u2014 not part of registered LOC-1",
       "includes": [
         "Twin-platform confirmatory campaign: two identical damped, double-Faraday-shielded, high-vacuum, servo-positioned platforms, synchronized exact-time measurement (planned, not built; apparatus corrected 2026-12-19; LOC-1A formal update pending; budget re-costed after design freeze, staged funding revised accordingly; no prices quoted)",
         "Synchronized four-object measurement array with rotating assignments and 4-layer timing",
         "Closed-loop site-environment record-and-replay",
-        "MOD-1 modal reconstruction and A1–B–A2 excitation-off verification",
+        "MOD-1 modal reconstruction and A1\u2013B\u2013A2 excitation-off verification",
         "Appendix K celestial-motion reference-frame metadata tracking",
         "Multi-site independent replication"
       ]
     },
     "independentTrack": {
       "id": "ANT-B-01",
-      "status": "Draft / Proposed / Unregistered — scientifically and inferentially independent from LOC-1"
+      "status": "Draft / Proposed / Unregistered \u2014 scientifically and inferentially independent from LOC-1"
     }
   },
   "geometryFreeze": {
@@ -156,7 +157,7 @@
     "material": "thin hollow copper",
     "expectedBreathingModeKHz": 21,
     "expectedBreathingModeNote": "estimate; modal survey pending",
-    "apparatus": "Twin identical planned controlled measurement platforms, not a table: seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, common frame, same height, seam swap, A/B starting 0.40 m (pilot 0.20/0.40/0.80 m, final frozen in LOC-1A); UHV target 1e-7 mbar matched with Δp logged, metal seals, no polymers; double Faraday staggered/filtered, fibre out, LDV wedged conductive window + reference beam, IEEE 299.1, high-permeability magnetic layer; electrostatic excitation, minimal support; piezo servo ≤1 µm demonstrated by independent metrology; single DAQ ≥250 kS/s GPSDO with skew test; thermally matched with gradient halt; ABBA/shams/swaps, difference-in-differences, blinding; δ qualification-gated; planned, not built; budget re-costed from vendor quotes, single-platform development first; no prices quoted",
+    "apparatus": "Twin identical planned controlled measurement platforms, not a table: seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, common frame, same height, seam swap, A/B starting 0.40 m (pilot 0.20/0.40/0.80 m, final frozen in LOC-1A); UHV target 1e-7 mbar matched with \u0394p logged, metal seals, no polymers; double Faraday staggered/filtered, fibre out, LDV wedged conductive window + reference beam, IEEE 299.1, high-permeability magnetic layer; electrostatic excitation, minimal support; piezo servo \u22641 \u00b5m demonstrated by independent metrology; single DAQ \u2265250 kS/s GPSDO with skew test; thermally matched with gradient halt; ABBA/shams/swaps, difference-in-differences, blinding; \u03b4 qualification-gated; planned, not built; budget re-costed from vendor quotes, single-platform development first; no prices quoted",
     "abSeparationM": 0.4,
     "abSeparationNote": "starting separation on common frame at same height; pilot 0.20/0.40/0.80 m, final separation frozen in LOC-1A (approved 2026-12-19)",
     "registrationNote": "Freeze post-dates the sealed OSF registration (osf.io/pd3st), which does not state the 4 in geometry; LOC-1A amendment pending formal update",

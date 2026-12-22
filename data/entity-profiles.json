@@ -1,7 +1,13 @@
 {
   "_note": "Authoritative entity profiles for Organization/WebSite sameAs. Only verified, public organizational profiles are listed here. Personal sites, commercial services, and unverified social handles are excluded from Organization.sameAs.",
-  "github": ["https://github.com/cssofny2/spheredesci.org"],
+  "github": [
+    "https://github.com/cssofny2/spheredesci.org"
+  ],
   "orcid": [],
-  "registries": ["https://osf.io/5b6mj/overview", "https://doi.org/10.5281/zenodo.23583932"],
+  "registries": [
+    "https://osf.io/pd3st/",
+    "https://osf.io/5b6mj/overview",
+    "https://doi.org/10.5281/zenodo.25469288"
+  ],
   "social": []
 }

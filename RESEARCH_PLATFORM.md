@@ -33,7 +33,7 @@ The `/admin/content-insights/` route is **not authenticated**. The static-assets
 
 Article output includes canonical and social metadata, author links, dates, estimated reading time, research-status notice, heading-based TOC, share links, references, related reading, author panel, article navigation, and JSON-LD. The Table of Contents is available as a collapsible mobile control and a sticky desktop navigation. All content remains readable without JavaScript.
 
-The LOC-1 protocol's published preregistration is available at [OSF](https://osf.io/5b6mj/overview). The project whitepaper is archived at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932); the protocol and whitepaper JSON-LD cross-reference these persistent records.
+The LOC-1 preregistration is at [osf.io/pd3st](https://osf.io/pd3st); the OSF project page is [osf.io/5b6mj](https://osf.io/5b6mj/overview) and is not the preregistration. Whitepaper v2.3.1 is archived at [Zenodo DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288) (DOI 10.5281/zenodo.23583932 is v1.0 only); the protocol and whitepaper JSON-LD cross-reference these persistent records.
 
 Research MDX can use `Citation`, `CitationList`, `Figure`, `ResearchNote`, `WarningBox`, `ExperimentStep`, `Equation`, `ReferenceCard`, `DataPoint`, `ProtocolBlock`, and `EquipmentSpec`. See `CONTENT_GUIDE.md`.
 

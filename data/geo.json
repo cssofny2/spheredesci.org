@@ -9,7 +9,7 @@
         "<strong>What:</strong> Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is a staged experimental research program subjecting unconventional, source-inspired hypotheses to conventional metrology, uncertainty analysis, controls, preregistration, and independent replication.",
         "<strong>Phase 1 (LOC-1):</strong> a theory-neutral differential mechanical-resonance experiment testing for a reproducible position-associated residual in a thin-walled hollow copper sphere under controlled conditions. A detected residual requires investigation rather than establishing a mechanism.",
         "<strong>Status:</strong> pre-results readiness and qualification stage. Protocol LOC-1 is registered on <a href=\"https://osf.io/5b6mj/overview\">OSF</a>; no physical measurements have been taken and no funds have been raised.",
-        "<strong>Where to start:</strong> the <a href=\"/protocol/\">registered LOC-1 protocol</a>, <a href=\"/whitepaper/\">Whitepaper v2.0</a>, and the <a href=\"/faq/\">FAQ</a>."
+        "<strong>Where to start:</strong> the <a href=\"/protocol/\">registered LOC-1 protocol</a>, <a href=\"/whitepaper/\">Whitepaper v2.3.1</a>, and the <a href=\"/faq/\">FAQ</a>."
       ]
     },
     "/about/": {
@@ -24,7 +24,7 @@
       "anchor": "after_p",
       "summary": [
         "Protocol LOC-1 is officially registered and live on <a href=\"https://osf.io/5b6mj/overview\">OSF</a>; that immutable registration governs confirmatory Phase 1 analysis unless formally amended before data inspection.",
-        "The controlled technical specification is published in <a href=\"/whitepaper/\">Whitepaper Version 2.0</a> (superseding Version 1.0 archived at <a href=\"https://doi.org/10.5281/zenodo.23583932\">Zenodo DOI 10.5281/zenodo.23583932</a>).",
+        "The controlled technical specification is published in <a href=\"/whitepaper/\">Whitepaper Version 2.3.1</a> (superseding Version 1.0 archived at <a href=\"https://doi.org/10.5281/zenodo.23583932\">Zenodo DOI 10.5281/zenodo.23583932</a>).",
         "Proposed metrology refinements are documented separately as Draft Amendment LOC-1A; Phase 2 extensions and ANT-B-01 do not amend registered LOC-1. No measurements or results exist."
       ]
     },
@@ -61,7 +61,7 @@
     "/whitepaper/": {
       "anchor": "after_h1",
       "summary": [
-        "<strong>SPHERE-WP-001 Version 2.0</strong> (November 24, 2026): controlled technical specification covering motivating experimental base, GUM uncertainty, placement/settling rules, controls, Phase 2 roadmap, ANT-B-01 track, AI governance firewall, and accountable non-token funding.",
+        "<strong>SPHERE-WP-001 Version 2.3.1</strong> (December 20, 2026; Zenodo DOI 10.5281/zenodo.25469288): controlled technical specification covering motivating experimental base, GUM uncertainty, placement/settling rules, controls, Phase 2 roadmap, ANT-B-01 track, AI governance firewall, and accountable non-token funding.",
         "Supersedes Version 1.0 (<a href=\"https://doi.org/10.5281/zenodo.23583932\">Zenodo DOI 10.5281/zenodo.23583932</a>); does not silently amend the immutable <a href=\"https://osf.io/5b6mj/overview\">OSF Protocol LOC-1 registration</a>.",
         "Pre-results document: reports no experimental measurements, datasets, or confirmed effects."
       ]

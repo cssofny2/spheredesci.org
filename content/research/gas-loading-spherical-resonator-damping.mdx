@@ -80,7 +80,7 @@ faqs:
 ---
 
 <ResearchNote title="Pre-launch research scope">
-Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article provides a fluid-structure interaction and metrological uncertainty analysis of [gas loading](/glossary/gas-loading/) and [acoustic radiation damping](/glossary/acoustic-radiation-damping/) for spherical copper resonators. It reports no physical measurements, datasets, or experimental results, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) or the project [Whitepaper v2.0](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
+Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article provides a fluid-structure interaction and metrological uncertainty analysis of [gas loading](/glossary/gas-loading/) and [acoustic radiation damping](/glossary/acoustic-radiation-damping/) for spherical copper resonators. It reports no physical measurements, datasets, or experimental results, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) or the project [Whitepaper v2.3.1](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
 </ResearchNote>
 
 **Geometry status (updated 2026-12-20):** The confirmatory geometry was frozen on 2026-12-19 as a thin hollow copper sphere of 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, expected resonance near ~21 kHz with the exact frequency and target mode still open pending modelling and a modal survey. The apparatus is planned, not built: twin identical controlled measurement platforms (damped, double-Faraday-shielded, high-vacuum, servo-positioned) with synchronized measurement, not a table. Earlier compact-shell figures (9.2 mm, ~220 kHz, >230 kHz) are superseded; numerical examples below use the frozen geometry and are order-of-magnitude model estimates with stated assumptions, not measurements. No lab, instrument, measurements, or results exist yet; a null result is a possible outcome and would be published either way.
@@ -93,13 +93,13 @@ This article models the fluid-solid coupling of hollow spherical resonators acro
 
 ## Fluid-structure interaction and the acoustic boundary layer
 
-The dynamics of an elastic spherical shell surrounded by a fluid medium are governed by the coupled elastodynamic equations of the solid and the Navier-Stokes equations of the fluid. At the outer boundary of the sphere (`r = a`), the radial velocity of the shell surface, `v_n(t) = dot{w(a, theta, phi, t)`, must equal the normal velocity of the contacting fluid.
+The dynamics of an elastic spherical shell surrounded by a fluid medium are governed by the coupled elastodynamic equations of the solid and the Navier-Stokes equations of the fluid. At the outer boundary of the sphere (`r = a`), the radial velocity of the shell surface, `v_n(t) = dw/dt(a, theta, phi, t)`, must equal the normal velocity of the contacting fluid.
 
-The reaction of the fluid onto the vibrating surface is completely characterized by the specific acoustic impedance `Z_{fluid = p(a) / v_n(a)`, which decomposes into resistive (dissipative) and reactive (inertial) components:
+The reaction of the fluid onto the vibrating surface is completely characterized by the specific acoustic impedance `Z_fluid = p(a) / v_n(a)`, which decomposes into resistive (dissipative) and reactive (inertial) components:
 
 <Equation latex="Z_{\text{fluid}}(\omega) = R_{\text{fluid}}(\omega) + i X_{\text{fluid}}(\omega)" label="Complex acoustic impedance of the surrounding fluid medium" />
 
-The real component, `R_{fluid(omega)`, represents irreversible energy transfer away from the shell, comprising far-field [acoustic radiation damping](/glossary/acoustic-radiation-damping/) into the propagating acoustic wave and viscous shear dissipation in the Stokes boundary layer. The imaginary component, `X_{fluid(omega) = omega m_{added'`, represents the out-of-phase reactive pressure field, which acts as an added virtual mass entrained by the vibrating shell surface.
+The real component, `R_fluid(omega)`, represents irreversible energy transfer away from the shell, comprising far-field [acoustic radiation damping](/glossary/acoustic-radiation-damping/) into the propagating acoustic wave and viscous shear dissipation in the Stokes boundary layer. The imaginary component, `X_fluid(omega) = omega m_added`, represents the out-of-phase reactive pressure field, which acts as an added virtual mass entrained by the vibrating shell surface.
 
 In continuum gas dynamics, the viscous boundary layer thickness (the Stokes penetration depth) governs the spatial extent of shear stress coupling at angular frequency `omega = 2pi f`:
 
@@ -113,7 +113,7 @@ Because `delta_v` (about 15 micrometres) is far smaller than the shell radius `a
 
 ## Virtual mass loading: Quantitative frequency shifts
 
-When an elastic shell vibrates in an external fluid, the work done against the reactive fluid pressure `X_{fluid` increases the effective kinetic energy of the modal oscillator without altering its elastic potential energy. In accordance with Rayleigh's quotient, adding mass to a mechanical resonator lowers its resonant frequency:
+When an elastic shell vibrates in an external fluid, the work done against the reactive fluid pressure `X_fluid` increases the effective kinetic energy of the modal oscillator without altering its elastic potential energy. In accordance with Rayleigh's quotient, adding mass to a mechanical resonator lowers its resonant frequency:
 
 <Equation latex="Delta f / f_0 ≈ -(1/2) (m_added / m_modal)" label="Fractional frequency shift from fluid virtual mass loading" />
 
@@ -147,9 +147,9 @@ In addition to shifting frequency, ambient gas severely degrades the mechanical 
 
 The intrinsic (material and mounting) `Q` of the frozen shell is unknown until an instrument is built and measured; values of order `10^4` are sometimes assumed for planning. In air at atmospheric pressure, fluid dissipation can dominate:
 
-### 1. Acoustic radiation damping (`Q_{rad`)
+### 1. Acoustic radiation damping (`Q_rad`)
 
-When the sphere vibrates, normal surface displacement radiates acoustic energy into the surrounding medium. The radiated power `W_{rad` depends on the acoustic radiation resistance `R_{rad`:
+When the sphere vibrates, normal surface displacement radiates acoustic energy into the surrounding medium. The radiated power `W_rad` depends on the acoustic radiation resistance `R_rad`:
 
 For the radial breathing mode (`l=0`) with `ka ≈ 19.5`, the specific radiation resistance is close to the characteristic acoustic impedance of the gas, `Z_0 = rho_air c ≈ 413 Pa·s/m`. With stored energy `E_stored = (1/2) m_modal |v_n|^2` and radiated power set by that resistance over the shell area, the radiation quality factor is:
 
@@ -157,7 +157,7 @@ For the radial breathing mode (`l=0`) with `ka ≈ 19.5`, the specific radiation
 
 Substituting the frozen-geometry values (`f_0 ≈ 21 kHz`, `m ≈ 0.45 kg`, `a = 50.8 mm`) gives `Q_rad ≈ 4,400` in air at 1 atm for the breathing case—a model estimate using shell mass for modal mass. For modes with `ka` well below 1, multipole radiation damping drops sharply, while viscous losses can become relatively more important.
 
-### 2. Viscous boundary layer dissipation (`Q_{visc`)
+### 2. Viscous boundary layer dissipation (`Q_visc`)
 
 Near the shell surface, the no-slip condition forces tangential gas velocity to zero, generating intense shear strain within the Stokes boundary layer `delta_v`. The energy dissipated per cycle by viscous friction scales with the surface area, gas viscosity, and the gradient of modal tangential velocity:
 
@@ -210,9 +210,9 @@ The standard uncertainty in fractional frequency arising from gas loading is:
 <Equation latex="u_{\text{gas}}(y) = \sqrt{c_P^2 u^2(P) + c_T^2 u^2(T_{\text{gas}}) + c_{\text{comp}}^2 u^2(x_{\text{comp}})}" label="Combined standard uncertainty from gas environment" />
 
 Where:
-- `c_P = frac{partial  y{partial  P ≈ -frac{1{2 m_{modal frac{partial  m_{added{partial  P` is the barometric sensitivity coefficient.
-- `c_T = frac{partial  y{partial  T_{gas = -frac{P{T_{gas c_P` is the thermal sensitivity of gas density.
-- `c_{comp` is the sensitivity to gas composition (relative humidity and molecular weight).
+- `c_P = dy/dP ≈ -(1/(2 m_modal)) dm_added/dP` is the barometric sensitivity coefficient.
+- `c_T = dy/dT_gas = -(P/T_gas) c_P` is the thermal sensitivity of gas density.
+- `c_comp` is the sensitivity to gas composition (relative humidity and molecular weight).
 
 ### Comparison with thermal and mounting systematics
 

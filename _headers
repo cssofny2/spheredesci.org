@@ -56,3 +56,11 @@
 /assets/home-v2.js
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
+
+# Test landing preview — never index.
+/test/*
+  X-Robots-Tag: noindex, nofollow
+
+# Temp template test — never index.
+/temp/*
+  X-Robots-Tag: noindex, nofollow

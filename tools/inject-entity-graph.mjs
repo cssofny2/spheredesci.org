@@ -164,7 +164,7 @@ if (fs.existsSync(changelogPath)) {
   }
 }
 
-const RECORDS = `<div class="footer-records" aria-label="Permanent Protocol LOC-1 records"><p class="footer-records-label">Permanent research records</p><ul><li><a class="record-badge" href="https://osf.io/5b6mj/overview" rel="noopener" title="Official, live Protocol LOC-1 preregistration on the Open Science Framework"><span class="record-badge-key">OSF · LIVE</span><span class="record-badge-val">Official Protocol LOC-1 preregistration</span></a></li><li><a class="record-badge" href="https://doi.org/10.5281/zenodo.23583932" rel="noopener" title="Archived technical whitepaper v1.0 at Zenodo (superseded by v2.0 on spheredesci.org)"><span class="record-badge-key">DOI</span><span class="record-badge-val">10.5281/zenodo.23583932 · Archived whitepaper</span></a></li></ul></div>`;
+const RECORDS = `<div class="footer-records" aria-label="Permanent Protocol LOC-1 records"><p class="footer-records-label">Permanent research records</p><ul><li><a class="record-badge" href="https://osf.io/pd3st/" rel="noopener" title="Official Protocol LOC-1 registration on the Open Science Framework"><span class="record-badge-key">OSF · LIVE</span><span class="record-badge-val">Official Protocol LOC-1 preregistration</span></a></li><li><a class="record-badge" href="https://doi.org/10.5281/zenodo.25469288" rel="noopener" title="Archived technical whitepaper v2.3.1 at Zenodo"><span class="record-badge-key">DOI</span><span class="record-badge-val">10.5281/zenodo.25469288 · Whitepaper v2.3.1</span></a></li></ul></div>`;
 
 function injectFooter(html) {
   return html.replace(/<footer\b[\s\S]*?<\/footer>/, (footer) => {

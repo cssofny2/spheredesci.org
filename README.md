@@ -79,9 +79,8 @@ separate licensing terms.
 The site includes the registered LOC-1 protocol, budget and transparency page,
 research resource library, FAQ, collaboration guidance, update log, privacy
 notice, About page, and research charter. Documents are explicitly labeled as
-drafts or plans where appropriate. The published [Protocol LOC-1 preregistration
-is available on OSF](https://osf.io/5b6mj/overview), and the whitepaper is
-archived on Zenodo at [DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
+drafts or plans where appropriate. The [Protocol LOC-1 preregistration is on OSF](https://osf.io/pd3st) (project page: [osf.io/5b6mj](https://osf.io/5b6mj/overview)), and the whitepaper is
+archived on Zenodo as v2.3.1 at [DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288) (DOI 10.5281/zenodo.23583932 is v1.0 only).
 No data, funding total, or other preregistration is represented as existing
 unless a real record is available.
 

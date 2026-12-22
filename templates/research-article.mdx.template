@@ -1,0 +1,37 @@
+---
+title: "Keyword-first descriptive title"
+description: "One concise, accurate summary. Proposal/hypothesis framing; no results claimed."
+publishedDate: 2026-01-01
+updatedDate: 2026-01-01
+author: Project S.P.H.E.R.E.
+category: Measurement methods
+tags:
+  - metrology
+canonicalUrl: https://spheredesci.org/research/example-article/
+featured: false
+status: proposed
+# faqs render as visible text only; never emit FAQPage JSON-LD.
+---
+
+{/* Copy to content/research/<slug>.mdx, then replace every placeholder.
+    Canon: SPHERE Research, LLC (full name), pre-results, $0 raised, no lab
+    built, apparatus planned not built. Frozen geometry: 4 in / 101.6 mm OD,
+    1.5875 mm wall, ~21 kHz estimated, exact frequency open. Twin planned
+    controlled platforms, not a table. No Bashar/channeling/teleportation,
+    no token/DAO claims in public copy. Whitepaper v2.3.1 DOI
+    10.5281/zenodo.25469288. OSF project osf.io/5b6mj; LOC-1 preregistration
+    osf.io/pd3st. */}
+
+<ResearchNote title="Scope">
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is pre-results.
+This article reports no measurements and does not amend Protocol LOC-1.
+</ResearchNote>
+
+## MDX math rules (build-breaking if ignored)
+
+Plain subscripts in prose and code spans only: `R_fluid(omega)`, `Q_rad`,
+`f_0`. Never TeX subscripts in prose and never a bare frac-brace: MDX parses
+braces as JavaScript and the build fails (2026-12-21, PR #145).
+TeX goes only inside the Equation component:
+
+<Equation latex="Z_{\\text{fluid}}(\\omega) = R_{\\text{fluid}}(\\omega) + i X_{\\text{fluid}}(\\omega)" label="Complex acoustic impedance" />

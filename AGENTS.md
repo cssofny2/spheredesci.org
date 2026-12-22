@@ -50,8 +50,8 @@ Empirical Resonance Experiment), served at https://spheredesci.org.
 - No Bashar, channeling or teleportation references in public copy. Public
   copy is plain English a non-scientist fully understands; money numbers are
   explained, never implied.
-- Mike's canonical title, identical everywhere: "Fractional CTO & AI Systems
-  Architect". Public business phone: 585-868-9996; never publish his private
+- Mike's canonical title, identical everywhere:
+  "Fractional CTO & AI Systems Architect". Public business phone: 585-748-0966; never publish his private
   cell number. Fields Of Green: Mike created its website only — no ownership,
   operation, employment or affiliation claims.
 - **No spend, purchases, outreach, message sends, filings or publication**
@@ -93,9 +93,11 @@ This is a pre-launch research project. Copy must stay honest about that.
   existing unless a real record exists.
 - The OSF project is [osf.io/5b6mj](https://osf.io/5b6mj/overview); the
   actual LOC-1 preregistration is [osf.io/pd3st](https://osf.io/pd3st). Do
-  not cite the project page as the preregistration. The project whitepaper
-  is archived at
-  [Zenodo DOI 10.5281/zenodo.23583932](https://doi.org/10.5281/zenodo.23583932).
+  not cite the project page as the preregistration. Whitepaper v2.3.1 is
+  archived at
+  [Zenodo DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288)
+  (concept DOI 10.5281/zenodo.23583931; DOI 10.5281/zenodo.23583932 is
+  v1.0 only).
 - No token, DAO, coin or "on-chain" claims, and no placeholder funding figures.
 - SPHEREVL / the Control Room is an **educational simulation, not measurements or
   scientific validation**. Keep that notice wherever the lab is mentioned.
@@ -178,7 +180,13 @@ updated date on or after the publication date. Optional fields include
 `knowledge`, `citations`, and `faqs`. Use `<Citation id="..."/>` to reference a
 matching citation ID. See [`CONTENT_GUIDE.md`](CONTENT_GUIDE.md) for the
 researcher workflow and available MDX components, and [`AUTHOR_GUIDE.md`](AUTHOR_GUIDE.md)
-for profiles. Run `npm run verify`; CI builds and validates the static pages,
+for profiles. MDX math guard (2026-12-21 Cloudflare build failure, PR #145): in
+`content/{research,knowledge,glossary}/*.mdx` never write TeX subscripts in
+prose (`R_{fluid(omega)`, bare `frac{...}`) — MDX parses `{...}` as a JS
+expression and acorn fails the build. Use plain subscripts in prose/code
+spans (`R_fluid(omega)`) and put TeX only inside `<Equation latex="..." />`.
+Start new articles from `templates/research-article.mdx.template`.
+`tools/publication/mdx-braces.test.mjs` enforces this. Run `npm run verify`; CI builds and validates the static pages,
 search index, RSS feed, and sitemap before deployment. Never hand-edit
 generated publication HTML.
 
@@ -197,7 +205,9 @@ Then follow the inventory in [`tools/QA.md`](tools/QA.md). At minimum:
 - No horizontal scrolling at 390 px wide; check 1440 px desktop too.
 - Internal links and local assets resolve; the 404 page still links back.
 - `sitemap.xml` is well-formed and lists every public page; `robots.txt` points to it.
-- No `noindex` or crawl-blocking directives were introduced.
+- No new `noindex` or crawl-blocking directives beyond the intentional ones:
+  `/test/` (`noindex,nofollow`, kept out of the sitemap), generated tag/author
+  listings, and dashboards. Preserve the `/test/` noindex.
 - Reduced-motion users and users without JavaScript can still read the content.
 - If you add a check or a page family, update `tools/QA.md`.
 
