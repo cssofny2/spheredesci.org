@@ -34,7 +34,10 @@ vector SVG with text converted to outlines (typeface: Saira), plus 4x PNG export
 | `sphere-lockup-stacked.svg` | Stacked lockup for narrow / mobile layouts |
 | `sphere-lockup-compact.svg` | Icon + wordmark for navigation bars |
 | `sphere-icon.svg` / `sphere-icon-mono.svg` | Standalone mark, avatars, favicons |
-| `og-image.png` | 1200x630 social share image |
+| `sphere-og-card-1200x630-navy.webp` | 1200x630 twin-cube social share image (Worker-served, see worker/brand.js) |
+| `sphere-banner-navy-1500x500.webp` | Wide navy banner (Worker-served) |
+| `sphere-banner-light-1584x396.webp` | Wide light banner for light sections (Worker-served) |
+| `sphere-banner-navy.svg` / `sphere-banner-light.svg` / `sphere-mark.svg` | SVG wrappers embedding the supplied WebP artwork |
 
 Palette: Deep Space `#05070a`, Copper `#c86b3c` / `#e49b73`, Signal Cyan `#22d3ee`,
 Frost `#e2e8f0`.
