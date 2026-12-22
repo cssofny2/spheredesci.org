@@ -21,7 +21,7 @@ def nav(current=""):
     mobile = ''.join(link(*item) for item in NAV) + menu
     return f'''<a class="skip-link" href="#main-content">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation">
-<a href="/" aria-label="Project S.P.H.E.R.E. home"><img class="nav-logo" src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E." width="435" height="136"></a>
+<a href="/" aria-label="Project S.P.H.E.R.E. home"><img class="nav-logo" src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E." width="420" height="176"></a>
 <div class="nav-links">{''.join(link(*item) for item in NAV)}
 <details class="site-menu"><summary>More</summary><div class="menu-panel">{menu}</div></details>
 <a class="nav-join" href="/#join">Get involved</a></div>
@@ -30,7 +30,7 @@ def nav(current=""):
 
 def footer():
     return f'''<footer class="site-footer"><div class="footer-inner"><div class="footer-grid">
-<div><p class="footer-name">Project S.P.H.E.R.E.</p><p>{FULL}</p>
+<div><img class="footer-logo" src="/assets/brand/sphere-mark-transparent.webp" alt="" width="56" height="60" loading="lazy"><p class="footer-name">Project S.P.H.E.R.E.</p><p>{FULL}</p>
 <p>Independent, open experimental research.<br>Proposal stage. No measurement results yet.</p><p>Founded by <a href="https://michaelpgoodman.com/">Michael P. Goodman</a></p></div>
 <div><h3>Research</h3><a href="/protocol/">First experiment</a><a href="/charter/">Research charter</a><a href="/resources/">Research resources</a><a href="/faq/">Questions &amp; answers</a></div>
 <div><h3>Project</h3><a href="/transparency/">Budget &amp; transparency</a><a href="/collaborate/">Collaborate</a><a href="/updates/">Updates</a><a href="/privacy/">Privacy notice</a><a href="https://github.com/cssofny2/spheredesci.org">GitHub repository</a></div>
@@ -225,9 +225,9 @@ def head(slug, page):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Project S.P.H.E.R.E.">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{BASE}/{slug}/"><meta property="og:image" content="{BASE}/assets/brand/og-image.png?v=2">
+<meta property="og:url" content="{BASE}/{slug}/"><meta property="og:image" content="{BASE}/assets/brand/sphere-og-card-1200x630-navy.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}">
-<meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{BASE}/assets/brand/og-image.png?v=2">
+<meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{BASE}/assets/brand/sphere-og-card-1200x630-navy.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="/assets/tailwind.css" rel="stylesheet"><link href="/assets/site.css" rel="stylesheet">
