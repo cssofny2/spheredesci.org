@@ -32,7 +32,7 @@ ORG = {
     "alternateName": _META["fullName"],
     "legalName": _META["legalEntity"]["name"],
     "url": SITE + "/",
-    "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/sphere-icon-512.png", "width": 512, "height": 512},
+    "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/sphere-icon-512.webp", "width": 512, "height": 512},
     "email": _META["contactEmail"],
     "description": _META["positioning"]["program"],
     "sameAs": _ORG_SAME_AS,
