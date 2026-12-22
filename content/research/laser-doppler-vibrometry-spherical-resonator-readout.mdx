@@ -27,17 +27,17 @@ seoKeywords:
   - vibrometer calibration ISO 16063-41
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-16
-updatedDate: 2026-12-21
+updatedDate: 2026-12-22
 status: proposed
 canonicalUrl: https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/
 relatedArticles:
   - spherical-shell-modal-survey-breathing-mode
+  - seismic-vibration-isolation-resonator-metrology
   - rf-galvanic-isolation-resonator-metrology
   - mounting-compliance-spherical-resonator-metrology
   - allan-deviation-resonance-frequency-stability
   - temperature-coefficient-copper-sphere-resonance
   - uncertainty-budget-for-resonance
-  - acoustic-resonators-above-100ghz-nist-2026
 knowledge:
   - interferometry
   - metrology
@@ -228,7 +228,7 @@ In Protocol LOC-1:
 Optical measurement paths are subject to environmental disturbances that can masquerade as acoustic frequency shifts if unmonitored:
 - **Refractive index turbulence:** Atmospheric pressure, temperature, and humidity fluctuations alter the refractive index of air, changing the optical path. In an unevacuated or rough-vacuum chamber, fluctuating refractive index can contribute apparent optical phase or frequency shifts.
 - **Window mechanical deflection:** Optical chamber windows must not flex under pressure fluctuations or acoustic excitation.
-- **Bench vibration:** Low-frequency seismic floor noise can vibrate the LDV sensor head relative to the vacuum chamber.
+- **Bench vibration:** Low-frequency seismic floor noise can vibrate the LDV sensor head relative to the vacuum chamber, requiring [seismic vibration isolation and active platform damping](/research/seismic-vibration-isolation-resonator-metrology/) to suppress relative motion and optical speckle phase noise.
 
 To isolate optical path systematics from resonator behavior, Protocol LOC-1 proposes an unblinded stationary control target: an identical optical beam directed at an optically rigid Zerodur reference mirror mounted inside the chamber. Apparent Doppler frequency modulation or phase drift detected on the stationary mirror bounds the optical readout noise floor.
 
@@ -246,6 +246,8 @@ The following are proposed qualification targets, not registered acceptance crit
 Laser Doppler vibrometry provides the non-contact optical velocity readout necessary to evaluate the fundamental breathing modes of compact hollow copper resonators without physical mass loading or RF contamination. However, optical readout is not an automatic guarantee of precision. Optical speckle decorrelation on turned surfaces, calibration traceability at the operating frequency (the frozen ~21 kHz estimate sits inside ISO 16063-41's 0.4 Hz to 50 kHz scope, but scope inclusion is not itself a calibration), and refractive index turbulence must be bounded through rigorous stationary-target controls and carrier-to-noise monitoring.
 
 In the project's [uncertainty budget for resonance](/research/uncertainty-budget-for-resonance/), the LDV readout uncertainty terms are grouped under optical path noise, speckle phase jitter, and frequency demodulator phase linearity. Integrating these optical controls ensures that if a bounded null or candidate residual is observed during confirmatory execution of Protocol LOC-1, the finding reflects genuine resonator behavior rather than an artifact of the optical transducer chain.
+
+Related research: [Seismic vibration isolation and active platform damping in precision resonator metrology](/research/seismic-vibration-isolation-resonator-metrology/).
 
 Related research: [Mounting compliance and contact mechanics in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/).
 
