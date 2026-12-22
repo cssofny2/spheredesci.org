@@ -1,313 +1,405 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.</title>
-    <meta name="description" content="Project S.P.H.E.R.E. tests whether a hollow copper sphere shows a position-linked resonance shift in a staged open experiment. No results yet.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.</title>
+<meta name="description" content="Does location change a copper sphere's resonant frequency? Explore Project S.P.H.E.R.E.'s pre-results Protocol LOC-1, whitepaper v2.3.1, and Virtual Lab.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#f7f4ee">
-    <link rel="canonical" href="https://spheredesci.org/"><link rel="alternate" hreflang="en" href="https://spheredesci.org/"><link rel="alternate" hreflang="x-default" href="https://spheredesci.org/">
-    <link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Project S.P.H.E.R.E.">
-    <meta property="og:title" content="Project S.P.H.E.R.E. | Copper Sphere Resonance &amp; DeSci">
-    <meta property="og:description" content="Project S.P.H.E.R.E. tests whether a hollow copper sphere shows a position-linked resonance shift in a staged open experiment. No results yet.">
-    <meta property="og:url" content="https://spheredesci.org/">
-    <meta property="og:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
-    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-    <style>@font-face{font-family:Inter;font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2")}</style>
-    <link href="/assets/home-bundle-v4.css" rel="stylesheet">
-    <style>
-        /* Custom Animations and Utilities */
-        .glass-panel {
-            background: rgba(15, 20, 30, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(200, 107, 60, 0.2);
-        }
-        
-        .copper-glow {
-            box-shadow: 0 0 15px rgba(200, 107, 60, 0.4);
-        }
+<meta name="theme-color" content="#05070a">
+<meta name="author" content="SPHERE Research, LLC">
+<link rel="canonical" href="https://spheredesci.org/">
+<link rel="alternate" hreflang="en" href="https://spheredesci.org/">
+<link rel="alternate" hreflang="x-default" href="https://spheredesci.org/">
+<link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Project S.P.H.E.R.E.">
+<meta property="og:title" content="Does every object contain its location? | Project S.P.H.E.R.E.">
+<meta property="og:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator.">
+<meta property="og:url" content="https://spheredesci.org/">
+<meta property="og:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Does every object contain its location? | Project S.P.H.E.R.E.">
+<meta name="twitter:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator.">
+<meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
+<meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/brand/sphere-cube-poster.webp">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2")}
+:root{--bg:#05070a;--bg2:#0a101d;--panel:rgba(15,22,38,.78);--panel2:rgba(255,255,255,.045);--line:rgba(148,197,255,.18);--text:#f2f6fc;--muted:#b8c6da;--faint:#93a7c2;--cyan:#22f0d4;--blue:#60a5fa;--violet:#a78bfa;--copper:#e49b73;--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(59,130,246,.22),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(34,240,212,.10),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}a:hover{color:#8ff7e6}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.6rem 1rem;z-index:99}.skip:focus{left:1rem;top:1rem}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+header.site{position:sticky;top:0;z-index:50;background:rgba(5,7,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1.2rem;padding:.65rem 0}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.14em}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--faint);font-size:.68rem}
+nav.pillars{margin-left:auto;display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap}
+nav.pillars a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
+nav.pillars a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-lab{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04121a!important;box-shadow:0 6px 28px rgba(34,240,212,.35)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel2)}
+.btn-copper{background:linear-gradient(90deg,#c86b3c,var(--copper));color:#1c0e05!important}
+details.mob{display:none;margin-left:auto}details.mob summary{cursor:pointer;font-weight:700;padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;list-style:none}
+details.mob .mob-links{display:flex;flex-direction:column;gap:.4rem;padding:.8rem 0}
+details.mob a{color:var(--muted);text-decoration:none;font-weight:600;padding:.35rem 0}
+.hero{padding:4.2rem 0 3rem}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 1rem}
+h1{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:1.12;margin:0 0 1.2rem;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:1.16rem;color:var(--muted);max-width:42rem;margin:0 0 1.6rem}
+.lede strong{color:var(--text)}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.truth{display:flex;gap:.55rem;flex-wrap:wrap}
+.chip{font-size:.83rem;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:.32rem .8rem}
+.chip b{color:var(--cyan)}
+.hero-media{margin:0;text-align:center}
+.hero-media video{width:min(440px,100%);aspect-ratio:1;border-radius:26px;border:1px solid rgba(34,240,212,.35);box-shadow:0 24px 70px rgba(34,240,212,.16),0 18px 50px rgba(0,0,0,.55);background:#000b26}
+.hero-media figcaption{color:var(--faint);font-size:.85rem;margin-top:.7rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3rem}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.stat .num{font-size:1.55rem;font-weight:800;line-height:1.15}
+.stat .lab{color:var(--faint);font-size:.86rem;margin-top:.25rem}
+section.block{padding:3.4rem 0}
+section.alt{background:rgba(255,255,255,.022);border-block:1px solid rgba(148,197,255,.10)}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;margin:.2rem 0 .8rem;letter-spacing:-.015em}
+.sub{color:var(--muted);max-width:46rem;margin:0 0 2rem;font-size:1.05rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.55rem}
+.card h3{margin:0;font-size:1.18rem}
+.card p{margin:0;color:var(--muted)}
+.card .go{margin-top:auto;font-weight:700;text-decoration:none;padding-top:.6rem}
+.card.featured{border-color:rgba(34,240,212,.55);background:linear-gradient(160deg,rgba(34,240,212,.12),rgba(59,130,246,.10)),var(--panel);box-shadow:0 14px 44px rgba(34,240,212,.14)}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.step::before{counter-increment:step;content:"Step " counter(step);font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+.step h3{margin:.5rem 0 .4rem;font-size:1.08rem}.step p{margin:0;color:var(--muted);font-size:.96rem}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
+.split img.diagram{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:#0a101d}
+ul.ticks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem;color:var(--muted)}
+ul.ticks li::before{content:"✓ ";color:var(--cyan);font-weight:800}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:.85rem 1.1rem;border-bottom:1px solid rgba(148,197,255,.12);vertical-align:top}
+th{color:var(--faint);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+.note{color:var(--faint);font-size:.92rem}
+details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.4rem;margin-bottom:.8rem}
+details.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details.faq p{color:var(--muted);margin:.7rem 0 0}
+form.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:grid;gap:1rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{font-weight:600;font-size:.93rem;display:block;margin-bottom:.35rem}
+input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit}
+select option{color:#111}
+button.btn{cursor:pointer;font:inherit;justify-content:center}
+footer.site{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(0,0,0,.35)}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+footer h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 .8rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
+.foot-brand img{width:120px;height:auto}
+.legal{color:var(--faint);font-size:.88rem;margin-top:2.4rem;border-top:1px solid rgba(148,197,255,.12);padding-top:1.4rem}
+@media (max-width:980px){.hero-grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.steps{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}nav.pillars{display:none}details.mob{display:block}}
+@media (max-width:600px){.grid3,.grid2,.steps,.form-row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:2.6rem}.brand small{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebSite","@id":"https://spheredesci.org/#website","url":"https://spheredesci.org/","name":"Project S.P.H.E.R.E.","alternateName":"Spatial Positioning Harmonic Empirical Resonance Experiment","description":"Open, pre-results metrology experiment testing whether a hollow copper sphere's resonant frequency depends on its location.","publisher":{"@id":"https://spheredesci.org/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://spheredesci.org/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},
+{"@type":"WebPage","@id":"https://spheredesci.org/#webpage","url":"https://spheredesci.org/","name":"Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.","description":"Project S.P.H.E.R.E. asks whether location changes a hollow copper sphere's resonant frequency. Explore the pre-results Protocol LOC-1, whitepaper v2.3.1, and Virtual Lab simulator.","isPartOf":{"@id":"https://spheredesci.org/#website"},"about":{"@id":"https://spheredesci.org/#organization"},"inLanguage":"en","dateModified":"2026-12-22","primaryImageOfPage":{"@type":"ImageObject","url":"https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp","width":1200,"height":630}},
+{"@type":"Organization","@id":"https://spheredesci.org/#organization","name":"Project S.P.H.E.R.E.","legalName":"SPHERE Research, LLC","url":"https://spheredesci.org/","logo":{"@type":"ImageObject","url":"https://spheredesci.org/assets/brand/sphere-icon-512.webp","width":512,"height":512},"email":"contact@spheredesci.org","founder":{"@type":"Person","name":"Michael P. Goodman","identifier":"https://orcid.org/0009-0008-3796-5857","url":"https://michaelpgoodman.com/"},"sameAs":["https://osf.io/5b6mj/","https://doi.org/10.5281/zenodo.25469288","https://orcid.org/0009-0008-3796-5857"]},
+{"@type":"FAQPage","@id":"https://spheredesci.org/#faq","isPartOf":{"@id":"https://spheredesci.org/#webpage"},"mainEntity":[
+{"@type":"Question","name":"What is Project S.P.H.E.R.E. testing?","acceptedAnswer":{"@type":"Answer","text":"Whether moving a thin-walled hollow copper sphere between two controlled positions changes its mechanical resonant frequency by more than ordinary environmental and instrument effects can explain. Standard physics expects no such location dependence; the experiment is designed so a clean null result is publishable."}},
+{"@type":"Question","name":"Has S.P.H.E.R.E. found anything yet?","acceptedAnswer":{"@type":"Answer","text":"No. The project is pre-results: no physical lab or instrument has been built, no measurements exist, and $0 has been raised. The Virtual Lab is a synthetic teaching simulator, not measurement data."}},
+{"@type":"Question","name":"What sphere will be measured?","acceptedAnswer":{"@type":"Answer","text":"The frozen design is a thin hollow copper sphere, 101.6 mm outer diameter with a 1.5875 mm wall, with an estimated breathing mode near 21 kHz. Twin identical controlled platforms are planned, not built."}},
+{"@type":"Question","name":"Where are the protocol and whitepaper?","acceptedAnswer":{"@type":"Answer","text":"Whitepaper SPHERE-WP-001 v2.3.1 is archived at Zenodo DOI 10.5281/zenodo.25469288. The OSF project is osf.io/5b6mj and the Protocol LOC-1 preregistration is osf.io/pd3st. Draft amendment LOC-1A is staged, not filed."}},
+{"@type":"Question","name":"What is the Virtual Lab?","acceptedAnswer":{"@type":"Answer","text":"A free browser simulator at lab.spheredesci.org that walks through powering on, configuring twin spheres, calibration, and an ABBA measurement sequence using synthetic data, so anyone can see how the planned experiment would run."}}
+]}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="Project S.P.H.E.R.E. home">
+      <img src="/favicon.svg" alt="" width="44" height="44">
+      <span>S.P.H.E.R.E.<small>SPHERE Research, LLC</small></span>
+    </a>
+    <nav class="pillars" aria-label="Primary">
+      <a href="/understand/">Understand</a>
+      <a href="/protocol/">Science</a>
+      <a href="/whitepaper/">Research</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about/">Project</a>
+      <a class="btn btn-lab" href="https://lab.spheredesci.org/">Virtual Lab</a>
+    </nav>
+    <details class="mob">
+      <summary>Menu</summary>
+      <div class="mob-links">
+        <a href="/understand/">Understand</a>
+        <a href="/protocol/">Science — Protocol LOC-1</a>
+        <a href="/whitepaper/">Research — Whitepaper v2.3.1</a>
+        <a href="/learn/">Learn</a>
+        <a href="/about/">Project</a>
+        <a href="https://lab.spheredesci.org/">Virtual Lab simulator</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/search/">Search</a>
+      </div>
+    </details>
+  </div>
+</header>
 
-        .text-glow {
-            text-shadow: 0 0 10px rgba(200, 107, 60, 0.5);
-        }
-
-        .fade-in-up {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-
-        .fade-in-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Form styling */
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            box-shadow: 0 0 0 2px rgba(200, 107, 60, 0.5);
-            border-color: #c86b3c;
-        }
-    </style>
-<script src="/assets/site.js?v=ef3f8de8" defer></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://spheredesci.org/#website","url":"https://spheredesci.org/","name":"Project S.P.H.E.R.E.","description":"Spatial Positioning Harmonic Empirical Resonance Experiment","publisher":{"@id":"https://spheredesci.org/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://spheredesci.org/search/?q={search_term_string}"},"query-input":"required name=search_term_string"},"creator":{"@id":"https://michaelpgoodman.com/#person"},"citation":["https://osf.io/pd3st/","https://doi.org/10.5281/zenodo.25469288"],"alternateName":"Spatial Positioning Harmonic Empirical Resonance Experiment"},{"@type":"WebPage","@id":"https://spheredesci.org/#webpage","url":"https://spheredesci.org/","name":"Project S.P.H.E.R.E. | Copper Sphere Resonance &amp; DeSci","description":"Project S.P.H.E.R.E. tests whether a hollow copper sphere shows a position-linked resonance shift in a staged open experiment. No results yet.","isPartOf":{"@id":"https://spheredesci.org/#website"},"inLanguage":"en","dateModified":"2026-12-20","video":{"@id":"https://spheredesci.org/#intro-video"}},{"@type":"VideoObject","@id":"https://spheredesci.org/#intro-video","name":"Locational variable: testing if space is a frequency","description":"A short animated explainer of the locational-variable question behind Project S.P.H.E.R.E.: whether an object's resonant frequency would differ between two positions. Educational overview; the project has no results yet.","thumbnailUrl":["https://spheredesci.org/assets/video/locational-variable-explainer-v2-poster.jpg"],"uploadDate":"2026-10-14T12:00:00-04:00","duration":"PT48S","contentUrl":"https://spheredesci.org/assets/video/locational-variable-explainer-v2.mp4","encodingFormat":"video/mp4","width":720,"height":1280,"inLanguage":"en","isPartOf":{"@id":"https://spheredesci.org/#webpage"},"transcript":"The source-inspired locational variable hypothesis asks whether moving a thin hollow copper sphere between two positions produces a reproducible mechanical-resonance shift. To test this, imagine two identical hollow copper spheres in twin controlled measurement platforms — damped, shielded, in high vacuum, and servo-positioned, measured at exactly the same time. We start by measuring the sphere's mechanical resonance at position A with a non-contact laser Doppler vibrometer, with RF vector network analyzer measurements used strictly as an auxiliary diagnostic. Then both twin platforms are measured synchronously at exact calibrated times in a logical sequence, with swaps and sham moves. To prevent false positives, the setup uses bounded thermal, seismic, and electromagnetic isolation together with continuous monitoring and calibration. If our instruments detect a reproducible differential residual in the test band (the frozen 4 in / 101.6 mm shell's expected ~21 kHz breathing mode, estimate pending modal survey), it is a position-associated residual requiring artifact challenges, conventional explanations, fresh confirmation, and independent replication—not proof of a mechanism."},{"@type":["Organization","ResearchOrganization"],"@id":"https://spheredesci.org/#organization","name":"Project S.P.H.E.R.E.","legalName":"SPHERE Research, LLC","url":"https://spheredesci.org/","sameAs":["https://github.com/cssofny2/spheredesci.org","https://osf.io/pd3st/","https://osf.io/5b6mj/overview","https://doi.org/10.5281/zenodo.25469288"],"alternateName":"Spatial Positioning Harmonic Empirical Resonance Experiment","logo":{"@type":"ImageObject","url":"https://spheredesci.org/assets/brand/sphere-icon-512.webp","width":512,"height":512},"email":"contact@spheredesci.org","description":"Project S.P.H.E.R.E. is a staged experimental research program designed to subject unconventional or source-inspired hypotheses to conventional scientific measurement, metrology, uncertainty analysis, adversarial controls, preregistration, reproducible analysis, fresh confirmation, and independent replication. The program does not assume that its motivating hypotheses are correct.","location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Rochester","addressRegion":"NY","addressCountry":"US"}},"founder":{"@id":"https://michaelpgoodman.com/#person"}},{"@type":"Person","@id":"https://michaelpgoodman.com/#person","name":"Michael P. Goodman","jobTitle":"Founder and Sole Managing Member, SPHERE Research, LLC","url":"https://michaelpgoodman.com/","sameAs":["https://orcid.org/0009-0008-3796-5857","https://michaelpgoodman.com/","https://github.com/cssofny2"],"identifier":"https://orcid.org/0009-0008-3796-5857"}]}</script><script src="/assets/analytics.js?v=cbe5d8d9" defer></script><meta property="og:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"><meta name="twitter:title" content="Project S.P.H.E.R.E. | Copper Sphere Resonance &amp; DeSci"><meta name="twitter:description" content="Project S.P.H.E.R.E. tests whether a hollow copper sphere shows a position-linked resonance shift in a staged open experiment. No results yet."><meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"><script src="/assets/template.js?v=db67f4c5" defer></script><link rel="stylesheet" href="/assets/footer-records.css"></head>
-<body class="bg-deepspace text-slate-300 font-sans antialiased overflow-x-hidden selection:bg-copper-500 selection:text-slate-900">
-
-    <!-- Subtle Observatory Atmospheric Backdrop -->
-    <div class="home-atmosphere" aria-hidden="true"></div>
-
-    <!-- Navigation -->
-    <a class="skip-link" href="#main-content">Skip to content</a>
-<nav class="site-nav" aria-label="Main navigation">
-<div class="site-nav-inner">
-<a class="nav-brand" href="/" aria-label="Project S.P.H.E.R.E. home"><img class="nav-logo" src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E." width="420" height="176"></a>
-<div class="nav-links"><details class="site-menu nav-group" data-section="experiment" data-tone="copper"><summary class="nav-trigger"><svg class="ni nav-trigger-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-experiment"/></svg><span>Experiment</span><svg class="nav-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-panel nav-mega" role="region" aria-label="Experiment pages"><div class="nav-mega-head"><span class="nav-mega-emblem"><svg class="ni" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-experiment"/></svg></span><div><div class="nav-mega-title">Experiment</div><div class="nav-mega-blurb">Hypotheses, registered LOC-1 method & precision apparatus</div></div></div><div class="nav-mega-grid"><a class="nav-card" href="/protocol/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-protocol"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Protocol LOC-1</span><span class="nav-card-desc">Registered dual-sphere test plan (OSF)</span></span></a><a class="nav-card" href="/whitepaper/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-whitepaper"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Whitepaper</span><span class="nav-card-desc">Whitepaper v2.3.1 · DOI 10.5281/zenodo.25469288</span></span></a><a class="nav-card" href="/resources/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-resources"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Resources & hardware</span><span class="nav-card-desc">Copper sphere specs, laser & clock guides</span></span></a><a class="nav-card nav-card-vl" href="/vl/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-vl"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Visual Lab</span><span class="nav-card-desc">SPHEREVL 3D simulator (educational)</span></span></a></div></div></details><details class="site-menu nav-group" data-section="library" data-tone="cyan"><summary class="nav-trigger"><svg class="ni nav-trigger-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-library"/></svg><span>Library</span><svg class="nav-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-panel nav-mega" role="region" aria-label="Library pages"><div class="nav-mega-head"><span class="nav-mega-emblem"><svg class="ni" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-library"/></svg></span><div><div class="nav-mega-title">Library</div><div class="nav-mega-blurb">Research notes, core metrology concepts & plain-language guides</div></div></div><div class="nav-mega-grid"><a class="nav-card" href="/understand/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-learn"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Understand (plain English)</span><span class="nav-card-desc">Does every object contain its location? Start here</span></span></a><a class="nav-card" href="/research/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Research journal</span><span class="nav-card-desc">Technical analyses, error budgets & notes</span></span></a><a class="nav-card" href="/research/library/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-library"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Research Library</span><span class="nav-card-desc">227-entry source catalogue, searchable by track</span></span></a><a class="nav-card" href="/knowledge/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-knowledge"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Knowledge base</span><span class="nav-card-desc">Structured physics & metrology concepts</span></span></a><a class="nav-card" href="/learn/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-learn"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Learn</span><span class="nav-card-desc">Plain-language resonance & DeSci explainers</span></span></a><a class="nav-card" href="/glossary/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-glossary"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Glossary</span><span class="nav-card-desc">Key terms in acoustic & RF metrology</span></span></a><a class="nav-card" href="/search/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-search"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Search archive</span><span class="nav-card-desc">Find articles, concepts & glossary terms</span></span></a></div></div></details><details class="site-menu nav-group" data-section="governance" data-tone="copper"><summary class="nav-trigger"><svg class="ni nav-trigger-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-governance"/></svg><span>Governance</span><svg class="nav-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-panel nav-mega nav-panel-right" role="region" aria-label="Governance pages"><div class="nav-mega-head"><span class="nav-mega-emblem"><svg class="ni" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-governance"/></svg></span><div><div class="nav-mega-title">Governance</div><div class="nav-mega-blurb">Mission, honest status, funding phases & scientific standards</div></div></div><div class="nav-mega-grid"><a class="nav-card" href="/about/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-about"/></svg></span><span class="nav-card-body"><span class="nav-card-title">About S.P.H.E.R.E.</span><span class="nav-card-desc">The question, pre-launch status & founder</span></span></a><a class="nav-card" href="/transparency/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-transparency"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Budget & transparency</span><span class="nav-card-desc">Readiness budget, funding & controls</span></span></a><a class="nav-card" href="/charter/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-charter"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Research charter</span><span class="nav-card-desc">Scientific standards & stage gates</span></span></a><a class="nav-card" href="/updates/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-updates"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Project updates</span><span class="nav-card-desc">Roadmap milestones & field notes</span></span></a><a class="nav-card" href="/changelog/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-changelog"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Site changelog</span><span class="nav-card-desc">Version number & chronological release log</span></span></a><a class="nav-card" href="/faq/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-faq"/></svg></span><span class="nav-card-body"><span class="nav-card-title">FAQ</span><span class="nav-card-desc">Honest answers on scope, claims & null results</span></span></a></div></div></details><details class="site-menu nav-group" data-section="review" data-tone="copper"><summary class="nav-trigger"><svg class="ni nav-trigger-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg><span>Review</span><svg class="nav-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-panel nav-mega nav-panel-right" role="region" aria-label="Review pages"><div class="nav-mega-head"><span class="nav-mega-emblem"><svg class="ni" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><div><div class="nav-mega-title">Review</div><div class="nav-mega-blurb">Independent technical critique before hardware lock-in</div></div></div><div class="nav-mega-grid"><a class="nav-card nav-card-vl" href="/research/independent-reviewer-brief/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><span class="nav-card-body"><span class="nav-card-title">For Physicists & Reviewers</span><span class="nav-card-desc">Independent reviewer brief: critique LOC-1, no endorsement asked</span></span></a><a class="nav-card" href="/research/loc-1-red-team-critique/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-protocol"/></svg></span><span class="nav-card-body"><span class="nav-card-title">LOC-1 red-team critique</span><span class="nav-card-desc">Open technical questions for reviewers</span></span></a><a class="nav-card" href="/research/loc-1-failure-modes-stop-rules/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-charter"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Failure modes & stop rules</span><span class="nav-card-desc">Abort gates and blinding validation basis</span></span></a></div></div></details><details class="site-menu nav-group" data-section="community" data-tone="cyan"><summary class="nav-trigger"><svg class="ni nav-trigger-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-community"/></svg><span>Community</span><svg class="nav-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true" focusable="false"><path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="menu-panel nav-mega nav-panel-right" role="region" aria-label="Community pages"><div class="nav-mega-head"><span class="nav-mega-emblem"><svg class="ni" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-community"/></svg></span><div><div class="nav-mega-title">Community</div><div class="nav-mega-blurb">Independent review, dispatches, events & open participation</div></div></div><div class="nav-mega-grid"><a class="nav-card" href="/collaborate/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-collaborate"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Collaborate</span><span class="nav-card-desc">Peer review, lab access & engineering</span></span></a><a class="nav-card" href="/calendar/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-calendar"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Calendar</span><span class="nav-card-desc">Project & open-science events</span></span></a><a class="nav-card" href="/newsletter/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-newsletter"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Newsletter</span><span class="nav-card-desc">Periodic dispatches & issue archive</span></span></a><a class="nav-card" href="/links/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-links"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Links & profiles</span><span class="nav-card-desc">Verified official channels & repos</span></span></a><a class="nav-card" href="/privacy/"><span class="nav-card-ico"><svg class="ni" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-privacy"/></svg></span><span class="nav-card-body"><span class="nav-card-title">Privacy notice</span><span class="nav-card-desc">How forms & site data are handled</span></span></a></div></div></details><a class="nav-vl" href="/vl/"><svg class="ni nav-vl-ico" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-vl"/></svg><span>Visual Lab</span></a></div>
-<div class="nav-actions"><a class="nav-icon-btn" href="/search/" aria-label="Search site" title="Search"><svg class="ni" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-search"/></svg><span class="sr-only">Search site</span></a><a class="nav-join" href="/#join"><svg class="ni nav-join-ico" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-join"/></svg><span>Get involved</span></a></div>
-<div class="mobile-actions mobile-only"><a class="nav-icon-btn" href="/search/" aria-label="Search site"><svg class="ni" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-search"/></svg><span class="sr-only">Search site</span></a><details class="site-menu mob-menu"><summary class="mob-trigger" aria-label="Open navigation menu"><svg class="ni" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-menu"/></svg><span>Menu</span></summary><div class="menu-panel mob-drawer"><div class="mob-quick"><a class="mob-quick-home" href="/" aria-current="page"><svg class="ni" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-home"/></svg><span>Home</span></a><a class="mob-quick-vl" href="/vl/"><span class="mob-quick-vl-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-vl"/></svg></span><span class="mob-quick-vl-copy"><strong>Visual Lab (SPHEREVL)</strong><span>Interactive 3D simulator &middot; educational</span></span></a></div><div class="mob-sections"><section class="mob-section" data-tone="copper" aria-label="Experiment"><div class="mob-section-head"><span class="mob-section-ico"><svg class="ni" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-experiment"/></svg></span><div><span class="mob-section-title">Experiment</span><span class="mob-section-blurb">Hypotheses, registered LOC-1 method & precision apparatus</span></div></div><div class="mob-section-list"><a class="mob-link" href="/protocol/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-protocol"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Protocol LOC-1</span><span class="mob-link-desc">Registered dual-sphere test plan (OSF)</span></span></a><a class="mob-link" href="/whitepaper/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-whitepaper"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Whitepaper</span><span class="mob-link-desc">Whitepaper v2.3.1 · DOI 10.5281/zenodo.25469288</span></span></a><a class="mob-link" href="/resources/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-resources"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Resources & hardware</span><span class="mob-link-desc">Copper sphere specs, laser & clock guides</span></span></a><a class="mob-link nav-card-vl" href="/vl/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-vl"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Visual Lab</span><span class="mob-link-desc">SPHEREVL 3D simulator (educational)</span></span></a></div></section><section class="mob-section" data-tone="cyan" aria-label="Library"><div class="mob-section-head"><span class="mob-section-ico"><svg class="ni" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-library"/></svg></span><div><span class="mob-section-title">Library</span><span class="mob-section-blurb">Research notes, core metrology concepts & plain-language guides</span></div></div><div class="mob-section-list"><a class="mob-link" href="/understand/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-learn"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Understand (plain English)</span><span class="mob-link-desc">Does every object contain its location? Start here</span></span></a><a class="mob-link" href="/research/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Research journal</span><span class="mob-link-desc">Technical analyses, error budgets & notes</span></span></a><a class="mob-link" href="/research/library/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-library"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Research Library</span><span class="mob-link-desc">227-entry source catalogue, searchable by track</span></span></a><a class="mob-link" href="/knowledge/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-knowledge"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Knowledge base</span><span class="mob-link-desc">Structured physics & metrology concepts</span></span></a><a class="mob-link" href="/learn/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-learn"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Learn</span><span class="mob-link-desc">Plain-language resonance & DeSci explainers</span></span></a><a class="mob-link" href="/glossary/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-glossary"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Glossary</span><span class="mob-link-desc">Key terms in acoustic & RF metrology</span></span></a><a class="mob-link" href="/search/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-search"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Search archive</span><span class="mob-link-desc">Find articles, concepts & glossary terms</span></span></a></div></section><section class="mob-section" data-tone="copper" aria-label="Governance"><div class="mob-section-head"><span class="mob-section-ico"><svg class="ni" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-governance"/></svg></span><div><span class="mob-section-title">Governance</span><span class="mob-section-blurb">Mission, honest status, funding phases & scientific standards</span></div></div><div class="mob-section-list"><a class="mob-link" href="/about/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-about"/></svg></span><span class="mob-link-body"><span class="mob-link-title">About S.P.H.E.R.E.</span><span class="mob-link-desc">The question, pre-launch status & founder</span></span></a><a class="mob-link" href="/transparency/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-transparency"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Budget & transparency</span><span class="mob-link-desc">Readiness budget, funding & controls</span></span></a><a class="mob-link" href="/charter/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-charter"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Research charter</span><span class="mob-link-desc">Scientific standards & stage gates</span></span></a><a class="mob-link" href="/updates/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-updates"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Project updates</span><span class="mob-link-desc">Roadmap milestones & field notes</span></span></a><a class="mob-link" href="/changelog/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-changelog"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Site changelog</span><span class="mob-link-desc">Version number & chronological release log</span></span></a><a class="mob-link" href="/faq/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-faq"/></svg></span><span class="mob-link-body"><span class="mob-link-title">FAQ</span><span class="mob-link-desc">Honest answers on scope, claims & null results</span></span></a></div></section><section class="mob-section" data-tone="copper" aria-label="Review"><div class="mob-section-head"><span class="mob-section-ico"><svg class="ni" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><div><span class="mob-section-title">Review</span><span class="mob-section-blurb">Independent technical critique before hardware lock-in</span></div></div><div class="mob-section-list"><a class="mob-link nav-card-vl" href="/research/independent-reviewer-brief/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-research"/></svg></span><span class="mob-link-body"><span class="mob-link-title">For Physicists & Reviewers</span><span class="mob-link-desc">Independent reviewer brief: critique LOC-1, no endorsement asked</span></span></a><a class="mob-link" href="/research/loc-1-red-team-critique/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-protocol"/></svg></span><span class="mob-link-body"><span class="mob-link-title">LOC-1 red-team critique</span><span class="mob-link-desc">Open technical questions for reviewers</span></span></a><a class="mob-link" href="/research/loc-1-failure-modes-stop-rules/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-charter"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Failure modes & stop rules</span><span class="mob-link-desc">Abort gates and blinding validation basis</span></span></a></div></section><section class="mob-section" data-tone="cyan" aria-label="Community"><div class="mob-section-head"><span class="mob-section-ico"><svg class="ni" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-sec-community"/></svg></span><div><span class="mob-section-title">Community</span><span class="mob-section-blurb">Independent review, dispatches, events & open participation</span></div></div><div class="mob-section-list"><a class="mob-link" href="/collaborate/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-collaborate"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Collaborate</span><span class="mob-link-desc">Peer review, lab access & engineering</span></span></a><a class="mob-link" href="/calendar/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-calendar"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Calendar</span><span class="mob-link-desc">Project & open-science events</span></span></a><a class="mob-link" href="/newsletter/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-newsletter"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Newsletter</span><span class="mob-link-desc">Periodic dispatches & issue archive</span></span></a><a class="mob-link" href="/links/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-links"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Links & profiles</span><span class="mob-link-desc">Verified official channels & repos</span></span></a><a class="mob-link" href="/privacy/"><span class="mob-link-ico"><svg class="ni" width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-privacy"/></svg></span><span class="mob-link-body"><span class="mob-link-title">Privacy notice</span><span class="mob-link-desc">How forms & site data are handled</span></span></a></div></section></div><div class="mob-footer-cta"><a class="mob-join-btn" href="/#join"><svg class="ni" width="20" height="20" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="/assets/nav-icons.svg#ni-join"/></svg><span>Get involved &mdash; Register interest</span></a></div></div></details></div>
-</div>
-</nav>
-
-    <main id="main-content" class="sphere-home" tabindex="-1">
-  <section id="top" class="sh-hero">
-    <div class="sh-wrap sh-hero-grid">
-      <div class="sh-hero-copy">
-        <p class="sh-eyebrow">Project S.P.H.E.R.E. &middot; SPHERE Research, LLC</p>
-        <h1>Does every object contain its location? And what does this even mean?</h1>
-        <p class="sh-lead">We are preparing a careful, open test of one unusual question: if a hollow copper sphere is moved between two positions, does its mechanical resonance shift by more than ordinary drift and measurement uncertainty can explain?</p><!--geo-summary:start--><aside class="geo-summary" aria-label="Key facts"><p class="geo-summary-title">Key facts</p><ul><li><strong>What:</strong> Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is a staged experimental research program subjecting unconventional, source-inspired hypotheses to conventional metrology, uncertainty analysis, controls, preregistration, and independent replication.</li><li><strong>Phase 1 (LOC-1):</strong> a theory-neutral differential mechanical-resonance experiment testing for a reproducible position-associated residual in a thin-walled hollow copper sphere under controlled conditions. A detected residual requires investigation rather than establishing a mechanism.</li><li><strong>Status:</strong> pre-results readiness and qualification stage. Protocol LOC-1 is registered on <a href="https://osf.io/5b6mj/overview">OSF</a>; no physical measurements have been taken and no funds have been raised.</li><li><strong>Where to start:</strong> the <a href="/protocol/">registered LOC-1 protocol</a>, <a href="/whitepaper/">Whitepaper v2.3.1</a>, and the <a href="/faq/">FAQ</a>.</li></ul></aside><!--geo-summary:end-->
-        <p class="sh-sub">Standard physics predicts <strong>no</strong>. We do not assume otherwise. Protocol LOC-1 is registered, the project is pre-results, and we will publish the outcome either way.</p>
-        <div class="sh-actions">
-          <a class="sh-btn sh-btn-primary" href="/whitepaper/">Read the whitepaper</a>
-          <a class="sh-btn sh-btn-ghost" href="/protocol/">See Protocol LOC-1</a>
-          <a class="sh-textlink" href="/updates/">Roadmap &amp; current stage <span aria-hidden="true">&rarr;</span></a>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Spatial Positioning Harmonic Empirical Resonance Experiment</p>
+          <h1>Does every object contain <span class="grad">its location?</span> And what does this even mean?</h1>
+          <p class="lede">Every object has a natural pitch — its resonant frequency. Standard physics says that pitch depends on the object, not on where it sits. <strong>Project S.P.H.E.R.E. is designing a careful, open test of that assumption</strong> with a hollow copper sphere, twin controlled platforms, and rules written down before any measurement exists.</p>
+          <div class="cta-row">
+            <a class="btn btn-lab" href="https://lab.spheredesci.org/">Launch the Virtual Lab</a>
+            <a class="btn btn-ghost" href="/understand/">Understand the question</a>
+            <a class="btn btn-ghost" href="/whitepaper/">Read whitepaper v2.3.1</a>
+          </div>
+          <div class="truth" aria-label="Current project status">
+            <span class="chip"><b>Pre-results</b> · no measurements yet</span>
+            <span class="chip"><b>No lab built</b> · platforms planned</span>
+            <span class="chip"><b>$0 raised</b> · no token, no equity</span>
+            <span class="chip">Null result publishable</span>
+          </div>
         </div>
-        <ul class="sh-status" aria-label="Current project status">
-          <li><strong>Pre-results</strong><span>No physical measurements yet</span></li>
-          <li><strong>LOC-1 on OSF</strong><span>Registered test plan</span></li>
-          <li><strong>$0 raised</strong><span>Readiness stage</span></li>
+        <figure class="hero-media">
+          <video autoplay muted loop playsinline preload="metadata" poster="/assets/brand/sphere-cube-poster.webp" width="440" height="440" aria-label="Animated S.P.H.E.R.E. twin wireframe spheres inside a glass cube">
+            <source src="/assets/brand/sphere-cube-loop.webm" type="video/webm">
+            <source src="/assets/brand/sphere-cube-loop.mp4" type="video/mp4">
+          </video>
+          <figcaption>The twin-sphere mark: two identical resonators, one question.</figcaption>
+        </figure>
+      </div>
+      <div class="stats" aria-label="Frozen design at a glance">
+        <div class="stat"><div class="num">101.6 mm</div><div class="lab">Copper sphere outer diameter (4 in)</div></div>
+        <div class="stat"><div class="num">1.5875 mm</div><div class="lab">Thin hollow wall (1/16 in)</div></div>
+        <div class="stat"><div class="num">~21 kHz</div><div class="lab">Estimated breathing mode, survey pending</div></div>
+        <div class="stat"><div class="num">0.40 m</div><div class="lab">Separation between positions A and B</div></div>
+        <div class="stat"><div class="num">ABBA</div><div class="lab">Blinded swap sequence with sham controls</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="options" aria-labelledby="options-h">
+    <div class="wrap">
+      <p class="eyebrow">Start here</p>
+      <h2 id="options-h">Six ways in — pick the one that fits you</h2>
+      <p class="sub">Plain language first, full metrology when you want it. Every claim on this site is labeled by status: hypothesis, plan, or record. Nothing here is a result.</p>
+      <div class="grid3">
+        <article class="card featured">
+          <span class="tag">Interactive · Free</span>
+          <h3>Virtual Lab simulator</h3>
+          <p>Power on the simulated lab, configure the twin spheres, calibrate, and run the ABBA sequence step by step. Synthetic teaching data — see exactly what the planned experiment would do.</p>
+          <a class="go" href="https://lab.spheredesci.org/">Launch the Virtual Lab →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Plain English</span>
+          <h3>Understand the question</h3>
+          <p>What “contain its location” would even mean, why position should not change pitch, and what a clean “nothing found” would prove.</p>
+          <a class="go" href="/understand/">Start with Understand →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Science</span>
+          <h3>Protocol LOC-1</h3>
+          <p>The registered two-position design: estimand in parts per billion, sham moves, blinding, equivalence testing, and the qualification gate before any confirmatory run.</p>
+          <a class="go" href="/protocol/">Inspect the protocol →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Research</span>
+          <h3>Whitepaper v2.3.1</h3>
+          <p>SPHERE-WP-001 v2.3.1, archived at Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25469288">10.5281/zenodo.25469288</a>, with the OSF project at <a href="https://osf.io/5b6mj/">osf.io/5b6mj</a>.</p>
+          <a class="go" href="/whitepaper/">Read the whitepaper →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Learn</span>
+          <h3>Learn the metrology</h3>
+          <p>Short guides on resonant frequency, laser Doppler vibrometry, blinding, preregistration, and why publishing null results matters.</p>
+          <a class="go" href="/learn/">Browse learning guides →</a>
+        </article>
+        <article class="card">
+          <span class="tag">Project</span>
+          <h3>About &amp; collaborate</h3>
+          <p>Who runs SPHERE Research, LLC, the stage gates and budget truth, and how reviewers, statisticians, and lab partners can help make the test harder to fool.</p>
+          <a class="go" href="/collaborate/">Ways to collaborate →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <p class="eyebrow">How the test works</p>
+      <h2 id="how-h">Two identical platforms. Measured at the same instant. No peeking at the labels.</h2>
+      <p class="sub">The planned design swaps the spheres between positions A and B while everything else — temperature, vibration, shielding, timing — is controlled, logged, and blinded. Ordinary effects get every chance to explain a shift before location does.</p>
+      <div class="steps">
+        <div class="step"><h3>Stabilize both platforms</h3><p>Twin damped, double-Faraday-shielded, high-vacuum platforms with servo positioning. Planned, not built.</p></div>
+        <div class="step"><h3>Measure without touching</h3><p>Non-contact laser Doppler vibrometry reads each sphere's resonance near ~21 kHz, synchronized to a common clock.</p></div>
+        <div class="step"><h3>Swap A–B–B–A, blinded</h3><p>Randomized ABBA blocks plus A/A and B/B sham moves separate handling and drift from any position contrast.</p></div>
+        <div class="step"><h3>Report either way</h3><p>Equivalence testing (TOST) gives four honest outcomes, including a bounded null: “no effect larger than ±δ.”</p></div>
+      </div>
+      <p class="note" style="margin-top:1.4rem">Deeper: <a href="/protocol/">Protocol LOC-1</a> · <a href="/glossary/">Glossary</a> · <a href="/research/">Research journal</a> · <a href="/faq/">FAQ</a></p>
+    </div>
+  </section>
+
+  <section class="block alt" id="virtual-lab" aria-labelledby="vl-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Virtual Lab · Simulation only</p>
+        <h2 id="vl-h">Try the experiment before it exists</h2>
+        <p class="sub" style="margin-bottom:1rem">The Virtual Lab is a guided simulator of the planned apparatus. Each step shows the device you are using — power, pumps, calibration, the ABBA rail — with synthetic readouts.</p>
+        <ul class="ticks">
+          <li>Step 1 power on → configure → pump down → calibrate → ABBA → analyze</li>
+          <li>Click any device to inspect what it does and why it matters</li>
+          <li>Clearly labeled synthetic data; not measurement, not evidence</li>
+        </ul>
+        <div class="cta-row" style="margin-top:1.4rem">
+          <a class="btn btn-lab" href="https://lab.spheredesci.org/">Open lab.spheredesci.org</a>
+          <a class="btn btn-ghost" href="/vl/">About the simulator</a>
+        </div>
+      </div>
+      <img class="diagram" src="/assets/diagrams-bright/twin-chambers.svg" alt="Diagram of the planned twin controlled measurement platforms, each holding a hollow copper sphere" width="800" height="560" loading="lazy">
+    </div>
+  </section>
+
+  <section class="block" id="records" aria-labelledby="records-h">
+    <div class="wrap">
+      <p class="eyebrow">Records &amp; readiness</p>
+      <h2 id="records-h">Written down first. Built second. Claimed last.</h2>
+      <p class="sub">Current public records, exactly as they stand. Draft amendment LOC-1A is staged for review and has not been filed; the frozen geometry post-dates the original registration and is pending that amendment.</p>
+      <table>
+        <thead><tr><th scope="col">Record</th><th scope="col">Status</th><th scope="col">Where</th></tr></thead>
+        <tbody>
+          <tr><td>Whitepaper SPHERE-WP-001</td><td>v2.3.1 current</td><td><a href="https://doi.org/10.5281/zenodo.25469288">Zenodo DOI 10.5281/zenodo.25469288</a> · <a href="/whitepaper/">read on site</a></td></tr>
+          <tr><td>OSF project</td><td>Public project page</td><td><a href="https://osf.io/5b6mj/">osf.io/5b6mj</a></td></tr>
+          <tr><td>Protocol LOC-1 preregistration</td><td>Registered, immutable baseline</td><td><a href="https://osf.io/pd3st/">osf.io/pd3st</a> · <a href="/protocol/">protocol page</a></td></tr>
+          <tr><td>Draft amendment LOC-1A</td><td>Staged, not filed</td><td><a href="/whitepaper/">Described in whitepaper</a></td></tr>
+          <tr><td>Physical lab &amp; instruments</td><td>Not built · $0 raised</td><td><a href="/transparency/">Budget &amp; transparency</a> · <a href="/charter/">Charter &amp; gates</a></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:1.2rem">Money, in plain terms: the twin-platform apparatus has a public-price floor of roughly $105k–$123k excluding quote-only items. That is a planning floor, not a quote, not a total project cost, and not money raised. SPHERE Research, LLC is a Delaware for-profit LLC formed October 23, 2026, based in Rochester, NY — not a 501(c)(3), with no token, DAO, or equity offering.</p>
+    </div>
+  </section>
+
+  <section class="block alt" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2 id="faq-h">Before you dig deeper</h2>
+      <p class="sub">Short answers here; the full <a href="/faq/">FAQ</a> goes further.</p>
+      <details class="faq"><summary>What is Project S.P.H.E.R.E. testing?</summary><p>Whether moving a thin-walled hollow copper sphere between two controlled positions changes its mechanical resonant frequency by more than ordinary environmental and instrument effects can explain. Standard physics expects no such location dependence; the experiment is designed so a clean null result is publishable.</p></details>
+      <details class="faq"><summary>Has S.P.H.E.R.E. found anything yet?</summary><p>No. The project is pre-results: no physical lab or instrument has been built, no measurements exist, and $0 has been raised. The Virtual Lab is a synthetic teaching simulator, not measurement data.</p></details>
+      <details class="faq"><summary>What sphere will be measured?</summary><p>The frozen design is a thin hollow copper sphere, 101.6 mm outer diameter with a 1.5875 mm wall, with an estimated breathing mode near 21 kHz. Twin identical controlled platforms are planned, not built.</p></details>
+      <details class="faq"><summary>Where are the protocol and whitepaper?</summary><p>Whitepaper SPHERE-WP-001 v2.3.1 is archived at Zenodo DOI 10.5281/zenodo.25469288. The OSF project is osf.io/5b6mj and the Protocol LOC-1 preregistration is osf.io/pd3st. Draft amendment LOC-1A is staged, not filed.</p></details>
+      <details class="faq"><summary>What is the Virtual Lab?</summary><p>A free browser simulator at lab.spheredesci.org that walks through powering on, configuring twin spheres, calibration, and an ABBA measurement sequence using synthetic data, so anyone can see how the planned experiment would run.</p></details>
+    </div>
+  </section>
+
+  <section class="block" id="review" aria-labelledby="review-h">
+    <div class="wrap split" style="align-items:start">
+      <div>
+        <p class="eyebrow">Independent review</p>
+        <h2 id="review-h">Help make it harder to fool</h2>
+        <p class="sub">Seeking independent metrology/physics reviewers and a statistician to critique the protocol, blinding and randomization custody, and the equivalence-testing uncertainty budget — plus lab-access and fabrication inquiries.</p>
+        <ul class="ticks">
+          <li>Review the <a href="/whitepaper/">whitepaper v2.3.1</a> and <a href="/protocol/">Protocol LOC-1</a> first</li>
+          <li>Expressions of interest only — no payment is collected here</li>
+          <li>Prefer email? <a href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Review%20Inquiry">contact@spheredesci.org</a></li>
         </ul>
       </div>
-      <figure class="sh-diagram-card">
-        <svg viewBox="0 0 640 470" role="img" aria-labelledby="sh-diagram-title sh-diagram-desc" class="sh-diagram">
-          <title id="sh-diagram-title">Illustrated LOC-1 measurement layout</title>
-          <desc id="sh-diagram-desc">Twin identical controlled measurement platforms at positions A and B, measured synchronously, with non-contact laser readout. Illustration only, not data.</desc>
-          <defs>
-            <radialGradient id="sh-copper" cx="35%" cy="28%" r="75%">
-              <stop offset="0%" stop-color="#ffd7b8"/><stop offset="38%" stop-color="#e49b73"/>
-              <stop offset="72%" stop-color="#b85c32"/><stop offset="100%" stop-color="#6f2f1b"/>
-            </radialGradient>
-            <linearGradient id="sh-laser" x1="0" x2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#e49b73"/></linearGradient>
-          </defs>
-          <rect x="24" y="24" width="592" height="422" rx="28" fill="#0b1626"/>
-          <path d="M70 382 H570" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
-          <path d="M118 382v-54M322 382v-54M512 382v-54" stroke="#475569" stroke-width="3"/>
-          <ellipse cx="118" cy="392" rx="62" ry="10" fill="#020617" opacity=".55"/>
-          <ellipse cx="322" cy="392" rx="62" ry="10" fill="#020617" opacity=".55"/>
-          <ellipse cx="512" cy="392" rx="62" ry="10" fill="#020617" opacity=".55"/>
-          <circle cx="118" cy="278" r="58" fill="url(#sh-copper)"/>
-          <circle cx="322" cy="278" r="58" fill="url(#sh-copper)"/>
-          <circle cx="512" cy="278" r="58" fill="url(#sh-copper)" opacity=".42"/>
-          <ellipse cx="322" cy="278" rx="86" ry="30" fill="none" stroke="#e49b73" stroke-width="2" opacity=".65"/>
-          <ellipse cx="322" cy="278" rx="104" ry="42" fill="none" stroke="#e49b73" stroke-width="1.5" opacity=".35"/>
-          <path d="M322 112 L322 214" stroke="url(#sh-laser)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M322 214 L388 150" stroke="#67e8f9" stroke-width="2" stroke-dasharray="6 7" opacity=".8"/>
-          <rect x="252" y="58" width="140" height="54" rx="14" fill="#111f33" stroke="#33506f"/>
-          <text x="322" y="82" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">Laser readout</text>
-          <text x="322" y="102" text-anchor="middle" fill="#a8bdd3" font-size="13">non-contact</text>
-          <path d="M380 278 H438" stroke="#f2b183" stroke-width="4" stroke-linecap="round"/>
-          <path d="M426 264 l18 14 -18 14" fill="none" stroke="#f2b183" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="118" y="425" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">Reference</text>
-          <text x="322" y="425" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">Test &middot; A</text>
-          <text x="512" y="425" text-anchor="middle" fill="#f8fafc" font-size="17" font-weight="700">Test &middot; B</text>
-          <text x="118" y="190" text-anchor="middle" fill="#a8bdd3" font-size="14">stays put</text>
-          <text x="512" y="190" text-anchor="middle" fill="#a8bdd3" font-size="14">moved, blinded</text>
-        </svg>
-        <figcaption><strong>Illustration, not data.</strong> Twin identical platforms measured at the same instant cancel shared drift; the design is planned, not built.</figcaption>
-      </figure>
-    </div>
-  </section>
-
-
-  <section aria-label="S.P.H.E.R.E. banner" style="background:#030919;padding:28px 16px"><div class="sh-wrap"><img src="/assets/brand/sphere-banner-navy-1500x500.webp" width="1500" height="500" loading="lazy" decoding="async" alt="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment" style="width:100%;height:auto;display:block;border-radius:16px"></div></section>
-<section class="sh-section sh-light" id="what-it-means"><div class="sh-wrap"><p class="sh-kicker">The short answer</p><h2>What “contain its location” would mean.</h2><p>It does <strong>not</strong> mean an object has a map, an address label, or awareness of where it is. It means something narrower and testable: could an object’s own physical behaviour carry information about its position?</p><p>Every object has natural ways it vibrates — its resonant frequencies, like the pitch of a bell. Standard physics predicts that moving an otherwise unchanged object from position A to position B does not change that pitch. SPHERE tests the opposite hypothesis: that frequency might depend, very slightly, on location.</p><p>The planned test uses <strong>two identical thin hollow copper spheres, 4 inches (101.6&nbsp;mm) across with 1.5875&nbsp;mm walls</strong>, in twin controlled platforms. They are expected to ring near <strong>21&nbsp;kHz</strong>, although the exact frequency remains open until modelling and a modal survey freeze it. Both spheres would be measured simultaneously with synchronized timing, then swapped between positions in ABBA order with sham moves and blinded labels, so time, handling, and shared Earth-motion drift do not masquerade as a location effect.</p><p>This is a hypothesis, not a finding. The platforms are <strong>planned, not built</strong>; SPHERE is <strong>pre-results</strong>, no LOC-1 measurement has been taken, and the expected result under standard physics is <strong>no difference</strong>. We will publish either way.</p></div></section>
-  <section class="sh-section sh-light" id="start-here"><div class="sh-wrap"><p class="sh-kicker">Start here</p><h2>Three easy ways in.</h2><div class="bright-paths"><a class="bright-path" href="/understand/"><strong>Understand it plainly →</strong><span>The whole idea in everyday words, chapter by chapter. No science background needed.</span></a><a class="bright-path" href="/protocol/"><strong>See the test plan →</strong><span>Protocol LOC-1: twin platforms, swaps, shams, and rules locked before data.</span></a><a class="bright-path" href="/whitepaper/"><strong>Read the evidence →</strong><span>Whitepaper, records and honest status: pre-results, $0 raised, no lab yet.</span></a></div><figure class="bright-diagram"><img height="396" width="1584" loading="lazy" decoding="async" class="bright-hero-img" src="/assets/brand/sphere-banner-light-1584x396.webp" sizes="(max-width: 900px) calc(100vw - 32px), 560px" alt="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"><figcaption><strong>Brand illustration, not a photograph or data.</strong> Twin wireframe spheres in a glass cube; the planned platform is enclosed, shielded and in vacuum.</figcaption></figure></div></section><section class="sh-section sh-light" id="diagrams"><div class="sh-wrap"><p class="sh-kicker">The tricky parts, drawn simply</p><h2>How the test works, in pictures.</h2><div class="bright-diagrams"><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/twin-chambers.svg" alt="Two identical platforms diagram" loading="lazy"><figcaption><strong>Two identical platforms.</strong> Identical 4-inch spheres, hardware and enclosures at A and B. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/earth-motion.svg" alt="Why measure at the same instant? diagram" loading="lazy"><figcaption><strong>Why measure at the same instant?.</strong> Earth keeps moving. Simultaneous measurement makes that motion shared, so it cancels in the difference. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/swap-abba.svg" alt="Swap, then swap back diagram" loading="lazy"><figcaption><strong>Swap, then swap back.</strong> ABBA ordering separates a position effect from slow drift. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/sham-controls.svg" alt="Sham moves diagram" loading="lazy"><figcaption><strong>Sham moves.</strong> Pretend moves that should find nothing. If they do, the method is fooling itself. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/vacuum-faraday.svg" alt="Vacuum and shielding layers diagram" loading="lazy"><figcaption><strong>Vacuum and shielding layers.</strong> Double Faraday layers and high vacuum keep outside noise and temperature swings out. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/servo-positioning.svg" alt="Precise servo positioning diagram" loading="lazy"><figcaption><strong>Precise servo positioning.</strong> Programmed coordinates, independently measured. Repeatability must be proven, not assumed. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/laser-window.svg" alt="Laser readout diagram" loading="lazy"><figcaption><strong>Laser readout.</strong> A laser listens to the ring through a coated window, without touching the sphere. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/frequency-shift.svg" alt="The ring itself diagram" loading="lazy"><figcaption><strong>The ring itself.</strong> Expected near 21 kHz. Exact frequency is measured during qualification, then frozen. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/publish-either-way.svg" alt="Publish either way diagram" loading="lazy"><figcaption><strong>Publish either way.</strong> A surviving difference gets challenged and replicated. A clean null gets published too. Illustration, not data.</figcaption></figure><figure class="bright-diagram"><img height="450" width="800" src="/assets/diagrams-bright/roadmap-funding.svg" alt="Roadmap and money diagram" loading="lazy"><figcaption><strong>Roadmap and money.</strong> Readiness first. $0 raised; budget re-costed after design freeze. Illustration, not data.</figcaption></figure></div></div></section><section id="plain" class="sh-section sh-light">
-    <div class="sh-wrap">
-      <p class="sh-kicker">The question, plainly</p>
-      <div class="sh-two-col">
-        <div>
-          <h2>Every object has a natural pitch. Position should not change it.</h2>
-          <p>A hollow sphere, like a bell, rings at resonant frequencies set by its material, shape, temperature, mounting, and surroundings. Move it a short distance and standard physics expects the same pitch, once those ordinary effects are controlled.</p>
-          <p>S.P.H.E.R.E. asks whether a small, repeatable position-linked difference survives that control. If it does, it would first be treated as an artifact to hunt down &mdash; not as proof of a new mechanism.</p>
-        </div>
-        <div class="sh-compare">
-          <article class="sh-card sh-card-null">
-            <p class="sh-card-label">Standard physics &middot; the null</p>
-            <h3>No position effect</h3>
-            <p>After temperature, mounting, orientation, timing, and drift are accounted for, positions A and B should agree within uncertainty.</p>
-          </article>
-          <article class="sh-card sh-card-test">
-            <p class="sh-card-label">What LOC-1 tests</p>
-            <h3>A reproducible residual</h3>
-            <p>Any A&ndash;B difference must exceed a preregistered threshold, survive sham and swap controls, and replicate before it means anything.</p>
-          </article>
-        </div>
-      </div>
-      <p class="sh-provenance"><strong>Where the idea came from:</strong> the motivating concept is source-inspired. That provenance is inspiration only &mdash; it is not evidence, and the test is designed to be able to return a clean null. Geometry freeze (2026-12-19): the confirmatory artifact is a thin hollow copper sphere, 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, in twin identical planned controlled measurement platforms (seismic/vibration damping, fully enclosed double Faraday-layered shielding, extremely high vacuum chamber for thermal stability, precise servo/motor electronic positioning; synchronized calibrated exact-time measurement); expected breathing mode ~21 kHz (estimate; modal survey pending). Positions A/B remain 0.40 m apart in the current protocol, retained pending LOC-1A justification of the twin-platform coordinates and separation rather than silently changed (the earlier table-scale flag is superseded by the 2026-12-19 apparatus correction). The freeze post-dates the sealed OSF registration (osf.io/pd3st) and is a LOC-1A amendment pending formal update; the registration does not state the 4 in geometry. Pre-results: no lab, instrument, or results; $0 raised. <a href="/about/">About the project</a> &middot; <a href="/faq/">Honest answers</a></p>
-    </div>
-  </section>
-
-  <section id="experiment" class="sh-section sh-dark">
-    <div class="sh-wrap">
-      <p class="sh-kicker">How the test works</p>
-      <h2 class="sh-wide-title">Two identical platforms. Measured at the same instant. No peeking at the labels.</h2>
-      <ol class="sh-steps">
-        <li><span>1</span><h3>Twin identical platforms</h3><p>Two identical planned controlled measurement platforms — not a table — each damped against seismic vibration, fully enclosed in double Faraday-layered shielding, held in an extremely high vacuum chamber, and servo-positioned to programmed coordinates. Identical 4 in (101.6 mm), 1.5875 mm-wall hollow copper spheres; expected breathing mode ~21 kHz (estimate). Planned, not built; pre-results, $0 raised.</p></li>
-        <li><span>2</span><h3>Measure both at exact same time</h3><p>Earth&rsquo;s rotation, orbit, and solar motion change exact position moment to moment, so both platforms take synchronized, calibrated, exact-time full measurements in a logical sequence. Shared drift cancels in the difference; residual platform gradients are mapped, and sphere/platform swaps, ABBA ordering, and sham moves check for artifacts.</p></li>
-        <li><span>3</span><h3>Unblind only after the rules are locked</h3><p>The analyst works with coded labels. The primary comparison, uncertainty budget, and decision rules are fixed in advance, then raw data, code, and deviations are published.</p></li>
-      </ol>
-      <div class="sh-safeguards" role="region" aria-label="Safeguards">
-        <p><strong>Safeguards built in:</strong> preregistration on OSF, blinded randomized sequence, twin synchronized platforms, environmental logging, sham/rotation/dummy controls, uncertainty analysis, and independent replication before any claim.</p>
-        <p class="sh-links"><a href="/protocol/">Protocol LOC-1</a><a href="https://osf.io/5b6mj/overview" rel="noopener">OSF record</a><a href="/whitepaper/">Whitepaper</a><a href="https://doi.org/10.5281/zenodo.25469288" rel="noopener">Zenodo archive</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="science" class="sh-section sh-light">
-    <div class="sh-wrap sh-two-col">
-      <div>
-        <p class="sh-kicker">Where we are now</p>
-        <h2>Readiness first. No lab, no instrument, no results &mdash; yet.</h2>
-        <p>The current stage is qualification: geometry and resonance-mode selection, modelling, statistical and uncertainty review, facility scoping, and independent review. Mode and geometry qualification is still underway, so this page does not present a final shell size or frequency band as settled.</p>
-        <p>Only after those gates pass would a blinded pilot run. A candidate signal would then need artifact challenges, fresh confirmation, and replication by others.</p>
-        <p class="sh-links sh-links-dark"><a href="/updates/">Roadmap</a><a href="/research/">Research journal</a><a href="/charter/">Research charter</a></p>
-      </div>
-      <ol class="sh-timeline">
-        <li class="is-current"><strong>Now &middot; Readiness &amp; qualification</strong><span>Design, modelling, uncertainty budget, review, facility scoping.</span></li>
-        <li><strong>Next &middot; Blinded pilot</strong><span>Registered LOC-1 placements with controls, if qualification gates pass.</span></li>
-        <li><strong>Then &middot; Publish either way</strong><span>Raw data, code, deviations, and a bounded result &mdash; positive or null.</span></li>
-        <li><strong>Finally &middot; Replication</strong><span>Independent repetition before any mechanism is discussed.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sh-section sh-null">
-    <div class="sh-wrap sh-two-col">
-      <div>
-        <p class="sh-kicker">Why a null result matters</p>
-        <h2>Finding nothing, cleanly, is still a result.</h2>
-      </div>
-      <div>
-        <p>A well-controlled null sets a quantitative upper limit under the tested conditions. It tells future researchers where not to look, and it shows how an unusual idea can be tested without hype.</p>
-        <p>If a residual appears instead, the same discipline applies in reverse: challenge it, try to make it disappear, confirm it fresh, and invite replication. Either answer is published with equal prominence.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sh-sim-wrap" aria-label="Educational simulator">
-    <div class="sh-wrap">
-      <a class="sh-sim" href="/vl/">
-        <span class="sh-sim-badge">Synthetic &middot; educational</span>
-        <span class="sh-sim-copy"><strong>Try the visual lab simulator</strong><span>Explore a simulated chamber and instruments in your browser. Illustrative only &mdash; not measurements or scientific validation.</span></span>
-        <span class="sh-sim-arrow" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="sh-section" aria-label="Conceptual facility rendering"><div class="sh-wrap"><p class="sh-kicker">Design vision</p><h2>What a future facility could look like.</h2><figure style="margin:2rem auto;max-width:1100px"><img src="/assets/concept/concept-lab-wide.svg" width="1200" height="411" loading="lazy" decoding="async" alt="Conceptual rendering of proposed S.P.H.E.R.E. laboratory with shielded chamber and measurement benches, not a photograph of existing equipment" style="width:100%;height:auto;display:block;border-radius:16px"><figcaption style="font-size:.9rem;line-height:1.5;margin-top:.6rem;opacity:.85"><strong>Conceptual rendering of a proposed facility/design — not a photograph of existing equipment.</strong> No lab, chamber, sphere, or instruments are built or owned yet; the project remains pre-results with $0 raised.</figcaption></figure></div></section>
-
-  <section id="stewardship" class="sh-section sh-light">
-    <div class="sh-wrap sh-two-col">
-      <div>
-        <p class="sh-kicker">Funding &amp; transparency</p>
-        <h2>Small, staged, and accounted for.</h2>
-        <p>Active readiness is a <strong>$10,000 ceiling within a $50,000 staged target</strong>, with <strong>$0 raised</strong> to date and no campaign currently open. Amounts are planning estimates, not vendor quotes. There is no token, equity, royalty, or financial-return offer.</p>
-        <p class="sh-links sh-links-dark"><a href="/transparency/">Budget &amp; transparency</a><a href="/collaborate/">Collaborate or review</a></p>
-      </div>
-      <div class="sh-funding" role="region" aria-label="Funding summary">
-        <div><strong>$10k</strong><span>readiness ceiling</span></div>
-        <div><strong>$50k</strong><span>staged target</span></div>
-        <div><strong>$0</strong><span>raised so far</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="questions" class="sh-section sh-dark sh-faq">
-    <div class="sh-wrap">
-      <p class="sh-kicker">Honest answers</p>
-      <h2>Before you dig deeper</h2>
-      <div class="sh-faq-grid">
-        <details><summary>Is this established physics?</summary><p>No. It is an unverified, source-inspired hypothesis being prepared for a controlled measurement. Standard physics predicts no position-dependent shift once confounders are controlled.</p></details>
-        <details><summary>Has anything been measured?</summary><p>No. The project is pre-results: no lab or instrument is in hand, no physical LOC-1 measurements have been taken, and the simulator is synthetic.</p></details>
-        <details><summary>What happens if the answer is null?</summary><p>We publish it as a complete result, with raw data, code, and deviations, so the bound is useful to anyone who follows.</p></details>
-      </div>
-      <p class="sh-links"><a href="/faq/">All FAQs</a><a href="/learn/">Plain-language explainers</a><a href="/research/library/">Research library</a><a href="/glossary/">Glossary</a></p>
-    </div>
-  </section>
-
-  <section id="join" class="sh-section sh-light">
-    <div class="sh-wrap sh-two-col">
-      <div>
-        <p class="sh-kicker">Get involved</p>
-        <h2>Follow the test, or help make it harder to fool.</h2>
-        <p>Reviewers, metrologists, statisticians, engineers, and careful skeptics are especially welcome. Register interest for protocol, review, and funding updates. No payment is collected here.</p>
-        <p class="sh-links sh-links-dark"><a href="/collaborate/">Ways to collaborate</a><a href="/newsletter/">Newsletter</a><a href="/calendar/">Calendar</a></p>
-      </div>
-      <form id="interestForm" class="sh-form" aria-describedby="privacy-form-note" action="https://formsubmit.co/contact@spheredesci.org" method="POST">
-        <input type="hidden" name="_subject" value="New S.P.H.E.R.E. interest registration">
+      <form class="review" id="interestForm" aria-describedby="privacy-form-note" action="https://formsubmit.co/contact@spheredesci.org" method="POST">
+        <input type="hidden" name="_subject" value="New S.P.H.E.R.E. review / interest inquiry">
         <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_autoresponse" value="Thank you for registering your interest in Project S.P.H.E.R.E. (spheredesci.org). A copy of your submission is included below. We will follow up with protocol, review, and funding updates.">
-        <input type="hidden" name="_next" value="https://spheredesci.org/?registered=1#join">
+        <input type="hidden" name="_next" value="https://spheredesci.org/?registered=1#review">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="sh-form-row">
+        <div class="form-row">
           <div><label for="contact-name">Full name / alias</label><input id="contact-name" type="text" name="name" autocomplete="name" required placeholder="Your name"></div>
           <div><label for="contact-email">Email address</label><input id="contact-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
         </div>
         <div><label for="contact-role">Primary interest</label>
           <select id="contact-role" name="role" required>
-            <option value="" disabled selected>Select your role&hellip;</option>
-            <option value="Supporter / Potential Donor">Supporter / Potential Donor</option>
-            <option value="Scientist / Metrologist / Engineer">Scientist / Metrologist / Engineer</option>
+            <option value="" disabled selected>Select your role…</option>
             <option value="Reviewer / Statistician">Reviewer / Statistician</option>
-            <option value="Volunteer / Developer">Volunteer / Developer</option>
+            <option value="Scientist / Metrologist / Engineer">Scientist / Metrologist / Engineer</option>
+            <option value="Laboratory Access / Equipment Partner">Laboratory Access / Equipment Partner</option>
+            <option value="Copper Shell Fabrication / Supplier">Copper Shell Fabrication / Supplier</option>
+            <option value="Supporter / Potential Donor">Supporter / Potential Donor</option>
             <option value="General Enthusiast / Observer">General Enthusiast / Observer</option>
           </select>
         </div>
-        <div><label for="contact-message">Brief message <span>(optional)</span></label><textarea id="contact-message" name="message" rows="3" placeholder="How would you like to contribute?"></textarea></div>
-        <p id="privacy-form-note" class="sh-form-note">This form sends your inquiry through FormSubmit to the project contact. <a href="/privacy/">Read the privacy notice</a>. Please do not include sensitive or confidential information.</p>
-        <button type="submit" id="submitBtn" class="sh-btn sh-btn-primary sh-form-btn">Register interest</button>
-        <div id="formSuccess" role="status" aria-live="polite" class="hidden sh-form-success"></div>
+        <div><label for="contact-message">Brief message (optional)</label><textarea id="contact-message" name="message" rows="3" placeholder="How would you like to contribute?"></textarea></div>
+        <p class="note" id="privacy-form-note" style="margin:0">This form sends your inquiry through FormSubmit to the project contact. <a href="/privacy/">Read the privacy notice</a>. Please do not include sensitive or confidential information.</p>
+        <button class="btn btn-copper" type="submit">Request protocol review</button>
       </form>
     </div>
   </section>
-
-  <!--site-changelog:start-->
-  <section id="changelog" class="sh-changelog" aria-label="Latest website changes">
-    <div class="sh-wrap sh-changelog-inner">
-      <p><strong>Site v1.7.3</strong> &middot; RF galvanic isolation and ground-loop suppression in resonator metrology &middot; <time datetime="2026-12-20">December 20, 2026</time></p>
-      <p><a href="/changelog/">Full release history</a> &middot; <a href="/updates/">Project roadmap</a></p>
-    </div>
-  </section>
-  <!--site-changelog:end-->
 </main>
-<!-- Footer -->
-    <footer class="site-footer"><div class="footer-inner"><div class="footer-grid">
-<div><img class="footer-logo" src="/assets/brand/sphere-mark-transparent.webp" alt="" width="56" height="60" loading="lazy"><p class="footer-name">Project S.P.H.E.R.E.</p><p>Spatial Positioning Harmonic Empirical Resonance Experiment</p>
-<p>Staged, open experimental research program.<br>Protocol LOC-1 registered on OSF; pre-results.</p><p>Operated by SPHERE Research, LLC &middot; Founded by Michael P. Goodman</p></div>
-<div><h3>Experiment &amp; Library</h3><a href="/protocol/">Protocol LOC-1</a><a href="/whitepaper/">Whitepaper (v2.3.1)</a><a href="/research/independent-reviewer-brief/">For Physicists &amp; Reviewers</a><a href="/resources/">Resources &amp; hardware</a><a href="/vl/">Visual Lab (SPHEREVL)</a><a href="/research/">Research journal</a><a href="/research/library/">Research Library</a><a href="/knowledge/">Knowledge base</a><a href="/learn/">Learn</a><a href="/glossary/">Glossary</a></div>
-<div><h3>Governance</h3><a href="/about/">About S.P.H.E.R.E.</a><a href="/transparency/">Budget &amp; transparency</a><a href="/charter/">Research charter</a><a href="/updates/">Project updates</a><a href="/changelog/">Site changelog</a><a href="/faq/">Questions &amp; answers</a><a href="/privacy/">Privacy notice</a><a href="https://github.com/cssofny2/spheredesci.org" rel="noopener noreferrer">GitHub repository</a></div>
-<div><h3>Community</h3><a href="/collaborate/">Collaborate</a><a href="/calendar/">Calendar</a><a href="/newsletter/">Newsletter</a><a href="/directory/">Directory</a><a href="/careers/">Careers</a><a href="/links/">Links &amp; profiles</a><a href="/search/">Search archive</a></div>
-</div><p>Hypotheses are not findings. A position-associated residual is not a mechanism, and resonance is not energy generation. Contributions do not purchase equity, tokens, royalties, or a financial return.</p>
-<p>&copy; 2026 SPHERE Research, LLC. Research-page text is offered under CC BY 4.0; software and third-party materials retain their respective licenses.</p></div><div class="footer-version" aria-label="Website version"><div class="footer-version-meta"><span class="footer-version-pill">SITE v1.7.3</span><span>Updated <time datetime="2026-12-20">December 20, 2026</time> &middot; Website release version (independent of Protocol LOC-1)</span></div><a class="footer-version-link" href="/changelog/">View chronological changelog &rarr;</a></div><div class="footer-records" aria-label="Permanent Protocol LOC-1 records"><p class="footer-records-label">Permanent research records</p><ul><li><a class="record-badge" href="https://osf.io/pd3st/" rel="noopener" title="Official Protocol LOC-1 registration on the Open Science Framework"><span class="record-badge-key">OSF · LIVE</span><span class="record-badge-val">Official Protocol LOC-1 preregistration</span></a></li><li><a class="record-badge" href="https://doi.org/10.5281/zenodo.25469288" rel="noopener" title="Archived technical whitepaper v2.3.1 at Zenodo"><span class="record-badge-key">DOI</span><span class="record-badge-val">10.5281/zenodo.25469288 · Whitepaper v2.3.1</span></a></li></ul></div><div class="footer-entity-attribution"><p>Operated by <strong>SPHERE Research, LLC</strong> (Rochester, NY; Founder &amp; Sole Managing Member: <a style="text-decoration:underline;text-underline-offset:2px" href="https://orcid.org/0009-0008-3796-5857" rel="noopener" title="Michael P. Goodman ORCID record"><strong>Michael P. Goodman</strong>, ORCID 0009-0008-3796-5857</a>). <a style="text-decoration:underline;text-underline-offset:2px" href="https://michaelpgoodman.com/" rel="noopener nofollow" title="Michael P. Goodman personal site (separate commercial and portfolio entity)">michaelpgoodman.com</a> and unrelated hosted pages are separate from Project S.P.H.E.R.E. (<a style="text-decoration:underline;text-underline-offset:2px" href="/about/#entity-separation">Entity separation &amp; COI</a>). SPHEREVL is a Level 0 educational simulation, not physical measurements or scientific validation. Corrections: <a style="text-decoration:underline;text-underline-offset:2px" href="mailto:contact@spheredesci.org">contact@spheredesci.org</a>.</p></div></footer>
 
-    <script src="/assets/home-v2.js" defer></script>
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="/assets/brand/sphere-lockup-compact.svg" alt="S.P.H.E.R.E. — Spatial Positioning Harmonic Empirical Resonance Experiment" width="240" height="126" loading="lazy">
+        <p class="note">Project S.P.H.E.R.E. is operated by SPHERE Research, LLC, Rochester, NY. Founder: Michael P. Goodman (<a href="https://orcid.org/0009-0008-3796-5857">ORCID 0009-0008-3796-5857</a>).</p>
+      </div>
+      <nav aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/understand/">Understand</a></li>
+          <li><a href="https://lab.spheredesci.org/">Virtual Lab</a></li>
+          <li><a href="/learn/">Learn</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/search/">Search</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Science and research">
+        <h3>Science</h3>
+        <ul>
+          <li><a href="/protocol/">Protocol LOC-1</a></li>
+          <li><a href="/whitepaper/">Whitepaper v2.3.1</a></li>
+          <li><a href="/research/">Research journal</a></li>
+          <li><a href="/glossary/">Glossary</a></li>
+          <li><a href="/resources/">Resources</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Project">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/charter/">Charter &amp; gates</a></li>
+          <li><a href="/transparency/">Transparency</a></li>
+          <li><a href="/collaborate/">Collaborate</a></li>
+          <li><a href="/updates/">Updates</a> · <a href="/changelog/">Changelog</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">© 2026 SPHERE Research, LLC. Pre-results research design: no experimental detection is claimed, no lab or instrument is built, $0 has been raised, and no token or equity offering is live. Whitepaper DOI <a href="https://doi.org/10.5281/zenodo.25469288">10.5281/zenodo.25469288</a> · OSF <a href="https://osf.io/5b6mj/">osf.io/5b6mj</a> · <a href="mailto:contact@spheredesci.org">contact@spheredesci.org</a></p>
+  </div>
+</footer>
+<script src="/assets/analytics.js" defer></script>
+<script>
+(function(){var v=document.querySelector('.hero-media video');if(!v)return;var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var saver=navigator.connection&&navigator.connection.saveData;if(reduced||saver){v.removeAttribute('autoplay');v.pause();}})();
+</script>
 </body>
 </html>
