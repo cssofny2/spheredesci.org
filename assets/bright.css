@@ -187,3 +187,6 @@ a.publication-tag:hover{border-color:#17554f;color:#17554f}
 .footer-version-pill{background:#153241!important;color:#a5f3fc!important}
 .footer-records .record-badge-key{background:#f0c297!important;color:#14202e!important}
 .footer-records .record-badge-val{background:#14202e!important;color:#e6ebf0!important}
+
+/* Official twin-cube lockup: navy-text transparent variant on light nav */
+.site-nav .nav-logo{content:url("/assets/brand/sphere-lockup-compact-light.svg")}

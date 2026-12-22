@@ -118,3 +118,9 @@ test("worker.fetch normalizes Content-Type and canonical Link headers for whitep
   assert.equal(llmsRes.headers.get("content-type"), "text/plain; charset=utf-8");
 });
 
+
+test("worker.fetch returns 410 for retired logo-voting concept assets", async () => {
+  const res = await worker.fetch(
+    new Request("https://spheredesci.org/assets/vote/logo-concepts/copper-orb.svg"), {});
+  assert.equal(res.status, 410);
+});

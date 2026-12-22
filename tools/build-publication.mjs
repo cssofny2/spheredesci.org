@@ -13,7 +13,8 @@ import { buildSitemap } from "./build-sitemap.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://spheredesci.org";
-const BRAND_IMAGE = `${SITE}/assets/brand/og-image.png?v=2`;
+const BRAND_IMAGE = `${SITE}/assets/brand/sphere-og-card-1200x630-navy.webp`;
+const LOGO_IMAGE = `${SITE}/assets/brand/sphere-icon-512.webp`;
 const TODAY = new Date().toISOString().slice(0, 10);
 const LEGACY_SEO_TITLES = {
   "earth-motion-resonance-measurements": "Earth motion and resonance tests | Project S.P.H.E.R.E.",
@@ -373,7 +374,7 @@ function schemaBase() {
       "@id": `${SITE}/#organization`,
       name: "Project S.P.H.E.R.E.",
       url: `${SITE}/`,
-      logo: BRAND_IMAGE,
+      logo: LOGO_IMAGE,
       sameAs: ["https://github.com/cssofny2/spheredesci.org"],
     },
     {

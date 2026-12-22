@@ -26,23 +26,31 @@ Current work focuses on:
 
 ## Brand assets
 
-Official logo files live in [`assets/brand/`](assets/brand/). All lockups are
-vector SVG with text converted to outlines (typeface: Saira), plus 4x PNG exports.
+Official logo (2026-12-22): twin wireframe spheres in a glass cube. Files live
+in [`assets/brand/`](assets/brand/); raster files are Worker-served from
+`worker/brand.js` (the GitHub connector push path is text-only), so the
+committed PNGs at those paths are superseded by the Worker responses.
 
 | File | Use |
 | --- | --- |
-| `sphere-lockup-horizontal.svg` | Primary horizontal wordmark (dark backgrounds) |
-| `sphere-lockup-horizontal-mono.svg` | Single-colour white version |
-| `sphere-lockup-stacked.svg` | Stacked lockup for narrow / mobile layouts |
-| `sphere-lockup-compact.svg` | Icon + wordmark for navigation bars |
-| `sphere-icon.svg` / `sphere-icon-mono.svg` | Standalone mark, avatars, favicons |
-| `sphere-og-card-1200x630-navy.webp` | 1200x630 twin-cube social share image (Worker-served, see worker/brand.js) |
-| `sphere-banner-navy-1500x500.webp` | Wide navy banner (Worker-served) |
-| `sphere-banner-light-1584x396.webp` | Wide light banner for light sections (Worker-served) |
-| `sphere-banner-navy.svg` / `sphere-banner-light.svg` / `sphere-mark.svg` | SVG wrappers embedding the supplied WebP artwork |
+| `sphere-lockup-compact.svg` | Transparent white-text lockup for dark navigation bars |
+| `sphere-lockup-compact-light.svg` | Transparent navy-text lockup for light navigation bars (swapped in by `bright.css` / home bundle) |
+| `sphere-lockup-horizontal.svg` / `-mono.svg` | Transparent white-text horizontal lockup (dark backgrounds) |
+| `sphere-lockup-stacked.svg` | Transparent stacked lockup for narrow layouts |
+| `sphere-mark.svg` / `sphere-mark-light.svg` / `sphere-icon.svg` / `sphere-icon-mono.svg` | Transparent standalone twin-cube mark |
+| `sphere-mark-transparent.webp` | Transparent mark for headers/footers (Worker-served) |
+| `sphere-lockup-transparent-dark.webp` / `-light.webp` | Transparent lockup, white text / navy text (Worker-served) |
+| `sphere-og-card-1200x630-navy.webp` | 1200x630 social share image (Worker-served) |
+| `sphere-banner-navy-1500x500.webp` / `sphere-banner-light-1584x396.webp` | Wide banners (Worker-served) |
+| `sphere-icon-512.webp` | 512x512 icon, JSON-LD organization logo (Worker-served) |
+| `/favicon.svg`, `/favicon-32.png`, `/apple-touch-icon.png`, `/site.webmanifest` | Favicons and PWA manifest icons |
 
-Palette: Deep Space `#05070a`, Copper `#c86b3c` / `#e49b73`, Signal Cyan `#22d3ee`,
-Frost `#e2e8f0`.
+Legacy paths (`og-image.png`, `sphere-icon*.png`, `sphere-lockup-*.png`) are
+also Worker-served with the official artwork so old links keep working.
+The pre-2026-12-22 copper-cube mark is retired everywhere; logo-voting
+concept assets under `assets/vote/` are a closed archive and return 410.
+
+Palette: Deep Space `#05070a`, Signal Cyan `#22d3ee`, Frost `#e2e8f0`.
 
 ## Research integrity
 

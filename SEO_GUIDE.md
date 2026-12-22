@@ -40,7 +40,7 @@ If translated sections launch, add their language codes to `HREFLANG` in the scr
 ## GEO blocks, FAQ schema and social tags
 
 - `data/geo.json` + `python3 tools/build-geo.py` inject the key-facts summary (`.geo-summary`) and the reusable FAQ section (`faq_section()` emits visible `<details>` only, no `FAQPage` node). `faqs_from_page` derives visible FAQs from a page's existing `faq-item` blocks and strips any legacy `FAQPage` node. Keep every bullet hypothesis/proposal framed.
-- `python3 tools/social-meta.py` fills any missing Open Graph / Twitter Card tags and falls back to `assets/brand/og-image.png`; existing values are never overwritten. `social_tags()` can be imported by other generators.
+- `python3 tools/social-meta.py` fills any missing Open Graph / Twitter Card tags and falls back to `assets/brand/sphere-og-card-1200x630-navy.webp`; existing values are never overwritten. `social_tags()` can be imported by other generators.
 - `npm run build` runs all three in order. Run them after `build-directory.py`, `build-vl.py` and `build-whitepaper.mjs`, which regenerate pages.
 - Interaction analytics (whitepaper, GitHub, SPHEREVL, outbound links, FAQ opens) are aggregate daily counts in `analytics_events` (migration 0004); add `data-track=\"event-name\"` to a link to override its classification.
 
