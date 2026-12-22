@@ -108,6 +108,7 @@ label{font-weight:600;font-size:.93rem;display:block;margin-bottom:.35rem}
 input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit}
 select option{color:#111}
 button.btn{cursor:pointer;font:inherit;justify-content:center}
+.sh-changelog{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted)}.sh-changelog-inner{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.sh-changelog p{margin:0}
 footer.site{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(0,0,0,.35)}
 .foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
 footer h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 .8rem}
@@ -354,6 +355,9 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
       </form>
     </div>
   </section>
+  <!--site-changelog:start-->
+  <section id="changelog" class="sh-changelog" aria-label="Latest website changes"><div class="wrap sh-changelog-inner"><p><strong>Site changelog</strong></p><p><a href="/changelog/">Full release history</a> · <a href="/updates/">Project roadmap</a></p></div></section>
+  <!--site-changelog:end-->
 </main>
 
 <footer class="site">
