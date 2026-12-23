@@ -521,10 +521,10 @@
     .hero__emblem-wrap::before {
       content: "";
       position: absolute;
-      /* Cube apex sits 3.54% below the loop frame top (17/480px measured);
-         inset the background sphere glow by the same amount so the top of
-         the cube logo lines up exactly with the top of the sphere graphic. */
-      inset: 3.54%;
+      /* Cube apex sits 2.25% below the 2048px logo frame top (46/2048px,
+         alpha>=50 measured); inset the background sphere glow by the same
+         amount so the top of the cube lines up with the top of the sphere. */
+      inset: 2.25%;
       border-radius: 50%;
       background: radial-gradient(circle, var(--glow-a), var(--glow-b) 60%, transparent 100%);
       filter: blur(34px);
@@ -539,13 +539,9 @@
       filter: drop-shadow(0 0 22px var(--glow-a)) drop-shadow(0 0 36px var(--glow-b));
     }
 
-    /* Animated twin-cube loop (2026-12-22): fills the emblem box, no layout shift. */
-    .hero__emblem--loop {
-      object-fit: cover;
-      border-radius: 20px;
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      background: #05070a;
-    }
+    /* High-res transparent twin-cube logo (2048px, 2026-12-22): contain,
+       transparent over the background sphere glow, no box/background. */
+    .hero__emblem--hd { object-fit: contain; }
 
     .hero__wordmark {
       font-size: clamp(2.65rem, 6.4vw, 4.5rem);
@@ -1178,20 +1174,7 @@
     <section id="overview" class="hero section">
       <div class="container">
         <div class="hero__emblem-wrap reveal">
-          <video class="hero__emblem hero__emblem--loop" width="228" height="228" autoplay muted loop playsinline preload="metadata" poster="/assets/brand/sphere-cube-transparent.svg" aria-label="Animated S.P.H.E.R.E. twin wireframe spheres in a glass cube">
-            <source src="/assets/brand/sphere-cube-loop.webm" type="video/webm">
-            <source src="/assets/brand/sphere-cube-loop.mp4" type="video/mp4">
-            <img class="hero__emblem hero__emblem--loop" src="/assets/brand/sphere-cube-transparent.svg" alt="S.P.H.E.R.E. twin wireframe spheres in a glass cube" width="228" height="228">
-          </video>
-          <script>
-            // Reduced-motion / data-saver: hold on the poster frame instead of looping.
-            (function () {
-              var v = document.currentScript.previousElementSibling;
-              var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-              var saveData = navigator.connection && navigator.connection.saveData;
-              if (v && (reduce || saveData)) { v.removeAttribute('autoplay'); v.pause(); }
-            })();
-          </script>
+          <img class="hero__emblem hero__emblem--hd" src="/assets/brand/sphere-cube-transparent-hd.svg" alt="S.P.H.E.R.E. twin wireframe spheres in a transparent glass cube" width="228" height="228" fetchpriority="high">
         </div>
 
         <h1 class="hero__wordmark reveal">S.P.H.E.R.E.</h1>
