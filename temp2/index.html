@@ -512,10 +512,27 @@
       isolation: isolate;
       width: clamp(168px, 22vw, 228px);
       height: clamp(168px, 22vw, 228px);
-      margin: 0 auto 18px;
+      /* Move the logo (and its background-sphere glow, ::before below, so
+         cube top stays aligned with sphere top) up about 2in / 192px.
+         --emblem-lift is the absolute lift, capped by viewport height so
+         the cube never slides under the fixed 68px header on shorter
+         screens; --emblem-gap keeps the full 192px of extra separation
+         above the wordmark even when the absolute lift is capped. */
+      --emblem-lift: clamp(40px, calc(46dvh - 524px), 192px);
+      --emblem-gap: 192px;
+      margin: calc(-1 * var(--emblem-lift)) auto calc(18px + var(--emblem-gap));
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero__emblem-wrap {
+        /* Scaled-down lift/gap on mobile so the cube stays clear of the
+           header and the hero does not stretch excessively. */
+        --emblem-lift: clamp(28px, 6dvh, 48px);
+        --emblem-gap: 96px;
+      }
     }
 
     .hero__emblem-wrap::before {
