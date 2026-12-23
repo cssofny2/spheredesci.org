@@ -1,0 +1,24 @@
+---
+title: Negative control
+description: "An experimental condition or comparator designed to yield a null result by withholding the active test factor while reproducing all handling, instrumental, and environmental steps."
+slug: negative-control
+category: Experimental protocols
+tags: [controls, experimental design, systematic error]
+author: Project S.P.H.E.R.E.
+published: 2026-12-23
+updated: 2026-12-23
+related: [sham-control, bounded-null, tost-equivalence-testing, loc-1]
+keywords:
+  - negative control
+  - experimental controls
+  - systematic error
+  - metrology
+---
+
+A **negative control** is an experimental condition designed to produce a null outcome. It withholds the hypothesized causal factor while replicating all background handling, instrumental excitation, and environmental influences. If a negative control produces a non-zero signal, the measurement apparatus or procedure is generating an artifact.
+
+In physical metrology, negative controls protect against false-positive discoveries. When evaluating whether an acoustic resonator changes frequency upon spatial translation, moving the object introduces motor vibrations, thermal transients, and mounting stress. A negative control—such as a [sham control](/glossary/sham-control/) or a motionless virtual swap—retains these procedural disturbances without changing the spatial coordinates.
+
+Protocol LOC-1 uses a multi-tier hierarchy of negative controls. These include motionless data acquisition windows, mock relocations returning to the same station, and tests using invariant reference artifacts like solid fused silica. Each control tier isolates a distinct class of confounders before confirmatory unblinding is permitted. Demonstrating that all negative controls resolve to a [bounded null](/glossary/bounded-null/) under [TOST equivalence testing](/glossary/tost-equivalence-testing/) is a prerequisite for analyzing primary experimental data.
+
+Related: [sham control](/glossary/sham-control/), [bounded null](/glossary/bounded-null/), [TOST equivalence testing](/glossary/tost-equivalence-testing/), [sham controls in resonator metrology](/research/sham-controls-negative-control-resonator-metrology/), [Protocol LOC-1](/protocol/).

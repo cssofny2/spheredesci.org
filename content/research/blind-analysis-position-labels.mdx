@@ -6,7 +6,7 @@ seoDescription: "How blind analysis guards precision measurements against experi
 slug: blind-analysis-position-labels
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-11-01
-updatedDate: 2026-11-01
+updatedDate: 2026-12-23
 status: proposed
 category: Experimental Protocols
 subCategory: Bias control
@@ -33,6 +33,7 @@ relatedArticles:
   - uncertainty-budget-for-resonance
   - temperature-coefficient-copper-sphere-resonance
   - frequency-measurement-error-budget
+  - sham-controls-negative-control-resonator-metrology
 knowledge:
   - metrology
   - resonance
@@ -153,7 +154,7 @@ If the analysis can see a large, stable split in the data, the analyst may infer
 
 Blinding has a companion practice: deliberately putting a known signal into the data to see whether the analysis finds it. The best-known example is LIGO and Virgo's 2010 blind injection. A simulated gravitational-wave signal was added to the detector data without the analysts' knowledge. The collaborations treated it as real, wrote a paper titled "Evidence for the Direct Detection of Gravitational Waves from a Black Hole Binary Coalescence," and voted to approve it before the envelope revealing the injection was opened in March 2011. <Citation id="ligo2011" />
 
-The episode showed that the search could find a signal it was not told about, and that the collaboration's review process ran to completion on a result its members believed. In a resonance comparison, the analogous ideas are sham moves, where the sphere is handled but returned to the same position, and known-answer tests of the analysis code on synthetic data. Both check that the pipeline reports nothing when nothing is there and something when something is.
+The episode showed that the search could find a signal it was not told about, and that the collaboration's review process ran to completion on a result its members believed. In a resonance comparison, the analogous ideas are [sham moves and negative controls](/research/sham-controls-negative-control-resonator-metrology/), where the sphere is handled but returned to the same position, and known-answer tests of the analysis code on synthetic data. Both check that the pipeline reports nothing when nothing is there and something when something is.
 
 ## The cost of a blind
 
@@ -166,3 +167,5 @@ For a pre-launch project testing an unconventional hypothesis, the case for blin
 This article describes a published control in general terms and surveys how blinding is used elsewhere. It does not describe how LOC-1's coded labels are implemented in detail, and it does not report any data. The OSF registration is the controlling record for the study plan.
 
 Project S.P.H.E.R.E. is at the proposal stage. The LOC-1 preregistration is published at [OSF](https://osf.io/5b6mj/overview), and the whitepaper is archived at [Zenodo](https://doi.org/10.5281/zenodo.23583932). No measurements or results are claimed here.
+
+Related research: [Sham controls and negative control architecture in resonator relocation metrology](/research/sham-controls-negative-control-resonator-metrology/).

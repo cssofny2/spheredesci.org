@@ -1,0 +1,189 @@
+---
+title: "Sham Controls and Negative Control Architecture in Resonator Relocation Metrology"
+seoTitle: "Sham Controls in Resonator Metrology | Project S.P.H.E.R.E."
+description: "How sham relocations, mock transitions, and negative control artifacts isolate procedural handling artifacts from resonance residuals in Protocol LOC-1."
+seoDescription: "How sham relocations, mock transitions, and negative control artifacts isolate procedural handling artifacts from resonance residuals in Protocol LOC-1."
+slug: sham-controls-negative-control-resonator-metrology
+category: Test design
+subCategory: Experimental controls
+tags:
+  - negative controls
+  - sham controls
+  - experimental design
+  - systematic error
+  - resonator metrology
+keywords:
+  - sham controls in physics experiments
+  - negative controls in precision metrology
+  - sham relocation systematic error
+  - mock transit resonator metrology
+  - control condition differential measurement
+seoKeywords:
+  - sham controls in physics experiments
+  - negative controls in precision metrology
+  - sham relocation systematic error
+  - experimental controls metrology
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-23
+updatedDate: 2026-12-23
+status: proposed
+canonicalUrl: https://spheredesci.org/research/sham-controls-negative-control-resonator-metrology/
+relatedArticles:
+  - blind-analysis-position-labels
+  - environment-replay-copper-sphere-relocation
+  - tost-equivalence-testing-bounded-null-resonance
+  - loc-1-confound-register
+knowledge:
+  - metrology
+  - resonance
+  - interferometry
+citations:
+  - id: lipsitch2010
+    type: doi
+    doi: 10.1097/EDE.0b013e3181d61eeb
+    title: "Negative Controls: A Tool for Detecting Confounding and Bias in Observational Studies"
+    authors: Marc Lipsitch, Eric Tchetgen Tchetgen, Ted Cohen
+    year: 2010
+    url: https://doi.org/10.1097/EDE.0b013e3181d61eeb
+  - id: klein2005
+    type: doi
+    doi: 10.1146/annurev.nucl.55.090704.151521
+    title: "Blind Analysis in Nuclear and Particle Physics"
+    authors: Joshua R. Klein, Aaron Roodman
+    year: 2005
+    url: https://doi.org/10.1146/annurev.nucl.55.090704.151521
+  - id: touboul2022
+    type: doi
+    doi: 10.1088/1361-6382/ac84be
+    title: "Result of the MICROSCOPE Weak Equivalence Principle test"
+    authors: Pierre Touboul, Gilles Métris, Manuel Rodrigues, et al.
+    year: 2022
+    url: https://doi.org/10.1088/1361-6382/ac84be
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "What is a sham control in a resonator relocation experiment?"
+    answer: "A sham control executes the entire operational sequence of a physical relocation—servos drive, carriages translate, transit delays elapse, and settling locks engage—without transferring the resonator to a new spatial position (e.g., translating out and returning to the same mount, or executing motor cycles with the payload disengaged). This isolates mechanical and thermal handling artifacts from true spatial dependence."
+  - question: "Why can't an experiment rely solely on blinded data without negative controls?"
+    answer: "Blinding prevents observer bias and selective data stopping, but it cannot remove physical systematic artifacts created by the apparatus. If a carriage motor consistently introduces a microkelvin temperature gradient or kinematic mount stress during transit, blinded analysts would still uncover that artifact and misinterpret it as a physical signal. Negative controls verify that the measurement chain produces a clean null when no true effect is present."
+  - question: "Has SPHERE Research, LLC executed these sham control protocols?"
+    answer: "No. The project is pre-results: no apparatus has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The control architectures, sham cycles, and decision trees described here are engineering and methodological proposals for public review and preregistration."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC operates strictly at readiness and proposal stage: no laboratory, platform, chamber, sphere, or instrument has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The registered [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj/overview)) describes an earlier sequential baseline. The confirmatory geometry was frozen on 2026-12-19 at 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, tested in twin identical planned controlled platforms. The breathing mode frequency is estimated near ~21 kHz for planning, but its exact value and isolation thresholds remain strictly qualification-gated. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+</ResearchNote>
+
+In precision mechanical metrology, distinguishing a minute physical signal from the mechanical artifacts of the measurement process is the central experimental challenge. When an experiment investigates whether an acoustic resonator exhibits a location-associated frequency residual upon spatial relocation, the act of relocation itself becomes the primary source of systematic confounding. 
+
+Translating an acoustic resonator across space requires mechanical intervention: motorized translation stages engage, drive belts or lead screws vibrate, acceleration and deceleration pulses stress the kinematic mount, electrical currents generate localized ohmic heating, and optical beams walk across the target surface. If a naive differential measurement simply compares the resonance frequency before and after spatial translation, any detected shift may reflect handling disturbances rather than spatial physics.
+
+To establish internal validity, the experimental architecture must incorporate rigorous **negative controls** and **sham operations**. Borrowed from classical experimental design and biomedical methodology <Citation id="lipsitch2010" />, negative controls provide conditions where the hypothesized causal mechanism is deliberately absent, yet all procedural and environmental disturbances are identically reproduced. In [Protocol LOC-1](/protocol/), sham controls serve as the definitive audit mechanism to ensure that the relocation apparatus does not fabricate false-positive resonance shifts.
+
+## The Confounder Landscape in Relocation Metrology
+
+When a thin hollow copper sphere is relocated between two spatial positions (for instance, Station 1 and Station 2 separated by 0.40 m in a vacuum enclosure), several mundane physical mechanisms can mimic a genuine position-dependent resonance shift. These confounders fall into four major classes:
+
+1. **Mounting Seating and Contact Stiffness:** In precision acoustic metrology, a spherical resonator must be supported by low-contact-area kinematic mounts, such as three ruby or silicon nitride spheres. Physical translation subjects the sphere to inertial shear forces. Upon reaching the destination, the sphere settles into a microscopically altered seating configuration. Because contact stiffness perturbs the effective boundary condition of the acoustic shell, even nanometer-scale changes in contact geometry can shift the measured breathing mode frequency by fractions of a hertz.
+2. **Thermal Gradient Inversion and Motor Dissipation:** Precision copper resonators have a marked resonance temperature coefficient of roughly -10^-4 K^-1 (approximately -2.1 Hz/K at 21 kHz), dominated by shear and bulk modulus softening rather than thermal expansion. Servo motors and piezo actuators that drive the translation stage dissipate heat. Even milliwatt-level dissipation during transit can establish a transient thermal gradient across the carriage, warming the sphere or altering the radiative environment.
+3. **Optical Beam Alignment and Laser Speckle:** Primary readout in Protocol LOC-1 relies on non-contact [Laser Doppler Vibrometry (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/). Spatial relocation requires the vibrometer beam to either translate with the carriage or re-acquire the sphere at the secondary station. Microscopic beam walk across the curved copper surface alters the spatial integration of the surface velocity profile and changes the optical speckle pattern on the photodetector, inducing an apparent phase shift in the demodulated vibrometer signal.
+4. **Time-Elapsed Drift:** Physical transit requires time for translation, deceleration, and post-transit ring-down. During this transit interval (typically 30 to 120 seconds), ambient laboratory temperature, barometric pressure, and reference oscillator drift continue to evolve. Without dedicated controls, time-dependent drift is indistinguishable from position-dependent offset.
+
+These confounders are documented in the project's [LOC-1 confound register](/research/loc-1-confound-register/) and motivate why raw relocation contrasts cannot be taken at face value.
+
+<WarningBox title="The Illusion of Blinded Purity">
+Blinding analyst teams to position labels <Citation id="klein2005" /> is essential to eliminate cognitive confirmation bias, but blinding cannot eliminate physical bias. If an electric carriage motor injects a 50 microkelvin thermal transient exclusively during left-to-right transits, a blinded statistical pipeline will correctly and rigorously detect a statistically significant frequency offset—and attribute it to spatial coordinates. Physical controls must precede statistical blinding.
+</WarningBox>
+
+## The Four-Tier Negative Control Hierarchy
+
+To decouple the physical presence of a spatial contrast from the mechanical procedure of moving the resonator, Protocol LOC-1 establishes a four-tier negative control hierarchy. Each tier isolates a specific subset of procedural variables.
+
+### Tier 1: The Motionless Virtual Swap (Temporal Drift Control)
+
+The simplest negative control is the **motionless virtual swap**. In this condition, the data acquisition system executes the exact timing sequence, laser sampling gates, and ring-down analyses of a real relocation run, but the physical translation stages remain completely unpowered and stationary.
+
+The virtual swap evaluates the baseline stability of the stationary resonator under identical temporal segmentation. It isolates uncompensated ambient drift, reference clock phase noise, and vibrometer demodulator drift. If a statistically significant difference is detected across virtual swap blocks, the baseline thermal control or clock synchronization has failed Gate 1 stability criteria.
+
+### Tier 2: The Kinematic Sham Relocation (Handling and Transit Control)
+
+The core operational negative control is the **kinematic sham relocation** (the mock move, or Station 1 to Station 1 transit). In a sham relocation:
+
+1. The translation servo engages with identical current profiles, acceleration curves, and jerk limits.
+2. The carriage translates along the rail, traverses a defined distance, reverses direction, and returns the sphere to its exact starting station.
+3. The total transit duration, motor power dissipation, mechanical vibration spectrum, and locking pin engagement match the real transit between Station 1 and Station 2.
+4. The sphere undergoes the same post-transit settling delay before the optical vibrometer resumes acquisition.
+
+Because the final spatial coordinates are identical to the initial coordinates, any observed frequency shift Δf_sham is strictly an artifact of mechanical handling, motor thermal dissipation, or mount reseating.
+
+<Equation latex="\Delta f_{\text{sham}} = f_{\text{post-sham}} - f_{\text{pre-sham}} = \Delta f_{\text{mount}} + \Delta f_{\text{thermal}} + \Delta f_{\text{optics}} + \epsilon" label="Sham Relocation Artifact Decomposition" />
+
+If Δf_sham fails to resolve to zero within pre-registered equivalence bounds, the mechanical relocation mechanism is deemed non-compliant, triggering an immediate abort under the project's [failure modes and stop rules](/research/loc-1-failure-modes-stop-rules/).
+
+### Tier 3: Orthogonal Inversion and Rotation Controls
+
+A spatial relocation could accidentally align with a local physical gradient—such as a directional magnetic field gradient, an electrostatic field from a vacuum viewport, or an asymmetric thermal radiation field from a chamber flange.
+
+To test for orientation-dependent confounding, Tier 3 introduces **rotational sham controls**:
+- **In-situ 180-degree yaw rotation:** The sphere is rotated 180 degrees about its vertical axis at the same station without linear relocation.
+- **Transverse translation:** The sphere is translated orthogonally to the primary baseline vector (e.g., across the transverse axis rather than the longitudinal separation).
+
+Under the project's theoretical framework, genuine scalar spatial residuals should not invert simply by rotating the sphere's support orientation. Inversion of the signal under rotation points directly to gravitational sagging, mount compliance asymmetry, or anisotropic shell thickness.
+
+### Tier 4: The Invariant Reference Artifact (Null Payload Control)
+
+The final tier of control employs an **invariant reference artifact** in place of the thin hollow copper sphere. In satellite tests of the weak equivalence principle such as the MICROSCOPE mission <Citation id="touboul2022" />, systematic accelerations were audited by comparing identical test masses (platinum-rhodium against platinum-rhodium) alongside the differential test pairs (titanium against platinum-rhodium).
+
+In Protocol LOC-1, a reference payload with negligible acoustic sensitivity to low-frequency breathing modes—such as a solid monolithic fused silica sphere or a zero-expansion glass-ceramic (Zerodur) artifact—is mounted in the twin platform carriage and subjected to identical transit cycles. Because fused silica has a vastly different thermal expansion coefficient, electrical conductivity, and acoustic spectrum, it serves as a macroscopic null payload. Detecting a correlated shift in the reference artifact confirms an external instrumental artifact in the laser vibrometer or mounting frame.
+
+## Mathematical Formulation and Confounder Subtraction
+
+In a fully controlled differential relocation experiment, the total observed frequency contrast Δf_obs between Station 1 ($S_1$) and Station 2 ($S_2$) can be parameterized as a linear superposition of physical and procedural terms:
+
+<Equation latex="\Delta f_{\text{obs}}(S_1 \rightarrow S_2) = \Delta f_{\text{spatial}}(S_1, S_2) + \Delta f_{\text{transit}} + \Delta f_{\text{reseat}} + \beta \Delta T_{\text{rel}} + \Delta f_{\text{optics}} + \epsilon" label="Observed Relocation Contrast" />
+
+Where:
+- Δf_spatial is the hypothesized location-dependent residual.
+- Δf_transit is the transient frequency shift caused by motor heat and stage acceleration.
+- Δf_reseat is the static shift resulting from altered kinematic contact points.
+- $\beta \Delta T_rel$ is the temperature-induced shift resulting from any steady-state thermal gradient between Station 1 and Station 2, governed by the copper shell's temperature coefficient $\beta \approx -10^{-4}$ K^-1.
+- Δf_optics is the optical readout bias caused by beam repositioning.
+- $\epsilon$ is residual stochastic noise, bounded by the system's [Allan deviation](/research/allan-deviation-resonance-frequency-stability/) floor.
+
+In the kinematic sham control ($S_1 \rightarrow S_1$), the spatial term is identically zero by definition (Δf_spatial = 0), while the transit mechanisms remain active:
+
+<Equation latex="\Delta f_{\text{sham}}(S_1 \rightarrow S_1) = \Delta f_{\text{transit}} + \Delta f_{\text{reseat}} + \beta \Delta T_{\text{sham}} + \Delta f_{\text{optics}} + \epsilon_{\text{sham}}" label="Sham Control Balance" />
+
+By interleaving real relocations and sham relocations in randomized blocks, the experimental pipeline measures the empirical distribution of Δf_sham. 
+
+Rather than subtracting Δf_sham as an ad-hoc calibration curve—which risks injecting correlated noise into the data—Protocol LOC-1 treats the sham distribution as a strict **preregistered gate**. The primary relocation analysis is permitted to proceed if and only if the sham distribution satisfies two one-sided tests ([TOST equivalence testing](/research/tost-equivalence-testing-bounded-null-resonance/)) against an equivalence margin $\pm \Delta_eq$ set well below the smallest effect of interest.
+
+<ProtocolBlock title="Proposed Protocol LOC-1 Sham Control Sequence">
+1. **Pre-Run Verification:** Confirm vacuum chamber pressure ($< 10^{-4}$ Pa) and temperature stability ($\pm 1$ mK over 1 hour). Verify diagnostic [Vector Network Analyzer (VNA)](/glossary/vna/) RF cables are physically disconnected from feedthroughs.
+2. **Block Initialization (Virtual Swap):** Record 10 baseline LDV acquisition windows with stages stationary. Verify Δf_drift &lt; 0.01 Hz.
+3. **Randomized Interleaved Allocation:** Execute a pseudorandom sequence of Real Relocations ($S_1 \rightarrow S_2$ or $S_2 \rightarrow S_1$) and Sham Relocations ($S_1 \rightarrow S_1$ or $S_2 \rightarrow S_2$), blinded to data analysts.
+4. **Matched Kinematics:** Ensure carriage velocity, acceleration, jerk profile, and transit dwell times are identical within $\pm 1\%$ across real and sham runs.
+5. **Post-Transit Thermal Settling:** Enforce a mandatory 180-second thermal relaxation window before LDV optical excitation and ring-down acquisition commence.
+6. **Sham Gate Evaluation:** Compute the 95% confidence interval of mean Δf_sham. If the confidence interval exceeds the pre-registered equivalence bound Δ_eq, declare the block invalid and halt data collection.
+</ProtocolBlock>
+
+## Integrating Sham Controls into Blinded Open Science
+
+A frequent failure mode in experimental physics is the post-hoc rationalization of control anomalies. When an unexpected frequency shift appears during a test run, researchers are tempted to label it an instrumental glitch, adjust the mounting screws, and re-run the trial until the desired null result appears. Conversely, when an anomaly appears during a real trial, it is often heralded as a discovery without verifying whether identical anomalies occur during sham operations.
+
+To prevent confirmation bias, Protocol LOC-1 binds sham controls to three open-science pillars:
+
+1. **Preregistered Gate Thresholds:** The equivalence margin Δ_eq, the maximum allowable sham variance, and the exact stop rules are registered on the Open Science Framework ([osf.io/pd3st](https://osf.io/pd3st)) prior to hardware procurement. No ad-hoc exclusion of noisy sham runs is permitted.
+2. **Blinded Operator Protocol:** Neither the laboratory technician nor the automated analysis code knows whether a given transit event was an active relocation or a sham return until the entire block is logged, cryptographic hashes are generated, and data custody is locked <Citation id="klein2005" />.
+3. **Public Repository Reporting:** Every sham transit, including failed runs and aborted blocks, is compiled into the public [Research Library](/research/library/) and audit logs. Bounded null findings from sham operations are published alongside primary experimental data, establishing a transparent paper trail for peer reviewers.
+
+## Conclusion: Rigorous Negative Controls as the Foundation of Discovery
+
+In any proposed test of unconventional physics—such as searching for position-associated residuals in mechanical resonators—the burden of proof rests entirely on the elimination of mundane systematics. Extraordinary claims require extraordinary controls.
+
+By constructing a multi-tiered negative control architecture comprising motionless virtual swaps, kinematic sham relocations, rotational inversions, and invariant reference payloads, Project S.P.H.E.R.E. ensures that its experimental design is structurally capable of falsifying its motivating hypothesis. If Protocol LOC-1 ultimately detects a bounded null result, the sham controls guarantee that the null is authentic and not masked by sloppy repeatability. If a candidate signal ever emerges, the sham controls provide the indispensable evidence that the signal originated in physical coordinates rather than carriage bearings.

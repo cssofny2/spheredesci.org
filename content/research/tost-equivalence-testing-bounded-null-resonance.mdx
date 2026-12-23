@@ -26,7 +26,7 @@ seoKeywords:
   - bounded null result
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-15
-updatedDate: 2026-12-19
+updatedDate: 2026-12-23
 status: proposed
 canonicalUrl: https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/
 featured: false
@@ -35,6 +35,7 @@ relatedArticles:
   - uncertainty-budget-for-resonance
   - allan-deviation-resonance-frequency-stability
   - blind-analysis-position-labels
+  - sham-controls-negative-control-resonator-metrology
 knowledge:
   - metrology
   - resonance
@@ -193,7 +194,7 @@ A critical safeguard in [Protocol LOC-1](/protocol/) is the integration of TOST 
 In LOC-1, data collection incorporates three layers of control:
 
 1. **Position-Key Blinding:** As analyzed in our guide on [blind analysis and position labels](/research/blind-analysis-position-labels/), physical Position A and Position B are assigned randomized, coded labels held by an independent trustee. The analysis pipeline computes contrasts blind to the spatial coordinates.
-2. **Sham Relocation Controls:** The test artifact undergoes identical mechanical transport, settling time, and acoustic excitation cycles, but is returned to its original position (A → A). As a proposed check, the sham contrast would need to pass TOST within a pre-specified sham margin; either Quadrant 1 or 2 is equivalent. Failure to pass TOST alone establishes neither non-equivalence nor a disturbance and would prompt investigation rather than support a candidate interpretation. Other control criteria would still apply; the whitepaper leaves sham acceptance thresholds to qualification.
+2. **[Sham Relocation Controls](/research/sham-controls-negative-control-resonator-metrology/):** The test artifact undergoes identical mechanical transport, settling time, and acoustic excitation cycles, but is returned to its original position (A → A). As a proposed check, the sham contrast would need to pass TOST within a pre-specified sham margin; either Quadrant 1 or 2 is equivalent. Failure to pass TOST alone establishes neither non-equivalence nor a disturbance and would prompt investigation rather than support a candidate interpretation. Other control criteria would still apply; the whitepaper leaves sham acceptance thresholds to qualification.
 3. **Stationary Reference Artifact:** A second identical hollow copper sphere remains stationary throughout acquisition. Its frequency drift is tracked synchronously to compute common-mode rejection ratios and verify that ambient environmental perturbations do not breach the budgeted uncertainty floor.
 
 Combining TOST with sham controls and blind data governance can reduce alternative explanations and support further investigation. Unmodeled systematic effects may survive these controls, and a bounded null applies only to the tested contrast and conditions.
@@ -205,3 +206,5 @@ In unconventional physics, a bounded null is more informative than simply report
 Two One-Sided Tests (TOST) can turn an uninformative null into a bound under tested conditions when the margin and analysis are pre-specified and the data are sufficiently precise. The proposed LOC-1A framework would justify its normalized margin using [uncertainty budgets](/research/uncertainty-budget-for-resonance/) and stability analyses before confirmatory acquisition; it remains a proposal, and a result could still be inconclusive.
 
 We invite independent researchers, statisticians, and metrologists to critique these statistical decision rules through our [community design review](/community/experiment-design-review/) and the [independent reviewer brief](/research/independent-reviewer-brief/) as we continue pre-launch qualification.
+
+Related research: [Sham controls and negative control architecture in resonator relocation metrology](/research/sham-controls-negative-control-resonator-metrology/).
