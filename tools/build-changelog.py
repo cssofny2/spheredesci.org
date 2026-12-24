@@ -302,9 +302,10 @@ def main() -> int:
 
     index_before = INDEX_HTML.read_text(encoding="utf-8")
     if MARKER_START not in index_before or MARKER_END not in index_before:
-        raise RuntimeError(
-            f"index.html is missing {MARKER_START} ... {MARKER_END} markers for the changelog section"
-        )
+        # Main landing (temp2 design, Dec 2026) has no homepage changelog
+        # section; /changelog/ above is still generated.
+        print("index.html has no changelog markers; skipping homepage sync")
+        return 0
     home_section = build_homepage_section(data)
     index_after = MARKER_RE.sub(lambda _: home_section, index_before, count=1)
     if index_after != index_before:
