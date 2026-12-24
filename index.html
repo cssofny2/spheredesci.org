@@ -1548,13 +1548,13 @@ blocks.
         <div class="glass--gradient card reveal" style="max-width:760px; margin:0 auto;">
           <div class="card__top">
             <h3 class="card__title">Request Protocol Review</h3>
-            <span class="chip chip--accent">Email inquiry</span>
+            <span class="chip chip--accent">Stored inquiry</span>
           </div>
           <div class="notice">
-            This form prepares a formatted inquiry in your email app. Nothing is sent until you review and send it yourself.
+            This form sends your inquiry to SPHERE Research, LLC and stores a copy. You can also use your email app instead.
           </div>
 
-          <form id="reviewForm" class="form-grid" novalidate>
+          <form id="reviewForm" class="form-grid" novalidate><input type="text" id="rHoney" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-row-2">
               <div>
                 <label class="field-label" for="rName">Full Name</label>
@@ -1582,14 +1582,14 @@ blocks.
             </div>
             <div id="formErr" class="error-box" role="alert"></div>
             <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button type="submit" class="btn btn--primary" style="flex:1;">Prepare Review Inquiry</button>
+              <button type="submit" class="btn btn--primary" style="flex:1;">Send Review Inquiry</button>
               <a href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Review%20Inquiry" class="btn btn--ghost">Open Email Client</a>
             </div>
           </form>
 
           <div id="formPreview" class="preview-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-              <strong class="accent-1 mono" style="font-size:12px;">Inquiry Formatted (Not Yet Sent)</strong>
+              <strong class="accent-1 mono" id="previewTitle" style="font-size:12px;">Inquiry Sent</strong>
               <button type="button" id="editBtn" style="background:none; border:none; color:var(--text-muted); cursor:pointer; text-decoration:underline; font-size:12px;">Edit</button>
             </div>
             <pre id="previewText"></pre>
@@ -1811,7 +1811,7 @@ blocks.
       const dest = 'contact' + '@' + 'spheredesci.org';
       let lastText = '';
 
-      form.addEventListener('submit', (e) => {
+      form.addEventListener('submit', async (e) => {
         e.preventDefault();
         formErr.style.display = 'none';
         const name = document.getElementById('rName').value.trim();
@@ -1828,6 +1828,19 @@ blocks.
         lastText = ['Subject: ' + subject, 'Name: ' + name, 'Email: ' + email, 'Focus: ' + role, '', msg].join('\n');
         previewText.textContent = lastText;
         mailtoLink.href = 'mailto:' + dest + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastText);
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          const r = await fetch('/api/forms', { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ type: 'review', name, email, role, message: msg, _honey: document.getElementById('rHoney').value }) });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok || !data.ok) throw new Error(data.error || 'Submission failed');
+          document.getElementById('previewTitle').textContent = 'Inquiry Sent — Thank You';
+        } catch (err) {
+          document.getElementById('previewTitle').textContent = 'Not Sent — Use Email App Below';
+          formErr.textContent = 'Direct sending failed. Your inquiry is formatted below — open it in your email app to send.';
+          formErr.style.display = 'block';
+        } finally { btn.disabled = false; btn.textContent = 'Send Review Inquiry'; }
         form.style.display = 'none';
         formPreview.style.display = 'block';
       });

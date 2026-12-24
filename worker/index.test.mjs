@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import worker, { LAB_TARGET, isLabHostname, isSameOrigin, readLimitedText, redactAnalyticsQuery } from "./index.js";
+import worker, { LAB_TARGET, isLabHostname, isSameOrigin, readLimitedText, redactAnalyticsQuery, validateForm } from "./index.js";
 
 test("isLabHostname recognizes lab subdomains case-insensitively", () => {
   assert.equal(isLabHostname("lab.spheredesci.org"), true);
@@ -123,4 +123,11 @@ test("worker.fetch returns 410 for retired logo-voting concept assets", async ()
   const res = await worker.fetch(
     new Request("https://spheredesci.org/assets/vote/logo-concepts/copper-orb.svg"), {});
   assert.equal(res.status, 410);
+});
+
+test("validateForm accepts review and rejects honeypot/bad email/no consent", () => {
+  assert.equal(validateForm({type:"review",name:"A",email:"a@b.edu",role:"Metrology",message:"hello world critique"}).email,"a@b.edu");
+  assert.throws(()=>validateForm({type:"review",name:"A",email:"bad",role:"x",message:"hello world"}),/valid email/);
+  assert.throws(()=>validateForm({type:"newsletter-subscribe",email:"a@b.edu"}),/Consent/);
+  assert.throws(()=>validateForm({type:"newsletter-optout",email:"a@b.edu",_honey:"spam"}),/rejected/);
 });
