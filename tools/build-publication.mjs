@@ -976,7 +976,7 @@ function taxonomyPage({ title, route, records, description, intro, heading, body
   const content = `<div class="breadcrumbs"><a href="/">Home</a> / <a href="/research/">Research</a> / ${e(title)}</div><header class="publication-header"><h1 class="page-title">${e(heading || title)}</h1><p class="page-lede">${e(lede)}</p></header>${categoryBodyHtml(body)}<div class="publication-results" id="publication-results" data-search-results>${records.map((record) => articleCard(record, 2)).join("")}</div>`;
   const seoTitle = title.startsWith("Research tagged ")
     ? `Tag: ${title.slice("Research tagged ".length).replace(/[“”"]/g, "")} | Research | Project S.P.H.E.R.E.`
-    : `${title} | Research | Project S.P.H.E.R.E.`;
+    : title.startsWith("Research ") ? `${title} | Project S.P.H.E.R.E.` : `${title} | Research | Project S.P.H.E.R.E.`;
   return pageShell({ title: seoTitle, description, url: route, content, schema: indexSchema(title, description, route, records), noindex });
 }
 
