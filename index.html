@@ -8,7 +8,7 @@ blocks.
        - Never display domain strings in visible copy (keep contact & lab links in href only).
   =============================================================================
 -->
-<html lang="en" data-theme="anodized-glass">
+<html lang="en" data-theme="amber-violet">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1086,17 +1086,24 @@ blocks.
 ]}]}
 </script>
 <style>
-/* Landing fixes 2026-12-23 */
-.hero{min-height:auto!important;padding:calc(var(--nav-h) + 28px) 0 44px!important}
-.hero__emblem{width:min(150px,38vw)!important;height:auto!important}
-.hero__wordmark{font-size:clamp(2.2rem,5.2vw,3.6rem)!important;margin:.35rem 0}
-.hero__lead{margin-top:18px}
+/* Landing fixes 2026-12-23; hero matched to owner screenshot 2026-12-24 */
+.hero{min-height:auto!important;padding:calc(var(--nav-h) + 34px) 0 56px!important;background:radial-gradient(ellipse 62% 54% at 50% 34%,rgba(147,51,234,.14),transparent 68%),radial-gradient(ellipse 46% 40% at 50% 30%,rgba(245,158,11,.10),transparent 70%)}
+.hero__emblem-wrap{width:min(264px,64vw)!important;height:auto!important;margin:0 auto 6px!important}
+.hero__emblem{width:100%!important;height:auto!important}
+.hero__wordmark{font-size:clamp(2.7rem,5.6vw,4.65rem)!important;font-weight:800;letter-spacing:.17em;margin:.2rem 0 0;text-indent:.17em}
+.hero__acronym{margin-top:16px;font-size:clamp(.68rem,1.25vw,.86rem);letter-spacing:.34em;text-indent:.34em}
+.hero .eyebrow{margin:22px 0 0;padding:7px 18px;background:rgba(120,53,15,.42);border-color:rgba(245,158,11,.42);color:#fbbf24;letter-spacing:.18em}
+.hero__lead{max-width:880px;margin:26px auto 0;font-size:clamp(1rem,1.55vw,1.14rem);line-height:1.62}
+.hero__status{margin-top:20px;font-size:12.5px}
+.hero__cta{margin-top:34px;gap:14px}
+.hero__cta .btn{padding:16px 30px;border-radius:10px;font-size:.98rem}
+.hero__cta .btn--primary{background:linear-gradient(95deg,#f59e0b 0%,#f97316 48%,#9333ea 100%);color:#14081f}
+.hero__cta .btn--ghost{background:rgba(24,12,42,.72);border-color:rgba(216,180,254,.28)}
 .geo-summary{max-width:820px;margin:22px auto 0;text-align:left}
 .geo-summary ul{margin:8px 0 0;padding-left:1.25rem}
 .geo-summary li{margin:6px 0;line-height:1.55;text-align:left}
-.theme-switcher{display:none!important}
 @media(min-width:1100px){.nav-item:hover .mega,.nav-item:focus-within .mega{display:flex}}
-@media(max-width:700px){.hero{padding-top:calc(var(--nav-h) + 18px)!important}.hero__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.metrics-strip{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:700px){.hero{padding-top:calc(var(--nav-h) + 20px)!important}.hero__wordmark{letter-spacing:.1em;text-indent:.1em}.hero__acronym{letter-spacing:.18em;text-indent:.18em;line-height:1.9}.hero__cta .btn{padding:14px 20px}.hero__cta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.metrics-strip{grid-template-columns:repeat(2,1fr)!important}}
 </style>
 </head>
 <body>
@@ -1201,12 +1208,12 @@ blocks.
         <div style="margin-top:18px;" class="reveal">
           <span class="eyebrow">
             <span class="eyebrow__dot"></span>
-            SPHERE-WP-001 v2.3.1 &middot; Protocol LOC-1 &middot; Pre-results
+            SPHERE-WP-001 v2.3.1 &middot; Protocol LOC-1 (OSF Registered)
           </span>
         </div>
 
         <p class="hero__lead reveal">
-          <strong>SPHERE Research, LLC</strong> is designing <strong>Protocol LOC-1</strong>: an open-source, preregistered metrology study testing whether a <span class="copper">101.6 mm (4 in) hollow C10100 OFE copper sphere</span> exhibits a measurable, non-artifact log-frequency contrast (&Delta;f, in ppb) between positions A and B near its estimated <strong>~21 kHz breathing mode</strong> and low-kHz flexural modes.
+          <strong>SPHERE Research, LLC</strong> is designing <strong>Protocol LOC-1</strong>: an open-source, preregistered metrology study testing whether a <span class="copper">4 in (101.6 mm) hollow copper sphere</span> exhibits a measurable, non-artifact log-frequency contrast (&Delta;f, reported in ppb) between positions A and B (0.40 m separation) near its estimated <strong>~21 kHz breathing mode</strong> and low-kHz flexural modes.
         </p>
 
         <p class="hero__status reveal">
@@ -1215,8 +1222,8 @@ blocks.
 
         <div class="hero__cta reveal">
           <a href="#access" class="btn btn--primary">Request Protocol Review &rarr;</a>
-          <a href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Launch Virtual Lab &nearr;</a>
-          <a href="#technology" class="btn btn--ghost">Inspect Architecture</a>
+          <a href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">&#9879; Launch Virtual Lab &nearr;</a>
+          <a href="#technology" class="btn btn--ghost">Inspect LOC-1 &amp; Gates</a>
         </div>
 
         <div class="metrics-strip reveal">
@@ -1626,12 +1633,12 @@ blocks.
   </footer>
 
   <div class="theme-switcher" role="radiogroup" aria-label="Color theme switcher">
-    <span id="themeLabel" class="theme-switcher__label">Anodized Glass</span>
-    <button type="button" class="swatch" role="radio" aria-checked="true" aria-label="Anodized Glass" data-theme-opt="anodized-glass" style="background:linear-gradient(135deg,#2dd4bf,#60a5fa,#e879f9);"></button>
+    <span id="themeLabel" class="theme-switcher__label">Amber-Violet</span>
+    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Anodized Glass" data-theme-opt="anodized-glass" style="background:linear-gradient(135deg,#2dd4bf,#60a5fa,#e879f9);"></button>
     <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Aqua-Violet" data-theme-opt="aqua-violet" style="background:linear-gradient(135deg,#22f0d4,#3b82f6,#8b4cf6);"></button>
     <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Copper-Cyan" data-theme-opt="copper-cyan" style="background:linear-gradient(135deg,#e49b73,#c86b3c,#14b8a6);"></button>
     <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Laser Emerald" data-theme-opt="emerald" style="background:linear-gradient(135deg,#10b981,#22d3ee,#2563eb);"></button>
-    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Amber-Violet" data-theme-opt="amber-violet" style="background:linear-gradient(135deg,#f59e0b,#f97316,#9333ea);"></button>
+    <button type="button" class="swatch" role="radio" aria-checked="true" aria-label="Amber-Violet" data-theme-opt="amber-violet" style="background:linear-gradient(135deg,#f59e0b,#f97316,#9333ea);"></button>
   </div>
 
   <script>
@@ -1647,7 +1654,7 @@ blocks.
         'amber-violet': 'Amber-Violet'
       };
       const THEME_ORDER = Object.keys(THEME_LABELS);
-      const STORAGE_KEY = 'sphere_template_v1_theme';
+      const STORAGE_KEY = 'sphere_template_v2_theme';
       const root = document.documentElement;
       const themeLabel = document.getElementById('themeLabel');
       const swatches = Array.from(document.querySelectorAll('[data-theme-opt]'));
@@ -1666,7 +1673,7 @@ blocks.
         };
       }
       function applyTheme(name, save) {
-        const t = THEME_LABELS[name] ? name : 'anodized-glass';
+        const t = THEME_LABELS[name] ? name : 'amber-violet';
         root.setAttribute('data-theme', t);
         if (themeLabel) themeLabel.textContent = THEME_LABELS[t];
         swatches.forEach((b) => {
@@ -1677,7 +1684,7 @@ blocks.
         syncStops();
         if (save) { try { localStorage.setItem(STORAGE_KEY, t); } catch (e) {} }
       }
-      let startTheme = 'anodized-glass';
+      let startTheme = 'amber-violet';
       try { const saved = localStorage.getItem(STORAGE_KEY); if (saved && THEME_LABELS[saved]) startTheme = saved; } catch (e) {}
       applyTheme(startTheme, false);
 
