@@ -87,6 +87,12 @@ for (const record of index) {
       fail(`${record.url}: invalid local URL "${value}".`);
     }
     if (pathname.startsWith("/api/")) continue;
+    // Brand rasters are Worker-served from worker/brand.js, not files on disk.
+    if (pathname.startsWith("/assets/brand/") && pathname.endsWith(".webp")) {
+      const brandWorker = await readFile(path.join(ROOT, "worker", "brand.js"), "utf8");
+      if (!brandWorker.includes(`"${pathname}"`)) fail(`${record.url}: Worker brand asset not registered: ${pathname}`);
+      continue;
+    }
     const target = pathname.endsWith("/") ? `${pathname}index.html` : pathname;
     let targetHtml;
     try {
