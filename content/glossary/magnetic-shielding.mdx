@@ -1,0 +1,25 @@
+---
+title: Magnetic shielding
+description: "High-permeability and conductive enclosures designed to attenuate static and low-frequency magnetic fields in precision physical metrology."
+slug: magnetic-shielding
+category: Instrumentation
+tags: [electromagnetic shielding, magnetic fields, systematic error]
+author: Project S.P.H.E.R.E.
+published: 2026-12-24
+updated: 2026-12-24
+related: [eddy-current-damping, galvanic-isolation, vibration-isolation, vacuum-chamber]
+keywords:
+  - magnetic shielding
+  - mu-metal shielding
+  - magnetic attenuation
+  - electromagnetic interference
+  - precision metrology
+---
+
+**Magnetic shielding** refers to the reduction of static, quasi-static, and low-frequency magnetic fields within an experimental volume. Unlike high-frequency electromagnetic waves that are readily reflected by thin conductive sheets in a standard Faraday cage, low-frequency magnetic fields penetrate non-magnetic conductors. Shielding them requires high-permeability magnetic alloys, such as mu-metal or permalloy, that divert magnetic flux lines around the enclosed apparatus.
+
+In precision mechanical metrology, unshielded magnetic fields represent a significant source of systematic bias. When a conductive test artifact vibrates within an ambient magnetic field—such as Earth's geomagnetic field (~50 microteslas) or stray fields from laboratory power circuits and vacuum pump motors—it experiences electromagnetic induction. This interaction generates circulating eddy currents that produce Lorentz damping forces, reducing the resonator's [quality factor](/glossary/quality-factor/) and pulling its eigenfrequencies.
+
+For [Protocol LOC-1](/protocol/), magnetic shielding is essential to eliminate spatial gradient artifacts. If the magnetic field differs between spatial stations separated by 0.40 m, moving the resonator between positions changes its coupling to the field. This gradient difference produces a differential damping rate and an apparent frequency offset that mimics a location-dependent residual. Protocol LOC-1 integrates nested mu-metal magnetic shielding within its planned twin controlled platforms to enforce field homogeneity below 1 nanotesla across the translation path.
+
+Related: [eddy-current damping](/glossary/eddy-current-damping/), [galvanic isolation](/glossary/galvanic-isolation/), [vibration isolation](/glossary/vibration-isolation/), [vacuum chamber](/glossary/vacuum-chamber/), [double-Faraday shielding research article](/research/double-faraday-magnetic-shielding-resonator-metrology/).

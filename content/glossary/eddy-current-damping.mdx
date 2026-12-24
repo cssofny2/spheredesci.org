@@ -1,0 +1,25 @@
+---
+title: Eddy-current damping
+description: "Energy dissipation and mechanical damping caused by circulating electric currents induced in a moving conductor by an ambient magnetic field."
+slug: eddy-current-damping
+category: Measurement methods
+tags: [damping, magnetic fields, resonance, dissipation]
+author: Project S.P.H.E.R.E.
+published: 2026-12-24
+updated: 2026-12-24
+related: [magnetic-shielding, quality-factor, acoustic-radiation-damping, resonance]
+keywords:
+  - eddy current damping
+  - magnetic braking
+  - Lorentz force dissipation
+  - mechanical Q factor
+  - resonator metrology
+---
+
+**Eddy-current damping** is an electromagnetic dissipation mechanism that occurs when an electrically conductive object moves or vibrates within a magnetic field. Relative motion between the conductor and the magnetic flux induces circulating electric currents (eddy currents) in accordance with Faraday's law of induction. These currents dissipate mechanical energy as ohmic heat and generate opposing Lorentz forces that act as a viscous brake on mechanical motion.
+
+In acoustic and mechanical resonator metrology, eddy-current damping lowers the resonator's [quality factor](/glossary/quality-factor/) ($Q$) and broadens its resonance linewidth. For highly conductive materials such as C10100 oxygen-free electronic (OFE) copper, even moderate ambient magnetic fields—such as the geomagnetic field or stray fields from vacuum pumps—can introduce measurable damping on surface velocity.
+
+In [Protocol LOC-1](/protocol/), eddy-current damping poses a direct threat to differential spatial measurements. If an ambient magnetic field exhibits a spatial gradient across the 0.40 m relocation path, transferring a 4 in (101.6 mm) copper sphere between Station 1 and Station 2 exposes the shell to different local field intensities. The resulting change in magnetic damping pulls the breathing mode resonance frequency (~21 kHz estimate), creating an artifactual frequency residual. Suppressing this systematic effect requires active gradient cancellation and high-permeability [magnetic shielding](/glossary/magnetic-shielding/) around the resonator.
+
+Related: [magnetic shielding](/glossary/magnetic-shielding/), [quality factor](/glossary/quality-factor/), [acoustic radiation damping](/glossary/acoustic-radiation-damping/), [resonance](/glossary/resonance/), [double-Faraday shielding research article](/research/double-faraday-magnetic-shielding-resonator-metrology/).

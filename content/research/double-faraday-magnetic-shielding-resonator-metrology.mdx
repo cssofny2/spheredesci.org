@@ -1,0 +1,215 @@
+---
+title: "Double-Faraday Shielding and Magnetic Gradient Damping in Precision Resonator Metrology"
+seoTitle: "Magnetic Shielding in Resonator Metrology | Project S.P.H.E.R.E."
+description: "How nested double-Faraday enclosures, mu-metal shielding, and magnetic gradient mapping suppress eddy-current damping and false frequency shifts in Protocol LOC-1."
+seoDescription: "How nested double-Faraday enclosures, mu-metal shielding, and magnetic gradient mapping suppress eddy-current damping and false frequency shifts in Protocol LOC-1."
+slug: double-faraday-magnetic-shielding-resonator-metrology
+category: Instrumentation
+subCategory: Electromagnetic shielding
+tags:
+  - magnetic shielding
+  - eddy current damping
+  - double faraday cage
+  - electromagnetic shielding
+  - systematic error
+  - resonator metrology
+keywords:
+  - magnetic shielding in precision metrology
+  - double faraday cage shielding
+  - eddy current damping in acoustic resonators
+  - magnetic field gradient systematic error
+  - high vacuum chamber electromagnetic shielding
+seoKeywords:
+  - magnetic shielding in precision metrology
+  - double faraday cage shielding
+  - eddy current damping in acoustic resonators
+  - magnetic field gradient systematic error
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-24
+updatedDate: 2026-12-24
+status: proposed
+canonicalUrl: https://spheredesci.org/research/double-faraday-magnetic-shielding-resonator-metrology/
+relatedArticles:
+  - rf-galvanic-isolation-resonator-metrology
+  - seismic-vibration-isolation-resonator-metrology
+  - environment-replay-copper-sphere-relocation
+  - gas-loading-spherical-resonator-damping
+knowledge:
+  - vacuum-chambers
+  - metrology
+  - resonance
+citations:
+  - id: bucci2017
+    type: doi
+    doi: 10.1088/1748-0221/12/12/P12013
+    title: "The Faraday room of the CUORE experiment"
+    authors: C. Bucci, P. Carniti, L. Cassina, C. Gotti, A. Pelosi, G. Pessina, M. Turqueti, S. Zimmermann
+    year: 2017
+    url: https://doi.org/10.1088/1748-0221/12/12/P12013
+  - id: hobson2023
+    type: doi
+    doi: 10.1109/TIM.2023.3293540
+    title: "Benchtop Magnetic Shielding for Benchmarking Atomic Magnetometers"
+    authors: Peter J. Hobson, Niall Holmes, Prashant Patel, Ben Styles, James Chalmers, Chris Morley, Alister Davis, Michael Packer, Thomas X. Smith, Sintija Raudonyte, Darragh Holmes, Robert Harrison, David Woolger, Dominic Sims, Matthew J. Brookes, Richard Bowtell, Mark Fromhold
+    year: 2023
+    url: https://doi.org/10.1109/TIM.2023.3293540
+  - id: collings2025
+    type: doi
+    doi: 10.1088/1367-2630/ae0ea7
+    title: "Low-noise environment for probing fundamental symmetries"
+    authors: F. J. Collings, N. J. Fitch, R. A. Jenkins, J. M. Dyne, E. Wursten, M. T. Ziemba, X. S. Zheng, F. Castellini, J. Lim, B. E. Sauer, M. R. Tarbutt
+    year: 2025
+    url: https://doi.org/10.1088/1367-2630/ae0ea7
+  - id: ieee299-1
+    type: doi
+    doi: 10.1109/IEEESTD.2014.6712029
+    title: "IEEE Standard Method for Measuring the Shielding Effectiveness of Enclosures and Boxes Having all Dimensions between 0.1 m and 2 m"
+    authors: IEEE Electromagnetic Compatibility Society
+    year: 2014
+    url: https://doi.org/10.1109/IEEESTD.2014.6712029
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Why does Project S.P.H.E.R.E. propose a double-Faraday enclosure rather than a single conductive shield?"
+    answer: "A single Faraday shield attenuates radiated RF electric fields but remains susceptible to seam leakage, cable aperture coupling, and low-frequency magnetic penetration. The proposed nested architecture pairs an outer RF-shielded enclosure with an inner extremely-high-vacuum chamber and mu-metal magnetic shield to decouple high-frequency electromagnetic interference from quasi-static magnetic field gradients."
+  - question: "How can magnetic field gradients simulate a location-dependent resonant frequency shift?"
+    answer: "As an electrically conductive C10100 copper shell vibrates, relative motion through an ambient magnetic field induces eddy currents and dissipative Lorentz braking forces. If the ambient magnetic field differs between Station 1 and Station 2 across the 0.40 m relocation path, the resulting gradient in magnetic damping pulls the resonance frequency, producing an artifactual frequency residual."
+  - question: "Has SPHERE Research, LLC constructed or tested these shielding platforms?"
+    answer: "No. The project operates at readiness and proposal stage: no laboratory, platform, chamber, or sphere has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The enclosure specifications, magnetic gradient budgets, and qualification sequences described here are engineering proposals for public scrutiny and preregistration."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC operates strictly at readiness and proposal stage: no laboratory, platform, chamber, sphere, or instrument has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The registered [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj/overview)) describes an earlier sequential baseline. The confirmatory geometry was frozen on 2026-12-19 at 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, tested in twin identical planned controlled platforms. The breathing mode frequency is estimated near ~21 kHz for planning, but its exact value and isolation thresholds remain strictly qualification-gated. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+</ResearchNote>
+
+In precision mechanical metrology, isolating an acoustic resonator from electromagnetic disturbances requires addressing two fundamentally distinct phenomena: high-frequency electromagnetic radiation and quasi-static magnetic fields. When an experimental proposal investigates whether an acoustic resonator exhibits a location-associated frequency residual upon spatial relocation—as in [Protocol LOC-1](/protocol/)—the electromagnetic environment represents a dangerous source of systematic bias.
+
+The primary artifact in Protocol LOC-1 is a thin hollow sphere fabricated from C10100 oxygen-free electronic (OFE) copper. Copper is prized in acoustic metrology for its acoustic quality factor and machinability, but its exceptionally high electrical conductivity (roughly 5.96 x 10^7 S/m at room temperature, corresponding to 101% IACS) makes it acutely sensitive to magnetic fields. As the spherical shell vibrates, its conductive walls move through whatever ambient magnetic flux permeates the measurement volume. This relative motion induces eddy currents in the shell wall, creating opposing Lorentz forces that dissipate energy and pull the mechanical resonant frequency.
+
+If the ambient magnetic field exhibits a spatial gradient across the 0.40 m distance separating the measurement stations, relocating the sphere exposes it to different magnetic field strengths. The resulting differential [eddy-current damping](/glossary/eddy-current-damping/) shifts the observed eigenfrequency between Station 1 and Station 2. Without comprehensive electromagnetic attenuation, this classical physical artifact would directly mimic the hypothesized location-dependent residual.
+
+To eliminate this confounder, the planned apparatus relies on twin identical controlled platforms housing **double-Faraday extremely-high-vacuum (EHV) chambers** integrated with multi-layer high-permeability [magnetic shielding](/glossary/magnetic-shielding/).
+
+## The Physics of Eddy-Current Damping in Conductive Shells
+
+When a thin hollow copper sphere vibrates in its spherically symmetric breathing mode (~21 kHz estimate), its surface velocity `v(t)` produces radial expansion and contraction. In the presence of a static background magnetic field `B`, the moving charges within the conductor experience a Lorentz force:
+
+<Equation latex="\mathbf{F}_L = q (\mathbf{E} + \mathbf{v} \times \mathbf{B})" label="Lorentz force density" />
+
+Because the material possesses finite electrical conductivity `\sigma`, the induced electric field driving current density `\mathbf{J} = \sigma (\mathbf{v} \times \mathbf{B})` circulates within the shell wall. This circulating current produces volumetric Joule heating at a rate proportional to `J^2 / \sigma`. The dissipated power acts as an electromagnetic brake on the mechanical oscillation.
+
+The magnetic dissipation rate `\Gamma_mag` contributes directly to the total mechanical damping of the resonator:
+
+<Equation latex="\Gamma_{total} = \Gamma_{intrinsic} + \Gamma_{gas} + \Gamma_{mount} + \Gamma_{mag}" label="Additive damping partition" />
+
+Here, `\Gamma_intrinsic` represents thermoelastic and internal friction losses, `\Gamma_gas` accounts for [gas loading and acoustic radiation damping](/research/gas-loading-spherical-resonator-damping/), and `\Gamma_mount` reflects [mounting compliance dissipation](/research/mounting-compliance-spherical-resonator-metrology/). 
+
+The magnetic damping term scales quadratically with the local magnetic flux density `B_0`:
+
+<Equation latex="\Gamma_{mag} \propto \frac{\sigma \, B_0^2}{\rho}" label="Magnetic damping scaling" />
+
+where `\rho` is the mass density of copper (8,940 kg/m^3). 
+
+For a lightly damped mechanical resonator with natural angular frequency `\omega_0`, the observed resonant frequency `\omega_r` under viscous-type damping is pulled according to:
+
+<Equation latex="\omega_r = \omega_0 \sqrt{1 - \frac{1}{4 Q_{total}^2}}" label="Damped eigenfrequency pull" />
+
+Because the total quality factor `Q_total = \omega_0 / (2 \Gamma_total)` depends on the magnetic dissipation term, any change in ambient magnetic field `\Delta B` alters `\Gamma_mag`, producing a direct frequency shift `\Delta f / f_0`.
+
+<WarningBox title="Gradient-Induced False Contrast">
+Earth's ambient geomagnetic field is approximately 50 microteslas (50,000 nT). In a standard laboratory environment, unshielded structural steel beams, ion pump magnets, and translation stage motors can generate local magnetic field gradients exceeding 100 nT/cm. Across a 0.40 m relocation path, this corresponds to a field contrast of 4,000 nT. For an unshielded C10100 copper sphere, such a gradient can induce fractional frequency shifts on the order of parts per billion—precisely the sensitivity regime targeted by Protocol LOC-1.
+</WarningBox>
+
+## Limitations of Single-Layer Enclosures
+
+A conventional single-layer metal box or commercial vacuum chamber is insufficient to ensure magnetic and radio-frequency quietude for high-precision metrology:
+
+1. **Skin Depth and Low-Frequency Penetration:** The electromagnetic skin depth in copper at power-line frequency (60 Hz) is approximately 8.5 mm. A typical vacuum chamber wall (1.5 to 3.0 mm stainless steel) offers virtually zero attenuation against 60 Hz mains hum and quasi-static DC field fluctuations. Stainless steel 304 or 316 has low magnetic permeability (`\mu_r \approx 1.02`), allowing DC magnetic flux to pass unimpeded.
+2. **Aperture and Seam Degradation:** As demonstrated in the design of the CUORE experiment's Faraday room <Citation id="bucci2017" />, shielding effectiveness at radio frequencies is rarely limited by bulk material absorption. Instead, high-frequency attenuation is dominated by leakage through bolt seams, door gaskets, optical viewports, and electrical feedthroughs. A single shield compromised by multiple diagnostic penetrations easily loses 40 to 60 dB of its theoretical isolation.
+3. **Internal Field Gradients from Asymmetric Shielding:** Studies of ultra-low-noise environments for fundamental electron EDM searches <Citation id="collings2025" /> reveal that imperfectly joined magnetic shields create directional flux concentration. A single-layer shield with an asymmetric access port bends external flux lines into the chamber interior, establishing an artificial internal magnetic gradient.
+
+## The Double-Faraday Chamber Architecture
+
+To address both high-frequency radiated noise and low-frequency magnetic coupling, Protocol LOC-1 proposes a nested **double-Faraday chamber architecture** integrated into each planned controlled measurement platform:
+
+```
++---------------------------------------------------------------+
+| Outer Faraday Shield (Enclosure Level)                        |
+| - High-conductivity aluminum/copper seam-welded shell         |
+| - Attenuation: >80 dB from 10 kHz to 1 GHz (IEEE Std 299.1)   |
+| - Filtered utility feedthroughs & waveguide-beyond-cutoff     |
+|                                                               |
+|   +-------------------------------------------------------+   |
+|   | Intermediate Magnetic Shield (Mu-Metal Cryoperm)      |   |
+|   | - Dual-layer high-permeability annealed alloy         |   |
+|   | - Quasi-static DC attenuation factor >1,000           |   |
+|   | - Active 3-axis Helmholtz nulling coils               |   |
+|   |                                                       |   |
+|   |   +-----------------------------------------------+   |   |
+|   |   | Inner EHV Chamber (Vacuum Boundary)           |   |   |
+|   |   | - 316L electropolished stainless steel vessel |   |   |
+|   |   | - Pressure < 0.1 Pa (molecular regime)        |   |   |
+|   |   | - Single-point star ground reference          |   |   |
+|   |   | - Kinematic mount & 4 in Cu resonator         |   |   |
+|   |   +-----------------------------------------------+   |   |
+|   +-------------------------------------------------------+   |
++---------------------------------------------------------------+
+```
+
+### 1. Outer High-Conductivity RF Enclosure
+The outermost layer consists of a dedicated shielding enclosure fabricated from high-conductivity aluminum panels with continuous RF-gasketed seams. Its purpose is to reflect and absorb ambient radiated radio-frequency fields from local broadcast transmitters, cellular networks, laboratory switched-mode power supplies, and digital instrumentation clocks. Tested according to IEEE Std 299.1-2013 <Citation id="ieee299-1" />, this outer shield provides greater than 80 dB shielding effectiveness across the entire 10 kHz to 1 GHz spectrum. All mechanical drive rods and optical fibers enter via waveguides-beyond-cutoff.
+
+### 2. Intermediate Multi-Layer Mu-Metal Shield
+Nested within the RF enclosure is a multi-shell magnetic shield fabricated from high-permeability nickel-iron alloy (mu-metal, `\mu_r > 30,000` after hydrogen annealing). Drawing upon benchtop magnetic shielding architectures developed for precision atomic magnetometry <Citation id="hobson2023" />, the shield employs two concentric cylindrical shells with demagnetization (degaussing) coils wrapped along orthogonal axes. This passive assembly provides a low-frequency axial shielding factor exceeding `10^3`, reducing ambient 50 microtesla fields to less than 10 nanoteslas inside the working volume.
+
+### 3. Inner Extremely-High-Vacuum Chamber
+The innermost boundary is the 316L stainless-steel vacuum vessel, operating below 0.1 Pa to eliminate [gas loading and acoustic radiation](/research/gas-loading-spherical-resonator-damping/). Because all diagnostic excitation lines and instrumentation grounds terminate at this vessel, it serves as the single-point star ground for [RF galvanic isolation](/research/rf-galvanic-isolation-resonator-metrology/). Non-contact optical interrogation via [laser Doppler vibrometry](/research/laser-doppler-vibrometry-spherical-resonator-readout/) passes through an anti-reflective fused-silica window mounted in an extended conductive snout, preserving the Faraday boundary while eliminating mechanical and electrical contact.
+
+## Magnetic Gradient Budget across Relocation Stations
+
+In Protocol LOC-1, the critical experimental quantity is not merely the absolute field attenuation, but the spatial gradient difference between Station 1 (`x_1`) and Station 2 (`x_2`):
+
+<Equation latex="\Delta B = |B(x_2) - B(x_1)| \le \nabla B \cdot \Delta x" label="Spatial magnetic contrast" />
+
+To ensure that magnetic eddy-current damping contributes negligibly to the overall [measurement uncertainty budget](/research/uncertainty-budget-for-resonance/), the magnetic gradient must satisfy a strict GUM-compatible tolerance:
+
+<ProtocolBlock title="Pre-Confirmatory Magnetic Veto Threshold">
+1. **Residual Field Maximum:** Absolute magnetic flux density anywhere within the sphere transit path must not exceed `|B| < 5.0\text{ nT}` under static operating conditions.
+2. **Spatial Contrast Limit:** The differential magnetic field between Station 1 and Station 2 (separated by `\Delta x = 0.40\text{ m}`) must satisfy `\Delta B < 0.50\text{ nT}`.
+3. **Temporal Stability:** Dynamic magnetic field fluctuations during data acquisition windows must remain below `\delta B < 0.20\text{ nT}` peak-to-peak across the 0.01 Hz to 100 kHz frequency band.
+4. **Veto Criterion:** Any relocation cycle during which an auxiliary three-axis fluxgate magnetometer detects `\Delta B \ge 0.50\text{ nT}` or an active servo motor generates a transient magnetic spike exceeding 1.0 nT is automatically flagged and excluded prior to unblinding.
+</ProtocolBlock>
+
+## Experimental Qualification and Mapping Protocol
+
+Before introducing the confirmatory copper sphere artifact, each planned controlled platform must undergo rigorous electromagnetic qualification:
+
+### Phase 1: In-Situ Shielding Effectiveness Verification
+In accordance with IEEE Std 299.1-2013 procedures for small enclosures (0.1 m to 2 m) <Citation id="ieee299-1" />, transmitting and receiving loop antennas measure magnetic shielding effectiveness from 50 Hz to 100 kHz, while biconical and horn antennas evaluate electric and plane-wave shielding from 100 kHz to 18 GHz. Shielding effectiveness `SE` is verified to exceed 80 dB across all bands.
+
+### Phase 2: Degaussing and 3-Axis Fluxgate Mapping
+The mu-metal shields are degaussed using an automated low-frequency decaying sinusoidal current sequence (from 60 Hz down to 0.1 Hz) to erase remanent magnetization. A calibrated three-axis fluxgate magnetometer is mounted to the automated servo carriage and translated along the 0.40 m rail in 10 mm increments. The spatial field profile `B_x(x)`, `B_y(x)`, and `B_z(x)` is recorded to compute the complete magnetic gradient tensor.
+
+### Phase 3: Eddy-Current Damping Validation with Solid Sham Artifacts
+To empirically bound eddy-current dissipation, the apparatus evaluates a non-conductive, non-magnetic sham artifact (such as a solid fused silica sphere) under identical motor translation cycles. Because fused silica has zero electrical conductivity (`\sigma \approx 0`), it experiences zero eddy-current damping. Comparing ring-down times and frequency shifts between the copper resonator and the fused silica control isolates electromagnetic damping from mechanical contact stiffness and servo thermal transients.
+
+## Integration with the GUM Uncertainty Framework
+
+In the Guide to the Expression of Uncertainty in Measurement (GUM) error budget, the magnetic dissipation uncertainty component `u_mag(f)` enters as an additive Type B systematic contribution:
+
+<Equation latex="u_{mag}(f) = \left| \frac{\partial f}{\partial B} \right| \cdot u(\Delta B)" label="Magnetic uncertainty propagation" />
+
+With multi-layer mu-metal shielding and active gradient compensation maintaining `u(\Delta B) < 0.50\text{ nT}`, the resulting fractional frequency uncertainty is bounded well below `10^{-10}` (sub-0.1 ppb), rendering magnetic eddy-current artifacts negligible compared to thermal drift (~-2.1 Hz/K, requiring microkelvin temperature stability) and [seismic vibration coupling](/research/seismic-vibration-isolation-resonator-metrology/).
+
+## Pre-Launch Open-Science Governance
+
+Project S.P.H.E.R.E. operates under strict pre-launch governance:
+
+- **Proposal Stage:** The double-Faraday enclosure, multi-layer mu-metal shielding, and fluxgate veto protocols described in this article represent engineering designs and methodological plans. No physical platforms, shielding chambers, or vacuum chambers have been constructed, and $0 has been raised to date.
+- **Protocol Independence:** This instrumentation note explains the electromagnetic protection architecture planned for the twin controlled platforms detailed in [Whitepaper v2.3.1](/whitepaper/) <Citation id="whitepaper-v231" />; it does not amend the sealed [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj/overview)). Any modification to official acceptance criteria will be submitted as a formal LOC-1A amendment before confirmatory testing begins.
+- **Simulation Disclaimer:** The SPHEREVL virtual laboratory serves an educational role in visualizing acoustic modes and instrument geometry; its simulated outputs do not represent physical measurements or empirical validation.

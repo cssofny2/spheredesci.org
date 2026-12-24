@@ -122,8 +122,9 @@ export function lintPage(html, rel) {
       if (href.startsWith("//")) continue;
       const text = inner.replace(/<[^>]+>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
       const imgAlt = [...inner.matchAll(/<img\b[^>]*>/gi)].map((m) => (attr(m[0], "alt") || "").trim()).find(Boolean) || "";
-      if (!text && !imgAlt) {
-        errors.push(`${rel}: internal link to "${href}" has no anchor text or image alt text`);
+      const ariaLabel = (attr(`<a ${attrs}>`, "aria-label") || "").trim();
+      if (!text && !imgAlt && !ariaLabel) {
+        errors.push(`${rel}: internal link to "${href}" has no anchor text, image alt text, or aria-label`);
       }
     }
   }
