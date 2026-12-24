@@ -250,9 +250,8 @@ def build_newsletter():
     frag = lambda i: (ROOT / "data" / "newsletters" / f"{i['slug']}.html").read_text(encoding="utf-8")
     archive = "".join(f'<li><a href="/newsletter/{i["slug"]}/"><strong>Issue {i["number"]}: {esc(i["title"].split(": ", 1)[-1])}</strong></a>'
                       f'<span class="issue-date"><time datetime="{i["date"]}">{human(i["date"])}</time></span><p>{esc(i["summary"])}</p></li>' for i in issues)
-    sub = (f'<form class="review-form" id="subForm" action="https://formsubmit.co/{MAIL}" method="POST" aria-labelledby="sub-h">'
-           + _form_attrs("Newsletter SUBSCRIBE request", "/newsletter/?subscribed=1#subscribe",
-                         "Thanks. We received your request to subscribe to the Project S.P.H.E.R.E. newsletter. A copy of your request is below. You can opt out at any time at https://spheredesci.org/newsletter/#opt-out") +
+    sub = ('<form class="review-form" id="subForm" action="/api/forms" method="POST" data-form-type="newsletter-subscribe" aria-labelledby="sub-h">'
+           '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
            '<label>Email address<input type="email" name="email" autocomplete="email" required maxlength="200"></label>'
            '<label>Name (optional)<input type="text" name="name" autocomplete="name" maxlength="120"></label>'
            '<fieldset><legend>Topics (optional)</legend><label class="check"><input type="checkbox" name="topics" value="Research updates"> Research updates</label>'
@@ -260,9 +259,8 @@ def build_newsletter():
            '<label class="check"><input type="checkbox" name="topics" value="Funding and transparency"> Funding and transparency</label></fieldset>'
            '<label class="check"><input type="checkbox" name="consent" value="yes" required> I agree to receive the S.P.H.E.R.E. newsletter by email and understand I can opt out at any time.</label>'
            '<button class="review-btn" type="submit">Subscribe</button></form>')
-    unsub = (f'<form class="review-form" id="optForm" action="https://formsubmit.co/{MAIL}" method="POST" aria-labelledby="opt-h">'
-             + _form_attrs("Newsletter OPT-OUT request", "/newsletter/?optout=1#opt-out",
-                           "We received your request to stop receiving the Project S.P.H.E.R.E. newsletter. A copy of your request is below. If you did not make this request, reply to this message.") +
+    unsub = ('<form class="review-form" id="optForm" action="/api/forms" method="POST" data-form-type="newsletter-optout" aria-labelledby="opt-h">'
+             '<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">' +
              '<label>Email address to remove<input type="email" name="email" autocomplete="email" required maxlength="200"></label>'
              '<label>Reason (optional)<input type="text" name="reason" maxlength="300"></label>'
              '<button class="review-btn" type="submit">Opt out</button></form>')
@@ -280,12 +278,20 @@ def build_newsletter():
             f'<p>Enter the address you want removed. You can also email <a href="mailto:{MAIL}?subject=Newsletter%20opt-out">{MAIL}</a> with the subject &ldquo;Newsletter opt-out&rdquo;.</p>'
             + unsub +
             '<div class="note"><strong>How requests are handled today.</strong> The newsletter does not yet use an email-marketing platform. '
-            f'Subscribe and opt-out forms send an email to <a href="mailto:{MAIL}">{MAIL}</a> through FormSubmit, and a person processes them. '
+            'Subscribe and opt-out requests are stored by this site and a person processes them. '
             'There is no instant automatic unsubscribe link yet. Read the <a href="/privacy/#newsletter">privacy notice</a>.</div>')
     toc = [("latest", "Latest issue"), ("archive", "Archive"), ("subscribe", "Subscribe"), ("opt-out", "Opt out")]
-    script = ('<script>(function(){var p=new URLSearchParams(location.search),m={subscribed:"Thanks. Your subscription request was sent. A copy was emailed to you.",'
-              'optout:"Your opt-out request was sent. A copy was emailed to you."},s=document.getElementById("nl-status");'
-              'for(var k in m){if(p.get(k)==="1"){s.textContent=m[k];s.hidden=false;}}})();</script>')
+    script = ('<script>(function(){var s=document.getElementById("nl-status");'
+              'function show(t){s.textContent=t;s.hidden=false;s.scrollIntoView({block:"nearest"});}'
+              '["subForm","optForm"].forEach(function(id){var f=document.getElementById(id);if(!f)return;'
+              'f.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(f),topics=d.getAll("topics");'
+              'var payload={type:f.dataset.formType,email:d.get("email"),name:d.get("name")||"",reason:d.get("reason")||"",topics:topics,consent:d.get("consent")==="yes",_honey:d.get("_honey")||""};'
+              'var btn=f.querySelector("button[type=submit]");btn.disabled=true;'
+              'fetch("/api/forms",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(payload)})'
+              '.then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw new Error(j.error||"Failed");return j;});})'
+              '.then(function(){f.reset();show(id==="subForm"?"Thanks. Your subscription request was received.":"Your opt-out request was received.");})'
+              '.catch(function(err){show("Sending failed: "+err.message+" Please email contact@spheredesci.org instead.");})'
+              '.finally(function(){btn.disabled=false;});});});})();</script>')
     write("/newsletter/", page("/newsletter/", "Newsletter: subscribe, opt out, read issues",
         "Subscribe to or opt out of the Project S.P.H.E.R.E. email newsletter, read the latest issue, and browse the complete permanent issue archive.",
         "The newsletter, with every issue kept.",

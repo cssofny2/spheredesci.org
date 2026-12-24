@@ -405,6 +405,48 @@ async function analyticsDashboard(req, env) {
   });
 }
 
+// --- Public forms: stored in D1 (home review + newsletter) ---
+const FORM_TYPES = new Set(["review", "newsletter-subscribe", "newsletter-optout"]);
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export function validateForm(b) {
+  const type = String(b?.type || "");
+  if (!FORM_TYPES.has(type)) throw new HttpError(400, "Unknown form.");
+  if (cleanText(b._honey || b.website, 200)) throw new HttpError(400, "Submission rejected.");
+  const email = cleanText(b.email, 200).toLowerCase();
+  if (!EMAIL_RE.test(email)) throw new HttpError(400, "Enter a valid email address.");
+  const name = cleanText(b.name, 120);
+  const role = cleanText(b.role, 160);
+  const message = String(b.message ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, " ").trim().slice(0, 5000);
+  const reason = cleanText(b.reason, 300);
+  const topics = Array.isArray(b.topics) ? b.topics.map((t) => cleanText(t, 80)).filter(Boolean).slice(0, 10) : [];
+  if (type === "review" && (!name || !role || message.length < 10)) throw new HttpError(400, "Complete all fields with at least 10 characters in your message.");
+  if (type === "newsletter-subscribe" && b.consent !== true && b.consent !== "yes") throw new HttpError(400, "Consent is required to subscribe.");
+  return { type, email, name, role, message, reason, topics };
+}
+async function formSubmit(req, env) {
+  if (req.method !== "POST") return fail(405, "Method not allowed.");
+  if (!isSameOrigin(req.headers.get("origin"), req.url)) return fail(403, "Cross-site requests are not accepted.");
+  if (!(req.headers.get("content-type") || "").toLowerCase().includes("application/json")) return fail(415, "Send JSON.");
+  let body;
+  try { body = JSON.parse(await readLimitedText(req, 16384)); } catch (e) {
+    if (e instanceof HttpError) return fail(e.status, e.message);
+    return fail(400, "Invalid JSON.");
+  }
+  let f;
+  try { f = validateForm(body); } catch (e) { return fail(e.status || 400, e.message); }
+  const ip = await ipKey(req, env);
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS usage (day TEXT NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day,k))").run();
+  if (!(await bump(env, "form:" + ip, 20))) return fail(429, "Too many submissions from this network today.");
+  await env.DB.prepare(`CREATE TABLE IF NOT EXISTS form_submissions (
+    id TEXT PRIMARY KEY, type TEXT NOT NULL, name TEXT, email TEXT NOT NULL, role TEXT,
+    message TEXT, topics TEXT, reason TEXT, ip_hash TEXT, user_agent TEXT, created INTEGER NOT NULL)`).run();
+  const id = "f-" + randHex(8);
+  await env.DB.prepare("INSERT INTO form_submissions (id,type,name,email,role,message,topics,reason,ip_hash,user_agent,created) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(id, f.type, f.name, f.email, f.role, f.message, JSON.stringify(f.topics), f.reason, ip,
+      cleanText(req.headers.get("user-agent"), 200), Date.now()).run();
+  return json({ ok: true, id }, 201);
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -426,6 +468,12 @@ export default {
     if (cubeLoop) return cubeLoop;
     const brand = serveBrandAsset(url.pathname);
     if (brand) return brand;
+    if (url.pathname === "/api/forms") {
+      try { return await formSubmit(req, env); } catch (error) {
+        console.error(error && error.stack ? error.stack : error);
+        return fail(500, "Unable to store this submission. Please email contact@spheredesci.org.");
+      }
+    }
     if (url.pathname === "/api/analytics/event") {
       try {
         return await analyticsEvent(req, env);
