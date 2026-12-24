@@ -69,3 +69,29 @@
 # Temp2 exact-match template test — never index.
 /temp2/*
   X-Robots-Tag: noindex, nofollow
+
+# Long-lived media (images/video/posters change rarely; stale-while-revalidate
+# covers replacements). CSS/JS stay at 7 days above because they are unversioned.
+/assets/video/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/vl/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/diagrams/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/concept/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/understand/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/assets/hollow-copper-sphere/*
+  ! Cache-Control
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
