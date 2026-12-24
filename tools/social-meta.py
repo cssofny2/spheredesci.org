@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://spheredesci.org"
-DEFAULT_IMAGE = SITE + "/assets/brand/sphere-og-card-1200x630-navy.webp"
+DEFAULT_IMAGE = SITE + "/assets/brand/sphere-og-card-1200x630-navy.jpg"
 DEFAULT_ALT = "S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"
 SKIP_DIRS = {"node_modules", "data", "worker", "tools", "content", "migrations", "admin", "analytics", "docs", "temp2"}
 
