@@ -1,126 +1,1089 @@
 <!DOCTYPE html>
-<html lang="en">
+<!--
+  =============================================================================
+  S.P.H.E.R.E. — Reusable Static Site Template (v1.0)
+  Repository:  cssofny2/spheredesci.org (Cloudflare Workers + Assets)
+  Deploy path: test/template/v1/index.html  (inherits _headers X-Robots-Tag)
+  Protocol:    SPHERE-WP-001 v2.3.1 | Protocol LOC-1 | OSF osf.io/5b6mj
+  =============================================================================
+  HOW TO REUSE THIS TEMPLATE:
+    1. Copy this file to any static route directory (e.g. test/<slug>/index.html).
+       wrangler.jsonc serves static assets directly from "." with no build step.
+    2. Customize colors/spacing inside the :root Design Tokens block below.
+    3. Replace section copy inside clearly marked <!-- SECTION: ... --> blocks.
+    4. Keep zero external asset paths required for rendering (all emblems and
+       diagrams are embedded inline as data URIs or SVGs).
+    5. Content Guardrails:
+       - Cite SPHERE-WP-001 v2.3.1 specs (101.6 mm OD, ~21 kHz est., TOST +/- delta).
+       - Pre-results status: no claimed detections, $0 raised, Delaware for-profit LLC.
+       - Never display domain strings in visible copy (keep contact & lab links in href only).
+  =============================================================================
+-->
+<html lang="en" data-theme="anodized-glass">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.</title>
-<meta name="description" content="Does location change a copper sphere's resonant frequency? Explore Project S.P.H.E.R.E.'s pre-results Protocol LOC-1, whitepaper v2.3.1, and Virtual Lab.">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#05070a">
-<meta name="author" content="SPHERE Research, LLC">
-<link rel="canonical" href="https://spheredesci.org/">
-<link rel="alternate" hreflang="en" href="https://spheredesci.org/">
-<link rel="alternate" hreflang="x-default" href="https://spheredesci.org/">
-<link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Project S.P.H.E.R.E.">
-<meta property="og:title" content="Does every object contain its location? | Project S.P.H.E.R.E.">
-<meta property="og:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator.">
-<meta property="og:url" content="https://spheredesci.org/">
-<meta property="og:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Does every object contain its location? | Project S.P.H.E.R.E.">
-<meta name="twitter:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator.">
-<meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
-<meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
-<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-<link rel="preload" as="image" href="/assets/brand/sphere-cube-poster.webp">
-<style>
-@font-face{font-family:Inter;font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2")}
-:root{--bg:#05070a;--bg2:#0a101d;--panel:rgba(15,22,38,.78);--panel2:rgba(255,255,255,.045);--line:rgba(148,197,255,.18);--text:#f2f6fc;--muted:#b8c6da;--faint:#93a7c2;--cyan:#22f0d4;--blue:#60a5fa;--violet:#a78bfa;--copper:#e49b73;--radius:20px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,rgba(59,130,246,.22),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(34,240,212,.10),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
-a{color:var(--cyan)}a:hover{color:#8ff7e6}:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:.6rem 1rem;z-index:99}.skip:focus{left:1rem;top:1rem}
-.wrap{width:min(1180px,92%);margin-inline:auto}
-header.site{position:sticky;top:0;z-index:50;background:rgba(5,7,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:1.2rem;padding:.65rem 0}
-.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--text);font-weight:800;letter-spacing:.14em}
-.brand img{width:41px;height:44px;object-fit:contain;flex:0 0 auto}
-.brand small{display:block;letter-spacing:.02em;font-weight:500;color:var(--faint);font-size:.68rem}
-nav.pillars{margin-left:auto;display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap}
-nav.pillars a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.95rem}
-nav.pillars a:hover{color:#fff}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn-lab{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04121a!important;box-shadow:0 6px 28px rgba(34,240,212,.35)}
-.btn-ghost{border-color:var(--line);color:var(--text);background:var(--panel2)}
-.btn-copper{background:linear-gradient(90deg,#c86b3c,var(--copper));color:#1c0e05!important}
-details.mob{display:none;margin-left:auto}details.mob summary{cursor:pointer;font-weight:700;padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;list-style:none}
-details.mob .mob-links{display:flex;flex-direction:column;gap:.4rem;padding:.8rem 0}
-details.mob a{color:var(--muted);text-decoration:none;font-weight:600;padding:.35rem 0}
-.hero{padding:4.2rem 0 3rem}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center}
-.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin:0 0 1rem}
-h1{font-size:clamp(2.2rem,5.2vw,3.9rem);line-height:1.12;margin:0 0 1.2rem;letter-spacing:-.02em}
-h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.lede{font-size:1.16rem;color:var(--muted);max-width:42rem;margin:0 0 1.6rem}
-.lede strong{color:var(--text)}
-.cta-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:1.6rem}
-.truth{display:flex;gap:.55rem;flex-wrap:wrap}
-.chip{font-size:.83rem;font-weight:600;color:var(--muted);border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:.32rem .8rem}
-.chip b{color:var(--cyan)}
-.hero-media{margin:0;text-align:center}
-.hero-media video{width:min(440px,100%);aspect-ratio:1;border-radius:26px;border:1px solid rgba(34,240,212,.35);box-shadow:0 24px 70px rgba(34,240,212,.16),0 18px 50px rgba(0,0,0,.55);background:#000b26}
-.hero-media figcaption{color:var(--faint);font-size:.85rem;margin-top:.7rem}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3rem}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem}
-.stat .num{font-size:1.55rem;font-weight:800;line-height:1.15}
-.stat .lab{color:var(--faint);font-size:.86rem;margin-top:.25rem}
-section.block{padding:3.4rem 0}
-section.alt{background:rgba(255,255,255,.022);border-block:1px solid rgba(148,197,255,.10)}
-h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;margin:.2rem 0 .8rem;letter-spacing:-.015em}
-.sub{color:var(--muted);max-width:46rem;margin:0 0 2rem;font-size:1.05rem}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.55rem}
-.card h3{margin:0;font-size:1.18rem}
-.card p{margin:0;color:var(--muted)}
-.card .go{margin-top:auto;font-weight:700;text-decoration:none;padding-top:.6rem}
-.card.featured{border-color:rgba(34,240,212,.55);background:linear-gradient(160deg,rgba(34,240,212,.12),rgba(59,130,246,.10)),var(--panel);box-shadow:0 14px 44px rgba(34,240,212,.14)}
-.tag{font-family:"JetBrains Mono",monospace;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
-.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
-.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
-.step::before{counter-increment:step;content:"Step " counter(step);font-family:"JetBrains Mono",monospace;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-.step h3{margin:.5rem 0 .4rem;font-size:1.08rem}.step p{margin:0;color:var(--muted);font-size:.96rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center}
-.split img.diagram{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--line);background:#0a101d}
-ul.ticks{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.55rem;color:var(--muted)}
-ul.ticks li::before{content:"✓ ";color:var(--cyan);font-weight:800}
-table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-th,td{text-align:left;padding:.85rem 1.1rem;border-bottom:1px solid rgba(148,197,255,.12);vertical-align:top}
-th{color:var(--faint);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase}
-tr:last-child td{border-bottom:0}
-.note{color:var(--faint);font-size:.92rem}
-details.faq{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem 1.4rem;margin-bottom:.8rem}
-details.faq summary{cursor:pointer;font-weight:700;font-size:1.05rem}
-details.faq p{color:var(--muted);margin:.7rem 0 0}
-form.review{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:grid;gap:1rem}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-label{font-weight:600;font-size:.93rem;display:block;margin-bottom:.35rem}
-input,select,textarea{width:100%;padding:.75rem .9rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font:inherit}
-select option{color:#111}
-button.btn{cursor:pointer;font:inherit;justify-content:center}
-.sh-changelog{border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted)}.sh-changelog-inner{display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap}.sh-changelog p{margin:0}
-footer.site{border-top:1px solid var(--line);padding:3rem 0 2.2rem;background:rgba(0,0,0,.35)}
-.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
-footer h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:0 0 .8rem}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
-footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
-.foot-brand img{width:120px;height:auto}
-.legal{color:var(--faint);font-size:.88rem;margin-top:2.4rem;border-top:1px solid rgba(148,197,255,.12);padding-top:1.4rem}
-@media (max-width:980px){.hero-grid,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid3,.steps{grid-template-columns:repeat(2,1fr)}.foot-grid{grid-template-columns:1fr 1fr}nav.pillars{display:none}details.mob{display:block}}
-@media (max-width:600px){.grid3,.grid2,.steps,.form-row{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:2.6rem}.brand small{display:none}.brand{min-height:44px;gap:.55rem}.nav{gap:.7rem}details.mob summary{min-height:44px;display:flex;align-items:center}details.mob a{display:flex;align-items:center;min-height:44px;padding:.5rem 0}.foot-brand img{width:150px;max-width:60vw}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-</style>
-<script type="application/ld+json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://spheredesci.org/"><link rel="alternate" hreflang="en" href="https://spheredesci.org/"><link rel="alternate" hreflang="x-default" href="https://spheredesci.org/"><link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml" />
+  <link rel="preload" as="image" href="/assets/brand/sphere-cube-poster.webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <title>Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.</title>
+  <meta name="description" content="Does location change a copper sphere's resonant frequency? Explore Project S.P.H.E.R.E.'s pre-results Protocol LOC-1, whitepaper v2.3.1, and Virtual Lab.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+
+  <style>
+    /* =========================================================================
+       01. DESIGN TOKENS & THEME SYSTEM
+       Edit these custom properties to re-theme any page built from this file.
+       Default: "anodized-glass" (Midnight Navy, Teal, Ice Blue, Soft Violet).
+       ========================================================================= */
+    :root,
+    [data-theme="anodized-glass"] {
+      --bg-base: #04091a;
+      --bg-elevated: #081129;
+      --bg-alt: rgba(8, 17, 41, 0.62);
+      --panel-bg: rgba(10, 19, 44, 0.76);
+      --panel-border: rgba(148, 163, 184, 0.22);
+      --divider: rgba(71, 85, 105, 0.44);
+
+      --grad-start: #2dd4bf;   /* Teal */
+      --grad-mid: #60a5fa;     /* Ice Blue */
+      --grad-end: #e879f9;     /* Soft Violet */
+      --copper: #c86b3c;
+      --copper-light: #efb493;
+
+      --glow-a: rgba(45, 212, 191, 0.24);
+      --glow-b: rgba(232, 121, 249, 0.22);
+      --grid-line: rgba(96, 165, 250, 0.05);
+
+      --text-primary: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --text-faint: #8b9cb3;
+      --accent-1: #2dd4bf;
+      --accent-2: #e879f9;
+      --status-warn: #fcd34d;
+      --status-ok: #34d399;
+      --input-bg: rgba(4, 9, 26, 0.92);
+    }
+
+    [data-theme="aqua-violet"] {
+      --bg-base: #000b26;
+      --bg-elevated: #07132f;
+      --bg-alt: rgba(7, 19, 47, 0.58);
+      --panel-bg: rgba(7, 19, 47, 0.76);
+      --panel-border: rgba(59, 130, 246, 0.24);
+      --divider: rgba(30, 58, 138, 0.55);
+      --grad-start: #22f0d4;
+      --grad-mid: #3b82f6;
+      --grad-end: #8b4cf6;
+      --glow-a: rgba(34, 240, 212, 0.26);
+      --glow-b: rgba(139, 76, 246, 0.26);
+      --accent-1: #67f8e4;
+      --accent-2: #c4b5fd;
+    }
+
+    [data-theme="copper-cyan"] {
+      --bg-base: #05070a;
+      --bg-elevated: #0f141e;
+      --bg-alt: rgba(15, 20, 30, 0.64);
+      --panel-bg: rgba(15, 20, 30, 0.78);
+      --panel-border: rgba(200, 107, 60, 0.28);
+      --divider: rgba(51, 65, 85, 0.62);
+      --grad-start: #e49b73;
+      --grad-mid: #c86b3c;
+      --grad-end: #14b8a6;
+      --glow-a: rgba(228, 155, 115, 0.24);
+      --glow-b: rgba(20, 184, 166, 0.24);
+      --accent-1: #efb493;
+      --accent-2: #5eead4;
+    }
+
+    [data-theme="emerald"] {
+      --bg-base: #030d0c;
+      --bg-elevated: #061918;
+      --bg-alt: rgba(6, 25, 24, 0.60);
+      --panel-bg: rgba(6, 25, 24, 0.76);
+      --panel-border: rgba(16, 185, 129, 0.26);
+      --divider: rgba(17, 94, 89, 0.5);
+      --grad-start: #10b981;
+      --grad-mid: #22d3ee;
+      --grad-end: #2563eb;
+      --glow-a: rgba(16, 185, 129, 0.24);
+      --glow-b: rgba(37, 99, 235, 0.24);
+      --accent-1: #6ee7b7;
+      --accent-2: #93c5fd;
+    }
+
+    [data-theme="amber-violet"] {
+      --bg-base: #0a0514;
+      --bg-elevated: #180c2a;
+      --bg-alt: rgba(24, 12, 42, 0.60);
+      --panel-bg: rgba(24, 12, 42, 0.76);
+      --panel-border: rgba(245, 158, 11, 0.24);
+      --divider: rgba(107, 33, 168, 0.45);
+      --grad-start: #f59e0b;
+      --grad-mid: #f97316;
+      --grad-end: #9333ea;
+      --glow-a: rgba(245, 158, 11, 0.22);
+      --glow-b: rgba(147, 51, 234, 0.26);
+      --accent-1: #fcd34d;
+      --accent-2: #d8b4fe;
+    }
+
+    :root {
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+      --max-w: 1200px;
+      --nav-h: 68px;
+    }
+
+    /* =========================================================================
+       02. RESET & BASE LAYOUT
+       ========================================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-base);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text-body);
+      background-color: var(--bg-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      position: relative;
+      z-index: 2;
+      padding: 88px 0;
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .section--alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .section__head {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--panel-border);
+      background: var(--glow-a);
+      color: var(--accent-1);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow__dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--grad-start);
+      box-shadow: 0 0 8px var(--grad-start);
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .section__title {
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .section__desc {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, var(--grad-start) 0%, var(--grad-mid) 52%, var(--grad-end) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .mono { font-family: var(--font-mono); }
+    .copper { color: var(--copper-light); }
+    .accent-1 { color: var(--accent-1); }
+    .accent-2 { color: var(--accent-2); }
+    .warn { color: var(--status-warn); }
+    .ok { color: var(--status-ok); }
+
+    /* =========================================================================
+       03. AMBIENT BACKGROUND LAYERS
+       ========================================================================= */
+    #harmonic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.44;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, 140vw);
+      height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 38%, var(--glow-a), var(--glow-b) 56%, transparent 100%);
+      filter: blur(72px);
+      opacity: 0.34;
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    /* =========================================================================
+       04. GLASS SURFACES & BUTTONS
+       ========================================================================= */
+    .glass {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--panel-border);
+      border-radius: var(--radius-md);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      transition: border-color 0.25s ease, transform 0.25s ease, background 0.4s ease;
+    }
+
+    .glass--copper {
+      border-color: rgba(200, 107, 60, 0.36);
+      box-shadow: inset 0 1px 0 rgba(239, 180, 147, 0.09);
+    }
+
+    .glass--gradient {
+      position: relative;
+      border: 1px solid transparent;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(var(--panel-bg), var(--panel-bg)) padding-box,
+        linear-gradient(135deg, var(--grad-start), var(--grad-mid), var(--grad-end)) border-box;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 28px -16px var(--glow-a);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: filter 0.2s ease, transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn--primary {
+      background: linear-gradient(105deg, var(--grad-start) 0%, var(--grad-mid) 52%, var(--grad-end) 100%);
+      color: #030712;
+      box-shadow: 0 0 22px var(--glow-a), 0 6px 18px -6px var(--glow-b);
+    }
+
+    .btn--primary:hover { filter: brightness(1.08); }
+
+    .btn--ghost {
+      background: var(--panel-bg);
+      border-color: var(--panel-border);
+      color: var(--text-primary);
+    }
+
+    .btn--ghost:hover { border-color: rgba(248, 250, 252, 0.45); }
+
+    .btn--pill {
+      border-radius: var(--radius-pill);
+      padding: 8px 18px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(148, 163, 184, 0.48);
+      color: var(--text-primary);
+      background: transparent;
+    }
+
+    .btn--pill:hover {
+      border-color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* =========================================================================
+       05. SLIM ARCHITECTURAL HEADER
+       ========================================================================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(4, 9, 26, 0.88);
+      background: color-mix(in srgb, var(--bg-base) 80%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--divider);
+      transition: background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .site-header.is-scrolled {
+      background: rgba(4, 9, 26, 0.96);
+      background: color-mix(in srgb, var(--bg-base) 95%, transparent);
+      box-shadow: 0 10px 30px -16px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+
+    .brand__img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .brand__wordmark {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-body);
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--divider);
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .nav-drawer {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 49;
+      background: rgba(4, 9, 26, 0.97);
+      background: color-mix(in srgb, var(--bg-base) 97%, transparent);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider);
+      padding: 16px 24px 22px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-drawer.is-open { display: flex; }
+
+    .nav-drawer a {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-body);
+    }
+
+    .nav-drawer a:hover { background: rgba(255, 255, 255, 0.05); color: var(--text-primary); }
+
+    @media (min-width: 900px) {
+      .nav-links { display: flex; }
+      .nav-toggle { display: none; }
+      .nav-drawer.is-open { display: none; }
+    }
+
+    /* =========================================================================
+       06. HERO & METRICS STRIP
+       ========================================================================= */
+    .hero {
+      padding: calc(var(--nav-h) + 56px) 0 64px;
+      text-align: center;
+      min-height: 92vh;
+      min-height: 92dvh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero__emblem-wrap {
+      position: relative;
+      isolation: isolate;
+      width: clamp(168px, 22vw, 228px);
+      height: clamp(168px, 22vw, 228px);
+      /* Move the logo (and its background-sphere glow, ::before below, so
+         cube top stays aligned with sphere top) up about 2in / 192px.
+         --emblem-lift is the absolute lift, capped by viewport height so
+         the cube never slides under the fixed 68px header on shorter
+         screens; --emblem-gap keeps the full 192px of extra separation
+         above the wordmark even when the absolute lift is capped. */
+      --emblem-lift: clamp(40px, calc(46dvh - 524px), 192px);
+      --emblem-gap: 192px;
+      margin: calc(-1 * var(--emblem-lift)) auto calc(18px + var(--emblem-gap));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero__emblem-wrap {
+        /* Scaled-down lift/gap on mobile so the cube stays clear of the
+           header and the hero does not stretch excessively. */
+        --emblem-lift: clamp(28px, 6dvh, 48px);
+        --emblem-gap: 96px;
+      }
+    }
+
+    .hero__emblem-wrap::before {
+      content: "";
+      position: absolute;
+      /* Cube apex sits 2.25% below the 2048px logo frame top (46/2048px,
+         alpha>=50 measured); inset the background sphere glow by the same
+         amount so the top of the cube lines up with the top of the sphere. */
+      inset: 2.25%;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--glow-a), var(--glow-b) 60%, transparent 100%);
+      filter: blur(34px);
+      opacity: 0.68;
+      z-index: -1;
+    }
+
+    .hero__emblem {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 0 22px var(--glow-a)) drop-shadow(0 0 36px var(--glow-b));
+    }
+
+    /* High-res transparent twin-cube logo (2048px, 2026-12-22): contain,
+       transparent over the background sphere glow, no box/background. */
+    .hero__emblem--hd { object-fit: contain; }
+
+    .hero__wordmark {
+      font-size: clamp(2.65rem, 6.4vw, 4.5rem);
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: var(--text-primary);
+      line-height: 1.05;
+    }
+
+    .hero__acronym {
+      margin: 14px auto 0;
+      max-width: 820px;
+      font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+    }
+
+    .hero__lead {
+      max-width: 740px;
+      margin: 22px auto 0;
+      font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+      color: var(--text-body);
+      font-weight: 300;
+    }
+
+    .hero__status {
+      margin: 14px auto 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero__cta {
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .metrics-strip {
+      margin-top: 52px;
+      padding-top: 32px;
+      border-top: 1px solid var(--divider);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .metrics-strip { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .metric-card {
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .metric-card__value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-card__label {
+      margin-top: 6px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footnote {
+      margin-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-faint);
+      max-width: 860px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* =========================================================================
+       07. REUSABLE GRID & CARDS
+       ========================================================================= */
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .grid--2 { grid-template-columns: 1fr; }
+    .grid--3 { grid-template-columns: 1fr; }
+    .grid--6 { grid-template-columns: repeat(2, 1fr); }
+
+    @media (min-width: 768px) {
+      .grid--2 { grid-template-columns: repeat(2, 1fr); }
+      .grid--3 { grid-template-columns: repeat(3, 1fr); }
+      .grid--6 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1080px) {
+      .grid--6 { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .card {
+      min-width: 0;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid var(--panel-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-body);
+      white-space: nowrap;
+    }
+
+    .chip--accent { color: var(--accent-1); background: var(--glow-a); border-color: rgba(45, 212, 191, 0.35); }
+    .chip--violet { color: var(--accent-2); background: var(--glow-b); border-color: rgba(232, 121, 249, 0.35); }
+    .chip--copper { color: var(--copper-light); background: rgba(200, 107, 60, 0.14); border-color: rgba(200, 107, 60, 0.38); }
+
+    .card__title {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .card__text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       08. VESICA PISCIS DUAL-SPHERE INTERFERENCE SCHEMATIC
+       ========================================================================= */
+    .schematic-card {
+      min-width: 0;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 900px) {
+      .schematic-card { grid-template-columns: 1.05fr 0.95fr; }
+    }
+
+    .schematic-svg-wrap {
+      background: rgba(2, 6, 20, 0.72);
+      border: 1px solid var(--divider);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--divider);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab[aria-selected="true"] {
+      color: #030712;
+      background: linear-gradient(105deg, var(--grad-start), var(--grad-mid));
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       09. TABLES & SPEC ROWS
+       ========================================================================= */
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 32px;
+    }
+
+    @media (min-width: 720px) {
+      .kv-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider);
+      font-size: 0.88rem;
+    }
+
+    .kv-row__key { color: var(--text-muted); }
+    .kv-row__val { color: var(--text-primary); text-align: right; font-weight: 500; }
+
+    /* =========================================================================
+       10. VIRTUAL LAB & FORM
+       ========================================================================= */
+    .cta-banner {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 860px) {
+      .cta-banner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .form-row-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    label.field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--grad-start);
+      box-shadow: 0 0 0 2px var(--glow-a);
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      background: rgba(2, 6, 20, 0.56);
+      font-size: 0.82rem;
+      color: var(--text-body);
+    }
+
+    .error-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      background: rgba(136, 19, 55, 0.32);
+      color: #fecdd3;
+      font-size: 0.82rem;
+    }
+
+    .preview-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--panel-border);
+      background: rgba(2, 6, 20, 0.68);
+    }
+
+    .preview-box pre {
+      margin: 12px 0 16px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--divider);
+      background: rgba(4, 9, 26, 0.85);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* =========================================================================
+       11. FOOTER & THEME SWITCHER
+       ========================================================================= */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--divider);
+      padding: 44px 0 84px;
+      font-size: 0.82rem;
+      color: var(--text-faint);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .theme-switcher {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(4, 9, 26, 0.92);
+      background: color-mix(in srgb, var(--bg-base) 88%, rgba(255, 255, 255, 0.05));
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--panel-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+
+    .theme-switcher__label {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-body);
+      min-width: 96px;
+      text-align: right;
+    }
+
+    @media (min-width: 600px) { .theme-switcher__label { display: inline-block; } }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .swatch:hover { transform: scale(1.12); }
+    .swatch[aria-checked="true"] {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px #ffffff;
+    }
+
+    /* Audit fixes 2026-12-21: footer-records token aliases */
+    :root {
+      --ink: var(--text-primary);
+      --paper: var(--bg-base);
+      --line: var(--divider);
+      --muted: var(--text-muted);
+      --accent: var(--accent-1);
+    }
+    .hero__headline {
+      font-size: clamp(1.75rem, 3.6vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      max-width: 22ch;
+      margin: 0 auto;
+    }
+    @media (max-width: 599px) {
+      .site-footer { padding-bottom: 96px; }
+    }
+    @media (max-width: 480px) {
+      .schematic-card { padding: 16px; gap: 18px; }
+      .schematic-svg-wrap { padding: 10px; }
+      #vesicaSvg text { font-size: 15px; }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .js-animate .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    .js-animate .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      body, .glass, .bg-glow { transition: none; }
+    }
+
+    /* === Site navigation system (2026-12-21) === */
+    .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--bg-elevated);color:var(--text-primary);padding:10px 16px;border-radius:0 0 8px 0}
+    .skip-link:focus{left:0}
+    .nav-list{display:none;list-style:none;margin:0;padding:0;align-items:center;gap:4px}
+    .nav-item{position:static}
+    .nav-pillar{display:inline-flex;align-items:center;gap:5px;background:none;border:0;cursor:pointer;padding:10px 12px;font:inherit;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--text-body);border-radius:8px}
+    .nav-pillar:hover,.nav-pillar[aria-expanded="true"]{color:var(--text-primary);background:rgba(255,255,255,.06)}
+    .nav-pillar:focus-visible,.mega a:focus-visible,.drawer-pillar:focus-visible,.drawer-panel a:focus-visible,.foot-col a:focus-visible,.crumbs a:focus-visible{outline:2px solid var(--accent-1);outline-offset:2px}
+    .chev{transition:transform .2s ease}
+    .nav-pillar[aria-expanded="true"] .chev,.drawer-pillar[aria-expanded="true"] .chev{transform:rotate(180deg)}
+    .mega{display:none;position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--nav-h) - 6px);width:min(1020px,94vw);background:color-mix(in srgb,var(--bg-elevated) 97%,transparent);backdrop-filter:blur(18px);border:1px solid var(--divider);border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);padding:26px 30px;gap:34px;text-align:left}
+    .nav-item.is-open .mega{display:flex}
+    .mega-intro{flex:0 0 190px;border-right:1px solid var(--divider);padding-right:26px}
+    .mega-title{margin:0 0 8px;font-size:1.15rem;font-weight:800;color:var(--text-primary)}
+    .mega-blurb{margin:0 0 16px;font-size:.85rem;line-height:1.5;color:var(--text-muted)}
+    .mega-hub{font-size:.82rem;font-weight:700;color:var(--accent-1)}
+    .mega-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1}
+    .mega-head,.drawer-head{margin:0 0 10px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--text-faint)}
+    .mega-link{display:block;padding:6px 8px;margin:0 -8px;border-radius:8px}
+    .mega-link:hover{background:rgba(255,255,255,.06)}
+    .mega-label{display:block;font-size:.88rem;font-weight:600;color:var(--text-primary)}
+    .mega-desc{display:block;font-size:.76rem;line-height:1.4;color:var(--text-muted);margin-top:1px}
+    .nav-search{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9999px;border:1px solid var(--divider);color:var(--text-primary)}
+    .nav-search:hover{background:rgba(255,255,255,.06)}
+    .crumbs{position:relative;z-index:2;padding:calc(var(--nav-h) + 16px) 0 0;font-size:.8rem;color:var(--text-muted)}
+    .crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+    .crumbs a{color:var(--text-body)} .crumbs a:hover{color:var(--text-primary)}
+    .crumbs [aria-current]{color:var(--accent-1);font-weight:600}
+    .crumbs + main .hero{padding-top:34px}
+    .nav-drawer{max-height:calc(100dvh - var(--nav-h));overflow-y:auto}
+    .drawer-group{border-bottom:1px solid var(--divider)}
+    .drawer-pillar{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;cursor:pointer;padding:14px 6px;font:inherit;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text-primary)}
+    .drawer-panel{padding:2px 6px 16px}
+    .drawer-panel .drawer-head{margin-top:14px}
+    .nav-drawer .drawer-link{display:block;padding:8px 10px;font-size:.92rem;letter-spacing:0;text-transform:none;color:var(--text-body);border-radius:8px}
+    .nav-drawer .drawer-hub{display:block;padding:8px 10px;font-weight:700;color:var(--accent-1);text-transform:none;letter-spacing:0;font-size:.92rem}
+    .foot-sitemap{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:36px 0 8px;border-top:1px solid var(--divider);margin-top:28px;text-align:left}
+    .foot-col h3{margin:0 0 12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+    .foot-col h3 a{color:var(--text-primary)}
+    .foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+    .foot-col ul a{font-size:.85rem;color:var(--text-muted)} .foot-col ul a:hover{color:var(--text-primary)}
+    @media(min-width:1100px){.nav-list{display:flex}.nav-toggle{display:none}.nav-drawer.is-open{display:none}}
+    @media(min-width:640px){.foot-sitemap{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1024px){.foot-sitemap{grid-template-columns:repeat(6,1fr)}}
+    @media(prefers-reduced-motion:reduce){.chev{transition:none}.site-header{transition:none}}
+  </style>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
+  <meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Project S.P.H.E.R.E."><meta property="og:title" content="Does every object contain its location? | Project S.P.H.E.R.E."><meta property="og:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator."><meta property="og:url" content="https://spheredesci.org/"><meta property="og:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Does every object contain its location? | Project S.P.H.E.R.E."><meta name="twitter:description" content="A pre-results, open metrology experiment testing whether a copper sphere's resonant frequency depends on where it is. Try the Virtual Lab simulator."><meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp"><meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment"><script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://spheredesci.org/#website","url":"https://spheredesci.org/","name":"Project S.P.H.E.R.E.","alternateName":"Spatial Positioning Harmonic Empirical Resonance Experiment","description":"Open, pre-results metrology experiment testing whether a hollow copper sphere's resonant frequency depends on its location.","publisher":{"@id":"https://spheredesci.org/#organization"},"inLanguage":"en","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://spheredesci.org/search/?q={search_term_string}"},"query-input":"required name=search_term_string"}},
 {"@type":"WebPage","@id":"https://spheredesci.org/#webpage","url":"https://spheredesci.org/","name":"Does Location Affect Resonant Frequency? | Project S.P.H.E.R.E.","description":"Project S.P.H.E.R.E. asks whether location changes a hollow copper sphere's resonant frequency. Explore the pre-results Protocol LOC-1, whitepaper v2.3.1, and Virtual Lab simulator.","isPartOf":{"@id":"https://spheredesci.org/#website"},"about":{"@id":"https://spheredesci.org/#organization"},"inLanguage":"en","dateModified":"2026-12-22","primaryImageOfPage":{"@type":"ImageObject","url":"https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp","width":1200,"height":630}},
@@ -132,279 +1095,1008 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:#fff}
 {"@type":"Question","name":"Where are the protocol and whitepaper?","acceptedAnswer":{"@type":"Answer","text":"Whitepaper SPHERE-WP-001 v2.3.1 is archived at Zenodo DOI 10.5281/zenodo.25469288. The OSF project is osf.io/5b6mj and the Protocol LOC-1 preregistration is osf.io/pd3st. Draft amendment LOC-1A is staged, not filed."}},
 {"@type":"Question","name":"What is the Virtual Lab?","acceptedAnswer":{"@type":"Answer","text":"A free browser simulator at lab.spheredesci.org that walks through powering on, configuring twin spheres, calibration, and an ABBA measurement sequence using synthetic data, so anyone can see how the planned experiment would run."}}
 ]}]}
-</script>
-</head>
+</script></head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="/" aria-label="Project S.P.H.E.R.E. home">
-      <img src="/assets/brand/sphere-cube-transparent.svg" alt="" width="41" height="44">
-      <span>S.P.H.E.R.E.<small>SPHERE Research, LLC</small></span>
-    </a>
-    <nav class="pillars" aria-label="Primary">
-      <a href="/understand/">Understand</a>
-      <a href="/protocol/">Science</a>
-      <a href="/whitepaper/">Research</a>
-      <a href="/learn/">Learn</a>
-      <a href="/about/">Project</a>
-      <a class="btn btn-lab" href="https://lab.spheredesci.org/">Virtual Lab</a>
-    </nav>
-    <details class="mob">
-      <summary>Menu</summary>
-      <div class="mob-links">
-        <a href="/understand/">Understand</a>
-        <a href="/protocol/">Science — Protocol LOC-1</a>
-        <a href="/whitepaper/">Research — Whitepaper v2.3.1</a>
-        <a href="/learn/">Learn</a>
-        <a href="/about/">Project</a>
-        <a href="https://lab.spheredesci.org/">Virtual Lab simulator</a>
-        <a href="/faq/">FAQ</a>
-        <a href="/search/">Search</a>
-      </div>
-    </details>
-  </div>
-</header>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Ambient Harmonic Lattice Background -->
+  <canvas id="harmonic-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-<main id="main">
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
+  <!-- =========================================================================
+       SECTION: SLIM ARCHITECTURAL HEADER
+       Brand spec links: OVERVIEW | TECHNOLOGY | RESEARCH | LABS | ACCESS | PORTAL
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <a href="/" class="brand" aria-label="S.P.H.E.R.E. home">
+        <img class="brand__img" src="/assets/brand/sphere-cube-transparent-192.svg" alt="S.P.H.E.R.E. twin wireframe spheres in a transparent glass cube" width="37" height="40">
+        <span class="brand__wordmark">S.P.H.E.R.E.</span>
+      </a>
+
+      <nav aria-label="Primary navigation"><ul class="nav-list"><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-0">Understand<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-0" role="region" aria-label="Understand menu">
+            <div class="mega-intro"><p class="mega-title">Understand</p><p class="mega-blurb">The idea in plain language</p><a class="mega-hub" href="/understand/">Go to Understand overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">Start here</p><a class="mega-link" href="/understand/"><span class="mega-label">Overview</span><span class="mega-desc">The whole project on one page</span></a><a class="mega-link" href="/understand/the-idea/"><span class="mega-label">The idea</span><span class="mega-desc">Does location change resonance?</span></a><a class="mega-link" href="/understand/the-experiment/"><span class="mega-label">The experiment</span><span class="mega-desc">Twin platforms, swap and swap back</span></a><a class="mega-link" href="/understand/the-science/"><span class="mega-label">The science</span><span class="mega-desc">What physics expects — and why test</span></a></div><div class="mega-col"><p class="mega-head">How it works</p><a class="mega-link" href="/understand/the-technology/"><span class="mega-label">The technology</span><span class="mega-desc">Copper sphere, vacuum, laser readout</span></a><a class="mega-link" href="/understand/how-we-will-know/"><span class="mega-label">How we will know</span><span class="mega-desc">Decision rules set in advance</span></a><a class="mega-link" href="/understand/the-safeguards/"><span class="mega-label">The safeguards</span><span class="mega-desc">Blinding, shams, confound controls</span></a><a class="mega-link" href="/understand/the-name/"><span class="mega-label">The name</span><span class="mega-desc">What S.P.H.E.R.E. stands for</span></a></div><div class="mega-col"><p class="mega-head">Status &amp; answers</p><a class="mega-link" href="/understand/status-and-roadmap/"><span class="mega-label">Status &amp; roadmap</span><span class="mega-desc">Pre-results: what stage we are at</span></a><a class="mega-link" href="/understand/the-money/"><span class="mega-label">The money</span><span class="mega-desc">Costs explained, $0 raised</span></a><a class="mega-link" href="/understand/faq-and-glossary/"><span class="mega-label">FAQ &amp; glossary</span><span class="mega-desc">Plain-language answers</span></a><a class="mega-link" href="/faq/"><span class="mega-label">All FAQs</span><span class="mega-desc">Honest answers, full list</span></a></div></div>
+          </div>
+        </li><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-1">Science<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-1" role="region" aria-label="Science menu">
+            <div class="mega-intro"><p class="mega-title">Science</p><p class="mega-blurb">Protocol, whitepaper, review</p><a class="mega-hub" href="/protocol/">Go to Science overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">Protocol LOC-1</p><a class="mega-link" href="/protocol/"><span class="mega-label">Protocol overview</span><span class="mega-desc">The registered study design</span></a><a class="mega-link" href="/protocol/synchronized-four-object-frequency-measurement/"><span class="mega-label">Synchronized measurement</span><span class="mega-desc">Four-object frequency protocol</span></a><a class="mega-link" href="/charter/"><span class="mega-label">Research charter</span><span class="mega-desc">Rules the project binds itself to</span></a><a class="mega-link" href="/transparency/"><span class="mega-label">Transparency</span><span class="mega-desc">Budget and openness commitments</span></a></div><div class="mega-col"><p class="mega-head">Whitepaper</p><a class="mega-link" href="/whitepaper/"><span class="mega-label">Whitepaper v2.3.1</span><span class="mega-desc">SPHERE-WP-001, current version</span></a><a class="mega-link" href="https://osf.io/5b6mj/overview" target="_blank" rel="noopener noreferrer"><span class="mega-label">OSF record</span><span class="mega-desc">Preregistration on OSF ↗</span></a><a class="mega-link" href="https://doi.org/10.5281/zenodo.25469288" target="_blank" rel="noopener noreferrer"><span class="mega-label">Zenodo archive</span><span class="mega-desc">Archived DOI version ↗</span></a></div><div class="mega-col"><p class="mega-head">Review</p><a class="mega-link" href="/research/independent-reviewer-brief/"><span class="mega-label">For reviewers</span><span class="mega-desc">Independent reviewer brief</span></a><a class="mega-link" href="/community/experiment-design-review/"><span class="mega-label">Experiment design review</span><span class="mega-desc">Community critique channel</span></a><a class="mega-link" href="/collaborate/"><span class="mega-label">Collaborate or review</span><span class="mega-desc">Ways to help or challenge</span></a></div></div>
+          </div>
+        </li><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-2">Research<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-2" role="region" aria-label="Research menu">
+            <div class="mega-intro"><p class="mega-title">Research</p><p class="mega-blurb">Journal, library, categories</p><a class="mega-hub" href="/research/">Go to Research overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">Browse</p><a class="mega-link" href="/research/"><span class="mega-label">Research journal</span><span class="mega-desc">Latest articles</span></a><a class="mega-link" href="/research/library/"><span class="mega-label">Research library</span><span class="mega-desc">Curated reading</span></a><a class="mega-link" href="/research/archive/"><span class="mega-label">Archive</span><span class="mega-desc">Everything, chronologically</span></a><a class="mega-link" href="/search/"><span class="mega-label">Search archive</span><span class="mega-desc">Find any article or term</span></a></div><div class="mega-col"><p class="mega-head">Featured</p><a class="mega-link" href="/research/spherical-shell-modal-survey-breathing-mode/"><span class="mega-label">Modal survey: breathing mode</span><span class="mega-desc">Spherical-shell mode survey</span></a><a class="mega-link" href="/research/resonant-frequency-location-dependence/"><span class="mega-label">Location dependence</span><span class="mega-desc">The core question, examined</span></a><a class="mega-link" href="/research/preregistration-null-results/"><span class="mega-label">Preregistration &amp; nulls</span><span class="mega-desc">Why a null still counts</span></a><a class="mega-link" href="/research/temperature-coefficient-copper-sphere-resonance/"><span class="mega-label">Temperature coefficient</span><span class="mega-desc">Thermal drift, quantified</span></a></div><div class="mega-col"><p class="mega-head">Categories</p><a class="mega-link" href="/research/category/experimental-protocols/"><span class="mega-label">Experimental protocols</span></a><a class="mega-link" href="/research/category/instrumentation/"><span class="mega-label">Instrumentation</span></a><a class="mega-link" href="/research/category/measurement-methods/"><span class="mega-label">Measurement methods</span></a><a class="mega-link" href="/research/category/metrology/"><span class="mega-label">Metrology</span></a><a class="mega-link" href="/research/category/uncertainty/"><span class="mega-label">Uncertainty</span></a><a class="mega-link" href="/research/"><span class="mega-label">All categories</span><span class="mega-desc">11 topic categories</span></a></div></div>
+          </div>
+        </li><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-3">Learn<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-3" role="region" aria-label="Learn menu">
+            <div class="mega-intro"><p class="mega-title">Learn</p><p class="mega-blurb">Explainers, knowledge, glossary</p><a class="mega-hub" href="/learn/">Go to Learn overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">Explainers</p><a class="mega-link" href="/learn/"><span class="mega-label">All explainers</span><span class="mega-desc">Plain-language library</span></a><a class="mega-link" href="/learn/what-is-resonant-frequency/"><span class="mega-label">What is resonant frequency?</span></a><a class="mega-link" href="/learn/vibration-modes-of-a-sphere/"><span class="mega-label">Vibration modes of a sphere</span></a><a class="mega-link" href="/learn/how-to-measure-resonant-frequency-of-a-sphere/"><span class="mega-label">Measuring a sphere&#x27;s resonance</span></a><a class="mega-link" href="/learn/laser-doppler-vibrometry-basics/"><span class="mega-label">Laser Doppler vibrometry</span></a></div><div class="mega-col"><p class="mega-head">Concepts</p><a class="mega-link" href="/knowledge/"><span class="mega-label">Knowledge base</span><span class="mega-desc">Topic hubs</span></a><a class="mega-link" href="/knowledge/resonance/"><span class="mega-label">Resonance</span></a><a class="mega-link" href="/knowledge/metrology/"><span class="mega-label">Metrology</span></a><a class="mega-link" href="/knowledge/vacuum-chambers/"><span class="mega-label">Vacuum chambers</span></a><a class="mega-link" href="/knowledge/atomic-clocks/"><span class="mega-label">Atomic clocks</span></a><a class="mega-link" href="/video/locational-variable/"><span class="mega-label">Video: locational variable</span><span class="mega-desc">Watch the concept</span></a></div><div class="mega-col"><p class="mega-head">Reference</p><a class="mega-link" href="/glossary/"><span class="mega-label">Glossary</span><span class="mega-desc">50+ defined terms</span></a><a class="mega-link" href="/glossary/loc-1/"><span class="mega-label">LOC-1</span></a><a class="mega-link" href="/glossary/modal-survey/"><span class="mega-label">Modal survey</span></a><a class="mega-link" href="/glossary/preregistration/"><span class="mega-label">Preregistration</span></a><a class="mega-link" href="/glossary/sham-control/"><span class="mega-label">Sham control</span></a><a class="mega-link" href="/glossary/uncertainty-budget/"><span class="mega-label">Uncertainty budget</span></a></div></div>
+          </div>
+        </li><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-4">Lab<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-4" role="region" aria-label="Lab menu">
+            <div class="mega-intro"><p class="mega-title">Lab</p><p class="mega-blurb">Virtual lab & hardware resources</p><a class="mega-hub" href="/vl/">Go to Lab overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">Virtual Lab</p><a class="mega-link" href="/vl/"><span class="mega-label">Visual Lab (SPHEREVL)</span><span class="mega-desc">Guided synthetic simulator</span></a><a class="mega-link" href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer"><span class="mega-label">Launch Virtual Lab</span><span class="mega-desc">Interactive lab ↗</span></a></div><div class="mega-col"><p class="mega-head">Resources</p><a class="mega-link" href="/resources/"><span class="mega-label">Resources &amp; hardware</span><span class="mega-desc">Planned apparatus, documented</span></a><a class="mega-link" href="/resources/equipment/"><span class="mega-label">Equipment</span></a><a class="mega-link" href="/resources/hollow-copper-sphere/"><span class="mega-label">Hollow copper sphere</span><span class="mega-desc">101.6 mm OD, 1.5875 mm wall</span></a><a class="mega-link" href="/resources/synchronized-resonance-measurement-hardware/"><span class="mega-label">Synchronized hardware</span></a><a class="mega-link" href="/resources/rf-isolation-and-telemetry/"><span class="mega-label">RF isolation &amp; telemetry</span></a></div></div>
+          </div>
+        </li><li class="nav-item">
+          <button type="button" class="nav-pillar" aria-expanded="false" aria-haspopup="true" aria-controls="mega-5">Project<svg class="chev" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="mega" id="mega-5" role="region" aria-label="Project menu">
+            <div class="mega-intro"><p class="mega-title">Project</p><p class="mega-blurb">About, updates, community</p><a class="mega-hub" href="/about/">Go to Project overview &rarr;</a></div>
+            <div class="mega-cols"><div class="mega-col"><p class="mega-head">About</p><a class="mega-link" href="/about/"><span class="mega-label">About S.P.H.E.R.E.</span><span class="mega-desc">SPHERE Research, LLC</span></a><a class="mega-link" href="/updates/"><span class="mega-label">Project updates</span><span class="mega-desc">Roadmap &amp; current stage</span></a><a class="mega-link" href="/changelog/"><span class="mega-label">Site changelog</span><span class="mega-desc">Full release history</span></a><a class="mega-link" href="/links/"><span class="mega-label">Links &amp; profiles</span><span class="mega-desc">Official profiles</span></a></div><div class="mega-col"><p class="mega-head">Community</p><a class="mega-link" href="/collaborate/"><span class="mega-label">Collaborate</span></a><a class="mega-link" href="/newsletter/"><span class="mega-label">Newsletter</span></a><a class="mega-link" href="/calendar/"><span class="mega-label">Calendar</span></a><a class="mega-link" href="/directory/"><span class="mega-label">Directory</span></a><a class="mega-link" href="/careers/"><span class="mega-label">Careers</span></a></div><div class="mega-col"><p class="mega-head">Contact &amp; legal</p><a class="mega-link" href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Inquiry"><span class="mega-label">Email research team</span></a><a class="mega-link" href="/privacy/"><span class="mega-label">Privacy notice</span></a><a class="mega-link" href="https://github.com/cssofny2/spheredesci.org" target="_blank" rel="noopener noreferrer"><span class="mega-label">GitHub repository</span><span class="mega-desc">Open source ↗</span></a></div></div>
+          </div>
+        </li></ul></nav>
+
+      <div class="nav-actions">
+        <a class="nav-search" href="/search/" aria-label="Search the site"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+        <a href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer" class="btn btn--pill">
+          Virtual Lab
+        </a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-drawer" id="navDrawer" aria-label="Site navigation"><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-0">Understand<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-0" hidden><a class="drawer-hub" href="/understand/">Understand overview &rarr;</a><p class="drawer-head">Start here</p><a class="drawer-link" href="/understand/">Overview</a><a class="drawer-link" href="/understand/the-idea/">The idea</a><a class="drawer-link" href="/understand/the-experiment/">The experiment</a><a class="drawer-link" href="/understand/the-science/">The science</a><p class="drawer-head">How it works</p><a class="drawer-link" href="/understand/the-technology/">The technology</a><a class="drawer-link" href="/understand/how-we-will-know/">How we will know</a><a class="drawer-link" href="/understand/the-safeguards/">The safeguards</a><a class="drawer-link" href="/understand/the-name/">The name</a><p class="drawer-head">Status &amp; answers</p><a class="drawer-link" href="/understand/status-and-roadmap/">Status &amp; roadmap</a><a class="drawer-link" href="/understand/the-money/">The money</a><a class="drawer-link" href="/understand/faq-and-glossary/">FAQ &amp; glossary</a><a class="drawer-link" href="/faq/">All FAQs</a></div>
+    </div><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-1">Science<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-1" hidden><a class="drawer-hub" href="/protocol/">Science overview &rarr;</a><p class="drawer-head">Protocol LOC-1</p><a class="drawer-link" href="/protocol/">Protocol overview</a><a class="drawer-link" href="/protocol/synchronized-four-object-frequency-measurement/">Synchronized measurement</a><a class="drawer-link" href="/charter/">Research charter</a><a class="drawer-link" href="/transparency/">Transparency</a><p class="drawer-head">Whitepaper</p><a class="drawer-link" href="/whitepaper/">Whitepaper v2.3.1</a><a class="drawer-link" href="https://osf.io/5b6mj/overview" target=_blank rel=noopener>OSF record</a><a class="drawer-link" href="https://doi.org/10.5281/zenodo.25469288" target=_blank rel=noopener>Zenodo archive</a><p class="drawer-head">Review</p><a class="drawer-link" href="/research/independent-reviewer-brief/">For reviewers</a><a class="drawer-link" href="/community/experiment-design-review/">Experiment design review</a><a class="drawer-link" href="/collaborate/">Collaborate or review</a></div>
+    </div><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-2">Research<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-2" hidden><a class="drawer-hub" href="/research/">Research overview &rarr;</a><p class="drawer-head">Browse</p><a class="drawer-link" href="/research/">Research journal</a><a class="drawer-link" href="/research/library/">Research library</a><a class="drawer-link" href="/research/archive/">Archive</a><a class="drawer-link" href="/search/">Search archive</a><p class="drawer-head">Featured</p><a class="drawer-link" href="/research/spherical-shell-modal-survey-breathing-mode/">Modal survey: breathing mode</a><a class="drawer-link" href="/research/resonant-frequency-location-dependence/">Location dependence</a><a class="drawer-link" href="/research/preregistration-null-results/">Preregistration &amp; nulls</a><a class="drawer-link" href="/research/temperature-coefficient-copper-sphere-resonance/">Temperature coefficient</a><p class="drawer-head">Categories</p><a class="drawer-link" href="/research/category/experimental-protocols/">Experimental protocols</a><a class="drawer-link" href="/research/category/instrumentation/">Instrumentation</a><a class="drawer-link" href="/research/category/measurement-methods/">Measurement methods</a><a class="drawer-link" href="/research/category/metrology/">Metrology</a><a class="drawer-link" href="/research/category/uncertainty/">Uncertainty</a><a class="drawer-link" href="/research/">All categories</a></div>
+    </div><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-3">Learn<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-3" hidden><a class="drawer-hub" href="/learn/">Learn overview &rarr;</a><p class="drawer-head">Explainers</p><a class="drawer-link" href="/learn/">All explainers</a><a class="drawer-link" href="/learn/what-is-resonant-frequency/">What is resonant frequency?</a><a class="drawer-link" href="/learn/vibration-modes-of-a-sphere/">Vibration modes of a sphere</a><a class="drawer-link" href="/learn/how-to-measure-resonant-frequency-of-a-sphere/">Measuring a sphere&#x27;s resonance</a><a class="drawer-link" href="/learn/laser-doppler-vibrometry-basics/">Laser Doppler vibrometry</a><p class="drawer-head">Concepts</p><a class="drawer-link" href="/knowledge/">Knowledge base</a><a class="drawer-link" href="/knowledge/resonance/">Resonance</a><a class="drawer-link" href="/knowledge/metrology/">Metrology</a><a class="drawer-link" href="/knowledge/vacuum-chambers/">Vacuum chambers</a><a class="drawer-link" href="/knowledge/atomic-clocks/">Atomic clocks</a><a class="drawer-link" href="/video/locational-variable/">Video: locational variable</a><p class="drawer-head">Reference</p><a class="drawer-link" href="/glossary/">Glossary</a><a class="drawer-link" href="/glossary/loc-1/">LOC-1</a><a class="drawer-link" href="/glossary/modal-survey/">Modal survey</a><a class="drawer-link" href="/glossary/preregistration/">Preregistration</a><a class="drawer-link" href="/glossary/sham-control/">Sham control</a><a class="drawer-link" href="/glossary/uncertainty-budget/">Uncertainty budget</a></div>
+    </div><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-4">Lab<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-4" hidden><a class="drawer-hub" href="/vl/">Lab overview &rarr;</a><p class="drawer-head">Virtual Lab</p><a class="drawer-link" href="/vl/">Visual Lab (SPHEREVL)</a><a class="drawer-link" href="https://lab.spheredesci.org" target=_blank rel=noopener>Launch Virtual Lab</a><p class="drawer-head">Resources</p><a class="drawer-link" href="/resources/">Resources &amp; hardware</a><a class="drawer-link" href="/resources/equipment/">Equipment</a><a class="drawer-link" href="/resources/hollow-copper-sphere/">Hollow copper sphere</a><a class="drawer-link" href="/resources/synchronized-resonance-measurement-hardware/">Synchronized hardware</a><a class="drawer-link" href="/resources/rf-isolation-and-telemetry/">RF isolation &amp; telemetry</a></div>
+    </div><div class="drawer-group">
+      <button type="button" class="drawer-pillar" aria-expanded="false" aria-controls="drawer-5">Project<svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="drawer-panel" id="drawer-5" hidden><a class="drawer-hub" href="/about/">Project overview &rarr;</a><p class="drawer-head">About</p><a class="drawer-link" href="/about/">About S.P.H.E.R.E.</a><a class="drawer-link" href="/updates/">Project updates</a><a class="drawer-link" href="/changelog/">Site changelog</a><a class="drawer-link" href="/links/">Links &amp; profiles</a><p class="drawer-head">Community</p><a class="drawer-link" href="/collaborate/">Collaborate</a><a class="drawer-link" href="/newsletter/">Newsletter</a><a class="drawer-link" href="/calendar/">Calendar</a><a class="drawer-link" href="/directory/">Directory</a><a class="drawer-link" href="/careers/">Careers</a><p class="drawer-head">Contact &amp; legal</p><a class="drawer-link" href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Inquiry">Email research team</a><a class="drawer-link" href="/privacy/">Privacy notice</a><a class="drawer-link" href="https://github.com/cssofny2/spheredesci.org" target=_blank rel=noopener>GitHub repository</a></div>
+    </div></nav>
+
+  <div class="container crumbs"><nav aria-label="Breadcrumb"><ol>
+      <li><a href="/">Home</a></li><li aria-hidden="true">/</li>
+      <li><a href="/understand/">Understand</a></li><li aria-hidden="true">/</li>
+      <li aria-current="page">Template preview</li>
+    </ol></nav></div>
+  <main id="main-content">
+    <!-- =======================================================================
+         SECTION: HERO & KEY METRICS STRIP
+         ======================================================================= -->
+    <section id="overview" class="hero section">
+      <div class="container">
+        <div class="hero__emblem-wrap reveal">
+          <img class="hero__emblem hero__emblem--hd" src="/assets/brand/sphere-cube-transparent-hd.svg" alt="S.P.H.E.R.E. twin wireframe spheres in a transparent glass cube" width="228" height="228" fetchpriority="high">
+        </div>
+
+        <h1 class="hero__wordmark reveal">S.P.H.E.R.E.</h1>
+        <p class="hero__acronym reveal">
+          <span class="gradient-text">Spatial Positioning Harmonic Empirical Resonance Experiment</span>
+        </p>
+
+        <div style="margin-top:18px;" class="reveal">
+          <span class="eyebrow">
+            <span class="eyebrow__dot"></span>
+            SPHERE-WP-001 v2.3.1 &middot; Protocol LOC-1 &middot; Static Template v2 (Debugged)
+          </span>
+        </div>
+
+        <p class="hero__lead reveal">
+          <strong>SPHERE Research, LLC</strong> is designing <strong>Protocol LOC-1</strong>: an open-source, preregistered metrology study testing whether a <span class="copper">101.6 mm (4 in) hollow C10100 OFE copper sphere</span> exhibits a measurable, non-artifact log-frequency contrast (&Delta;f, in ppb) between positions A and B near its estimated <strong>~21 kHz breathing mode</strong> and low-kHz flexural modes.
+        </p>
+
+        <p class="hero__status reveal">
+          Status: <span class="warn">Pre-results &amp; Gate G1 independent review.</span> No measurements exist; $0 raised to date.
+        </p>
+
+        <div class="hero__cta reveal">
+          <a href="#access" class="btn btn--primary">Request Protocol Review &rarr;</a>
+          <a href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Launch Virtual Lab &nearr;</a>
+          <a href="#technology" class="btn btn--ghost">Inspect Architecture</a>
+        </div>
+
+        <!-- Key Metrics Strip (Reusable 4-column card row) -->
+        <div class="metrics-strip reveal">
+          <div class="glass glass--copper metric-card">
+            <div class="metric-card__value copper">101.6 mm</div>
+            <div class="metric-card__label">4 in C10100 OFE &middot; ~446 g</div>
+          </div>
+          <div class="glass metric-card">
+            <div class="metric-card__value accent-1">~21 kHz</div>
+            <div class="metric-card__label">Breathing Mode (Est.*)</div>
+          </div>
+          <div class="glass metric-card">
+            <div class="metric-card__value accent-2">TOST &plusmn;&delta;</div>
+            <div class="metric-card__label">Bounded-Null &middot; 34-Term GUM</div>
+          </div>
+          <div class="glass metric-card">
+            <div class="metric-card__value">$0 Raised</div>
+            <div class="metric-card__label">Delaware For-Profit LLC</div>
+          </div>
+        </div>
+        <p class="footnote reveal">
+          *Frozen 2026-12-19 shell geometry (pending Draft Amendment LOC-1A filing on osf.io/5b6mj); target mode pending FEM &amp; modal survey.
+        </p>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION: TECHNOLOGY & VESICA PISCIS DUAL-SPHERE SCHEMATIC
+         ======================================================================= -->
+    <section id="technology" class="section section--alt">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Metrology &amp; Visual Language</span>
+          <h2 class="section__title">Dual-Sphere Interference &amp; Readout Architecture</h2>
+          <p class="section__desc">
+            Non-contact optical vibrometry paired with anodized dual-sphere stage geometry, common 10 MHz reference locking, and a 34-component GUM uncertainty budget.
+          </p>
+        </div>
+
+        <!-- Reusable Interactive Schematic Card (Inline SVG — zero external assets) -->
+        <div class="glass--gradient schematic-card reveal">
+          <div class="schematic-svg-wrap">
+            <svg id="vesicaSvg" viewBox="0 0 520 260" width="100%" role="img" aria-label="Vesica piscis dual-sphere resonance schematic inside bevelled dark-glass prism frame">
+              <defs>
+                <linearGradient id="lensGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.85"></stop>
+                  <stop offset="50%" stop-color="#60a5fa" stop-opacity="0.65"></stop>
+                  <stop offset="100%" stop-color="#e879f9" stop-opacity="0.85"></stop>
+                </linearGradient>
+                <radialGradient id="sphereA" cx="35%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#efb493" stop-opacity="0.9"></stop>
+                  <stop offset="55%" stop-color="#c86b3c" stop-opacity="0.45"></stop>
+                  <stop offset="100%" stop-color="#04091a" stop-opacity="0.1"></stop>
+                </radialGradient>
+                <radialGradient id="sphereB" cx="65%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.65"></stop>
+                  <stop offset="55%" stop-color="#60a5fa" stop-opacity="0.3"></stop>
+                  <stop offset="100%" stop-color="#e879f9" stop-opacity="0.12"></stop>
+                </radialGradient>
+                <clipPath id="clipSphereA">
+                  <circle cx="205" cy="130" r="88"></circle>
+                </clipPath>
+              </defs>
+
+              <!-- Outer Bevelled Dark-Glass Frame -->
+              <rect x="14" y="14" width="492" height="232" rx="16" fill="#04091a" stroke="url(#lensGrad)" stroke-opacity="0.42" stroke-width="1.5"></rect>
+              <!-- Axis Grid -->
+              <line x1="40" y1="130" x2="480" y2="130" stroke="#60a5fa" stroke-opacity="0.2" stroke-dasharray="4 6"></line>
+              <line x1="260" y1="30" x2="260" y2="230" stroke="#2dd4bf" stroke-opacity="0.18" stroke-dasharray="4 6"></line>
+
+              <!-- Vesica Piscis Intersection Lens -->
+              <circle id="svgLens" cx="315" cy="130" r="88" clip-path="url(#clipSphereA)" fill="url(#lensGrad)" fill-opacity="0.24"></circle>
+
+              <!-- Dual Anodized Spheres -->
+              <circle id="svgSphereA" cx="205" cy="130" r="88" fill="url(#sphereA)" stroke="#efb493" stroke-opacity="0.85" stroke-width="1.6"></circle>
+              <circle id="svgSphereB" cx="315" cy="130" r="88" fill="url(#sphereB)" stroke="#2dd4bf" stroke-opacity="0.85" stroke-width="1.6"></circle>
+
+              <!-- LDV Optical Beam Path -->
+              <line x1="46" y1="54" x2="178" y2="108" stroke="#2dd4bf" stroke-width="1.4" stroke-dasharray="3 4"></line>
+              <line x1="474" y1="54" x2="342" y2="108" stroke="#e879f9" stroke-width="1.4" stroke-dasharray="3 4"></line>
+              <circle cx="178" cy="108" r="3.5" fill="#2dd4bf"></circle>
+              <circle cx="342" cy="108" r="3.5" fill="#e879f9"></circle>
+
+              <!-- Labels -->
+              <text x="155" y="212" fill="#efb493" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">POS A &middot; 101.6 mm</text>
+              <text x="365" y="212" fill="#2dd4bf" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">POS B &middot; 0.40 m SEP</text>
+              <text id="svgModeLabel" x="260" y="38" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11" text-anchor="middle">INTERFERENCE LENS: &Delta;f = fB &minus; fA (ppb)</text>
+              <text x="48" y="46" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">LDV CH1</text>
+              <text x="424" y="46" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="10">LDV CH2</text>
+            </svg>
+          </div>
+
+          <div>
+            <div class="mode-tabs" role="tablist" aria-label="Schematic operating mode">
+              <button type="button" class="mode-tab" role="tab" aria-selected="true" id="mode-tab-contrast" aria-controls="modePanel" tabindex="0" data-mode="contrast">A/B Contrast</button>
+              <button type="button" class="mode-tab" role="tab" aria-selected="false" id="mode-tab-breathing" aria-controls="modePanel" tabindex="-1" data-mode="breathing">~21 kHz Mode</button>
+              <button type="button" class="mode-tab" role="tab" aria-selected="false" id="mode-tab-sham" aria-controls="modePanel" tabindex="-1" data-mode="sham">Sham A/A Control</button>
+            </div>
+            <div id="modePanel" role="tabpanel" aria-labelledby="mode-tab-contrast">
+            <h3 id="modeTitle" class="card__title" style="font-size:1.28rem; margin-bottom:10px;">
+              Position Contrast Estimand (&Delta;f in ppb)
+            </h3>
+            <p id="modeDesc" class="card__text" style="font-size:0.95rem; margin-bottom:16px;">
+              Compares the resonant frequency of a 101.6 mm hollow copper sphere relocated between positions A and B (0.40 m separation) while logging thermal, humidity, pressure, magnetic field, and vibration covariates.
+            </p>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Primary Readout</span>
+              <span class="kv-row__val mono accent-1">Non-Contact LDV (ISO 16063-41)</span>
+            </div>
+            <div class="kv-row" style="border-bottom:0;">
+              <span class="kv-row__key">Diagnostic Secondary</span>
+              <span class="kv-row__val mono">VNA + RF Isolation (Non-Confirmatory)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Reusable Feature Cards -->
+        <div class="grid grid--3 reveal">
+          <article class="glass card">
+            <div class="card__top">
+              <span class="chip chip--copper">Optical Primary</span>
+              <span class="mono" style="font-size:11px; color:var(--text-faint);">01</span>
+            </div>
+            <h3 class="card__title">Laser Doppler Vibrometry</h3>
+            <p class="card__text">
+              Zero mass-loading surface readout targeting the estimated ~21 kHz breathing mode (E = 117–130 GPa, &rho; = 8,960 kg/m&sup3;, &nu; = 0.34) and low-kHz flexural modes. Hardware names are illustrative categories only; none are owned.
+            </p>
+          </article>
+
+          <article class="glass card">
+            <div class="card__top">
+              <span class="chip chip--accent">4-Layer Sync</span>
+              <span class="mono" style="font-size:11px; color:var(--text-faint);">02</span>
+            </div>
+            <h3 class="card__title">10 MHz Reference Locking</h3>
+            <p class="card__text">
+              Common 10 MHz rubidium-class frequency reference with lock-status logging, aligned sample clocks, hardware triggering, and verified channel-delay calibration across simultaneous-sampling DAQ channels.
+            </p>
+          </article>
+
+          <article class="glass card">
+            <div class="card__top">
+              <span class="chip chip--violet">34-Term GUM</span>
+              <span class="mono" style="font-size:11px; color:var(--text-faint);">03</span>
+            </div>
+            <h3 class="card__title">Blinded Uncertainty Budget</h3>
+            <p class="card__text">
+              Pre-committed 34-component uncertainty budget covering thermal drift, mounting scatter, vibration, and RF coupling. Coded A/B custody keeps analysis blinded until unblinding authorization.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION: RESEARCH & PROTOCOL LOC-1 SPECS
+         ======================================================================= -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>OSF osf.io/5b6mj &middot; Zenodo 10.5281/zenodo.25469288</span>
+          <h2 class="section__title">Protocol LOC-1 Specifications &amp; Stage Gates</h2>
+          <p class="section__desc">
+            Every specification is tagged by evidentiary status. Qualification data used to establish the systematics floor are never pooled into the confirmatory dataset.
+          </p>
+        </div>
+
+        <div class="grid grid--2 reveal" style="margin-bottom:24px;">
+          <!-- Specimen Specifications Table -->
+          <div class="glass card">
+            <div class="card__top">
+              <h3 class="card__title">Frozen Specimen Spec (2026-12-19)</h3>
+              <span class="chip chip--copper">Pending LOC-1A</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Parameter</th><th>Specification</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Outer Diameter</td><td class="mono">101.6 mm (4 in)</td></tr>
+                  <tr><td>Wall Thickness</td><td class="mono">1.5875 mm (1/16 in)</td></tr>
+                  <tr><td>Inner Cavity</td><td class="mono">98.425 mm</td></tr>
+                  <tr><td>Material Lot</td><td class="mono">C10100 OFE (&ge;99.99% Cu, &le;5 ppm O&#8322;)</td></tr>
+                  <tr><td>Est. Shell Mass</td><td class="mono">~446 g (at 8.94 g/cm&sup3;)</td></tr>
+                  <tr><td>Est. Target Mode</td><td class="mono accent-1">~21 kHz breathing (est.)</td></tr>
+                  <tr><td>Fabrication Route</td><td>Hemisphere form &rarr; vacuum EBW weld &rarr; anneal</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- TOST Decision Rules Table -->
+          <div class="glass card">
+            <div class="card__top">
+              <h3 class="card__title">TOST (&plusmn;&delta;) Four-Outcome Rule</h3>
+              <span class="chip chip--violet">Pre-Results</span>
+            </div>
+            <p class="card__text">
+              The smallest effect size of interest (&delta;) remains an <strong>open blocker</strong> until Gate G2 qualification measures the systematics floor via A/A and B/B sham moves and Allan-deviation timing checks.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Outcome</th><th>Interpretation</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono accent-2">Beyond &plusmn;&delta;</td><td>Statistically &amp; practically meaningful contrast</td></tr>
+                  <tr><td class="mono accent-1">Within &plusmn;&delta;</td><td>Equivalence (bounded null)</td></tr>
+                  <tr><td class="mono">Smaller than &delta;</td><td>Non-zero contrast below practical threshold</td></tr>
+                  <tr><td class="mono warn">Inconclusive</td><td>Insufficient precision (cannot claim null)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Stage Gates -->
+        <div class="grid grid--6 reveal">
+          <div class="glass card" style="padding:18px; border-color:rgba(52,211,153,0.42);">
+            <span class="mono ok" style="font-size:11px; font-weight:600;">G0 &middot; DONE</span>
+            <h4 style="font-size:0.9rem;">Baseline Reg.</h4>
+            <p class="card__text" style="font-size:0.78rem;">OSF LOC-1 (Oct 23, 2026) &amp; WP v2.0.</p>
+          </div>
+          <div class="glass--gradient card" style="padding:18px;">
+            <span class="mono accent-1" style="font-size:11px; font-weight:600;">G1 &middot; ACTIVE</span>
+            <h4 style="font-size:0.9rem;">3-Reviewer Gate</h4>
+            <p class="card__text" style="font-size:0.78rem;">&ge;2 metrology + 1 statistician sign-off.</p>
+          </div>
+          <div class="glass card" style="padding:18px;">
+            <span class="mono" style="font-size:11px; color:var(--text-faint);">G2 &middot; PENDING</span>
+            <h4 style="font-size:0.9rem;">Qualification</h4>
+            <p class="card__text" style="font-size:0.78rem;">Allan dev, thermal cal &amp; null floor.</p>
+          </div>
+          <div class="glass card" style="padding:18px;">
+            <span class="mono" style="font-size:11px; color:var(--text-faint);">G3 &middot; PENDING</span>
+            <h4 style="font-size:0.9rem;">LOC-1A Lock</h4>
+            <p class="card__text" style="font-size:0.78rem;">File frozen &delta; &amp; geometry on OSF.</p>
+          </div>
+          <div class="glass card" style="padding:18px;">
+            <span class="mono" style="font-size:11px; color:var(--text-faint);">G4 &middot; PENDING</span>
+            <h4 style="font-size:0.9rem;">Blinded Run</h4>
+            <p class="card__text" style="font-size:0.78rem;">Pilot, confirmatory &amp; open data.</p>
+          </div>
+          <div class="glass card" style="padding:18px;">
+            <span class="mono" style="font-size:11px; color:var(--text-faint);">G5 &middot; PENDING</span>
+            <h4 style="font-size:0.9rem;">Replication</h4>
+            <p class="card__text" style="font-size:0.78rem;">Independent external repetition.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION: LABS & CLOUDFLARE TEMPLATE CONVENTIONS
+         ======================================================================= -->
+    <section id="labs" class="section section--alt">
+      <div class="container">
+        <div class="glass--gradient cta-banner reveal" style="margin-bottom:24px;">
+          <div style="max-width:650px;">
+            <span class="eyebrow"><span class="eyebrow__dot"></span>Modeling Environment Only</span>
+            <h2 class="section__title" style="text-align:left; margin-bottom:10px;">
+              Acoustic Resonance <span class="gradient-text">Virtual Laboratory</span>
+            </h2>
+            <p class="section__desc" style="text-align:left;">
+              Explore hollow copper sphere Lamb waves, RUS sweeps, ASAC/NEWS control, and the Protocol LOC-1 dual-sphere stage geometry. Simulation output only—not live hardware measurement data.
+            </p>
+          </div>
+          <div>
+            <a href="https://lab.spheredesci.org" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+              Launch Virtual Lab &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid--3 reveal">
+          <div class="glass card">
+            <span class="chip chip--accent">wrangler.jsonc</span>
+            <h3 class="card__title">Root Static Directory</h3>
+            <p class="card__text">
+              Assets deploy straight from <code class="mono">.</code> via Cloudflare Workers + Assets (<code class="mono">run_worker_first: true</code>). Place cloned pages at <code class="mono">test/&lt;name&gt;/index.html</code> with no build step.
+            </p>
+          </div>
+          <div class="glass card">
+            <span class="chip chip--violet">_headers</span>
+            <h3 class="card__title">Automatic Staging Rules</h3>
+            <p class="card__text">
+              Any file served beneath <code class="mono">/test/*</code> automatically inherits <code class="mono">X-Robots-Tag: noindex, nofollow</code> from the repository <code class="mono">_headers</code> file—keeping prototypes unindexed.
+            </p>
+          </div>
+          <div class="glass card">
+            <span class="chip">Self-Contained</span>
+            <h3 class="card__title">Zero Broken Assets</h3>
+            <p class="card__text">
+              All brand emblems, vesica piscis schematics, CSS design tokens, and interactive JS live inside this single HTML file so it deploys identically across preview and production routes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION: ACCESS, VERIFIED ENTITY & CLIENT-SIDE REVIEW FORM
+         ======================================================================= -->
+    <section id="access" class="section">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow"><span class="eyebrow__dot"></span>Gate G1 &middot; Independent Review &amp; Entity Snapshot</span>
+          <h2 class="section__title">Entity Governance &amp; Protocol Access</h2>
+          <p class="section__desc">
+            No fundraising campaign, token sale, or public payment collection is active. Expressions of interest and independent metrology/statistical reviews only.
+          </p>
+        </div>
+
+        <!-- Verified Entity Snapshot -->
+        <div class="glass card reveal" style="max-width:920px; margin:0 auto 28px;">
+          <h3 class="card__title" style="margin-bottom:6px;">Verified Entity &amp; Archive Facts</h3>
+          <div class="kv-grid">
+            <div class="kv-row">
+              <span class="kv-row__key">Legal Entity</span>
+              <span class="kv-row__val">SPHERE Research, LLC</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Formation</span>
+              <span class="kv-row__val">Delaware For-Profit LLC &middot; Oct 23, 2026</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Location</span>
+              <span class="kv-row__val">Rochester, NY, USA</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Founder</span>
+              <span class="kv-row__val">Michael P. Goodman</span>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">ORCID</span>
+              <a class="kv-row__val mono accent-1" href="https://orcid.org/0009-0008-3796-5857" target="_blank" rel="noopener noreferrer">0009-0008-3796-5857</a>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">OSF Preregistration</span>
+              <a class="kv-row__val mono accent-2" href="https://osf.io/5b6mj" target="_blank" rel="noopener noreferrer">osf.io/5b6mj</a>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Whitepaper Archive (v1.0)</span>
+              <a class="kv-row__val mono accent-1" href="https://doi.org/10.5281/zenodo.25469288" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25469288</a>
+            </div>
+            <div class="kv-row">
+              <span class="kv-row__key">Funding Status</span>
+              <span class="kv-row__val mono">$0 Raised &middot; Not a 501(c)(3)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Static Preview Review Form (No Fake Backend Transmission) -->
+        <div class="glass--gradient card reveal" style="max-width:760px; margin:0 auto;">
+          <div class="card__top">
+            <h3 class="card__title">Request Protocol Review (Static Preview)</h3>
+            <span class="chip chip--accent">Client-Side Only</span>
+          </div>
+          <div class="notice">
+            Submitting validates locally and prepares a formatted inquiry with one-click email launch and copy-to-clipboard actions. No data is transmitted automatically over the network.
+          </div>
+
+          <form id="reviewForm" class="form-grid" novalidate>
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="rName">Full Name</label>
+                <input class="field-input" id="rName" type="text" placeholder="Dr. Jane Smith" required>
+              </div>
+              <div>
+                <label class="field-label" for="rEmail">Email Address</label>
+                <input class="field-input" id="rEmail" type="email" placeholder="jane@institution.edu" required>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="rRole">Review Focus Area</label>
+              <select class="field-input" id="rRole" required>
+                <option value="" disabled selected>Select focus area...</option>
+                <option>Metrology / LDV / Acoustic Reviewer</option>
+                <option>Statistician (TOST / GUM / SESOI)</option>
+                <option>Laboratory Access / Equipment Partner</option>
+                <option>Copper Shell Fabrication / Supplier</option>
+                <option>General Inquiry</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="rMsg">Message / Critique</label>
+              <textarea class="field-input" id="rMsg" rows="4" placeholder="Which aspect of Protocol LOC-1 or SPHERE-WP-001 v2.3.1 would you like to review?" required></textarea>
+            </div>
+            <div id="formErr" class="error-box" role="alert"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px;">
+              <button type="submit" class="btn btn--primary" style="flex:1;">Prepare Review Inquiry</button>
+              <a href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Review%20Inquiry" class="btn btn--ghost">Open Email Client</a>
+            </div>
+          </form>
+
+          <div id="formPreview" class="preview-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <strong class="accent-1 mono" style="font-size:12px;">Inquiry Formatted (Not Yet Sent)</strong>
+              <button type="button" id="editBtn" style="background:none; border:none; color:var(--text-muted); cursor:pointer; text-decoration:underline; font-size:12px;">Edit</button>
+            </div>
+            <pre id="previewText"></pre>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a id="mailtoLink" href="mailto:contact@spheredesci.org" class="btn btn--primary" style="flex:1;">Open in Email App</a>
+              <button type="button" id="copyBtn" class="btn btn--ghost" style="flex:1;">Copy Formatted Text</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       SECTION: FOOTER (Zero Visible Domain Strings)
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px; flex-shrink:0;">
+        <img src="data:image/webp;base64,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" alt="S.P.H.E.R.E. mark" width="30" height="30" style="width:30px; height:30px; object-fit:contain;">
         <div>
-          <p class="eyebrow">Spatial Positioning Harmonic Empirical Resonance Experiment</p>
-          <h1>Does every object contain <span class="grad">its location?</span> And what does this even mean?</h1>
-          <p class="lede">Every object has a natural pitch — its resonant frequency. Standard physics says that pitch depends on the object, not on where it sits. <strong>Project S.P.H.E.R.E. is designing a careful, open test of that assumption</strong> with a hollow copper sphere, twin controlled platforms, and rules written down before any measurement exists.</p>
-          <div class="cta-row">
-            <a class="btn btn-lab" href="https://lab.spheredesci.org/">Launch the Virtual Lab</a>
-            <a class="btn btn-ghost" href="/understand/">Understand the question</a>
-            <a class="btn btn-ghost" href="/whitepaper/">Read whitepaper v2.3.1</a>
-          </div>
-          <div class="truth" aria-label="Current project status">
-            <span class="chip"><b>Pre-results</b> · no measurements yet</span>
-            <span class="chip"><b>No lab built</b> · platforms planned</span>
-            <span class="chip"><b>$0 raised</b> · no token, no equity</span>
-            <span class="chip">Null result publishable</span>
-          </div>
-        </div>
-        <figure class="hero-media">
-          <video autoplay muted loop playsinline preload="metadata" poster="/assets/brand/sphere-cube-poster.webp" width="440" height="440" aria-label="Animated S.P.H.E.R.E. twin wireframe spheres inside a glass cube">
-            <source src="/assets/brand/sphere-cube-loop.webm" type="video/webm">
-            <source src="/assets/brand/sphere-cube-loop.mp4" type="video/mp4">
-          </video>
-          <figcaption>The twin-sphere mark: two identical resonators, one question.</figcaption>
-        </figure>
-      </div>
-      <div class="stats" aria-label="Frozen design at a glance">
-        <div class="stat"><div class="num">101.6 mm</div><div class="lab">Copper sphere outer diameter (4 in)</div></div>
-        <div class="stat"><div class="num">1.5875 mm</div><div class="lab">Thin hollow wall (1/16 in)</div></div>
-        <div class="stat"><div class="num">~21 kHz</div><div class="lab">Estimated breathing mode, survey pending</div></div>
-        <div class="stat"><div class="num">0.40 m</div><div class="lab">Separation between positions A and B</div></div>
-        <div class="stat"><div class="num">ABBA</div><div class="lab">Blinded swap sequence with sham controls</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block alt" id="options" aria-labelledby="options-h">
-    <div class="wrap">
-      <p class="eyebrow">Start here</p>
-      <h2 id="options-h">Six ways in — pick the one that fits you</h2>
-      <p class="sub">Plain language first, full metrology when you want it. Every claim on this site is labeled by status: hypothesis, plan, or record. Nothing here is a result.</p>
-      <div class="grid3">
-        <article class="card featured">
-          <span class="tag">Interactive · Free</span>
-          <h3>Virtual Lab simulator</h3>
-          <p>Power on the simulated lab, configure the twin spheres, calibrate, and run the ABBA sequence step by step. Synthetic teaching data — see exactly what the planned experiment would do.</p>
-          <a class="go" href="https://lab.spheredesci.org/">Launch the Virtual Lab →</a>
-        </article>
-        <article class="card">
-          <span class="tag">Plain English</span>
-          <h3>Understand the question</h3>
-          <p>What “contain its location” would even mean, why position should not change pitch, and what a clean “nothing found” would prove.</p>
-          <a class="go" href="/understand/">Start with Understand →</a>
-        </article>
-        <article class="card">
-          <span class="tag">Science</span>
-          <h3>Protocol LOC-1</h3>
-          <p>The registered two-position design: estimand in parts per billion, sham moves, blinding, equivalence testing, and the qualification gate before any confirmatory run.</p>
-          <a class="go" href="/protocol/">Inspect the protocol →</a>
-        </article>
-        <article class="card">
-          <span class="tag">Research</span>
-          <h3>Whitepaper v2.3.1</h3>
-          <p>SPHERE-WP-001 v2.3.1, archived at Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25469288">10.5281/zenodo.25469288</a>, with the OSF project at <a href="https://osf.io/5b6mj/">osf.io/5b6mj</a>.</p>
-          <a class="go" href="/whitepaper/">Read the whitepaper →</a>
-        </article>
-        <article class="card">
-          <span class="tag">Learn</span>
-          <h3>Learn the metrology</h3>
-          <p>Short guides on resonant frequency, laser Doppler vibrometry, blinding, preregistration, and why publishing null results matters.</p>
-          <a class="go" href="/learn/">Browse learning guides →</a>
-        </article>
-        <article class="card">
-          <span class="tag">Project</span>
-          <h3>About &amp; collaborate</h3>
-          <p>Who runs SPHERE Research, LLC, the stage gates and budget truth, and how reviewers, statisticians, and lab partners can help make the test harder to fool.</p>
-          <a class="go" href="/collaborate/">Ways to collaborate →</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="how" aria-labelledby="how-h">
-    <div class="wrap">
-      <p class="eyebrow">How the test works</p>
-      <h2 id="how-h">Two identical platforms. Measured at the same instant. No peeking at the labels.</h2>
-      <p class="sub">The planned design swaps the spheres between positions A and B while everything else — temperature, vibration, shielding, timing — is controlled, logged, and blinded. Ordinary effects get every chance to explain a shift before location does.</p>
-      <div class="steps">
-        <div class="step"><h3>Stabilize both platforms</h3><p>Twin damped, double-Faraday-shielded, high-vacuum platforms with servo positioning. Planned, not built.</p></div>
-        <div class="step"><h3>Measure without touching</h3><p>Non-contact laser Doppler vibrometry reads each sphere's resonance near ~21 kHz, synchronized to a common clock.</p></div>
-        <div class="step"><h3>Swap A–B–B–A, blinded</h3><p>Randomized ABBA blocks plus A/A and B/B sham moves separate handling and drift from any position contrast.</p></div>
-        <div class="step"><h3>Report either way</h3><p>Equivalence testing (TOST) gives four honest outcomes, including a bounded null: “no effect larger than ±δ.”</p></div>
-      </div>
-      <p class="note" style="margin-top:1.4rem">Deeper: <a href="/protocol/">Protocol LOC-1</a> · <a href="/glossary/">Glossary</a> · <a href="/research/">Research journal</a> · <a href="/faq/">FAQ</a></p>
-    </div>
-  </section>
-
-  <section class="block alt" id="virtual-lab" aria-labelledby="vl-h">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Virtual Lab · Simulation only</p>
-        <h2 id="vl-h">Try the experiment before it exists</h2>
-        <p class="sub" style="margin-bottom:1rem">The Virtual Lab is a guided simulator of the planned apparatus. Each step shows the device you are using — power, pumps, calibration, the ABBA rail — with synthetic readouts.</p>
-        <ul class="ticks">
-          <li>Step 1 power on → configure → pump down → calibrate → ABBA → analyze</li>
-          <li>Click any device to inspect what it does and why it matters</li>
-          <li>Clearly labeled synthetic data; not measurement, not evidence</li>
-        </ul>
-        <div class="cta-row" style="margin-top:1.4rem">
-          <a class="btn btn-lab" href="https://lab.spheredesci.org/">Open lab.spheredesci.org</a>
-          <a class="btn btn-ghost" href="/vl/">About the simulator</a>
+          <div style="color:var(--text-primary); font-weight:700; letter-spacing:0.1em;">S.P.H.E.R.E.</div>
+          <div style="font-size:11px;">SPHERE Research, LLC &middot; Rochester, NY</div>
         </div>
       </div>
-      <img class="diagram" src="/assets/diagrams-bright/twin-chambers.svg" alt="Diagram of the planned twin controlled measurement platforms, each holding a hollow copper sphere" width="800" height="560" loading="lazy">
-    </div>
-  </section>
 
-  <section class="block" id="records" aria-labelledby="records-h">
-    <div class="wrap">
-      <p class="eyebrow">Records &amp; readiness</p>
-      <h2 id="records-h">Written down first. Built second. Claimed last.</h2>
-      <p class="sub">Current public records, exactly as they stand. Draft amendment LOC-1A is staged for review and has not been filed; the frozen geometry post-dates the original registration and is pending that amendment.</p>
-      <div style="overflow-x:auto;max-width:100%"><table>
-        <thead><tr><th scope="col">Record</th><th scope="col">Status</th><th scope="col">Where</th></tr></thead>
-        <tbody>
-          <tr><td>Whitepaper SPHERE-WP-001</td><td>v2.3.1 current</td><td><a href="https://doi.org/10.5281/zenodo.25469288">Zenodo DOI 10.5281/zenodo.25469288</a> · <a href="/whitepaper/">read on site</a></td></tr>
-          <tr><td>OSF project</td><td>Public project page</td><td><a href="https://osf.io/5b6mj/">osf.io/5b6mj</a></td></tr>
-          <tr><td>Protocol LOC-1 preregistration</td><td>Registered, immutable baseline</td><td><a href="https://osf.io/pd3st/">osf.io/pd3st</a> · <a href="/protocol/">protocol page</a></td></tr>
-          <tr><td>Draft amendment LOC-1A</td><td>Staged, not filed</td><td><a href="/whitepaper/">Described in whitepaper</a></td></tr>
-          <tr><td>Physical lab &amp; instruments</td><td>Not built · $0 raised</td><td><a href="/transparency/">Budget &amp; transparency</a> · <a href="/charter/">Charter &amp; gates</a></td></tr>
-        </tbody>
-      </table></div>
-      <p class="note" style="margin-top:1.2rem">Money, in plain terms: the twin-platform apparatus has a public-price floor of roughly $105k–$123k excluding quote-only items. That is a planning floor, not a quote, not a total project cost, and not money raised. SPHERE Research, LLC is a Delaware for-profit LLC formed October 23, 2026, based in Rochester, NY — not a 501(c)(3), with no token, DAO, or equity offering.</p>
-    </div>
-  </section>
+      <p style="margin:0; max-width:600px; line-height:1.55;">
+        Protocol LOC-1 (SPHERE-WP-001 v2.3.1; OSF preregistration osf.io/5b6mj) is an open-source, pre-results metrology study design testing speculative hypotheses under TOST equivalence controls. No experimental detection is claimed, $0 has been raised, no token sale is live, and SPHERE Research, LLC is a Delaware for-profit LLC (not a 501(c)(3)). &copy; 2026 SPHERE Research, LLC.
+      </p>
 
-  <section class="block alt" id="faq" aria-labelledby="faq-h">
-    <div class="wrap">
-      <p class="eyebrow">Questions</p>
-      <h2 id="faq-h">Before you dig deeper</h2>
-      <p class="sub">Short answers here; the full <a href="/faq/">FAQ</a> goes further.</p>
-      <details class="faq"><summary>What is Project S.P.H.E.R.E. testing?</summary><p>Whether moving a thin-walled hollow copper sphere between two controlled positions changes its mechanical resonant frequency by more than ordinary environmental and instrument effects can explain. Standard physics expects no such location dependence; the experiment is designed so a clean null result is publishable.</p></details>
-      <details class="faq"><summary>Has S.P.H.E.R.E. found anything yet?</summary><p>No. The project is pre-results: no physical lab or instrument has been built, no measurements exist, and $0 has been raised. The Virtual Lab is a synthetic teaching simulator, not measurement data.</p></details>
-      <details class="faq"><summary>What sphere will be measured?</summary><p>The frozen design is a thin hollow copper sphere, 101.6 mm outer diameter with a 1.5875 mm wall, with an estimated breathing mode near 21 kHz. Twin identical controlled platforms are planned, not built.</p></details>
-      <details class="faq"><summary>Where are the protocol and whitepaper?</summary><p>Whitepaper SPHERE-WP-001 v2.3.1 is archived at Zenodo DOI 10.5281/zenodo.25469288. The OSF project is osf.io/5b6mj and the Protocol LOC-1 preregistration is osf.io/pd3st. Draft amendment LOC-1A is staged, not filed.</p></details>
-      <details class="faq"><summary>What is the Virtual Lab?</summary><p>A free browser simulator at lab.spheredesci.org that walks through powering on, configuring twin spheres, calibration, and an ABBA measurement sequence using synthetic data, so anyone can see how the planned experiment would run.</p></details>
-    </div>
-  </section>
-
-  <section class="block" id="join" aria-labelledby="review-h"><span id="review"></span>
-    <div class="wrap split" style="align-items:start">
-      <div>
-        <p class="eyebrow">Independent review</p>
-        <h2 id="review-h">Help make it harder to fool</h2>
-        <p class="sub">Seeking independent metrology/physics reviewers and a statistician to critique the protocol, blinding and randomization custody, and the equivalence-testing uncertainty budget — plus lab-access and fabrication inquiries.</p>
-        <ul class="ticks">
-          <li>Review the <a href="/whitepaper/">whitepaper v2.3.1</a> and <a href="/protocol/">Protocol LOC-1</a> first</li>
-          <li>Expressions of interest only — no payment is collected here</li>
-          <li>Prefer email? <a href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Review%20Inquiry">contact@spheredesci.org</a></li>
-        </ul>
+      <div class="footer-links">
+        <a class="accent-1" href="mailto:contact@spheredesci.org?subject=Protocol%20LOC-1%20Inquiry">Email Research Team</a>
+        <a href="https://orcid.org/0009-0008-3796-5857" target="_blank" rel="noopener noreferrer">ORCID: 0009-0008-3796-5857</a>
       </div>
-      <form class="review" id="interestForm" aria-describedby="privacy-form-note" action="https://formsubmit.co/contact@spheredesci.org" method="POST">
-        <input type="hidden" name="_subject" value="New S.P.H.E.R.E. review / interest inquiry">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_next" value="https://spheredesci.org/?registered=1#review">
-        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="form-row">
-          <div><label for="contact-name">Full name / alias</label><input id="contact-name" type="text" name="name" autocomplete="name" required placeholder="Your name"></div>
-          <div><label for="contact-email">Email address</label><input id="contact-email" type="email" name="email" autocomplete="email" required placeholder="you@example.com"></div>
-        </div>
-        <div><label for="contact-role">Primary interest</label>
-          <select id="contact-role" name="role" required>
-            <option value="" disabled selected>Select your role…</option>
-            <option value="Reviewer / Statistician">Reviewer / Statistician</option>
-            <option value="Scientist / Metrologist / Engineer">Scientist / Metrologist / Engineer</option>
-            <option value="Laboratory Access / Equipment Partner">Laboratory Access / Equipment Partner</option>
-            <option value="Copper Shell Fabrication / Supplier">Copper Shell Fabrication / Supplier</option>
-            <option value="Supporter / Potential Donor">Supporter / Potential Donor</option>
-            <option value="General Enthusiast / Observer">General Enthusiast / Observer</option>
-          </select>
-        </div>
-        <div><label for="contact-message">Brief message (optional)</label><textarea id="contact-message" name="message" rows="3" placeholder="How would you like to contribute?"></textarea></div>
-        <p class="note" id="privacy-form-note" style="margin:0">This form sends your inquiry through FormSubmit to the project contact. <a href="/privacy/">Read the privacy notice</a>. Please do not include sensitive or confidential information.</p>
-        <button class="btn btn-copper" type="submit">Request protocol review</button>
-      </form>
     </div>
-  </section>
-  <!--site-changelog:start-->
-  <section id="changelog" class="sh-changelog" aria-label="Latest website changes"><div class="wrap sh-changelog-inner"><p><strong>Site changelog</strong></p><p><a href="/changelog/">Full release history</a> · <a href="/updates/">Project roadmap</a></p></div></section>
-  <!--site-changelog:end-->
-</main>
+  <div class="container"><div class="foot-sitemap"><nav class="foot-col" aria-label="Footer: Understand"><h3><a href="/understand/">Understand</a></h3><ul><li><a href="/understand/">Understand overview</a></li><li><a href="/understand/">Overview</a></li><li><a href="/understand/the-idea/">The idea</a></li><li><a href="/understand/the-experiment/">The experiment</a></li><li><a href="/understand/the-science/">The science</a></li><li><a href="/understand/the-technology/">The technology</a></li><li><a href="/understand/how-we-will-know/">How we will know</a></li><li><a href="/understand/the-safeguards/">The safeguards</a></li></ul></nav><nav class="foot-col" aria-label="Footer: Science"><h3><a href="/protocol/">Science</a></h3><ul><li><a href="/protocol/">Science overview</a></li><li><a href="/protocol/">Protocol overview</a></li><li><a href="/protocol/synchronized-four-object-frequency-measurement/">Synchronized measurement</a></li><li><a href="/charter/">Research charter</a></li><li><a href="/transparency/">Transparency</a></li><li><a href="/whitepaper/">Whitepaper v2.3.1</a></li><li><a href="https://osf.io/5b6mj/overview" target=_blank rel=noopener>OSF record</a></li><li><a href="https://doi.org/10.5281/zenodo.25469288" target=_blank rel=noopener>Zenodo archive</a></li></ul></nav><nav class="foot-col" aria-label="Footer: Research"><h3><a href="/research/">Research</a></h3><ul><li><a href="/research/">Research overview</a></li><li><a href="/research/">Research journal</a></li><li><a href="/research/library/">Research library</a></li><li><a href="/research/archive/">Archive</a></li><li><a href="/search/">Search archive</a></li><li><a href="/research/spherical-shell-modal-survey-breathing-mode/">Modal survey: breathing mode</a></li><li><a href="/research/resonant-frequency-location-dependence/">Location dependence</a></li><li><a href="/research/preregistration-null-results/">Preregistration &amp; nulls</a></li></ul></nav><nav class="foot-col" aria-label="Footer: Learn"><h3><a href="/learn/">Learn</a></h3><ul><li><a href="/learn/">Learn overview</a></li><li><a href="/learn/">All explainers</a></li><li><a href="/learn/what-is-resonant-frequency/">What is resonant frequency?</a></li><li><a href="/learn/vibration-modes-of-a-sphere/">Vibration modes of a sphere</a></li><li><a href="/learn/how-to-measure-resonant-frequency-of-a-sphere/">Measuring a sphere&#x27;s resonance</a></li><li><a href="/learn/laser-doppler-vibrometry-basics/">Laser Doppler vibrometry</a></li><li><a href="/knowledge/">Knowledge base</a></li><li><a href="/knowledge/resonance/">Resonance</a></li></ul></nav><nav class="foot-col" aria-label="Footer: Lab"><h3><a href="/vl/">Lab</a></h3><ul><li><a href="/vl/">Lab overview</a></li><li><a href="/vl/">Visual Lab (SPHEREVL)</a></li><li><a href="https://lab.spheredesci.org" target=_blank rel=noopener>Launch Virtual Lab</a></li><li><a href="/resources/">Resources &amp; hardware</a></li><li><a href="/resources/equipment/">Equipment</a></li><li><a href="/resources/hollow-copper-sphere/">Hollow copper sphere</a></li><li><a href="/resources/synchronized-resonance-measurement-hardware/">Synchronized hardware</a></li><li><a href="/resources/rf-isolation-and-telemetry/">RF isolation &amp; telemetry</a></li></ul></nav><nav class="foot-col" aria-label="Footer: Project"><h3><a href="/about/">Project</a></h3><ul><li><a href="/about/">Project overview</a></li><li><a href="/about/">About S.P.H.E.R.E.</a></li><li><a href="/updates/">Project updates</a></li><li><a href="/changelog/">Site changelog</a></li><li><a href="/links/">Links &amp; profiles</a></li><li><a href="/collaborate/">Collaborate</a></li><li><a href="/newsletter/">Newsletter</a></li><li><a href="/calendar/">Calendar</a></li></ul></nav></div></div>
+  </footer>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <img src="/assets/brand/sphere-lockup-cube-dark.svg" alt="S.P.H.E.R.E. — Spatial Positioning Harmonic Empirical Resonance Experiment" width="240" height="126" loading="lazy">
-        <p class="note">Project S.P.H.E.R.E. is operated by SPHERE Research, LLC, Rochester, NY. Founder: Michael P. Goodman (<a href="https://orcid.org/0009-0008-3796-5857">ORCID 0009-0008-3796-5857</a>).</p>
-      </div>
-      <nav aria-label="Explore">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="/understand/">Understand</a></li>
-          <li><a href="https://lab.spheredesci.org/">Virtual Lab</a></li>
-          <li><a href="/learn/">Learn</a></li>
-          <li><a href="/faq/">FAQ</a></li>
-          <li><a href="/search/">Search</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Science and research">
-        <h3>Science</h3>
-        <ul>
-          <li><a href="/protocol/">Protocol LOC-1</a></li>
-          <li><a href="/whitepaper/">Whitepaper v2.3.1</a></li>
-          <li><a href="/research/">Research journal</a></li>
-          <li><a href="/glossary/">Glossary</a></li>
-          <li><a href="/resources/">Resources</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Project">
-        <h3>Project</h3>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/charter/">Charter &amp; gates</a></li>
-          <li><a href="/transparency/">Transparency</a></li>
-          <li><a href="/collaborate/">Collaborate</a></li>
-          <li><a href="/newsletter/">Newsletter</a></li>
-          <li><a href="/updates/">Updates</a> · <a href="/changelog/">Changelog</a></li>
-        </ul>
-      </nav>
-    </div>
-    <p class="legal">© 2026 SPHERE Research, LLC. Pre-results research design: no experimental detection is claimed, no lab or instrument is built, $0 has been raised, and no token or equity offering is live. Whitepaper DOI <a href="https://doi.org/10.5281/zenodo.25469288">10.5281/zenodo.25469288</a> · OSF <a href="https://osf.io/5b6mj/">osf.io/5b6mj</a> · <a href="mailto:contact@spheredesci.org">contact@spheredesci.org</a></p>
+  <!-- Floating Reusable Theme Switcher -->
+  <div class="theme-switcher" role="radiogroup" aria-label="Color theme switcher">
+    <span id="themeLabel" class="theme-switcher__label">Anodized Glass</span>
+    <button type="button" class="swatch" role="radio" aria-checked="true" aria-label="Anodized Glass" data-theme-opt="anodized-glass" style="background:linear-gradient(135deg,#2dd4bf,#60a5fa,#e879f9);"></button>
+    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Aqua-Violet" data-theme-opt="aqua-violet" style="background:linear-gradient(135deg,#22f0d4,#3b82f6,#8b4cf6);"></button>
+    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Copper-Cyan" data-theme-opt="copper-cyan" style="background:linear-gradient(135deg,#e49b73,#c86b3c,#14b8a6);"></button>
+    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Laser Emerald" data-theme-opt="emerald" style="background:linear-gradient(135deg,#10b981,#22d3ee,#2563eb);"></button>
+    <button type="button" class="swatch" role="radio" aria-checked="false" aria-label="Amber-Violet" data-theme-opt="amber-violet" style="background:linear-gradient(135deg,#f59e0b,#f97316,#9333ea);"></button>
   </div>
-</footer>
-<script src="/assets/analytics.js" defer></script>
-<script>
-(function(){var v=document.querySelector('.hero-media video');if(!v)return;var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;var saver=navigator.connection&&navigator.connection.saveData;if(reduced||saver){v.removeAttribute('autoplay');v.pause();}})();
-</script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- 1. Theme Switcher (persists in localStorage) --- */
+      const THEME_LABELS = {
+        'anodized-glass': 'Anodized Glass',
+        'aqua-violet': 'Aqua-Violet',
+        'copper-cyan': 'Copper-Cyan',
+        'emerald': 'Laser Emerald',
+        'amber-violet': 'Amber-Violet'
+      };
+      const THEME_ORDER = Object.keys(THEME_LABELS);
+      const STORAGE_KEY = 'sphere_template_v1_theme';
+      const root = document.documentElement;
+      const themeLabel = document.getElementById('themeLabel');
+      const swatches = Array.from(document.querySelectorAll('[data-theme-opt]'));
+
+      let stops = { s: [45, 212, 191], m: [96, 165, 250], e: [232, 121, 249] };
+      function hexToRgb(hex) {
+        const h = hex.trim().replace('#', '');
+        return h.length === 6 ? [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)] : [96,165,250];
+      }
+      function syncStops() {
+        const cs = getComputedStyle(root);
+        stops = {
+          s: hexToRgb(cs.getPropertyValue('--grad-start')),
+          m: hexToRgb(cs.getPropertyValue('--grad-mid')),
+          e: hexToRgb(cs.getPropertyValue('--grad-end'))
+        };
+      }
+      function applyTheme(name, save) {
+        const t = THEME_LABELS[name] ? name : 'anodized-glass';
+        root.setAttribute('data-theme', t);
+        if (themeLabel) themeLabel.textContent = THEME_LABELS[t];
+        swatches.forEach((b) => {
+          const active = b.getAttribute('data-theme-opt') === t;
+          b.setAttribute('aria-checked', String(active));
+          b.tabIndex = active ? 0 : -1;
+        });
+        syncStops();
+        if (save) { try { localStorage.setItem(STORAGE_KEY, t); } catch (e) {} }
+      }
+      let startTheme = 'anodized-glass';
+      try { const saved = localStorage.getItem(STORAGE_KEY); if (saved && THEME_LABELS[saved]) startTheme = saved; } catch (e) {}
+      applyTheme(startTheme, false);
+
+      swatches.forEach((btn, idx) => {
+        btn.addEventListener('click', () => applyTheme(btn.getAttribute('data-theme-opt'), true));
+        btn.addEventListener('keydown', (e) => {
+          let next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % THEME_ORDER.length;
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + THEME_ORDER.length) % THEME_ORDER.length;
+          if (next >= 0) { e.preventDefault(); applyTheme(THEME_ORDER[next], true); swatches[next].focus(); }
+        });
+      });
+
+      /* --- 2. Header Scroll & Mobile Drawer --- */
+      const header = document.getElementById('siteHeader');
+      if (header) {
+        window.addEventListener('scroll', () => {
+          header.classList.toggle('is-scrolled', window.scrollY > 28);
+        }, { passive: true });
+      }
+
+      const navToggle = document.getElementById('navToggle');
+      const navDrawer = document.getElementById('navDrawer');
+      function setDrawer(open) {
+        navDrawer.classList.toggle('is-open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+      }
+      navToggle.addEventListener('click', () => setDrawer(!navDrawer.classList.contains('is-open')));
+      navDrawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
+
+      
+      /* --- Site navigation: mega-menu + drawer accordions --- */
+      (function(){
+        var items=Array.from(document.querySelectorAll('.nav-item'));
+        function closeAll(except){items.forEach(function(it){if(it!==except){it.classList.remove('is-open');it.querySelector('.nav-pillar').setAttribute('aria-expanded','false');}});}
+        items.forEach(function(it){
+          var btn=it.querySelector('.nav-pillar');
+          btn.addEventListener('click',function(){var open=it.classList.contains('is-open');closeAll(it);it.classList.toggle('is-open',!open);btn.setAttribute('aria-expanded',String(!open));});
+          it.addEventListener('mouseenter',function(){if(window.matchMedia('(hover:hover)').matches){closeAll(it);it.classList.add('is-open');btn.setAttribute('aria-expanded','true');}});
+          it.addEventListener('mouseleave',function(){it.classList.remove('is-open');btn.setAttribute('aria-expanded','false');});
+          it.addEventListener('keydown',function(e){if(e.key==='Escape'){closeAll(null);btn.focus();}});
+        });
+        document.addEventListener('click',function(e){if(!e.target.closest('.nav-item'))closeAll(null);});
+        document.querySelectorAll('.drawer-pillar').forEach(function(btn){
+          btn.addEventListener('click',function(){var panel=document.getElementById(btn.getAttribute('aria-controls'));var open=btn.getAttribute('aria-expanded')==='true';btn.setAttribute('aria-expanded',String(!open));panel.hidden=open;});
+        });
+      })();
+
+      /* --- 3. Interactive Vesica Piscis Mode Tabs --- */
+      const MODES = {
+        contrast: {
+          label: 'INTERFERENCE LENS: \u0394f = fB \u2212 fA (ppb)',
+          title: 'Position Contrast Estimand (\u0394f in ppb)',
+          desc: 'Compares the resonant frequency of a 101.6 mm hollow copper sphere relocated between positions A and B (0.40 m separation) while logging thermal, humidity, pressure, magnetic field, and vibration covariates.',
+          bx: 315, opacity: 0.24
+        },
+        breathing: {
+          label: 'BREATHING MODE EST.: ~21 kHz (PENDING FEM)',
+          title: 'Estimated ~21 kHz Breathing Mode',
+          desc: 'First-order thin-shell estimate using E = 117\u2013130 GPa, \u03c1 = 8,960 kg/m\u00b3, \u03bd = 0.34, OD = 101.6 mm, wall = 1.5875 mm. Exact mode frequencies and Q factors await FEM and modal survey at Gate G2.',
+          bx: 270, opacity: 0.42
+        },
+        sham: {
+          label: 'SHAM CONTROL: A/A & B/B RELOCATION FLOOR',
+          title: 'Blind Sham A/A & B/B Control',
+          desc: 'Repeated remove-and-reseat moves at identical locations quantify handling, orientation, and settling variance before locking \u03b4 (SESOI) for confirmatory blocks.',
+          bx: 215, opacity: 0.14
+        }
+      };
+      const modeTabs = Array.from(document.querySelectorAll('[data-mode]'));
+      const svgLabel = document.getElementById('svgModeLabel');
+      const svgSphereB = document.getElementById('svgSphereB');
+      const svgLens = document.getElementById('svgLens');
+      const modeTitle = document.getElementById('modeTitle');
+      const modeDesc = document.getElementById('modeDesc');
+
+      modeTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const cfg = MODES[tab.getAttribute('data-mode')];
+          if (!cfg) return;
+          modeTabs.forEach((t) => { t.setAttribute('aria-selected', String(t === tab)); t.tabIndex = t === tab ? 0 : -1; });
+          document.getElementById('modePanel').setAttribute('aria-labelledby', tab.id);
+          svgLabel.textContent = cfg.label;
+          svgSphereB.setAttribute('cx', String(cfg.bx));
+          svgLens.setAttribute('cx', String(cfg.bx));
+          svgLens.setAttribute('fill-opacity', String(cfg.opacity));
+          modeTitle.textContent = cfg.title;
+          modeDesc.textContent = cfg.desc;
+        });
+      });
+
+      document.querySelector('.mode-tabs').addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const i = modeTabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        const next = modeTabs[(i + (e.key === 'ArrowRight' ? 1 : modeTabs.length - 1)) % modeTabs.length];
+        next.focus(); next.click();
+      });
+
+      /* --- 4. Scroll Reveal Observer (Progressive Enhancement) --- */
+      let reducedQuery = null;
+      try { reducedQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null; } catch (e) { reducedQuery = null; }
+      let reduced = reducedQuery ? reducedQuery.matches : false;
+      const reveals = document.querySelectorAll('.reveal');
+      if (!reduced && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-animate');
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.05 });
+        reveals.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 1.1) {
+            el.classList.add('is-visible');
+          } else {
+            io.observe(el);
+          }
+        });
+      }
+
+      /* --- 5. Client-Side Review Form --- */
+      const form = document.getElementById('reviewForm');
+      const formErr = document.getElementById('formErr');
+      const formPreview = document.getElementById('formPreview');
+      const previewText = document.getElementById('previewText');
+      const mailtoLink = document.getElementById('mailtoLink');
+      const copyBtn = document.getElementById('copyBtn');
+      const editBtn = document.getElementById('editBtn');
+      const dest = 'contact' + '@' + 'spheredesci.org';
+      let lastText = '';
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        formErr.style.display = 'none';
+        const name = document.getElementById('rName').value.trim();
+        const email = document.getElementById('rEmail').value.trim();
+        const role = document.getElementById('rRole').value.trim();
+        const msg = document.getElementById('rMsg').value.trim();
+
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !role || msg.length < 10) {
+          formErr.textContent = 'Please complete all fields with a valid email and at least 10 characters in your message.';
+          formErr.style.display = 'block';
+          return;
+        }
+        const subject = 'Protocol LOC-1 Review Inquiry — ' + role;
+        lastText = ['Subject: ' + subject, 'Name: ' + name, 'Email: ' + email, 'Focus: ' + role, '', msg].join('\n');
+        previewText.textContent = lastText;
+        mailtoLink.href = 'mailto:' + dest + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastText);
+        form.style.display = 'none';
+        formPreview.style.display = 'block';
+      });
+      editBtn.addEventListener('click', () => { formPreview.style.display = 'none'; form.style.display = 'grid'; });
+      function legacyCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        document.body.removeChild(ta);
+        return ok;
+      }
+      copyBtn.addEventListener('click', () => {
+        if (!lastText) return;
+        const done = () => {
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => { copyBtn.textContent = 'Copy Formatted Text'; }, 2000);
+        };
+        const fail = () => {
+          copyBtn.textContent = 'Select Text Above';
+          setTimeout(() => { copyBtn.textContent = 'Copy Formatted Text'; }, 2400);
+        };
+        let clip = null;
+        try { clip = navigator.clipboard; } catch (e) { clip = null; }
+        if (clip && typeof clip.writeText === 'function') {
+          clip.writeText(lastText).then(done).catch(() => {
+            if (legacyCopy(lastText)) done(); else fail();
+          });
+        } else if (legacyCopy(lastText)) {
+          done();
+        } else {
+          fail();
+        }
+      });
+
+      /* --- 6. Interactive 3D Fibonacci-Lattice Sphere Background (HiDPI / Zoomed-Out) --- */
+      const canvas = document.getElementById('harmonic-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      if (canvas && ctx) {
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        const totalPoints = 360;
+        const points = [];
+        let angleX = 0;
+        let angleY = 0;
+        let animFrameId = null;
+
+        function resize() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          canvas.style.width = width + 'px';
+          canvas.style.height = height + 'px';
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener('resize', resize, { passive: true });
+        resize();
+
+        for (let i = 0; i < totalPoints; i++) {
+          const phi = Math.acos(1 - (2 * (i + 0.5)) / totalPoints);
+          const theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
+          // Deterministic spark roles to avoid per-frame Math.random() flicker
+          const kind = (i % 47 === 0) ? 2 : (i % 23 === 0) ? 1 : 0;
+          points.push({
+            x: Math.cos(theta) * Math.sin(phi),
+            y: Math.cos(phi),
+            z: Math.sin(theta) * Math.sin(phi),
+            kind: kind,
+            phase: i * 0.41
+          });
+        }
+
+        const edges = [];
+        for (let i = 0; i < points.length; i++) {
+          for (let j = i + 1; j < points.length; j++) {
+            const dx = points[i].x - points[j].x;
+            const dy = points[i].y - points[j].y;
+            const dz = points[i].z - points[j].z;
+            if (dx * dx + dy * dy + dz * dz < 0.0625) {
+              edges.push([i, j]);
+            }
+          }
+        }
+
+        function lerpThemeColor(t) {
+          const c = Math.max(0, Math.min(1, t));
+          const s = stops.s;
+          const m = stops.m;
+          const e = stops.e;
+          if (c < 0.5) {
+            const k = c * 2;
+            return [
+              Math.round(s[0] + (m[0] - s[0]) * k),
+              Math.round(s[1] + (m[1] - s[1]) * k),
+              Math.round(s[2] + (m[2] - s[2]) * k)
+            ];
+          }
+          const k = (c - 0.5) * 2;
+          return [
+            Math.round(m[0] + (e[0] - m[0]) * k),
+            Math.round(m[1] + (e[1] - m[1]) * k),
+            Math.round(m[2] + (e[2] - m[2]) * k)
+          ];
+        }
+
+        function rgbaStr(rgb, a) {
+          return 'rgba(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ', ' + a + ')';
+        }
+
+        function renderFrame() {
+          if (width < 1 || height < 1) {
+            if (!reduced) animFrameId = window.requestAnimationFrame(renderFrame);
+            return;
+          }
+          ctx.clearRect(0, 0, width, height);
+
+          const cx = width / 2;
+          const cy = height / 2;
+          // Zoomed out ~80% (1/1.8x camera scale), balanced for HiDPI visibility
+          const clampedRadius = Math.max(115, Math.min(205, Math.min(width, height) * 0.25));
+
+          if (!reduced) {
+            angleX += 0.0014;
+            angleY += 0.0022;
+          }
+
+          const cosX = Math.cos(angleX);
+          const sinX = Math.sin(angleX);
+          const cosY = Math.cos(angleY);
+          const sinY = Math.sin(angleY);
+
+          const time = Date.now() * 0.001;
+          const resonance = reduced ? 1 : (1 + Math.sin(time * 3.2) * 0.025);
+
+          const projected = new Array(points.length);
+          for (let i = 0; i < points.length; i++) {
+            const p = points[i];
+            const x1 = p.x * cosY - p.z * sinY;
+            const z1 = p.z * cosY + p.x * sinY;
+            const y2 = p.y * cosX - z1 * sinX;
+            const z2 = z1 * cosX + p.y * sinX;
+
+            const scale = 3.2 / (3.2 - z2 * 0.72);
+            const depth = (z2 + 1) / 2;
+            const alpha = Math.max(0.16, 0.92 - depth * 0.64);
+
+            projected[i] = {
+              x: cx + x1 * clampedRadius * scale * resonance,
+              y: cy + y2 * clampedRadius * scale * resonance,
+              alpha: alpha,
+              scale: scale,
+              t: (x1 + 1) * 0.5,
+              kind: p.kind,
+              phase: p.phase
+            };
+          }
+
+          const lineGrad = ctx.createLinearGradient(cx - clampedRadius, cy, cx + clampedRadius, cy);
+          lineGrad.addColorStop(0, rgbaStr(stops.s, 0.34));
+          lineGrad.addColorStop(0.5, rgbaStr(stops.m, 0.26));
+          lineGrad.addColorStop(1, rgbaStr(stops.e, 0.34));
+
+          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = lineGrad;
+          ctx.beginPath();
+          for (let e = 0; e < edges.length; e++) {
+            const p1 = projected[edges[e][0]];
+            const p2 = projected[edges[e][1]];
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+          }
+          ctx.stroke();
+
+          ctx.shadowBlur = 0;
+          for (let i = 0; i < projected.length; i++) {
+            const p = projected[i];
+            const rgb = lerpThemeColor(p.t);
+            const pulse = reduced ? 0.5 : (0.5 + 0.5 * Math.sin(time * 2.1 + p.phase));
+
+            if (p.kind === 2) {
+              ctx.fillStyle = 'rgba(239, 180, 147, ' + Math.min(1, p.alpha * (0.7 + 0.3 * pulse)) + ')';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, (1.5 + 0.45 * pulse) * p.scale, 0, Math.PI * 2);
+              ctx.fill();
+            } else if (p.kind === 1) {
+              ctx.fillStyle = rgbaStr(rgb, Math.min(1, p.alpha * (0.7 + 0.3 * pulse)));
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, (1.45 + 0.4 * pulse) * p.scale, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = rgbaStr(rgb, p.alpha * 0.85);
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, 1.05 * p.scale, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          if (!reduced) {
+            animFrameId = window.requestAnimationFrame(renderFrame);
+          }
+        }
+
+        if (reducedQuery && typeof reducedQuery.addEventListener === 'function') {
+          reducedQuery.addEventListener('change', (ev) => {
+            reduced = ev.matches;
+            if (reduced && animFrameId) {
+              window.cancelAnimationFrame(animFrameId);
+              animFrameId = null;
+              renderFrame();
+            } else if (!reduced && !animFrameId) {
+              renderFrame();
+            }
+          });
+        }
+
+        renderFrame();
+      }
+    })();
+  </script>
 </body>
 </html>
