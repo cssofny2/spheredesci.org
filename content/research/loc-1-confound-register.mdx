@@ -3,7 +3,7 @@ title: "LOC-1 confound and uncertainty register (proposed)"
 seoTitle: "LOC-1 confound register | Project S.P.H.E.R.E."
 description: "A proposed register of confounds for the registered LOC-1 resonance test: mechanism, assumed direction and timescale, proposed bounding or logging, residual risk, and the calibration test that would quantify each term. Assumptions are labelled; no values are measured yet."
 publishedDate: 2026-12-14
-updatedDate: 2026-12-20
+updatedDate: 2026-12-23
 status: proposed
 category: Uncertainty
 subCategory: Confound register
@@ -19,6 +19,7 @@ related:
   - loc-1-red-team-critique
   - allan-deviation-resonance-frequency-stability
   - tost-equivalence-testing-bounded-null-resonance
+  - sham-controls-negative-control-resonator-metrology
 knowledge:
   - metrology
 citations:
@@ -51,7 +52,7 @@ Read the table with its labels. Directions and timescales are **assumptions** de
 | Temperature gradients | Thermal expansion and modulus change shift resonant frequency | Either sign; minutes to hours (assumption) | Thermal characterization in calibration; temperature logging with the data, as the protocol describes | Position-correlated temperature difference | Vary temperature deliberately in calibration and measure frequency response per artifact |
 | Mount and contact repeatability | Contact points and seating change boundary conditions | Either sign; immediate on reseating (assumption) | Mount-repeatability checks, as the protocol describes; standardized seating procedure proposed | Handling scatter larger than the effect of interest | Lift-and-replace trials at one position; quantify scatter |
 | Sphere orientation | Shape and material anisotropy make modes orientation-dependent | Either sign; immediate on rotation (assumption) | Sham rotations, as the protocol describes; randomized orientation proposed | Orientation confounded with position | Rotate in known orientations at one position and measure |
-| Handling and settling | Mechanical stress and thermal input from handling decay over time | Either sign; seconds to minutes (assumption) | Sham moves matched to real moves; fixed settling interval proposed | Readings taken before settling completes | Measure immediately after handling and after graded settling intervals |
+| Handling and settling | Mechanical stress and thermal input from handling decay over time | Either sign; seconds to minutes (assumption) | [Sham moves](/research/sham-controls-negative-control-resonator-metrology/) matched to real moves; fixed settling interval proposed | Readings taken before settling completes | Measure immediately after handling and after graded settling intervals |
 | Humidity | Air density and surface conditions change damping and loading | Either sign; hours to days (assumption) | Humidity logging, as the protocol describes | Unmodelled damping change between blocks | Controlled humidity steps during calibration, if an enclosure permits |
 | Pressure | Air density changes acoustic loading | Either sign; minutes to hours (assumption) | Pressure logging, as the protocol describes | Slow pressure drift correlated with block order | Correlate calibration readings with logged pressure over a wide range |
 | Magnetic field | Coupling to artifact or measurement chain | Either sign; immediate to hours (assumption) | Magnetic-field logging, as the protocol describes; shielding not claimed | Unbounded field sensitivity | Apply known field changes in calibration and measure response |
@@ -70,5 +71,7 @@ Residual risk is the honest part of the register. Bounding a confound is not the
 ## What would change this register
 
 Independent reviewers are invited to add rows, dispute mechanisms, and challenge the assumed timescales through the [community design review](/community/experiment-design-review/). The [red-team critique](/research/loc-1-red-team-critique/) argues the adversarial case for several of these terms, while the [Allan deviation stability analysis](/research/allan-deviation-resonance-frequency-stability/) outlines how to separate readout scatter from slow drift and relocation dead time. [TOST equivalence testing](/research/tost-equivalence-testing-bounded-null-resonance/) supplies decision boundaries for interpreting a contrast after confounds are calibrated or bounded; it does not rule out confounds. If the register is adopted into readiness work, measured calibration values should replace the labelled assumptions row by row, with the change history published. Until then, this page is a proposal for scrutiny, not a claim that any confound is controlled.
+
+Related research: [Sham controls and negative control architecture in resonator relocation metrology](/research/sham-controls-negative-control-resonator-metrology/).
 
 Related research: [Mounting compliance and contact mechanics in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/).

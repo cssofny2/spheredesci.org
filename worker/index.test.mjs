@@ -84,7 +84,7 @@ test("isSameOrigin rejects malformed and null origins without throwing", () => {
   assert.equal(isSameOrigin("not a url", "https://spheredesci.org/api/analytics/event"), false);
 });
 
-test("analytics and vote endpoints return 403 instead of 500 on malformed Origin headers", async () => {
+test("analytics endpoint returns 403 instead of 500 on malformed Origin headers and vote returns 410 when closed", async () => {
   for (const origin of ["null", "not-a-valid-origin"]) {
     const analyticsRes = await worker.fetch(new Request("https://spheredesci.org/api/analytics/event", {
       method: "POST",
@@ -98,7 +98,7 @@ test("analytics and vote endpoints return 403 instead of 500 on malformed Origin
       headers: { origin, "content-type": "application/json" },
       body: JSON.stringify({ item: "lc-01", v: 1, r: 8 }),
     }), {});
-    assert.equal(voteRes.status, 403);
+    assert.equal(voteRes.status, 410);
   }
 });
 

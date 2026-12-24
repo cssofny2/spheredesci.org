@@ -250,7 +250,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/sham-control/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/smallest-effect-of-interest/</loc>
@@ -294,7 +294,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -426,7 +426,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/blind-analysis-position-labels/</loc>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/commentary/</loc>
@@ -514,7 +514,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-confound-register/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-failure-modes-stop-rules/</loc>
@@ -570,7 +570,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/uncertainty-budget-for-resonance/</loc>
@@ -686,7 +686,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
@@ -735,5 +735,13 @@
   <url>
     <loc>https://spheredesci.org/glossary/vibration-isolation/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/sham-controls-negative-control-resonator-metrology/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/negative-control/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
 </urlset>
