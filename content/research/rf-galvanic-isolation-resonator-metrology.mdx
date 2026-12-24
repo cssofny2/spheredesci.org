@@ -28,10 +28,11 @@ seoKeywords:
   - precision metrology shielding
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-20
-updatedDate: 2026-12-20
+updatedDate: 2026-12-24
 status: proposed
 canonicalUrl: https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/
 relatedArticles:
+  - double-faraday-magnetic-shielding-resonator-metrology
   - laser-doppler-vibrometry-spherical-resonator-readout
   - common-mode-rejection-dual-resonator-metrology
   - uncertainty-budget-for-resonance
@@ -182,7 +183,7 @@ The reasons for this strict separation are structural:
 
 ## Grounding topology: single-point star ground at the vacuum vessel
 
-To prevent ground loops from forming among remaining instrumentation, the proposed design uses a single-point star grounding topology. Shielding-enclosure effectiveness, where enclosures are used, can be measured by the methods of IEEE Std 299 <Citation id="ieee299" />; that standard addresses shielding measurement, not grounding topology itself.
+To prevent ground loops from forming among remaining instrumentation, the proposed design uses a single-point star grounding topology. Shielding-enclosure effectiveness, where enclosures are used, can be measured by the methods of IEEE Std 299 <Citation id="ieee299" />; that standard addresses shielding measurement, not grounding topology itself. For high-frequency radiated fields and ambient magnetic gradients, the apparatus couples this grounding topology to [double-Faraday shielding and magnetic gradient damping](/research/double-faraday-magnetic-shielding-resonator-metrology/).
 
 1. **Central ground reference:** The central ground anchor is the stainless steel vacuum chamber vessel. All structural shields, optical breadboards, and Faraday enclosures bond to this single physical point via heavy copper braided straps (cross-sectional area `≥ 16 mm^2`).
 2. **Elimination of ground loops in shields:** All coaxial cables entering the vacuum vessel via hermetic BNC or SMA feedthroughs must have their outer shields bonded to the vessel hull at the penetration point. No internal cable shields may connect to ground at a secondary internal location.
