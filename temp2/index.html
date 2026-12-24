@@ -1,24 +1,4 @@
 <!DOCTYPE html>
-<!--
-  =============================================================================
-  S.P.H.E.R.E. — Reusable Static Site Template (v1.0)
-  Repository:  cssofny2/spheredesci.org (Cloudflare Workers + Assets)
-  Deploy path: test/template/v1/index.html  (inherits _headers X-Robots-Tag)
-  Protocol:    SPHERE-WP-001 v2.3.1 | Protocol LOC-1 | OSF osf.io/5b6mj
-  =============================================================================
-  HOW TO REUSE THIS TEMPLATE:
-    1. Copy this file to any static route directory (e.g. test/<slug>/index.html).
-       wrangler.jsonc serves static assets directly from "." with no build step.
-    2. Customize colors/spacing inside the :root Design Tokens block below.
-    3. Replace section copy inside clearly marked <!-- SECTION: ... --> blocks.
-    4. Keep zero external asset paths required for rendering (all emblems and
-       diagrams are embedded inline as data URIs or SVGs).
-    5. Content Guardrails:
-       - Cite SPHERE-WP-001 v2.3.1 specs (101.6 mm OD, ~21 kHz est., TOST +/- delta).
-       - Pre-results status: no claimed detections, $0 raised, Delaware for-profit LLC.
-       - Never display domain strings in visible copy (keep contact & lab links in href only).
-  =============================================================================
--->
 <html lang="en" data-theme="anodized-glass">
 <head>
   <meta charset="UTF-8">
@@ -1087,6 +1067,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://spheredesci.org/assets/brand/sphere-og-card-1200x630-navy.webp">
   <meta name="twitter:image:alt" content="S.P.H.E.R.E. twin wireframe spheres in a glass cube — Spatial Positioning Harmonic Empirical Resonance Experiment">
+<style>/* mobile hero/theme fix 2026-12-24 */@media(max-width:639px){.theme-switcher{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);right:12px;gap:8px;padding:6px 10px}.theme-switcher__label{display:none!important;min-width:0}.theme-switcher .swatch{width:18px;height:18px}.hero{padding-bottom:104px}.hero__wordmark{font-size:40px;letter-spacing:.08em}.hero__acronym{padding:0 14px;letter-spacing:.12em}}</style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
