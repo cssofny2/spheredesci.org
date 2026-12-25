@@ -27,10 +27,11 @@ seoKeywords:
   - vibrometer calibration ISO 16063-41
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-16
-updatedDate: 2026-12-22
+updatedDate: 2026-12-25
 status: proposed
 canonicalUrl: https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/
 relatedArticles:
+  - vna-diagnostics-resonator-metrology
   - spherical-shell-modal-survey-breathing-mode
   - seismic-vibration-isolation-resonator-metrology
   - rf-galvanic-isolation-resonator-metrology
@@ -195,7 +196,7 @@ Transient ring-down is particularly valuable for bounding electromagnetic feedth
 
 ## Vector Network Analysis diagnostic boundaries versus LDV confirmation
 
-In the project's [synchronized resonance measurement architecture](/resources/synchronized-resonance-measurement-hardware/), both an LDV and a Vector Network Analyzer (VNA) are integrated into the testbench. It is critical to state clearly why the VNA is restricted to a diagnostic role and cannot replace the LDV as confirmatory readout.
+In the project's [synchronized resonance measurement architecture](/resources/synchronized-resonance-measurement-hardware/), both an LDV and a Vector Network Analyzer (VNA) are integrated into the testbench. It is critical to state clearly why the VNA is restricted to a diagnostic role and cannot replace the LDV as confirmatory readout. For a dedicated analysis of electromechanical S-parameters, transducer contact loading, and disconnection procedures, see [Vector Network Analyzer diagnostics and transducer loading](/research/vna-diagnostics-resonator-metrology/).
 
 A VNA measures electrical reflection (`S_11`) through the piezoelectric transducer. As an illustrative Butterworth–Van Dyke model, the transducer's clamped capacitance `C_0` is in parallel with a series motional RLC branch:
 
@@ -252,3 +253,5 @@ Related research: [Seismic vibration isolation and active platform damping in pr
 Related research: [Mounting compliance and contact mechanics in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/).
 
 Related research: [RF galvanic isolation and ground-loop suppression in resonator metrology](/research/rf-galvanic-isolation-resonator-metrology/).
+
+Related research: [Vector Network Analyzer diagnostics and transducer loading in acoustic resonator metrology](/research/vna-diagnostics-resonator-metrology/).

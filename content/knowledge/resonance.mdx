@@ -7,8 +7,8 @@ category: Physical concepts
 tags: [frequency, vibration, measurement]
 author: Project S.P.H.E.R.E.
 published: 2026-10-21
-updated: 2026-12-23
-related: [uncertainty-budget-for-resonance, metrology, spherical-shell-modal-survey-breathing-mode, common-mode-rejection-dual-resonator-metrology, mounting-compliance-spherical-resonator-metrology, gas-loading-spherical-resonator-damping, rf-galvanic-isolation-resonator-metrology, sham-controls-negative-control-resonator-metrology]
+updated: 2026-12-25
+related: [uncertainty-budget-for-resonance, metrology, spherical-shell-modal-survey-breathing-mode, common-mode-rejection-dual-resonator-metrology, mounting-compliance-spherical-resonator-metrology, gas-loading-spherical-resonator-damping, rf-galvanic-isolation-resonator-metrology, sham-controls-negative-control-resonator-metrology, vna-diagnostics-resonator-metrology]
 faqs:
   - question: Is resonance the same as natural frequency?
     answer: No. Natural frequencies characterize a system's modes; resonance describes its response when driven near a frequency that efficiently excites a mode.
@@ -30,13 +30,15 @@ An elastic object can support several vibration patterns, each with a characteri
 
 ## Damping and measurement
 
-Damping dissipates energy and affects both the amplitude and width of a resonance. Instrument response, excitation level, sensor position, and data-analysis method can also affect the frequency estimate. A measured peak should be tied to a defined mode and procedure.
+Damping dissipates energy and affects both the amplitude and width of a resonance. Instrument response, excitation level, sensor position, and data-analysis method can also affect the frequency estimate. In electromechanical setups, [transducer loading and S-parameter diagnostics](/research/vna-diagnostics-resonator-metrology/) can introduce mass loading and contact compliance that alter the observed resonance peak unless non-contact readout methods are used. A measured peak should be tied to a defined mode and procedure.
 
 ## What a frequency shift does—and does not—show
 
 A shift between measurements can arise from a physical change, but also from environmental conditions, mounting, calibration, or analysis. A controlled comparison needs a pre-specified model and uncertainty budget; dual-channel <a href="/research/common-mode-rejection-dual-resonator-metrology/">common-mode rejection metrology</a> pairs the test artifact with a stationary reference to suppress shared laboratory temperature and pressure fluctuations. In relocation experiments, [sham controls and negative control architecture](/research/sham-controls-negative-control-resonator-metrology/) decouple mechanical transit and mount reseating disturbances from hypothesized spatial effects. The existing <a href="/learn/what-is-resonant-frequency/">resonant-frequency explainer</a> and <a href="/research/frequency-measurement-error-budget/">error-budget article</a> offer more context.
 
 The project's proposed location-dependent resonance question remains a hypothesis. This page reports no experimental result.
+
+Related research: [Vector Network Analyzer diagnostics and transducer loading in acoustic resonator metrology](/research/vna-diagnostics-resonator-metrology/).
 
 Related research: [Sham controls and negative control architecture in resonator relocation metrology](/research/sham-controls-negative-control-resonator-metrology/).
 

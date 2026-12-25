@@ -1,0 +1,35 @@
+---
+title: S-parameters
+description: "Complex scattering coefficients describing the reflection and transmission of electromagnetic waves across electrical and diagnostic network ports."
+slug: s-parameters
+category: Instrumentation
+tags: [s-parameters, scattering parameters, vna, impedance, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-25
+updated: 2026-12-25
+related: [vna, frf, galvanic-isolation, ldv, metrology]
+keywords:
+  - scattering parameters
+  - S-parameters
+  - S11 reflection
+  - S21 transmission
+  - return loss
+  - vector network analyzer
+---
+
+**Scattering parameters (S-parameters)** are complex frequency-dependent coefficients that quantify how high-frequency electrical signals propagate through a multi-port network. Defined relative to a reference characteristic impedance (typically 50 ohms), S-parameters describe the ratios of reflected and transmitted voltage waves to incident waves at each port.
+
+In a standard two-port measurement system, the four primary scattering coefficients are:
+
+1. `S_11` (Input reflection coefficient): The ratio of the reflected wave to the incident wave at Port 1, directly related to input impedance matching and return loss.
+2. `S_21` (Forward transmission coefficient): The ratio of the transmitted wave emerging from Port 2 to the incident wave entering Port 1, representing insertion loss or gain.
+3. `S_12` (Reverse transmission coefficient): The ratio of the transmitted wave emerging from Port 1 to the incident wave entering Port 2.
+4. `S_22` (Output reflection coefficient): The ratio of the reflected wave to the incident wave at Port 2.
+
+In precision acoustic metrology, a [Vector Network Analyzer (VNA)](/glossary/vna/) measures S-parameters across frequency sweeps to evaluate electromechanical transducers, coaxial cables, and electromagnetic enclosures. The input reflection coefficient `S_11` is governed by the load impedance `Z_in`:
+
+<Equation latex="S_{11} = \frac{Z_{\text{in}} - Z_0}{Z_{\text{in}} + Z_0}" label="Voltage reflection coefficient" />
+
+In Project S.P.H.E.R.E. and [Protocol LOC-1](/protocol/), S-parameter measurements are strictly confined to pre-experiment diagnostic verification. Measuring `S_11` confirms proper impedance matching for auxiliary excitation coils and identifies cable reflections. Measuring `S_21` benchmarks the shielding effectiveness of the double-Faraday vacuum chamber against external radio-frequency interference. During confirmatory metrological acquisitions, all S-parameter diagnostic cables are disconnected to ensure that electrical connections do not load the 4 in (101.6 mm) copper sphere or compromise non-contact [laser Doppler vibrometry](/glossary/ldv/).
+
+Related: [Vector Network Analyzer](/glossary/vna/), [Frequency response function](/glossary/frf/), [Galvanic isolation](/glossary/galvanic-isolation/), [Laser Doppler vibrometry](/glossary/ldv/), [VNA diagnostics research article](/research/vna-diagnostics-resonator-metrology/).
