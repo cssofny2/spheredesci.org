@@ -28,10 +28,11 @@ seoKeywords:
   - Knudsen number acoustic resonator
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-19
-updatedDate: 2026-12-20
+updatedDate: 2026-12-27
 status: proposed
 canonicalUrl: https://spheredesci.org/research/gas-loading-spherical-resonator-damping/
 relatedArticles:
+  - surface-adsorption-vacuum-desorption-resonator-metrology
   - common-mode-rejection-dual-resonator-metrology
   - temperature-coefficient-copper-sphere-resonance
   - laser-doppler-vibrometry-spherical-resonator-readout
@@ -198,7 +199,7 @@ While high vacuum represents the ultimate gold standard for precision metrology,
 In the twin-platform differential setup, both resonators experience shared atmospheric pressure fluctuations when operated in air. The measured differential frequency then contains the difference of the two pressure sensitivities multiplied by the shared pressure variation, plus uncorrelated terms. If the two shells' pressure sensitivity coefficients matched within an assumed `1.5%`, the barometric common-mode rejection ratio would be about `1 / 0.015 ≈ 67` (about `36.5 dB`). That matching figure is an assumption to be demonstrated in qualification, not a guaranteed property: it depends on achieved dimensional matching, mode identity, and temperature matching between platforms. Under that assumed rejection, a `±1.5 kPa` weather-front swing in air would leave a differential residual of roughly `1 × 10^-9` fractional in the breathing-mode model (single-sphere shift about `9 × 10^-8`), and order `1 × 10^-7` in the quadrupolar scaling model. Vacuum operation is intended to make this term negligible rather than relying on rejection alone.
 
 <WarningBox title="Differential chamber pressure confounders">
-Differential subtraction cancels only shared pressure variations. With two separate vacuum chambers, a static pressure difference `Delta P = P_A - P_B` or different outgassing rates produce a differential frequency offset equal to the pressure sensitivity coefficient times `Delta P`. For example, chambers at `1.0 Pa` and `0.05 Pa` differ by `0.95 Pa`; at the breathing-mode model coefficient (about `6 × 10^-11` fractional per pascal) that is roughly `5 × 10^-11` fractional, and at the quadrupolar scaling coefficient (order `4 × 10^-9` per pascal) roughly `4 × 10^-9`. The proposed design therefore calls for cross-calibrated in-situ pressure gauges on both platforms and a differential-pressure budget adopted during qualification; no specific inter-station limit is established in the registered protocol.
+Differential subtraction cancels only shared pressure variations. With two separate vacuum chambers, a static pressure difference `Delta P = P_A - P_B` or different outgassing rates produce a differential frequency offset equal to the pressure sensitivity coefficient times `Delta P`. For example, chambers at `1.0 Pa` and `0.05 Pa` differ by `0.95 Pa`; at the breathing-mode model coefficient (about `6 × 10^-11` fractional per pascal) that is roughly `5 × 10^-11` fractional, and at the quadrupolar scaling coefficient (order `4 × 10^-9` per pascal) roughly `4 × 10^-9`. Furthermore, differing outgassing rates and monolayer loss can induce persistent mass-loading drift even when gas pressure gauges report identical readings; see the dedicated evaluation of [surface adsorption and vacuum desorption](/research/surface-adsorption-vacuum-desorption-resonator-metrology/). The proposed design therefore calls for cross-calibrated in-situ pressure gauges on both platforms and a differential-pressure budget adopted during qualification; no specific inter-station limit is established in the registered protocol.
 </WarningBox>
 
 ## Uncertainty budget integration (GUM / JCGM 100:2008)

@@ -1,0 +1,296 @@
+---
+title: "Surface Adsorption, Vacuum Desorption, and Mass-Loading Drift in Resonator Metrology"
+seoTitle: "Surface Adsorption & Resonator Metrology | Project S.P.H.E.R.E."
+description: "Examines surface adsorption, vacuum desorption kinetics, and mass-loading frequency drift in precision resonator metrology for Project S.P.H.E.R.E."
+seoDescription: "Examines surface adsorption, vacuum desorption kinetics, and mass-loading frequency drift in precision resonator metrology for Project S.P.H.E.R.E."
+slug: surface-adsorption-vacuum-desorption-resonator-metrology
+category: Uncertainty
+subCategory: Environmental confounders
+tags:
+  - metrology
+  - uncertainty
+  - vacuum
+  - surface-adsorption
+  - mass-loading
+  - resonance
+keywords:
+  - surface adsorption resonator metrology
+  - mass loading copper resonator
+  - vacuum desorption frequency drift
+  - Sauerbrey mass loading spherical shell
+  - adsorbed water layer resonator uncertainty
+seoKeywords:
+  - surface adsorption resonator metrology
+  - mass loading copper resonator
+  - vacuum desorption frequency drift
+  - Sauerbrey mass loading spherical shell
+  - adsorbed water layer resonator uncertainty
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-27
+updatedDate: 2026-12-27
+status: proposed
+canonicalUrl: https://spheredesci.org/research/surface-adsorption-vacuum-desorption-resonator-metrology/
+relatedArticles:
+  - gas-loading-spherical-resonator-damping
+  - loc-1-confound-register
+  - temperature-coefficient-copper-sphere-resonance
+  - common-mode-rejection-dual-resonator-metrology
+knowledge:
+  - vacuum-chambers
+  - metrology
+  - resonance
+citations:
+  - id: sauerbrey1959
+    type: article
+    title: "Verwendung von Schwingquarzen zur Wägung dünner Schichten und zur Mikrowägung"
+    authors: G. Sauerbrey
+    year: 1959
+    journal: Zeitschrift für Physik
+    volume: 155
+    issue: 2
+    pages: "206–222"
+    doi: 10.1007/BF01337937
+    url: https://doi.org/10.1007/BF01337937
+  - id: redhead1962
+    type: article
+    title: "Thermal desorption of gases"
+    authors: P. A. Redhead
+    year: 1962
+    journal: Vacuum
+    volume: 12
+    issue: 4
+    pages: "203–211"
+    doi: 10.1016/0042-207X(62)90978-8
+    url: https://doi.org/10.1016/0042-207X(62)90978-8
+  - id: picard2004
+    type: article
+    title: "Methods to determine water vapour sorption on mass standards"
+    authors: A. Picard and H. Fang
+    year: 2004
+    journal: Metrologia
+    volume: 41
+    issue: 4
+    pages: "333–339"
+    doi: 10.1088/0026-1394/41/4/007
+    url: https://doi.org/10.1088/0026-1394/41/4/007
+  - id: abbott2011
+    type: article
+    title: "Vacuum Technology Considerations For Mass Metrology"
+    authors: P. J. Abbott and Z. J. Jabbour
+    year: 2011
+    journal: Journal of Research of the National Institute of Standards and Technology
+    volume: 116
+    issue: 4
+    pages: "735–746"
+    url: https://nvlpubs.nist.gov/nistpubs/jres/116/4/V116.N04.A01.pdf
+  - id: davidson2010
+    type: article
+    title: "Determination of the effect of transfer between vacuum and air on mass standards of platinum-iridium and stainless steel"
+    authors: S. Davidson
+    year: 2010
+    journal: Metrologia
+    volume: 47
+    issue: 5
+    pages: "487–497"
+    doi: 10.1088/0026-1394/47/5/002
+    url: https://doi.org/10.1088/0026-1394/47/5/002
+faqs:
+  - question: "Does surface mass desorption establish an anomalous resonance effect?"
+    answer: "No. Surface mass desorption is a standard physical process in vacuum surface science. As adsorbed water or hydrocarbon monolayers desorb from the resonator in high vacuum, the modal mass decreases, causing the resonance frequency to drift upward. In Protocol LOC-1 readiness planning, this drift is treated as an environmental systematic confounder that must be modeled and bounded before testing any position-associated hypothesis."
+  - question: "Why cannot high-temperature vacuum bakeout be used to clean the copper spheres?"
+    answer: "Standard vacuum bakeouts at 150 °C to 250 °C accelerate desorption of water monolayers from chamber walls, but cold-worked or spun high-purity copper undergoes microstructural recovery, dislocation annealing, and grain boundary relaxation at elevated temperatures. These metallurgical changes permanently alter Young's modulus, shifting the mechanical resonance frequency by tens of Hertz—far exceeding the sub-Hertz sensitivity thresholds of Protocol LOC-1."
+  - question: "Have surface desorption rates or mass-loading shifts been measured for Project S.P.H.E.R.E.?"
+    answer: "No. Project S.P.H.E.R.E. is currently at the readiness and proposal stage ($0 raised, no physical measurement platforms or vacuum chambers constructed, and no physical measurements collected). All numerical values presented in this article represent order-of-magnitude scaling models derived from standard vacuum metrology literature to establish pre-registered qualification protocols and uncertainty budgets."
+---
+
+<ResearchNote title="Pre-launch research scope">
+Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article provides a surface-science and metrological uncertainty analysis of surface adsorption, vacuum desorption kinetics, and mass-loading frequency drift in hollow copper spherical resonators. It reports no physical measurements, datasets, or experimental results, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) or the project [Whitepaper v2.3.1](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288).
+</ResearchNote>
+
+**Geometry status (updated 2026-12-20):** The confirmatory geometry was frozen on 2026-12-19 as a thin hollow copper sphere of 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, expected breathing mode near ~21 kHz with the exact frequency and target mode open pending modelling and a modal survey. The apparatus is planned, not built: twin identical controlled measurement platforms (seismic and vibration damping, double-Faraday-shielded, high-vacuum chambers, servo positioning) with synchronized measurement, not a table. Earlier compact-shell figures (9.2 mm, ~220 kHz, >230 kHz) are superseded and retained in project records only as historical baselines. Numerical examples below use the frozen geometry and represent order-of-magnitude physical models with stated assumptions, not physical measurements. No lab, apparatus, measurements, or findings exist yet; a null result is a valid experimental outcome and would be published either way.
+
+In high-precision acoustic metrology, placing a mechanical resonator inside a [vacuum chamber](/knowledge/vacuum-chambers/) is standard practice to eliminate ambient aerodynamic drag and suppress acoustic radiation loss into surrounding air. As detailed in our analysis of [gas loading and acoustic radiation damping](/research/gas-loading-spherical-resonator-damping/), reducing ambient gas pressure below 0.1 Pa effectively removes the viscous boundary layer and hydrostatic virtual mass.
+
+However, an evacuated chamber is not an inert physical void. Below 0.1 Pa, aerodynamic drag ceases to dominate, and the physical interface between the solid resonator and the vacuum environment shifts entirely to surface phenomena: molecular adsorption, surface contamination, and vacuum outgassing. High-purity copper surfaces exposed to atmospheric air rapidly adsorb physisorbed water vapor (H2O), carbon dioxide, and volatile organic hydrocarbons, forming a molecular film between 1 and 5 monolayers thick.
+
+When the chamber is evacuated to high vacuum (`10^-4 Pa` to `10^-7 Pa`), these adsorbed molecules slowly desorb from the sphere surface into the vacuum volume. Because any mass added to an oscillating elastic body lowers its natural frequency, the gradual desorption of surface mass over time causes a continuous, monotonic upward drift in the observed resonant frequency. In a differential measurement protocol such as [Protocol LOC-1](/protocol/)—which tests whether moving a copper sphere between two spatial stations produces a repeatable resonance shift—differential desorption rates between measurement chambers or re-adsorption during artifact transfer can readily generate spurious frequency contrasts.
+
+This article derives the mass-loading sensitivity of thin spherical shells, applies the Sauerbrey formulation to the radial breathing mode, evaluates the desorption kinetics of physisorbed water on copper surfaces, identifies the metallurgical constraints that prohibit conventional thermal bakeout, and establishes a pre-registered surface qualification protocol for the [uncertainty budget](/research/loc-1-confound-register/).
+
+## Surface mass loading and the Sauerbrey relation on spherical shells
+
+The perturbation of mechanical resonance frequencies by added surface mass is well established in quartz crystal microbalance (QCM) metrology, first formalized by Günter Sauerbrey in 1959. <Citation id="sauerbrey1959" /> In general elastodynamics, the natural frequency of an undamped structural vibration mode is governed by Rayleigh's quotient, relating modal kinetic energy `T` and elastic potential (strain) energy `U`:
+
+<Equation latex="\omega_0^2 = \frac{U_{\text{max}}}{T_{\text{ref}}} = \frac{\int_V \sigma_{ij} \epsilon_{ij} \, dV}{\int_V \rho |\mathbf{u}(\mathbf{x})|^2 \, dV}" label="Rayleigh's quotient for modal eigenfrequency" />
+
+When a thin, rigid, uniform layer of foreign mass `Delta m` adheres to the surface of a vibrating shell of total mass `m_0`, it moves synchronously with the underlying substrate. Because the foreign film is thin compared to the shell wall thickness (`t_film << h`), its contribution to elastic bending and membrane strain energy is negligible (`Delta U ≈ 0`). However, its inertia contributes directly to the total kinetic energy of the modal displacement field `u(x)`.
+
+For a uniform mass layer distributed across the vibrating boundaries, the fractional change in resonant frequency `Delta f / f_0` relates directly to the ratio of added mass to effective modal mass:
+
+<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{\Delta m_{\text{modal}}}{m_{\text{modal}}}" label="Perturbation of eigenfrequency by surface mass loading" />
+
+In arbitrary mechanical modes (such as flexural, torsional, or split doublets described in our [modal survey analysis](/research/spherical-shell-modal-survey-breathing-mode/)), the modal mass depends on the spatial integral of displacement squared, `|u(x)|^2`. Localized contamination or non-uniform deposition at nodal points produces zero frequency shift, whereas deposition at anti-nodes produces maximum shift.
+
+The radial breathing mode (`n = 0`) of a thin spherical shell exhibits a unique metrological symmetry: the radial displacement `w(r, theta, phi) = w_0` is purely normal and spatially homogeneous across the entire outer and inner surfaces. Consequently, the modal mass equals the total physical mass of the shell (`m_modal = m_0`), and any uniform surface layer alters the frequency according to the simplified spherical Sauerbrey equation:
+
+<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{\Delta m}{m_0}" label="Spherical Sauerbrey relation for the radial breathing mode" />
+
+Here `m_0` is the total mass of the hollow copper sphere, and `Delta m` is the total mass of the adsorbed molecular layer on both the outer and inner surfaces.
+
+### Quantitative magnitude for the 4-inch copper sphere
+
+For the frozen confirmatory geometry (outer diameter `D_o = 101.6 mm`, wall thickness `h = 1.5875 mm`, copper density `rho_Cu ≈ 8960 kg/m^3`), the physical dimensions yield:
+
+1. Outer surface area: `A_o = pi D_o^2 ≈ 3.243 × 10^-2 m^2` (about 324.3 cm^2).
+2. Inner surface area: with inner diameter `D_i = 98.425 mm`, `A_i = pi D_i^2 ≈ 3.043 × 10^-2 m^2` (about 304.3 cm^2).
+3. Total active surface area: `A_total = A_o + A_i ≈ 6.286 × 10^-2 m^2` (about 628.6 cm^2).
+4. Total sphere mass: `m_0 = (pi / 6) rho_Cu (D_o^3 - D_i^3) ≈ 0.448 kg` (about 448 g).
+
+In precision mass metrology and vacuum surface science, extensive investigations by the International Bureau of Weights and Measures (BIPM) and the National Institute of Standards and Technology (NIST) have quantified the mass density of water vapor physisorbed onto metal surfaces. <Citation id="picard2004" /> <Citation id="abbott2011" /> A single contiguous monolayer of water molecules (H2O, molecular weight `18.015 g/mol`) on a polished metallic substrate corresponds to an areal mass density:
+
+<Equation latex="\sigma_{\text{mono}} \approx 3.0 \times 10^{-7} \text{ kg/m}^2 \quad (30 \text{ ng/cm}^2)" label="Areal mass density of one molecular water monolayer" />
+
+Multiplying by the total surface area `A_total ≈ 0.06286 m^2` gives the total added mass of a single water monolayer:
+
+<Equation latex="\Delta m_{\text{mono}} = \sigma_{\text{mono}} A_{\text{total}} \approx 1.89 \times 10^{-8} \text{ kg} \quad (18.9 \ \mu\text{g})" label="Mass of one adsorbed water monolayer on the 4-inch copper sphere" />
+
+Substituting `Delta m_mono` and `m_0 = 0.448 kg` into the spherical Sauerbrey equation yields the fractional frequency shift:
+
+<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \left( \frac{1.89 \times 10^{-8} \text{ kg}}{0.448 \text{ kg}} \right) \approx -2.11 \times 10^{-8}" label="Fractional frequency shift per adsorbed water monolayer" />
+
+At the estimated breathing mode frequency `f_0 ≈ 21 kHz`, a single monolayer of water produces an absolute frequency shift:
+
+<Equation latex="\Delta f_{\text{mono}} \approx -2.11 \times 10^{-8} \times 21{,}000 \text{ Hz} \approx -0.44 \text{ mHz} \quad (-4.4 \times 10^{-4} \text{ Hz})" label="Absolute frequency shift per adsorbed water monolayer at 21 kHz" />
+
+While 0.44 mHz appears small in everyday engineering, precision acoustic metrology aims for parts-per-billion stability (`Delta f / f_0 ~ 10^-8` to `10^-9`, or 0.2 mHz to 0.02 mHz resolution). More critically, copper surfaces stored in normal room humidity (40% to 60% RH) do not hold merely one monolayer; they adsorb between 3 and 10 monolayers of water, plus adventitious airborne hydrocarbon contaminants (areal density up to 100 ng/cm^2). <Citation id="davidson2010" /> The total initial surface burden can exceed 100 micrograms, representing a cumulative frequency depression of over -2.3 mHz.
+
+## Vacuum desorption kinetics and upward frequency drift
+
+When an unbaked copper sphere is transferred from ambient air into a high-vacuum chamber and pumping begins, the adsorbed molecular layers begin to desorb. The rate of surface desorption is governed by the Polanyi-Wigner equation:
+
+<Equation latex="R_{\text{des}} = -\frac{d\theta}{dt} = \nu_n \, \theta^n \exp\left( -\frac{E_d}{R_{\text{gas}} T} \right)" label="Polanyi-Wigner thermal desorption rate equation" />
+
+Here `theta` is the surface coverage fraction (`theta = 1` for a complete monolayer), `nu_n` is the kinetic attempt frequency (about `10^13 /s` for first-order desorption, `n = 1`), `E_d` is the desorption activation energy, `R_gas` is the universal gas constant, and `T` is the absolute temperature. <Citation id="redhead1962" />
+
+The characteristic surface residence time `tau_res` of an adsorbed molecule is given by the Frenkel equation:
+
+<Equation latex="\tau_{\text{res}} = \frac{1}{\nu_1} \exp\left( \frac{E_d}{R_{\text{gas}} T} \right)" label="Frenkel equation for molecular surface residence time" />
+
+Physisorbed water on oxidized polycrystalline copper exhibits a spectrum of binding energies depending on the adsorption site:
+
+1. **Multilayer water-water hydrogen bonds:** For coverage `theta > 1`, the activation energy is close to the sublimation heat of ice (`E_d ≈ 42 to 45 kJ/mol`). At room temperature (`T = 293.15 K`), the residence time is brief (`tau_res ≈ 3 to 10 microseconds`). Multilayers pump away within minutes of reaching the molecular flow regime (`P < 0.1 Pa`).
+2. **Sub-monolayer physisorption on copper oxide:** For `theta <= 1`, water molecules bond directly to the surface cuprous oxide (Cu2O) layer with activation energies ranging from `E_d ≈ 80 to 105 kJ/mol`. <Citation id="abbott2011" /> At `T = 293.15 K`, the corresponding residence times extend dramatically:
+
+<Equation latex="\tau_{\text{res}} \approx 10^{-13} \exp\left( \frac{95{,}000}{8.314 \times 293.15} \right) \approx 8.7 \times 10^3 \text{ s} \quad (\sim 2.4 \text{ hours})" label="Estimated surface residence time for bound sub-monolayer water" />
+
+Because molecules desorb from high-energy surface sites over hours, days, and weeks, the resonator loses surface mass continuously throughout a measurement campaign:
+
+<Equation latex="\frac{d}{dt} \left( \frac{\Delta f}{f_0} \right) = -\frac{1}{2 m_0} \frac{d(\Delta m)}{dt} = +\frac{A_{\text{total}} \sigma_{\text{mono}}}{2 m_0} R_{\text{des}}(t) > 0" label="Monotonic upward frequency drift rate from mass desorption" />
+
+As mass leaves the resonator, the resonance frequency drifts systematically upward. Without strict characterization, an experimenter observing an upward frequency drift over successive trials could mistakenly interpret this secular trend as a physical coupling or an apparatus anomaly.
+
+## Confounding mechanisms in dual-platform relocation protocols
+
+In Project S.P.H.E.R.E., Protocol LOC-1 proposes testing whether relocating a copper sphere between two spatial stations (Platform A and Platform B) induces a repeatable frequency difference `Delta f_AB = f_A - f_B`. The planned apparatus consists of twin identical controlled measurement platforms, each equipped with an independent high-vacuum chamber, seismic damping, double-Faraday RF shielding, and Laser Doppler Vibrometry (LDV) optical readout.
+
+Surface mass phenomena introduce two critical systematic confounders into this architecture:
+
+### 1. Differential outgassing rates between twin chambers
+
+Even if two vacuum chambers are fabricated to identical mechanical specifications, minute differences in construction produce differential outgassing environments:
+
+- Differences in internal wall surface roughness or passivation state alter the water adsorption capacity of the stainless steel chamber walls.
+- Minor variations in turbomolecular pump backing speeds or conductance through isolation valves create differing effective pumping speeds (`S_A != S_B`).
+- Minor temperature discrepancies (`|Delta T| ~ 0.05 K`) between chambers exponentially scale the desorption rate `R_des` via the Arrhenius factor `exp(-E_d / (R_gas T))`.
+
+If Chamber A desorbs water at rate `dm_A / dt` while Chamber B desorbs at rate `dm_B / dt`, the differential frequency contrast drifts over time:
+
+<Equation latex="\frac{d}{dt}(\Delta f_{AB}) = -\frac{f_0}{2 m_0} \left[ \dot{m}_A(t) - \dot{m}_B(t) \right] \ne 0" label="Differential frequency drift from asymmetric chamber outgassing" />
+
+In an unblinded or poorly stabilized test, this differential drift directly mimics a station-dependent frequency contrast.
+
+### 2. Atmospheric re-adsorption during sphere relocation
+
+Protocol LOC-1 includes relocation trials where Artifact 1 is moved between Platform A and Platform B. If a transfer requires venting a chamber and transporting the copper sphere through laboratory air, atmospheric water vapor instantly re-adsorbs onto the copper surface.
+
+At room temperature and 50% RH, the molecular impingement rate of water vapor from the kinetic theory of gases is:
+
+<Equation latex="Z_{\text{coll}} = \frac{P_{H_2O}}{\sqrt{2\pi m_{H_2O} k_B T}} \approx 3.7 \times 10^{25} \text{ molecules}/(\text{m}^2 \cdot \text{s})" label="Molecular impingement rate of ambient water vapor" />
+
+With a sticking probability on bare copper of `s ≈ 0.1 to 0.5`, a full monolayer of water forms in less than 1 microsecond. Transporting the sphere through air for even a few seconds completely saturates its surface.
+
+When the sphere is placed into the destination chamber and pumped back down, the initial surface mass `Delta m(t_0)` depends sensitively on the ambient relative humidity during transfer, the operator handling time, and the pump-down duration prior to measurement. Studies by Davidson at the National Physical Laboratory (NPL) demonstrated that transferring mass standards between air and vacuum creates transfer mass shifts of 5 micrograms to 40 micrograms (10 ng/cm^2 to 80 ng/cm^2) that take upwards of 72 hours under high vacuum to stabilize. <Citation id="davidson2010" />
+
+<WarningBox title="Relocation transfer artifact">
+Transferring a copper resonator through ambient air resets its surface mass burden to an uncontrolled state. Unless the artifact is transported in an unbroken vacuum transfer lock or pumped for multiple days before measurement, relocation trials will be dominated by re-adsorption transients rather than spatial coordinates.
+</WarningBox>
+
+## The annealing dilemma: Why high-temperature bakeout is prohibited
+
+In ultra-high vacuum (UHV) science, the standard method for eliminating adsorbed water is thermal bakeout: wrapping the chamber and internal components in heating jackets and baking at 150 °C to 250 °C for 24 to 48 hours under active pumping. At 150 °C (423 K), the residence time of bound water drops from hours to milliseconds, driving off virtually all adsorbed species and achieving an outgassing rate below `10^-11 Pa m/s`. <Citation id="abbott2011" />
+
+For a precision copper acoustic resonator, however, conventional high-temperature bakeout is strictly prohibited due to fundamental metallurgical failure modes:
+
+### 1. Microstructural recovery and dislocation annealing
+
+Hollow copper spheres fabricated by spinning, hydroforming, or deep-drawing contain significant residual plastic strain and dislocation networks within the polycrystalline grain structure. In high-purity copper (e.g., Oxygen-Free Electronic, OFE C10100), thermal recovery processes—in which dislocations climb, annihilate, and reconfigure into low-energy sub-grain boundaries—activate at temperatures as low as 100 °C to 120 °C. Full recrystallization and grain growth occur rapidly between 150 °C and 200 °C.
+
+Annealing permanently changes the effective elastic modulus `E` of the shell material:
+
+<Equation latex="\frac{\Delta E}{E} \sim 10^{-3} \text{ to } 10^{-2}" label="Modulus shift from dislocation annealing in cold-formed copper" />
+
+Because the breathing mode frequency scales as `f_0 ~ sqrt(E / rho)`, a modulus change of 0.1% produces a fractional frequency shift:
+
+<Equation latex="\frac{\Delta f}{f_0} \approx \frac{1}{2} \frac{\Delta E}{E} \sim 5 \times 10^{-4}" label="Permanent frequency shift from copper annealing" />
+
+At 21 kHz, a `5 × 10^-4` shift corresponds to a permanent frequency change of over **+10.5 Hz**! This is four orders of magnitude larger than the sub-millihertz stability targets of the experiment.
+
+### 2. Thermal hysteresis and boundary condition shifts
+
+Even if bakeout temperatures were restricted below the recrystallization threshold, thermal cycling between room temperature and 100 °C induces differential thermal expansion between the copper sphere and its mounting supports (such as sapphire V-blocks or ceramic kinematic seats). As detailed in our study of [mounting compliance and contact mechanics](/research/mounting-compliance-spherical-resonator-metrology/), microscopic plastic deformation at the tiny contact asperities alters contact stiffness `k_contact`, permanently perturbing the boundary conditions.
+
+Consequently, vacuum preparation for Protocol LOC-1 cannot rely on high-temperature thermal bakeout. The experimental design must achieve surface stability entirely through non-destructive, low-temperature protocols.
+
+## Protocol LOC-1 surface qualification and pre-registered controls
+
+To manage surface mass loading and desorption drift without inducing metallurgical annealing, Protocol LOC-1 must incorporate rigorous surface preparation and monitoring gates prior to confirmatory data acquisition.
+
+<ProtocolBlock title="Pre-registered surface qualification sequence">
+1. **Solvent cleaning and hydrocarbon strip:** Prior to assembly, the copper shells undergo ultrasonic cleaning in spectroscopic-grade acetone followed by isopropanol to remove volatile organic hydrocarbons, followed by a final rinse in high-purity deionized water (`18.2 MOhm cm`) and blow-drying with dry filtered nitrogen (N2, 99.999% purity).
+2. **Vacuum transfer vessel or load-lock architecture:** Spheres transferred between Platform A and Platform B must not be exposed to ambient room air. Transfers must occur either via an evacuated portable load-lock chamber (`P < 1 Pa`) or under an inert, dry nitrogen blanket (`RH < 1%`).
+3. **Equipartition pump-down settling duration:** Upon evacuating the measurement chambers to base pressure (`P <= 10^-4 Pa`), the system must undergo an uninterrupted settling period of at least `t_pump >= 72 hours` at constant temperature (`T = 20.00 ± 0.01 °C`) before initiating resonance trials.
+4. **Desorption drift rate stop rule:** The time rate of change of resonant frequency `f_dot = df/dt` is continuously tracked using the primary LDV optical readout. Confirmation trials may not proceed until the monotonic drift rate satisfies the pre-registered stability criterion: `|f_dot| <= 1.0 × 10^-7 Hz/s` (less than 0.36 mHz/hour).
+5. **Residual Gas Analysis (RGA) tracking:** A quadrupole mass spectrometer on each vacuum chamber monitors partial pressures of H2O (`m/z = 18`), OH (`m/z = 17`), N2/CO (`m/z = 28`), and O2 (`m/z = 32`). Acquisition is vetoed if the water partial pressure ratio exceeds `P_H2O / P_total > 0.85` or if sudden outgassing bursts (`Delta P > 10^-5 Pa`) occur during a trial.
+6. **In situ Quartz Crystal Microbalance (QCM) witness sensors:** Identical AT-cut quartz crystal microbalances placed adjacent to the copper sphere inside each chamber monitor real-time surface mass deposition and desorption `Delta sigma(t)`, providing an independent witness channel to decorrelate mass loading from structural resonance shifts.
+</ProtocolBlock>
+
+## Uncertainty budget integration
+
+Following the Guide to the Expression of Uncertainty in Measurement (JCGM 100:2008, GUM), the systematic uncertainties introduced by surface mass loading and desorption must be formally integrated into the [LOC-1 confound and uncertainty register](/research/loc-1-confound-register/).
+
+Under the proposed qualification protocol (72-hour pump-down settling, load-lock transfer, and drift rate stop rule), the standard uncertainty contributions for the frozen 4-inch copper sphere (`f_0 ≈ 21 kHz`) are budgeted as follows:
+
+| Uncertainty Component | Physical Mechanism | Assumed Parameter Bounds | Standard Uncertainty `u_i` (Hz) | Fractional Uncertainty `u_i / f_0` |
+| :--- | :--- | :--- | :--- | :--- |
+| **Residual water desorption drift** | Unmodeled secular mass loss during a 1-hour swap trial | Residual drift rate `<= 0.36 mHz/h`; swap trial duration 1800 s | `1.8 × 10^-4 Hz` | `8.6 × 10^-9` |
+| **Differential chamber outgassing** | Asymmetry in water partial pressure between Chamber A and B | `Delta P_H2O <= 2 × 10^-5 Pa`, differential coverage `Delta theta <= 0.05 ML` | `2.2 × 10^-5 Hz` | `1.0 × 10^-9` |
+| **Transfer re-adsorption transient** | Moisture pickup during load-lock transfer between stations | Inert N2 purge, exposure time `<= 60 s`, residual mass pickup `<= 0.5 micrograms` | `1.2 × 10^-5 Hz` | `5.7 × 10^-10` |
+| **Hydrocarbon contamination film** | Slow deposition of trace pump oil or VOCs onto sphere surface | Deposition rate `<= 0.01 ng / (cm^2 day)`, duration 7 days | `1.5 × 10^-6 Hz` | `7.1 × 10^-11` |
+
+Combining these independent terms in quadrature yields the combined standard uncertainty from surface mass phenomena:
+
+<Equation latex="u_c(\Delta f_{\text{surface}}) = \sqrt{u_{\text{desorp}}^2 + u_{\text{diff}}^2 + u_{\text{transfer}}^2 + u_{\text{hydro}}^2} \approx 1.82 \times 10^{-4} \text{ Hz}" label="Combined standard uncertainty for surface mass loading" />
+
+In fractional terms, this represents a combined uncertainty floor of:
+
+<Equation latex="\frac{u_c(\Delta f_{\text{surface}})}{f_0} \approx 8.7 \times 10^{-9}" label="Fractional surface mass uncertainty floor" />
+
+This demonstrates that while surface adsorption and desorption drift are significant confounders capable of mimicking sub-Hertz signals if neglected, rigorous pre-registered controls (72-hour vacuum settling, load-lock transfers, RGA monitoring, and drift rate stop rules) can successfully bound their contribution below `9 × 10^-9`.
+
+## Summary and research-integrity conclusions
+
+The transition from atmospheric testing to high vacuum eliminates bulk gas damping, but exposes precision acoustic metrology to surface mass phenomena. For the frozen 4-inch hollow copper sphere planned for Project S.P.H.E.R.E., a single adsorbed monolayer of water produces a Sauerbrey frequency shift of -0.44 mHz at 21 kHz, with uncleaned atmospheric exposure accumulating several millihertz of mass loading.
+
+Vacuum desorption causes a continuous upward frequency drift as surface water desorbs, and differential outgassing between twin chambers directly mimics a spatial resonance contrast during relocation trials. Because high-purity copper cannot undergo conventional thermal bakeout without triggering dislocation annealing and permanent modulus shifts (> 10 Hz), surface stability must be achieved through non-thermal cleaning, extended room-temperature pump-downs, unbroken vacuum transfers, and in situ QCM monitoring.
+
+These protocols establish that surface mass loading is fully tractable within conventional physics and metrological engineering. In accordance with open-science principles and the project's pre-results commitment, all surface preparation protocols, stop rules, and uncertainty allocations must be locked prior to any physical data collection.

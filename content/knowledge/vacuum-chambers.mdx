@@ -6,8 +6,8 @@ category: Laboratory equipment
 tags: [laboratory, environment, equipment]
 author: Project S.P.H.E.R.E.
 published: 2026-10-21
-updated: 2026-12-24
-related: [metrology, resonance, gas-loading-spherical-resonator-damping, seismic-vibration-isolation-resonator-metrology, double-faraday-magnetic-shielding-resonator-metrology]
+updated: 2026-12-27
+related: [metrology, resonance, surface-adsorption-vacuum-desorption-resonator-metrology, gas-loading-spherical-resonator-damping, seismic-vibration-isolation-resonator-metrology, double-faraday-magnetic-shielding-resonator-metrology]
 faqs:
   - question: Does a vacuum chamber eliminate all environmental disturbance?
     answer: No. It reduces gas pressure, but thermal gradients, vibration, outgassing, electromagnetic coupling, and feedthrough effects may remain.
@@ -25,13 +25,15 @@ A vacuum chamber is a sealed enclosure in which gas pressure can be reduced belo
 
 ## Design details matter
 
-Chamber material, seals, pumps, vibration transmission, electrical feedthroughs, thermal control, and cleanliness can affect an experiment. Pump operation can itself introduce vibration or acoustic noise. A chamber's pressure rating does not describe the full measurement environment.
+Chamber material, seals, pumps, vibration transmission, electrical feedthroughs, thermal control, and cleanliness can affect an experiment. Pump operation can itself introduce vibration or acoustic noise. A chamber's pressure rating does not describe the full measurement environment. In high-vacuum regimes, surface outgassing and molecular desorption produce measurable mass changes on test artifacts.
 
 ## Relevance to resonance measurements
 
-If a proposed measurement uses a chamber, the protocol should state the environmental quantity it is intended to control and how that quantity will be measured. Temperature, support conditions, electromagnetic exposure, and sensor alignment still need separate treatment. To suppress ambient radio-frequency fields and magnetic eddy-current damping in conductive copper resonators, the planned apparatus integrates a nested [double-Faraday enclosure and multi-layer magnetic shield](/research/double-faraday-magnetic-shielding-resonator-metrology/) around the vacuum vessel.
+If a proposed measurement uses a chamber, the protocol should state the environmental quantity it is intended to control and how that quantity will be measured. Temperature, support conditions, electromagnetic exposure, and sensor alignment still need separate treatment. In high vacuum, [surface adsorption and vacuum desorption](/research/surface-adsorption-vacuum-desorption-resonator-metrology/) govern slow mass-loading drift on test specimens, requiring pre-registered pump-down settling intervals. To suppress ambient radio-frequency fields and magnetic eddy-current damping in conductive copper resonators, the planned apparatus integrates a nested [double-Faraday enclosure and multi-layer magnetic shield](/research/double-faraday-magnetic-shielding-resonator-metrology/) around the vacuum vessel.
 
 Project S.P.H.E.R.E. has published an <a href="/resources/equipment/">equipment planning page</a>. It is a plan, not evidence of purchased or installed hardware.
+
+Related research: [Surface adsorption, vacuum desorption, and mass-loading drift in resonator metrology](/research/surface-adsorption-vacuum-desorption-resonator-metrology/).
 
 Related research: [Double-Faraday shielding and magnetic gradient damping in precision resonator metrology](/research/double-faraday-magnetic-shielding-resonator-metrology/).
 

@@ -178,7 +178,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/gas-loading/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ground-loop/</loc>
@@ -270,7 +270,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vacuum-chamber/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vna/</loc>
@@ -294,7 +294,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -306,7 +306,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/learn/</loc>
@@ -470,7 +470,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/uncertainty/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/</loc>
@@ -494,7 +494,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/gas-loading-spherical-resonator-damping/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/independent-reviewer-brief/</loc>
@@ -514,7 +514,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-confound-register/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/loc-1-failure-modes-stop-rules/</loc>
@@ -566,7 +566,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/temperature-coefficient-copper-sphere-resonance/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/tost-equivalence-testing-bounded-null-resonance/</loc>
@@ -686,7 +686,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
@@ -755,5 +755,17 @@
   <url>
     <loc>https://spheredesci.org/glossary/eddy-current-damping/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/surface-adsorption-vacuum-desorption-resonator-metrology/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/surface-adsorption/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/mass-loading/</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>

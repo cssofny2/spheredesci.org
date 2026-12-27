@@ -92,7 +92,7 @@ test("lint flags backslash-escaped tag quotes and empty internal links while all
   const escaped = page('<h1>Hi</h1><aside class=\\"article-aside\\"><p>Note</p></aside>');
   assert.match(lintPage(escaped, "x/index.html").join("\n"), /backslash-escaped quote inside HTML tag/);
   const emptyLink = page('<h1>Hi</h1><a href="/search/"><svg></svg></a>');
-  assert.match(lintPage(emptyLink, "x/index.html").join("\n"), /no anchor text or image alt text/);
+  assert.match(lintPage(emptyLink, "x/index.html").join("\n"), /no anchor text, image alt text, or aria-label/);
   const srOnlyLink = page('<h1>Hi</h1><a href="/search/"><svg></svg><span class="sr-only">Search site</span></a>');
   assert.deepEqual(lintPage(srOnlyLink, "x/index.html"), []);
 });
