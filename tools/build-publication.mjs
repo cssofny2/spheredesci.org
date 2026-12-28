@@ -461,7 +461,7 @@ function pageHead({ title, description, url, type = "website", schema, noindex =
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}">
 <meta name="twitter:description" content="${e(description)}"><meta name="twitter:image" content="${e(image)}">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-<link href="/assets/site.css" rel="stylesheet"><link href="/assets/publication.css" rel="stylesheet">
+<link href="/assets/site.css?v=20261227b" rel="stylesheet"><link href="/assets/publication.css?v=20261227b" rel="stylesheet">
 <script type="application/ld+json">${toJsonLd(schema)}</script>`;
 }
 
@@ -1156,7 +1156,7 @@ async function updateLegacyPages(legacy, records) {
     const toc = record.headings.length ? `<nav class="article-aside publication-toc" aria-label="Table of contents"><details open><summary>On this page</summary><ol>${record.headings.map((heading) => `<li class="toc-level-${heading.level}"><a href="#${e(heading.id)}">${e(heading.title)}</a></li>`).join("")}</ol></details></nav>` : "";
     const oldToc = /<(?:aside|nav) class="[^"]*\barticle-aside\b[^"]*\bpublication-toc\b"[\s\S]*?<\/(?:aside|nav)>/i;
     if (oldToc.test(html)) html = html.replace(oldToc, toc);
-    if (!html.includes('href="/assets/publication.css"')) html = html.replace("</head>", '<link href="/assets/publication.css" rel="stylesheet"></head>');
+    if (!html.includes('href="/assets/publication.css?v=20261227b"')) html = html.replace("</head>", '<link href="/assets/publication.css?v=20261227b" rel="stylesheet"></head>');
     if (!html.includes('src="/assets/analytics.js"')) html = html.replace("</head>", '<script src="/assets/analytics.js" defer></script></head>');
     if (!html.includes('src="/assets/publication-article.js"')) html = html.replace("</head>", '<script src="/assets/publication-article.js" defer></script></head>');
     await mkdir(path.dirname(record.file), { recursive: true });
@@ -1275,7 +1275,7 @@ if (/Updated <time datetime="[^"]+">[\s\S]*?<\/time>/.test(researchIndex)) {
 } else {
   researchIndex = researchIndex.replace(/(<p class="page-meta">[\s\S]*?<\/p>)/i, (meta) => meta.replace("</p>", ` · Updated <time datetime="${researchUpdated}">${updatedDate}</time></p>`));
 }
-if (!researchIndex.includes("/assets/publication.css")) researchIndex = researchIndex.replace("</head>", '<link href="/assets/publication.css" rel="stylesheet"></head>');
+if (!researchIndex.includes("/assets/publication.css")) researchIndex = researchIndex.replace("</head>", '<link href="/assets/publication.css?v=20261227b" rel="stylesheet"></head>');
 // Self-hosted fonts (declared in site.css) replace the render-delaying Google Fonts request.
 researchIndex = researchIndex.replace(/<link rel="preconnect" href="https:\/\/fonts\.(googleapis|gstatic)\.com"[^>]*>\s*/g, "").replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2\?[^"]+" rel="stylesheet"[^>]*>(<noscript>[\s\S]*?<\/noscript>)?\s*/g, "");
 if (!researchIndex.includes("/assets/fonts/inter-latin.woff2")) researchIndex = researchIndex.replace("</head>", '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin><style>@font-face{font-family:Inter;font-style:normal;font-weight:300 800;font-display:swap;src:url(/assets/fonts/inter-latin.woff2) format("woff2")}@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2")}</style></head>');

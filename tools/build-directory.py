@@ -80,7 +80,7 @@ def page(path, title, desc, h1, lede, body, toc, *, eyebrow, parent, navkey, upd
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{img}">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>
-<link href="/assets/tailwind.css" rel="stylesheet"><link href="/assets/site.css" rel="stylesheet">
+<link href="/assets/tailwind.css?v=20261227b" rel="stylesheet"><link href="/assets/site.css?v=20261227b" rel="stylesheet">
 <script src="/assets/site.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>{nav(navkey)}<main id="main-content" class="content-shell">
 <div class="breadcrumbs">{crumbs}</div>
