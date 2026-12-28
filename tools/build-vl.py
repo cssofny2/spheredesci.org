@@ -113,7 +113,7 @@ FAQ = [
     ("Does it prove the SPHERE hypothesis?", "No. Simulated outputs do not establish scientific validation or independent experimental replication. The hypothesis is tested only by the preregistered physical protocol."),
     ("What can I explore?", "Fourteen workspaces across operations, instruments, research and learning, listed above: instrument panels, a 3D chamber, scan planning and automation, simulated faults, a notebook and an experiment-run ledger."),
     ("Who is it for?", "People who want to understand how a resonance metrology experiment is run: students, prospective contributors and anyone reviewing the protocol. It is not a validated research instrument."),
-    ("Is it finished?", "No. It is in active development; the history below shows 26 commits in six days and the limitations section lists what is not yet delivered."),
+    ("Is it finished?", "No. It is in active development; the history above shows 26 commits in six days and the limitations section lists what is not yet delivered."),
     ("Where do I open the application?", f'<a href="{LAB_URL}">lab.spheredesci.org</a>. This page, <a href="/vl/">spheredesci.org/vl</a>, is the public overview.'),
     ("Can I review the source?", f'Yes. The <a href="{REPO_URL}">public repository</a> holds the source, tests, workflows and commit history. No licence file is present in the repository as of this snapshot, so being public does not by itself grant permission to reuse the code.'),
     ("Does it connect to physical equipment?", "No. Nothing in the application drives, reads or is connected to physical hardware."),

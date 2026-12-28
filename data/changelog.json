@@ -253,7 +253,7 @@
     {
      "type": "fixed",
      "text": "Corrected homepage Figure 1 and explainer captions (>230 kHz test band vs differential shift, theory-neutral residual framing, 4-layer synchronization), reconciled motivating 3–4 in vs compact 9.2 mm copper sphere geometries, standardized copper thermal coefficients, and corrected 2025 primary citations.",
-     "href": "/#science",
+     "href": "/#technology",
      "link_label": "Homepage scientific figures"
     },
     {
@@ -280,8 +280,8 @@
     {
      "type": "added",
      "text": "Added a Site Releases section to the homepage highlighting the live site version number and latest chronological updates, plus a wayfinder bar shortcut.",
-     "href": "/#changelog",
-     "link_label": "Homepage release section"
+     "href": "/changelog/",
+     "link_label": "Site changelog"
     },
     {
      "type": "added",
@@ -376,7 +376,7 @@
     {
      "type": "fixed",
      "text": "Re-encoded the homepage explainer video for phone hardware decoding and added HTTP byte-range support for iOS Safari and Android browsers.",
-     "href": "/#intro-video",
+     "href": "/video/locational-variable/",
      "link_label": "Explainer video"
     },
     {
@@ -427,9 +427,7 @@
    "changes": [
     {
      "type": "added",
-     "text": "Launched Community Votes backed by Cloudflare D1, opening with 109 logo concepts and an SVG remix lab (informal public-identity polls, not research).",
-     "href": "/vote/",
-     "link_label": "Community votes"
+     "text": "Launched Community Votes backed by Cloudflare D1, opening with 109 logo concepts and an SVG remix lab (informal public-identity polls, not research)."
     },
     {
      "type": "content",
