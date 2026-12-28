@@ -118,7 +118,13 @@ This is a pre-launch research project. Copy must stay honest about that.
   [`SPHERE-ADDRESS-STANDARD.md`](SPHERE-ADDRESS-STANDARD.md):
   `https://spheredesci.org`, `https://spheredesci.org/vl`, `https://lab.spheredesci.org`.
 - Contact address used by the forms: `contact@spheredesci.org`.
-- Palette: Deep Space `#05070a`, Signal Cyan `#22d3ee`, Frost `#e2e8f0`.
+- Palette (landing-dark canonical, 2026-12-27): Deep Violet `#0a0514`,
+  Elevated `#180c2a`, Amber `#f59e0b` → Orange `#f97316` → Violet
+  `#9333ea` gradient, Accent Amber `#fcd34d`, Accent Violet `#d8b4fe`,
+  Frost `#f8fafc`, Body `#cbd5e1`, Muted `#a8b3c7`. Every public page
+  matches the landing page; `assets/bright.css` is a legacy filename
+  that now carries the same dark layer. Panton is a separate business
+  and keeps its own design.
   Official logo (2026-12-22): twin wireframe spheres in a glass cube;
   brand files in `assets/brand/`, rasters Worker-served from
   `worker/brand.js`. Use the transparent lockup/mark where the

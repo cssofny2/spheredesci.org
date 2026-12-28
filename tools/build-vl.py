@@ -306,7 +306,7 @@ npm run build    # type-check and production build</code></pre>
                    "Practice the planned S.P.H.E.R.E. measurement workflow in your browser. Plan scans, run simulated instruments, inject faults, and inspect the record.",
                    body, toc, eyebrow="Visual lab", parent=[], navkey="vl", added="2026-10-07", updated=UPDATED,
                    extra_ld=ld, image="https://spheredesci.org/assets/vl/vl-og.jpg", crumb="Visual Lab")
-    html = html.replace('<meta name="theme-color" content="#05070a">', '<meta name="theme-color" content="#fdf8f1">')
+    # Landing-dark canonical: theme-color stays #0a0514 (no cream override).
     html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css?v=2" rel="stylesheet"></head>', 1)
     html = html.replace('<main id="main-content" class="content-shell">', '<main id="main-content" class="content-shell vl-page">', 1)
     bd.write("/vl/", html)

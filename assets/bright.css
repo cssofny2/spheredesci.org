@@ -1,192 +1,93 @@
-/* Bright welcoming theme — layout/palette adapted from Mike-supplied SPHERE_Research__LLC.html (2026-12-19).
-   Warm paper, copper, teal, amber. Overrides dark site.css variables; content unchanged. */
-:root{--paper:#fcfbfa;--surface:#ffffff;--panel:#ffffff;--panel-hover:#f7f2ea;--ink:#1c222b;--ink-bright:#1c222b;--muted:#4a5566;--line:#ddd6ce;--line-soft:rgba(28,34,43,.12);--accent:#9a5a24;--copper:#9a5a24;--copper-deep:#7c451a;--signal:#1f5c57}
-body{background:#fcfbfa;color:#1c222b;font-family:"IBM Plex Sans",Inter,system-ui,sans-serif}
-h1,h2,.serif{font-family:"IBM Plex Serif",Georgia,serif}
-.site-nav::before{background:rgba(252,251,250,.92)}
-.site-nav{box-shadow:0 4px 24px rgba(28,34,43,.08);border-bottom:1px solid #ddd6ce}
-.nav-trigger{color:#1c222b}.nav-trigger:hover{background:#f3e6d8;color:#7c451a}
-.nav-icon-btn{background:#fff;border-color:#ddd6ce;color:#1c222b}
-.menu-panel.nav-mega{background:#fff;border-color:#ddd6ce;box-shadow:0 24px 56px rgba(28,34,43,.16)}
-.nav-mega-title{color:#1c222b}.nav-card-title{color:#1c222b}
-.nav-card:hover,.nav-card:focus-visible{background:#f7f2ea!important}
-.ni{--ico-ink:#334155;--ico-copper:#9a5a24;--ico-cyan:#1f5c57;--ico-muted:#6b7686}
-a{color:#9a5a24}
-/* Landing: bright hero like attached */
-.sphere-home{background:#fcfbfa;color:#1c222b}
-.sh-hero{background:linear-gradient(180deg,#fdf6ec,#fcfbfa 78%);color:#1c222b;padding:56px 0 48px;border-bottom:1px solid #ddd6ce}
-.sphere-home h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;letter-spacing:-.02em}
-.sphere-home h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600}
-.sh-lead{color:#334155}.sh-sub{color:#4a5566}.sh-sub strong{color:#1c222b}
-.sh-eyebrow,.sh-kicker{color:#9a5a24}
-.sh-btn-primary{background:#9a5a24;color:#fff;box-shadow:0 10px 24px rgba(154,90,36,.22)}
-.sh-btn-ghost{background:#fff;border-color:#c9beb0;color:#1c222b}
-.sh-textlink{color:#9a5a24}
-.sh-status{background:#ddd6ce;border-color:#ddd6ce}
-.sh-status li{background:#fff}.sh-status strong{color:#1c222b}.sh-status span{color:#4a5566}
-.sh-diagram-card{background:#fff;border-color:#ddd6ce;box-shadow:0 18px 44px rgba(28,34,43,.10)}
-.sh-diagram-card figcaption{color:#4a5566}.sh-diagram-card figcaption strong{color:#1c222b}
-.sh-dark{background:#f1ede8;color:#1c222b}.sh-dark p{color:#4a5566}
-.sh-steps li{background:#fff;border-color:#ddd6ce;box-shadow:0 10px 28px rgba(28,34,43,.06)}
-.sh-safeguards{background:#e2efed;border-color:#bcd8d3}.sh-links a{color:#1f5c57}
-.sh-faq details{background:#fff;border-color:#ddd6ce}.sh-faq summary{color:#1c222b}
-.sh-null{background:#f7ecd2}.sh-sim{background:#232a35}
-.sh-changelog{background:#f1ede8}
-/* Pathways + diagram gallery (new) */
+/* Legacy filename, landing-dark canonical layer (2026-12-27).
+   This file used to be the bright warm-paper theme. Mike's directive
+   is a consistent look compared to the landing page, so the bright
+   layer is retired: pages that still link bright.css (62, directly
+   or via template.css) now get the landing's dark amber->violet
+   tokens from site.css, restated here so load order cannot revive
+   paper/teal. IBM Plex (named but never loaded; headings fell back
+   to Georgia) is gone: Inter everywhere, JetBrains Mono for
+   eyebrows, matching the landing. Diagram/card surfaces that were
+   white-on-paper become landing glass panels; images keep their
+   own backgrounds inside the frame. */
+:root{color-scheme:dark;--paper:#0a0514;--surface:#180c2a;--panel:#180c2a;--panel-hover:#241243;--ink:#f8fafc;--ink-bright:#f8fafc;--muted:#a8b3c7;--line:#3b2560;--line-soft:rgba(216,180,254,.16);--accent:#fcd34d;--copper:#f59e0b;--copper-deep:#b45309;--signal:#d8b4fe}
+html{background:#0a0514}
+body,body.bg-deepspace,body.bg-slate-50{background:#0a0514!important;color:#cbd5e1!important;font-family:Inter,system-ui,sans-serif}
+h1,h2,h3,.serif{font-family:Inter,system-ui,sans-serif}
+a{color:#fcd34d}a:hover{color:#fde68a}
+::selection{background:#9333ea;color:#fff}
+:focus-visible{outline:2px solid #d8b4fe;outline-offset:3px}
+.site-nav{background:transparent;border-bottom:1px solid rgba(216,180,254,.16);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.site-nav::before{background:rgba(10,5,20,.8)}
+.site-nav::after{display:block}
+.site-nav-inner{max-width:1200px;min-height:68px}
+.nav-trigger{color:#f8fafc;font-weight:500}
+.nav-trigger:hover,.nav-group[open]>.nav-trigger{background:rgba(245,158,11,.11);color:#fff}
+.nav-group[data-active=true]>.nav-trigger{color:#fcd34d}
+.nav-links a.nav-vl{background:linear-gradient(135deg,rgba(147,51,234,.18),rgba(24,12,42,.9));border:1px solid rgba(216,180,254,.4);color:#d8b4fe}
+.nav-links a.nav-vl:hover{background:linear-gradient(135deg,rgba(147,51,234,.3),rgba(24,12,42,.95));color:#fff}
+.nav-icon-btn{background:rgba(24,12,42,.65);border-color:rgba(216,180,254,.16);color:#f8fafc}
+.nav-join{background:linear-gradient(105deg,#b45309,#c2410c 52%,#9333ea);border-color:rgba(252,211,77,.35);color:#fff!important}
+.menu-panel.nav-mega{background:linear-gradient(180deg,rgba(36,18,67,.985),rgba(18,8,38,.995));border:1px solid rgba(216,180,254,.2);border-radius:18px}
+.nav-mega-title,.nav-card-title{color:#f8fafc}
+.nav-mega-blurb,.nav-card-desc{color:#a8b3c7}
+.nav-card{background:rgba(255,255,255,.018);color:#cbd5e1;border-radius:12px}
+.nav-card:hover,.nav-card:focus-visible{background:rgba(255,255,255,.055)!important;border-color:rgba(252,211,77,.32)}
+.nav-card:hover .nav-card-title{color:#fcd34d}
+.ni{--ico-ink:#f8fafc;--ico-copper:#fcd34d;--ico-cyan:#d8b4fe;--ico-muted:#a8b3c7}
+.mob-trigger{background:rgba(24,12,42,.85);border-color:rgba(216,180,254,.24);color:#fff;min-height:44px}
+.mob-drawer{background:linear-gradient(180deg,#120826,#0a0514);border-top:1px solid rgba(216,180,254,.16)}
+.mob-section{background:#180c2a;border-color:rgba(216,180,254,.16)}
+.mob-section-head{background:rgba(255,255,255,.022)}
+.mob-section-title,.mob-link-title{color:#f8fafc}
+.mob-section-blurb,.mob-link-desc{color:#a8b3c7}
+.mob-link{color:#cbd5e1}.mob-link:hover{background:rgba(255,255,255,.05)!important}
+.mob-quick-home{background:#180c2a;border-color:rgba(216,180,254,.16);color:#f8fafc!important}
+.mob-quick-vl{background:linear-gradient(135deg,rgba(147,51,234,.2),rgba(24,12,42,.92));border-color:rgba(216,180,254,.4)}
+.mob-quick-vl-copy strong{color:#fff}.mob-quick-vl-copy span{color:#d8b4fe}
+.mob-join-btn{background:linear-gradient(105deg,#b45309,#c2410c 52%,#9333ea)}
+.page-title,.article-body h2,.article-body h3,.article-body strong{color:#f8fafc}
+.article-body p,.article-body li{color:#cbd5e1}
+.article-body a{color:#fcd34d}
+.eyebrow,.und-kicker,.bright-crumb a{color:#fcd34d}
+.breadcrumbs,.breadcrumbs a,.bright-crumb{color:#a8b3c7}
+.plain-footer-note,.home-resource-grid a,.faq-stack .faq-item{background:transparent}
+.plain-footer-note{background:#180c2a;border-color:#3b2560;color:#cbd5e1}
+.home-resource-grid a{background:rgba(24,12,42,.76);border-color:rgba(245,158,11,.24);color:#cbd5e1;border-radius:12px}
+.faq-stack .faq-item p{color:#cbd5e1}.faq-stack .faq-item a{color:#fcd34d}
+.text-slate-500{color:#a8b3c7!important}
+.publication-byline,.publication-card-meta,.publication-status{color:#a8b3c7}
+.publication-tag{border-color:#5b4390;color:#e2e8f0;background:transparent}
+a.publication-tag:hover{border-color:#d8b4fe;color:#d8b4fe}
+.publication-search input,.publication-search select,.analytics-toolbar select{background:#180c2a;border-color:#5b4390;color:#f8fafc}
+.publication-result>p:not(.publication-card-meta),.publication-empty,.publication-catalog>p{color:#cbd5e1}
+.und-fig figcaption{color:#a8b3c7}
+.und-card{border-color:rgba(245,158,11,.24);background:rgba(24,12,42,.76);color:#cbd5e1;border-radius:12px}
+.und-card:hover{border-color:#f59e0b}
+/* Former bright components (paths/diagrams/hero) as landing glass */
 .bright-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0}
-.bright-path{background:#fff;border:1px solid #ddd6ce;border-top:4px solid #9a5a24;border-radius:14px;padding:24px;text-decoration:none!important;color:#1c222b!important;box-shadow:0 10px 28px rgba(28,34,43,.06)}
-.bright-path:nth-child(2){border-top-color:#1f5c57}.bright-path:nth-child(3){border-top-color:#8a6414}
-.bright-path strong{display:block;font-size:1.12rem;margin-bottom:6px}.bright-path span{color:#4a5566}
+.bright-path{background:rgba(24,12,42,.76);border:1px solid rgba(245,158,11,.24);border-top:4px solid #f59e0b;border-radius:12px;padding:24px;text-decoration:none!important;color:#cbd5e1!important}
+.bright-path:nth-child(2){border-top-color:#9333ea}.bright-path:nth-child(3){border-top-color:#f97316}
+.bright-path strong{display:block;font-size:1.12rem;margin-bottom:6px;color:#f8fafc}.bright-path span{color:#a8b3c7}
 .bright-diagrams{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin:34px 0}
-.bright-diagram{background:#fff;border:1px solid #ddd6ce;border-radius:14px;padding:18px;margin:0}
-.bright-diagram img{width:100%;height:auto;display:block}
-.bright-diagram figcaption{color:#4a5566;font-size:.95rem;padding-top:12px}
-.bright-diagram figcaption strong{color:#1c222b}
+.bright-diagram{background:rgba(24,12,42,.76);border:1px solid rgba(245,158,11,.24);border-radius:12px;padding:18px;margin:0}
+.bright-diagram img{width:100%;height:auto;display:block;border-radius:8px}
+.bright-diagram figcaption{color:#a8b3c7;font-size:.95rem;padding-top:12px}
+.bright-diagram figcaption strong{color:#f8fafc}
 .bright-hero-img{width:100%;height:auto;border-radius:12px;display:block}
-.bright-crumb{font-size:.9rem;color:#6b7686;margin:18px 0}.bright-crumb a{color:#9a5a24}
+.bright-crumb{font-size:.9rem;margin:18px 0}
 @media(max-width:900px){.bright-paths,.bright-diagrams{grid-template-columns:1fr}}
-/* Dark-mode block removed 2026-12-20: it half-overrode the light theme,
-   leaving near-white text on white cards (1.2:1). Site is light-only
-   until a complete dark theme exists. */
-
-/* ================================================================
-   Design fix 2026-12-20 — bright layer completed.
-   Root cause: bright.css redefined the dark theme's variables but
-   left hardcoded dark surfaces (nav hover/open states, mega-menu
-   icon tiles, mobile drawer, footer, page titles) in place, so
-   light text landed on light backgrounds and dark text on black.
-   This block finishes the layer: one calm light theme everywhere.
-   Palette (WCAG on #fbfaf8 paper): ink #16202e 15.9:1,
-   muted #475569 7.4:1, copper #8a4f1d 6.2:1, teal #17554f 8.3:1.
-   ================================================================ */
-:root{color-scheme:light;--paper:#fbfaf8;--surface:#ffffff;--panel:#ffffff;--panel-hover:#f5f1ea;--ink:#16202e;--ink-bright:#16202e;--muted:#475569;--line:#ddd5c9;--line-soft:rgba(22,32,46,.14);--accent:#8a4f1d;--copper:#8a4f1d;--copper-deep:#6f3f16;--signal:#17554f}
-html{background:#fbfaf8}
-body,body.bg-deepspace,body.bg-slate-50{background:#fbfaf8!important;color:#16202e!important}
-::selection{background:#8a4f1d;color:#fff}
-:focus-visible{outline:3px solid #17554f;outline-offset:2px}
-a{color:#8a4f1d}a:hover{color:#6f3f16}
-
-/* ---- Navigation: calm, text-first, one row ---- */
-.site-nav{background:rgba(251,250,248,.97);border-bottom:1px solid #ddd5c9;box-shadow:none}
-.site-nav::before{background:rgba(251,250,248,.97)}
-.site-nav::after{display:none}
-.site-nav-inner{max-width:1180px;min-height:64px;padding:.55rem 1.25rem}
-.nav-links{gap:.15rem;font-size:.95rem}
-.nav-trigger{color:#16202e;font-weight:600;padding:.55rem .8rem;border-radius:.6rem}
-.nav-trigger-ico{display:none}
-.nav-trigger:hover,.nav-group[open]>.nav-trigger,.nav-group[data-tone=cyan][open]>.nav-trigger{background:#f1e9dd;border-color:transparent;color:#16202e}
-.nav-group[data-active=true]>.nav-trigger,.nav-group[data-tone=cyan][data-active=true]>.nav-trigger{color:#8a4f1d}
-.nav-group[data-active=true]>.nav-trigger::after{background:#8a4f1d}
-.nav-links a.nav-vl{background:#e7f0ee;border:1px solid #b9d2cd;color:#17554f}
-.nav-links a.nav-vl:hover,.nav-links a.nav-vl[aria-current=page]{background:#d8e8e4;border-color:#17554f;color:#0f3d39}
-.nav-icon-btn{background:#fff;border-color:#ddd5c9;color:#16202e}
-.nav-icon-btn:hover{background:#f1e9dd;border-color:#c9b99f;color:#16202e}
-.nav-join{background:#8a4f1d;border-color:#8a4f1d;color:#fff!important;box-shadow:none}
-.nav-join:hover{background:#6f3f16;box-shadow:none;transform:none}
-
-/* Mega menu: clean white list, no dark icon tiles */
-.menu-panel.nav-mega{background:#fff;border:1px solid #ddd5c9;border-top:3px solid #8a4f1d;border-radius:14px;box-shadow:0 18px 44px rgba(22,32,46,.14)}
-.nav-group[data-tone=cyan] .nav-mega{border-top-color:#17554f}
-.nav-mega-emblem,.nav-card-ico{display:none}
-.nav-mega-title{color:#16202e}.nav-mega-blurb{color:#475569}
-.nav-card{background:#fff;color:#16202e;border-radius:10px}
-.nav-card:hover,.nav-card:focus-visible{background:#f7f2ea!important;border-color:#e3d8c6;transform:none}
-.nav-card-title{color:#16202e}
-.nav-card:hover .nav-card-title,.nav-card[aria-current=page] .nav-card-title{color:#8a4f1d}
-.nav-group[data-tone=cyan] .nav-card:hover .nav-card-title{color:#17554f}
-.nav-card-desc{color:#475569}
-.nav-card[aria-current=page]{background:#f7f2ea!important;border-color:#d9c8ab}
-
-/* Mobile nav */
-.mob-trigger{background:#fff;border-color:#c9b99f;color:#16202e}
-.mob-menu[open]>.mob-trigger{background:#f1e9dd;border-color:#8a4f1d;color:#6f3f16}
-.mob-drawer{background:#fbfaf8;border-top:1px solid #ddd5c9}
-.mob-section{background:#fff;border-color:#ddd5c9}
-.mob-section-head{background:#f7f2ea}
-.mob-section-ico,.mob-link-ico,.mob-quick-vl-ico{display:none}
-.mob-section-title{color:#16202e}.mob-section-blurb{color:#475569}
-.mob-link{color:#16202e}
-.mob-link:hover,.mob-link:focus-visible{background:#f7f2ea!important}
-.mob-link-title{color:#16202e}.mob-link-desc{color:#475569}
-.mob-quick-home{background:#fff;border-color:#ddd5c9;color:#16202e!important}
-.mob-quick-vl{background:#e7f0ee;border-color:#b9d2cd}
-.mob-quick-vl-copy strong{color:#0f3d39}.mob-quick-vl-copy span{color:#17554f}
-.mob-join-btn{background:#8a4f1d;border-color:#8a4f1d;box-shadow:none}
-
-/* ---- Page chrome left dark by the old theme ---- */
-.page-title{color:#16202e}
-.eyebrow{color:#8a4f1d}
-.breadcrumbs,.breadcrumbs a{color:#475569}
-.plain-footer-note{background:#f5f1ea;border-color:#ddd5c9;color:#334155}
-.plain-footer-note a{color:#8a4f1d}
-.home-resource-grid a{background:#fff;border-color:#ddd5c9;color:#16202e}
-.home-resource-grid a:hover{border-color:#c9b99f;transform:none}
-.faq-stack .faq-item summary::after{color:#8a4f1d;border-color:#c9b99f}
-.faq-stack .faq-item[open] summary::after{background:#f1e9dd;border-color:#8a4f1d}
-.faq-stack .faq-item p{color:#334155}
-.faq-stack .faq-item a{color:#8a4f1d}
-
-/* ---- Footer: intentional deep navy, light text done right ---- */
-.site-footer{background:#14202e;border-top:3px solid #8a4f1d;color:#c3cedb}
-.site-footer h3{color:#ffffff}
-.site-footer a{color:#c3cedb}
-.site-footer a:hover{color:#f0c297}
-.site-footer .footer-name{color:#fff}
-.site-footer p{color:#c3cedb}
-
-/* Homepage pieces that referenced the old copper */
-.sh-btn-primary{background:#8a4f1d}
-.sh-btn-primary:hover{background:#6f3f16}
-.sh-eyebrow,.sh-kicker{color:#8a4f1d}
-.sh-textlink{color:#8a4f1d}
-.bright-crumb{color:#475569}.bright-crumb a{color:#8a4f1d}
-
-/* Audit addenda 2026-12-20: remaining hardcoded dark-theme text */
-.page-title,.article-body h2,.article-body h3,.article-body strong{color:#16202e}
-.article-body p,.article-body li{color:#263242}
-.article-body a{color:#8a4f1d}
-.text-slate-500{color:#475569!important}
-.publication-byline,.publication-card-meta,.publication-status{color:#475569}
-.publication-tag{border-color:#c9b99f;color:#334155;background:#fff}
-a.publication-tag:hover{border-color:#17554f;color:#17554f}
-.publication-search input,.publication-search select,.analytics-toolbar select{background:#fff;border-color:#b6a98f;color:#16202e}
-.publication-result>p:not(.publication-card-meta),.publication-empty,.publication-catalog>p{color:#334155}
-.und-kicker{color:#8a4f1d}
-.und-fig figcaption{color:#475569}
-.und-card{border-color:#ddd5c9;background:#fff;color:#16202e}
-.und-card:hover{border-color:#8a4f1d}
-.footer-records .footer-records-label{color:#fff}
-.footer-records .record-badge{border-color:#3a4a5e}
-.footer-records .record-badge-key{background:#f0c297;color:#14202e}
-.footer-records .record-badge-val{color:#e6ebf0}
-.footer-version{background:rgba(255,255,255,.06);border-color:#3a4a5e;color:#c3cedb}
-.footer-version-link{color:#f0c297}
-.sh-card-label{color:#8a4f1d!important}
-/* Nav needs ~1180px; switch to mobile menu before it squeezes */
-@media(max-width:1180px){.nav-links,.nav-actions{display:none}.mobile-only{display:block}.mobile-actions.mobile-only{display:flex}}
-.mob-trigger{min-height:44px}
-
-/* PageSpeed contrast cascade fixes 2026-12-20: .sphere-home a{color:inherit} outranked single-class component colors */
-.sphere-home .geo-summary .geo-summary-title{color:#17554f!important}
-.sphere-home a.sh-btn-primary,.sphere-home a.sh-btn-primary:hover{color:#fff}
-.sphere-home a.sh-btn-ghost{color:#1c222b}
-.sphere-home a.sh-textlink{color:#8a4f1d}
-.sphere-home a.sh-sim,.sphere-home a.sh-sim strong{color:#e8eff7}
-.site-footer .footer-version-link{color:#f0c297}
-.site-footer .ai-disclosure{opacity:1!important;color:#dbe4ee}
-.site-footer .ai-disclosure a{color:#f0c297}
-
-/* Final footer contrast hardening 2026-12-20: explicit pairs, no inherited/var colors */
-.site-footer{background:#14202e!important;color:#e6ebf0!important}
-.site-footer p,.site-footer a,.site-footer .footer-entity-attribution p,.site-footer .footer-entity-attribution a{color:#e6ebf0!important}
-.site-footer h3,.site-footer .footer-name,.footer-records .footer-records-label{color:#ffffff!important}
-.site-footer a:hover,.site-footer a:focus-visible{color:#f0c297!important}
-.site-footer .ai-disclosure{opacity:1!important;color:#e6ebf0!important}
-.site-footer .ai-disclosure a,.site-footer .footer-version-link{color:#f0c297!important}
-.footer-version{background:#1d2a3a!important;color:#e6ebf0!important}
-.footer-version-pill{background:#153241!important;color:#a5f3fc!important}
-.footer-records .record-badge-key{background:#f0c297!important;color:#14202e!important}
-.footer-records .record-badge-val{background:#14202e!important;color:#e6ebf0!important}
-
-/* Official twin-cube lockup: navy-text transparent variant on light nav */
-.site-nav .nav-logo{content:url("/assets/brand/sphere-lockup-cube-light.svg")}
+/* Footer: landing violet divider, dark gradient */
+.site-footer{background:linear-gradient(180deg,#120826,#0a0514)!important;border-top:1px solid rgba(107,33,168,.45);color:#a8b3c7!important}
+.site-footer h3,.site-footer .footer-name,.footer-records .footer-records-label{color:#fff!important}
+.site-footer p,.site-footer a{color:#a8b3c7!important}
+.site-footer a:hover,.site-footer a:focus-visible{color:#fcd34d!important}
+.site-footer .ai-disclosure{opacity:1!important;color:#cbd5e1!important}
+.site-footer .ai-disclosure a,.site-footer .footer-version-link{color:#fcd34d!important}
+.footer-version{background:rgba(24,12,42,.55)!important;border-color:#3b2560;color:#a8b3c7!important}
+.footer-version-pill{background:rgba(147,51,234,.18)!important;border-color:rgba(216,180,254,.4);color:#e9d5ff!important}
+.footer-records .record-badge{border-color:#3b2560}
+.footer-records .record-badge-key{background:#fcd34d!important;color:#0a0514!important}
+.footer-records .record-badge-val{background:transparent!important;color:#e2e8f0!important}
+/* Nav switch matches landing: desktop >=1100px */
+@media(max-width:1099px){.nav-links,.nav-actions{display:none}.mobile-only{display:block}.mobile-actions.mobile-only{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

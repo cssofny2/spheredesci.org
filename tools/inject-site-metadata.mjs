@@ -9,6 +9,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://spheredesci.org";
 const FEED_LINK = '<link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. RSS Feed" href="/rss.xml" />';
 const SKIP = new Set(["node_modules", ".git", ".github", "tools", "data", "content", "worker", "migrations", "admin", "docs", "temp2"]);
+// Landing-dark canonical theme-color (2026-12-27). Applied to every
+// published page except the separate Panton business pages.
+export const THEME_COLOR = "#0a0514";
+const THEME_COLOR_RE = /<meta\b[^>]*name=["']theme-color["'][^>]*>/gi;
 
 // The site is published in one language. Each indexable page declares itself as
 // the English version and as the x-default fallback, pointing at its canonical
@@ -43,6 +47,13 @@ export async function loadSameAs() {
   const profiles = JSON.parse(await readFile(path.join(ROOT, "data", "entity-profiles.json"), "utf8"));
   const urls = [...profiles.github, ...profiles.orcid, ...profiles.registries, ...profiles.social];
   return [...new Set(urls.filter((u) => typeof u === "string" && /^https:\/\//i.test(u)))];
+}
+
+export function applyThemeColor(html) {
+  const tag = `<meta name="theme-color" content="${THEME_COLOR}">`;
+  if (THEME_COLOR_RE.test(html)) { THEME_COLOR_RE.lastIndex = 0; let seen = false;
+    return html.replace(THEME_COLOR_RE, () => (seen ? "" : ((seen = true), tag))); }
+  return html.replace(/<\/head>/i, `${tag}</head>`);
 }
 
 export function applyFeedLink(html) {
@@ -94,14 +105,33 @@ async function* walk(dir) {
   }
 }
 
+async function* walkTheme(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) yield* walkTheme(full);
+    else if (entry.name.endsWith(".html")) yield full;
+  }
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const sameAs = await loadSameAs();
   let changed = 0;
   for await (const file of walk(ROOT)) {
     const before = await readFile(file, "utf8");
     if (!/<\/head>/i.test(before)) continue;
-    const after = applySameAs(applyHreflang(applyFeedLink(applyRobots(before))), sameAs);
+    const after = applyThemeColor(applySameAs(applyHreflang(applyFeedLink(applyRobots(before))), sameAs));
     if (after !== before) { await writeFile(file, after); changed++; }
+  }
+  for (const extra of ["admin", "temp", "temp2", "test", "research/loc-1-audit"]) {
+    const dir = path.join(ROOT, extra);
+    let files = [];
+    try { for await (const f of walkTheme(dir)) files.push(f); } catch { continue; }
+    for (const file of files) {
+      const before = await readFile(file, "utf8");
+      if (!/<\/head>/i.test(before)) continue;
+      const after = applyThemeColor(before);
+      if (after !== before) { await writeFile(file, after); changed++; }
+    }
   }
   console.log(`Site metadata applied; ${changed} page(s) updated.`);
 }

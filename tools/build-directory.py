@@ -72,7 +72,7 @@ def page(path, title, desc, h1, lede, body, toc, *, eyebrow, parent, navkey, upd
     return f'''<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(t)}</title><meta name="description" content="{esc(desc)}">
-<meta name="theme-color" content="#05070a"><link rel="canonical" href="{url}">
+<meta name="theme-color" content="#0a0514"><link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="Project S.P.H.E.R.E.">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">

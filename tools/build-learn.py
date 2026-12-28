@@ -46,7 +46,7 @@ def head(title, desc, url, kind, crumbs):
     return f'''<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t}</title><meta name="description" content="{d}">
-<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#05070a"><link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large"><meta name="theme-color" content="#0a0514"><link rel="canonical" href="{url}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="{'article' if kind == 'article' else 'website'}"><meta property="og:site_name" content="Project S.P.H.E.R.E.">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
@@ -56,7 +56,6 @@ def head(title, desc, url, kind, crumbs):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}">
 <meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITE}/assets/brand/sphere-og-card-1200x630-navy.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <link href="/assets/tailwind.css" rel="stylesheet"><link href="/assets/site.css" rel="stylesheet">
 <script src="/assets/site.js" defer></script><script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body><a class="skip-link" href="#main-content">Skip to content</a>
