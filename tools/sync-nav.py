@@ -27,6 +27,8 @@ FONT_LINK_RE = re.compile(
 )
 FONT_PRELOAD = '<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter-latin.woff2" crossorigin>'
 SITE_CSS_RE = re.compile(r'(<link[^>]+href="/assets/(?:tailwind|site)\.css"[^>]*>)')
+THEME_COLOR_RE = re.compile(r'<meta\b[^>]*name=["\']theme-color["\'][^>]*>', re.IGNORECASE)
+THEME_COLOR_TAG = '<meta name="theme-color" content="#0a0514">'  # landing-dark canonical
 
 
 def main() -> int:
@@ -49,6 +51,20 @@ def main() -> int:
         new_html = FONT_LINK_RE.sub("", new_html)
         if "/assets/site.css" in new_html and '/assets/fonts/inter-latin.woff2' not in new_html:
             new_html, _ = SITE_CSS_RE.subn(lambda m: f"{FONT_PRELOAD}\n{m.group(1)}", new_html, count=1)
+
+        # Landing-dark canonical theme-color on every synced page
+        # (Panton is skipped above; it is a separate business).
+        if THEME_COLOR_RE.search(new_html):
+            seen = False
+            def _theme(_m):
+                nonlocal seen
+                if seen:
+                    return ""
+                seen = True
+                return THEME_COLOR_TAG
+            new_html = THEME_COLOR_RE.sub(_theme, new_html)
+        elif "</head>" in new_html:
+            new_html = new_html.replace("</head>", THEME_COLOR_TAG + "</head>", 1)
 
         if new_html != html:
             path.write_text(new_html, encoding="utf-8", newline="\n")

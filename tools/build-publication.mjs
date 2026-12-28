@@ -451,7 +451,7 @@ function pageHead({ title, description, url, type = "website", schema, noindex =
   const articleMetadata = published && updated ? `<meta name="author" content="${e(authors.join(", "))}"><meta property="article:published_time" content="${e(published)}"><meta property="article:modified_time" content="${e(updated)}">` : "";
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(description)}"><meta name="robots" content="${robots}">${keywords ? `<meta name="keywords" content="${e(keywords)}">` : ""}${articleMetadata}
-<meta name="theme-color" content="#05070a">
+<meta name="theme-color" content="#0a0514">
 <link rel="canonical" href="${e(canonical)}"><link rel="alternate" type="application/rss+xml" title="Project S.P.H.E.R.E. Research" href="${SITE}/rss.xml">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="Project S.P.H.E.R.E.">

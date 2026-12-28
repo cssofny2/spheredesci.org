@@ -89,18 +89,18 @@ const pre = tpl.slice(0, tpl.indexOf('<main'));
 const post = tpl.slice(tpl.lastIndexOf('</main>') + '</main>'.length);
 const title = 'Whitepaper v2.3: LOC-1 Pre-Results Protocol & Qualification Plan | SPHERE Research, LLC';
 const desc = fm.description || 'SPHERE-WP-001 v2.3: LOC-1 pre-results protocol and qualification plan.';
-const academicByline = '<div class="academic-byline" style="margin-bottom: 2rem; border-bottom: 1px solid var(--border-color, #e2e8f0); padding-bottom: 1rem;"><p style="margin: 0; font-size: 1.1rem;"><strong>Michael P. Goodman</strong><br><em>SPHERE Research, LLC, Rochester, NY</em><br><a href="https://orcid.org/0009-0008-3796-5857" target="_blank" rel="noopener noreferrer">ORCID: 0009-0008-3796-5857</a> | <a href="https://spheredesci.org">spheredesci.org</a> | <strong>SPHERE-WP-001 Version 2.3</strong> (2026-12-20)</p></div>';
+const academicByline = '<div class="academic-byline" style="margin-bottom: 2rem; border-bottom: 1px solid var(--line, #3b2560); padding-bottom: 1rem;"><p style="margin: 0; font-size: 1.1rem;"><strong>Michael P. Goodman</strong><br><em>SPHERE Research, LLC, Rochester, NY</em><br><a href="https://orcid.org/0009-0008-3796-5857" target="_blank" rel="noopener noreferrer">ORCID: 0009-0008-3796-5857</a> | <a href="https://spheredesci.org">spheredesci.org</a> | <strong>SPHERE-WP-001 Version 2.3</strong> (2026-12-20)</p></div>';
 const publicationActions = '<div class="whitepaper-actions no-print"><button id="download-pdf-btn" type="button" onclick="window.print()"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Print / Save PDF</button><a class="whitepaper-md-link" href="/assets/whitepaper/SPHERE-WP-001-v2.3.md" download>Download Markdown (v2.3, exact approved text)</a><a href="/assets/whitepaper/SPHERE-WP-001-v2.0.md" download>Prior v2.0 Markdown</a><span>Prior v1.0 archived at Zenodo DOI 10.5281/zenodo.23583932 (v1.0 only); current archived version v2.3.1 at Zenodo DOI <a href="https://doi.org/10.5281/zenodo.25469288" rel="noopener">10.5281/zenodo.25469288</a>.</span></div>';
 const printStyles = `<style>
 @page { margin: 1in; }
 .whitepaper-actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0 2.5rem; }
-.whitepaper-actions button, .whitepaper-md-link { display: inline-flex; align-items: center; gap: .5rem; border: 0; border-radius: 6px; padding: .6rem 1.2rem; background: #1e293b; color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s; }
-.whitepaper-actions button:hover, .whitepaper-md-link:hover { background: #334155; }
-.whitepaper-actions button:focus-visible, .whitepaper-md-link:focus-visible { outline: 3px solid #22d3ee; outline-offset: 3px; }
+.whitepaper-actions button, .whitepaper-md-link { display: inline-flex; align-items: center; gap: .5rem; border: 0; border-radius: 8px; padding: .6rem 1.2rem; background: linear-gradient(105deg,#b45309,#c2410c 52%,#9333ea); color: #fff; font-weight: 600; cursor: pointer; text-decoration: none; transition: background .2s; }
+.whitepaper-actions button:hover, .whitepaper-md-link:hover { filter: brightness(1.12); }
+.whitepaper-actions button:focus-visible, .whitepaper-md-link:focus-visible { outline: 2px solid #d8b4fe; outline-offset: 3px; }
 .whitepaper-actions span { color: var(--muted); font-size: .9rem; }
-.whitepaper-banner { border: 2px solid #b45309; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--surface, #fff7ed); }
+.whitepaper-banner { border: 2px solid #b45309; border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; background: var(--surface, #180c2a); }
 .whitepaper-banner p { margin: .5rem 0; overflow-wrap: anywhere; }
-.whitepaper-summary { border: 1px solid var(--border-color, #e2e8f0); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+.whitepaper-summary { border: 1px solid var(--line, #3b2560); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
 .article-body .math-display { overflow-x: auto; padding: .5rem 0; }
 .article-body .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .article-body table { width: 100%; border-collapse: collapse; }
