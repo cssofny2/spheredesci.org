@@ -307,7 +307,7 @@ npm run build    # type-check and production build</code></pre>
                    body, toc, eyebrow="Visual lab", parent=[], navkey="vl", added="2026-10-07", updated=UPDATED,
                    extra_ld=ld, image="https://spheredesci.org/assets/vl/vl-og.jpg", crumb="Visual Lab")
     # Landing-dark canonical: theme-color stays #0a0514 (no cream override).
-    html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css?v=2" rel="stylesheet"></head>', 1)
+    html = html.replace('</head>', '<link href="/assets/vl/vl-redesign.css?v=20261227b" rel="stylesheet"></head>', 1)
     html = html.replace('<main id="main-content" class="content-shell">', '<main id="main-content" class="content-shell vl-page">', 1)
     bd.write("/vl/", html)
 

@@ -91,3 +91,6 @@ a.publication-tag:hover{border-color:#d8b4fe;color:#d8b4fe}
 /* Nav switch matches landing: desktop >=1100px */
 @media(max-width:1099px){.nav-links,.nav-actions{display:none}.mobile-only{display:block}.mobile-actions.mobile-only{display:flex}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Rendered-QA 2026-12-27: H1 always frost on landing-dark (never white-on-cream if a stale utility sheet wins). */
+h1,.page-title{color:#f8fafc!important}

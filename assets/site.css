@@ -665,3 +665,16 @@ main.max-w-3xl{max-width:var(--max-w)!important;padding-left:clamp(1rem,4vw,3rem
 main.max-w-3xl .prose-s{max-width:74ch}
 main.max-w-3xl h1{font-size:var(--text-title);line-height:1.1;letter-spacing:-.03em;font-weight:800;color:var(--text-primary)}
 @media(prefers-reduced-motion:reduce){.btn,.nav-join,.mob-join-btn{transition:none}}
+
+/* Rendered-QA fix 2026-12-27: inner-page header overflow. Logo +
+   triggers + VL link + actions exceeded the 1200px inner measure,
+   clipping 'Get involved' and adding a horizontal scrollbar at
+   1534px. Let the link row shrink, tighten triggers below 1400px,
+   keep the CTA intact, and clip page-level x-overflow as a guard. */
+html,body{overflow-x:clip}
+.site-nav-inner{width:100%;min-width:0}
+.nav-links{min-width:0;flex:1 1 auto;justify-content:center}
+.nav-brand,.nav-actions{flex:0 0 auto}
+.nav-join{white-space:nowrap}
+@media(max-width:1400px){.nav-trigger{padding:.52rem .55rem;gap:.35rem}.nav-links{gap:.15rem}.nav-links a.nav-vl{padding:.5rem .6rem}.site-nav .nav-logo{width:112px}}
+@media(max-width:1200px){.nav-trigger{font-size:.82rem;padding:.5rem .42rem}.nav-join{font-size:.82rem;padding:.55rem .7rem}}

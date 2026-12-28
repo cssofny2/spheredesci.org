@@ -114,7 +114,10 @@
       });
       it.addEventListener('mouseleave',function(){
         var st=state.get(it);
-        it.classList.remove('is-suppressed');
+        /* Keep suppression while focus is still inside (e.g. the clicked
+           pillar): clearing it here let CSS :focus-within reopen the
+           panel visually with aria-expanded=false after unpin. */
+        if(!it.contains(document.activeElement))it.classList.remove('is-suppressed');
         if(st.pinned||!it.classList.contains('is-open'))return;
         if(st.timer)clearTimeout(st.timer);
         st.timer=setTimeout(function(){st.timer=null;close(it,false);},280);
@@ -124,7 +127,9 @@
       });
       it.addEventListener('focusout',function(e){
         if(!it.contains(e.relatedTarget)){
-          it.classList.remove('is-suppressed');
+          /* Mirror guard: keep suppression while pointer still hovers,
+             else CSS :hover reopens against aria-expanded=false. */
+          if(!it.matches(':hover'))it.classList.remove('is-suppressed');
           close(it,false);
         }
       });
