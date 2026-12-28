@@ -1,0 +1,33 @@
+---
+title: "Sidereal modulation"
+description: "Periodic variation of an experimental observable at Earth's sidereal rotation period (23.934 hours), used in precision metrology to probe spatial isotropy."
+slug: sidereal-modulation
+category: Reference frames
+tags: [sidereal modulation, reference frames, Earth rotation, metrology, Lorentz invariance]
+author: Project S.P.H.E.R.E.
+published: 2026-12-26
+updated: 2026-12-26
+related: [sun-centered-frame, common-mode-rejection, allan-deviation, metrology]
+keywords:
+  - sidereal modulation
+  - sidereal variation
+  - Earth rotation
+  - spatial isotropy
+  - Lorentz invariance
+---
+
+**Sidereal modulation** is the periodic variation of an experimental observable at Earth's sidereal rotation period (`T_sidereal \approx 23.93447 hours` or `86164.09 seconds`), corresponding to an angular frequency of:
+
+<Equation latex="\omega_\oplus = \frac{2\pi}{T_{\text{sidereal}}} \approx 7.292115 \times 10^{-5} \text{ rad/s}" label="Earth sidereal rotation rate" />
+
+In precision metrology and tests of fundamental symmetries (such as Lorentz invariance and spatial isotropy), terrestrial apparatuses rotate with Earth relative to distant celestial coordinates. If a physical coupling depends on spatial orientation or velocity relative to an external cosmic frame (such as the Sun-centered celestial equatorial frame), the measured observable oscillates at `omega_oplus` and its second harmonic `2 omega_oplus`.
+
+A critical challenge in sidereal metrology is distinguishing true celestial signals from terrestrial 24.000-hour solar diurnal cycles. Environmental parameters—including ambient laboratory temperature, barometric pressure, building tilt, and anthropogenic seismic noise—fluctuate with solar day periodicity. The frequency difference between solar and sidereal cycles is:
+
+<Equation latex="\Delta f = f_{\text{sidereal}} - f_{\text{solar}} = \frac{1}{T_{\text{year}}} \approx 3.169 \times 10^{-8} \text{ Hz}" label="Solar-sidereal frequency separation" />
+
+Resolving this minute frequency splitting requires continuous observation exceeding one full year (`T_obs \ge 365.24 days`) or active turntable modulation.
+
+In Project S.P.H.E.R.E., prospective extensions to Protocol LOC-1 propose twin identical controlled platforms with synchronized differential common-mode rejection to suppress solar diurnal environmental drift and isolate potential sidereal residuals. The project operates at proposal stage; standard physics predicts zero intrinsic sidereal frequency shift in an isolated copper sphere.
+
+Related: [Sidereal modulation and reference frames in precision resonator metrology](/research/sidereal-modulation-resonator-metrology/), [Sun-centered celestial equatorial frame](/glossary/sun-centered-frame/), [Common-mode rejection](/glossary/common-mode-rejection/), [Allan deviation](/glossary/allan-deviation/), and [Metrology](/glossary/metrology/).

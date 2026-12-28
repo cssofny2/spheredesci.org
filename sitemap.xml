@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/allan-deviation/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/ant-b-01/</loc>
@@ -122,7 +122,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/common-mode-rejection/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/composite-null-hypothesis/</loc>
@@ -253,8 +253,16 @@
     <lastmod>2026-12-23</lastmod>
   </url>
   <url>
+    <loc>https://spheredesci.org/glossary/sidereal-modulation/</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://spheredesci.org/glossary/smallest-effect-of-interest/</loc>
     <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/sun-centered-frame/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/thermal-drift/</loc>
@@ -294,7 +302,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -302,7 +310,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -418,7 +426,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/archive/</loc>
@@ -454,7 +462,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/reference-frames/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/request-for-expert-comment/</loc>
@@ -474,7 +482,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/common-mode-rejection-dual-resonator-metrology/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/earth-motion-resonance-measurements/</loc>
@@ -530,7 +538,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/lorentz-violation-loop-corrections-resonance-sensitivity/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/mounting-compliance-spherical-resonator-metrology/</loc>
@@ -559,6 +567,10 @@
   <url>
     <loc>https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/</loc>
     <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/sidereal-modulation-resonator-metrology/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/synchronous-clock-network-lessons/</loc>
@@ -686,7 +698,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
