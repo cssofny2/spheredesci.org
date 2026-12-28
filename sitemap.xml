@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/vna/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/</loc>
@@ -294,7 +294,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -502,7 +502,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/library/</loc>
@@ -534,7 +534,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/mounting-compliance-spherical-resonator-metrology/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/open-science-funding-independent-experiments/</loc>
@@ -558,7 +558,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/synchronous-clock-network-lessons/</loc>
@@ -686,7 +686,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
@@ -755,5 +755,17 @@
   <url>
     <loc>https://spheredesci.org/glossary/eddy-current-damping/</loc>
     <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/vna-diagnostics-resonator-metrology/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/s-parameters/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/transducer-loading/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>

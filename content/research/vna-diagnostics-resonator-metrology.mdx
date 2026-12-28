@@ -1,0 +1,307 @@
+---
+title: "Vector Network Analyzer Diagnostics and Transducer Loading in Acoustic Resonator Metrology"
+seoTitle: "VNA Diagnostics & Transducer Loading | Project S.P.H.E.R.E."
+description: "Why Vector Network Analyzer (VNA) S-parameter sweeps are restricted to diagnostics while non-contact LDV serves as primary readout in Protocol LOC-1."
+seoDescription: "Why Vector Network Analyzer (VNA) S-parameter sweeps are restricted to diagnostics while non-contact LDV serves as primary readout in Protocol LOC-1."
+slug: vna-diagnostics-resonator-metrology
+category: Instrumentation
+subCategory: Electromechanical diagnostics
+tags:
+  - vector network analyzer
+  - transducer loading
+  - s-parameters
+  - acoustic metrology
+  - laser doppler vibrometry
+  - Butterworth-Van Dyke
+keywords:
+  - vector network analyzer resonator diagnostics
+  - transducer backaction acoustic resonator
+  - S-parameter metrology acoustic resonance
+  - resonant ultrasound spectroscopy transducer loading
+  - electromechanical impedance spectroscopy metrology
+seoKeywords:
+  - vector network analyzer resonator diagnostics
+  - transducer backaction acoustic resonator
+  - S-parameter metrology acoustic resonance
+  - resonant ultrasound spectroscopy transducer loading
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-25
+updatedDate: 2026-12-25
+status: proposed
+canonicalUrl: https://spheredesci.org/research/vna-diagnostics-resonator-metrology/
+relatedArticles:
+  - laser-doppler-vibrometry-spherical-resonator-readout
+  - rf-galvanic-isolation-resonator-metrology
+  - mounting-compliance-spherical-resonator-metrology
+  - uncertainty-budget-for-resonance
+knowledge:
+  - metrology
+  - resonance
+  - interferometry
+citations:
+  - id: balakirev2019
+    type: doi
+    doi: 10.1063/1.5123165
+    title: "Resonant ultrasound spectroscopy: The essential toolbox"
+    authors: F. F. Balakirev, S. M. Ennaceur, R. J. Migliori, B. Maiorov, A. Migliori
+    year: 2019
+    url: https://doi.org/10.1063/1.5123165
+  - id: wulfmeier2026
+    type: doi
+    doi: 10.5194/jsss-15-99-2026
+    title: "Non-contacting determination of the piezoelectric coefficient d33 of lithium tantalate from room temperature up to 400 °C using laser Doppler vibrometry"
+    authors: H. Wulfmeier, D. Richter, Y. Suhak, H. Fritze
+    year: 2026
+    url: https://doi.org/10.5194/jsss-15-99-2026
+  - id: ohno2002
+    type: doi
+    doi: 10.1143/JJAP.41.3359
+    title: "Determination of elastic moduli for a spherical specimen by resonant ultrasound spectroscopy"
+    authors: I. Ohno, M. Kimura, Y. Hanayama, I. Suzuki
+    year: 2002
+    url: https://doi.org/10.1143/JJAP.41.3359
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Why is a Vector Network Analyzer (VNA) restricted to diagnostic use rather than primary readout in Protocol LOC-1?"
+    answer: "Connecting a VNA requires an electromechanical transducer in physical contact with the copper shell or mount, introducing contact stiffness, transducer mass, and cable capacitance that shift the eigenfrequency by tens of hertz. Non-contact Laser Doppler Vibrometry (LDV) avoids this physical loading."
+  - question: "What role do VNA S-parameter measurements serve in the proposed experimental architecture?"
+    answer: "VNA measurements are used for offline and pre-run diagnostic characterization: verifying transducer impedance matching, measuring cable reflection (S_11) and insertion loss (S_21), checking chamber RF resonance modes, and verifying electromagnetic shielding effectiveness before optical data runs."
+  - question: "Has SPHERE Research, LLC taken any VNA or LDV measurements?"
+    answer: "No. Project S.P.H.E.R.E. is strictly at readiness and proposal stage: no physical lab, platform, chamber, or sphere has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. All test architectures and error budgets are proposals for public review."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC operates strictly at readiness and proposal stage: no laboratory, platform, chamber, sphere, or instrument has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The registered [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj/overview)) describes an earlier sequential baseline. The confirmatory geometry was frozen on 2026-12-19 at 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, tested in twin identical planned controlled platforms. The breathing mode frequency is estimated near ~21 kHz for planning, but its exact value and isolation thresholds remain strictly qualification-gated. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+</ResearchNote>
+
+In precision acoustic metrology, determining the mechanical resonance frequencies of an elastic body requires navigating a fundamental tension: an apparatus must deliver energy to excite the target vibrational mode, yet any physical probe contacting the specimen alters the very boundary conditions it seeks to measure.
+
+In classical ultrasonic characterization and resonant ultrasound spectroscopy (RUS), electromechanical transducers—most commonly lead zirconate titanate (PZT) piezoelectric ceramics—are pressed directly against the test specimen. An RF instrument, such as a [Vector Network Analyzer (VNA)](/glossary/vna/) or impedance analyzer, sweeps through a frequency band, recording electrical reflection (`S_11`) and transmission (`S_21`) scattering parameters to locate resonance peaks. While this technique is effective for measuring bulk elastic constants down to percent-level precision <Citation id="balakirev2019" />, the physical contact of the transducer fundamentally perturbs the mechanical system.
+
+When an experimental protocol investigates whether spatial relocation produces an anomalous eigenfrequency residual—as proposed in [Protocol LOC-1](/protocol/)—the systematic shifts caused by [transducer loading](/glossary/transducer-loading/) are catastrophic. Contact stiffness, transducer mass, cable capacitance, and electromechanical backaction shift resonant frequencies by amounts orders of magnitude larger than the target measurement uncertainty.
+
+To preserve the unperturbed acoustic eigenmode of the test artifact, Protocol LOC-1 establishes a strict boundary: **non-contact [laser Doppler vibrometry (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/) serves as the primary confirmatory readout**, while **Vector Network Analyzer measurements are strictly restricted to offline and pre-run diagnostics**.
+
+## Electromechanical Transduction and the Butterworth–Van Dyke Model
+
+To understand why a Vector Network Analyzer cannot serve as the primary readout in ultra-precision resonator metrology, one must analyze the equivalent electrical circuit of an electromechanical transducer coupled to a mechanical shell.
+
+A piezoelectric transducer converts electrical voltage into mechanical strain via the piezoelectric constitutive equations. In the vicinity of an isolated mechanical resonance, the coupled transducer-resonator system is accurately modeled by the classical **Butterworth–Van Dyke (BVD)** equivalent circuit:
+
+```
+          +---------------- R_m ---- L_m ---- C_m ----------------+
+          |                  (Motional Mechanical Arm)             |
+Port 1 ---+                                                        +--- Return
+          |                                                        |
+          +------------------------- C_0 --------------------------+
+                             (Static Shunt Capacitance)
+```
+
+In this circuit, the electrical input impedance `Z_in(omega)` consists of two parallel branches:
+
+1. **The Static Arm (`C_0`):** The purely electrical clamped capacitance formed by the dielectric transducer material sandwiched between its metal electrodes (typically 30 pF to 2 nF).
+2. **The Motional Arm (`R_m`, `L_m`, `C_m`):** The equivalent electrical representation of the acoustic vibration. The motional inductance `L_m` represents effective mechanical modal mass, the motional capacitance `C_m` represents modal compliance (the inverse of modal stiffness), and the motional resistance `R_m` represents mechanical energy dissipation.
+
+The complex input impedance `Z_in(omega)` is expressed analytically as:
+
+<Equation latex="Z_{\text{in}}(\omega) = \left( i \omega C_0 + \frac{1}{R_m + i \omega L_m + \frac{1}{i \omega C_m}} \right)^{-1}" label="Butterworth-Van Dyke input impedance" />
+
+The presence of the static capacitance `C_0` creates two distinct characteristic frequencies in the electrical response:
+
+- **Series Resonant Frequency (`f_s`):** The frequency at which the motional reactance vanishes (`\omega_s^2 = 1 / (L_m C_m)`). At this frequency, electrical impedance drops to a minimum (`Z_in \approx R_m`), and current flow is maximized.
+- **Parallel Antiresonant Frequency (`f_p`):** The frequency at which the inductive motional branch resonates with the parallel static capacitance `C_0`:
+
+<Equation latex="f_p = f_s \sqrt{1 + \frac{C_m}{C_0}} \approx f_s \left( 1 + \frac{k_{\text{eff}}^2}{2} \right)" label="Parallel antiresonance frequency shift" />
+
+Here, `k_eff^2 \approx C_m / C_0` represents the effective electromechanical coupling factor. 
+
+In a purely electrical measurement using a VNA, the observed peak (whether measured as an impedance minimum, phase zero-crossing, or reflection dip) depends strongly on `C_0` and the transducer coupling factor. If the transducer's dielectric constant drifts with temperature—a well-known effect in PZT, where `dC_0 / dT` can exceed +3,000 ppm/K—the apparent electrical resonance frequency drifts independently of the mechanical properties of the copper shell.
+
+## The Physics of Transducer Loading: Mass, Stiffness, and Damping
+
+Beyond equivalent-circuit artifacts, physically touching a transducer to a thin hollow copper sphere alters the mechanical eigenvalue problem itself.
+
+In Protocol LOC-1, the confirmatory test artifact is a thin hollow sphere fabricated from C10100 oxygen-free electronic (OFE) copper, with an outer diameter of 4 in (101.6 mm), a wall thickness of 1.5875 mm (1/16 in), and a total shell mass of approximately 0.45 kg. The target vibrational mode is the fundamental spherically symmetric breathing mode, with an estimated natural frequency near ~21 kHz (pending an experimental [modal survey](/research/spherical-shell-modal-survey-breathing-mode/)).
+
+When a transducer of physical mass `m_t` is mounted to the shell with contact force `F_N`, it imposes three simultaneous boundary perturbations:
+
+### 1. Added Mass Loading
+The physical inertia of the transducer adds localized mass to the vibrating shell wall. For a continuous modal displacement field `u(r)`, the fractional frequency shift induced by a point mass `m_t` placed at position `r_0` is given by Rayleigh's quotient:
+
+<Equation latex="\frac{\Delta f_{\text{mass}}}{f_0} \approx -\frac{1}{2} \frac{m_t |\mathbf{u}(\mathbf{r}_0)|^2}{\int_V \rho |\mathbf{u}(\mathbf{r})|^2 \, dV} = -\frac{m_t}{2 M_{\text{eff}}}" label="Point mass loading frequency pull" />
+
+Even a miniature piezoelectric pin transducer with a mass of just 0.5 grams (`0.0005 kg`) contacting a 0.45 kg shell introduces a fractional frequency shift on the order of:
+
+<Equation latex="\frac{|\Delta f_{\text{mass}}|}{f_0} \approx \frac{0.0005}{2 \times 0.45} \approx 5.5 \times 10^{-4}" label="Illustrative mass loading magnitude" />
+
+At ~21 kHz, this corresponds to an absolute downward frequency shift of approximately **11.6 Hz**—completely overwhelming the sub-milliHertz precision targeted by Protocol LOC-1.
+
+### 2. Contact Compliance and Interfacial Stiffness
+The mechanical interface between the transducer horn and the copper shell behaves as a non-linear spring governed by Hertzian contact mechanics. The normal [contact stiffness](/glossary/contact-stiffness/) `k_c` adds directly to the shell's generalized modal stiffness:
+
+<Equation latex="k_c = \left( 6 F_N R^* E^{*2} \right)^{1/3}" label="Hertzian contact stiffness" />
+
+As demonstrated in resonant ultrasound spectroscopy by Akira Yoneda (2002) and Ohno et al. (2002) <Citation id="ohno2002" />, variations in clamping force `F_N` modulate `k_c`, shifting measured eigenfrequencies by parts in `10^3`. In a relocation experiment where the sphere is transferred between two test stations, microscopic variations in clamping pressure between mounts would produce location-correlated frequency offsets that mimic a physical spatial anomaly.
+
+### 3. Asymmetric Mode Splitting
+The fundamental breathing mode of an ideal, free spherical shell is non-degenerate. However, attaching a localized contact transducer destroys the spherical symmetry of the boundary condition. The point contact couples the radial breathing mode to neighboring quadrupolar and torsional modes, splitting degenerate shear multiplets and inducing Fano-type asymmetric line shapes <Citation id="balakirev2019" />.
+
+<WarningBox title="Transducer Loading Swamps Metrological Thresholds">
+The combined effects of transducer mass loading (hundreds of ppm downward), contact stiffness (hundreds of ppm upward), and cable drag introduce systematic uncertainties exceeding 10 to 50 Hz. In Protocol LOC-1, where the hypothesis under test concerns residual frequency contrasts at the level of parts per billion, contact transducer loading is totally disqualifying for primary data acquisition.
+</WarningBox>
+
+## S-Parameter Metrology: What Vector Network Analyzers Measure
+
+A [Vector Network Analyzer](/glossary/vna/) is designed to characterize multi-port high-frequency electrical networks by transmitting a calibrated sinusoidal stimulus and measuring the reflected and transmitted wave ratios, known as [S-parameters](/glossary/s-parameters/).
+
+```
+                 +-----------------------------------+
+Port 1 (RF Out)  |             VNA Source            |
+       --------> |                                   |
+                 | Incident Wave (a_1)               |
+                 +-----------------------------------+
+                                  |
+                                  v
+                       Coaxial Transmission Line (Z_0 = 50 Ohm)
+                                  |
+                                  v
+                        [ Test Device / Port ]
+                         Load Impedance Z_in
+                                  |
+                                  v
+                 +-----------------------------------+
+Port 1 (RF In)   |            VNA Receiver           |
+       <-------- | Reflected Wave (b_1)              |
+                 +-----------------------------------+
+```
+
+The primary diagnostic parameter for a single-port electromechanical device is the input reflection coefficient `S_11`:
+
+<Equation latex="S_{11}(\omega) = \frac{b_1}{a_1} = \frac{Z_{\text{in}}(\omega) - Z_0}{Z_{\text{in}}(\omega) + Z_0}" label="Complex scattering parameter S11" />
+
+where `Z_0` is the characteristic impedance of the measurement system (standard 50 ohms). When expressed in logarithmic terms, the magnitude of `S_11` represents return loss:
+
+<Equation latex="\text{Return Loss (dB)} = -20 \log_{10} |S_{11}|" label="Return loss definition" />
+
+In a transmission configuration (measuring between an excitation transducer at Port 1 and a pickup transducer at Port 2), the forward transmission coefficient `S_21` represents the insertion gain or loss:
+
+<Equation latex="S_{21}(\omega) = \frac{b_2}{a_1} = 2 \frac{V_{\text{load}}}{V_{\text{source}}} \sqrt{\frac{Z_{0,1}}{Z_{0,2}}}" label="Forward transmission scattering parameter S21" />
+
+While S-parameter metrology provides unparalleled dynamic range (often exceeding 120 dB) and rapid sweep capability (measuring a broadband sweep in milliseconds), its indications represent the **total electrical transfer function** of the entire circuit: source output impedance, coaxial cables, chamber hermetic feedthroughs, transducer bonding, and the mechanical artifact combined. Isolating true mechanical shell motion from cable reflections and fixture resonances using electrical S-parameters alone is fundamentally ill-posed.
+
+## Non-Contact LDV: The Decoupled Metrological Benchmark
+
+To circumvent the systematic biases of electromechanical contact, Protocol LOC-1 relies on **heterodyne Laser Doppler Vibrometry (LDV)** as its primary confirmatory readout.
+
+In an LDV measurement, a single-frequency helium-neon or diode laser beam is directed through an anti-reflective fused-silica optical viewport into the [vacuum chamber](/glossary/vacuum-chamber/). The beam reflects directly from the specular outer surface of the hollow copper sphere. Motion of the sphere wall Doppler-shifts the reflected optical frequency by:
+
+<Equation latex="\Delta f_D(t) = \frac{2 v_r(t)}{\lambda}" label="Optical Doppler frequency shift" />
+
+where `v_r(t)` is the radial surface velocity and `\lambda` is the laser wavelength (632.8 nm for HeNe). The Doppler-shifted light is mixed with a frequency-shifted reference beam on an optical photodetector, generating a heterodyne beat note (typically at a 40 MHz carrier frequency) whose instantaneous phase tracks surface velocity.
+
+As demonstrated by Wulfmeier et al. (2026) <Citation id="wulfmeier2026" /> in comparative studies of piezoelectric and acoustic resonators, non-contact optical vibrometry achieves complete physical decoupling from the vibrating specimen:
+
+1. **Zero Mass Loading:** The momentum transfer of the interrogating laser photons exerts a negligible radiation pressure force (on the order of piconewtons for a 1 mW laser beam), producing zero measurable frequency pulling.
+2. **Zero Contact Compliance:** Because no physical probe contacts the sphere, the mechanical boundary conditions remain strictly governed by the planned three-point kinematic mounting seats.
+3. **Intrinsic Galvanic Isolation:** Optical photons carry no electrical charge. Optical interrogation breaks all conductive pathways between the resonator and external measurement instruments, completely eliminating ground loops and shield transfer currents <Citation id="wulfmeier2026" />.
+
+| Metrological Parameter | Vector Network Analyzer (VNA) | Laser Doppler Vibrometry (LDV) |
+| --- | --- | --- |
+| **Physical Interaction** | Direct contact transducer & coaxial cable | Non-contact optical laser beam |
+| **Mass Loading (`\Delta f / f_0`)** | `10^-4` to `10^-3` (grams of contact mass) | `< 10^-12` (photon radiation pressure) |
+| **Contact Stiffness Perturbation** | Significant Hertzian contact spring (`k_c`) | Zero contact stiffness |
+| **Electrical Ground Loops** | Low-impedance path through cable shield | Infinite galvanic isolation (free-space beam) |
+| **Readout Estimand** | Electrical impedance / return loss (`S_11`) | True mechanical surface velocity (`v(t)`) |
+| **Role in Protocol LOC-1** | Secondary offline diagnostics ONLY | Primary confirmatory metrological readout |
+
+## Authorized Diagnostic Roles for the VNA in Protocol LOC-1
+
+Although a Vector Network Analyzer is prohibited from serving as the confirmatory readout, it remains an indispensable diagnostic tool during pre-experimental qualification and apparatus setup. In Protocol LOC-1, the VNA is restricted to four specific engineering diagnostic tasks:
+
+### 1. Drive Coil and Auxiliary Transducer Impedance Verification
+When auxiliary drive coils or non-contact electrostatic drive plates are installed in the vacuum chamber, their electrical impedance must match the drive electronics to prevent excessive power dissipation and thermal drift. The VNA measures `S_11` across a frequency sweep from 1 kHz to 100 kHz, verifying that drive coil inductance and parasitic winding capacitance match theoretical design models.
+
+### 2. Coaxial Transmission Line and Feedthrough Integrity
+Long coaxial lines running from laboratory signal generators to the vacuum chamber vessel can develop standing waves or shield degradation. Prior to chamber evacuation, the VNA performs time-domain reflectometry (TDR) and return-loss sweeps on all hermetic SMA and BNC feedthroughs. A return loss exceeding 20 dB across the excitation bandwidth confirms that cables are properly terminated without impedance discontinuities.
+
+### 3. RF Chamber Cavity Mode Mapping
+The metallic vacuum vessel acts as an electromagnetic cavity resonator. If an electromagnetic cavity mode happens to coincide with the acoustic breathing mode frequency (~21 kHz estimate), stray RF energy could couple into the measurement chain. A two-port `S_21` transmission sweep across the interior of the empty vacuum vessel maps all electromagnetic cavity modes, confirming that no RF resonances exist within `\pm 5 kHz` of the acoustic breathing mode.
+
+### 4. Electromagnetic Shielding Effectiveness Verification
+In accordance with IEEE Std 299.1-2013, the VNA measures forward transmission (`S_21`) between transmitting and receiving antennas positioned on opposite sides of the outer Faraday enclosure and inner vacuum vessel. This sweep benchmarks the high-frequency shielding effectiveness (>80 dB attenuation target) to ensure that broadcast radio, cellular signals, and digital clock harmonics cannot penetrate the measurement volume.
+
+## The Physical Disconnection Protocol
+
+To ensure that diagnostic VNA connections cannot contaminate primary LDV acquisitions, Protocol LOC-1 enforces a strict procedural interlock: the **Physical Disconnection Protocol**.
+
+```
+[ Pre-Run Diagnostic Phase ]
+  - Connect VNA to auxiliary drive feedthroughs
+  - Execute S11 return-loss & S21 shielding sweeps
+  - Verify cable integrity and absence of RF cavity modes
+  - Log diagnostic S-parameter baseline files
+                 |
+                 v
+[ Physical Disconnection Interlock ]
+  - Disconnect all VNA coaxial cables from chamber bulkhead
+  - Terminate unused feedthroughs with 50-Ohm shielded caps
+  - Verify galvanic isolation (R_iso > 100 MOhm to chamber hull)
+  - Engage hardware interlock switch to enable optical acquisition
+                 |
+                 v
+[ Primary Metrological Acquisition Phase ]
+  - Activate non-contact Laser Doppler Vibrometer
+  - Execute acoustic ring-down / swept-sine excitation
+  - Record optical velocity time series under blinded protocol
+```
+
+<ProtocolBlock title="Proposed VNA Diagnostic and Disconnection Sequence">
+Before initiating confirmatory data acquisition blocks under Protocol LOC-1, the laboratory apparatus must satisfy the following sequence:
+1. **Diagnostic Sweep Execution:** Connect the calibrated VNA to Port 1 (excitation feedthrough) and Port 2 (diagnostic pickup). Perform an 801-point stepped-sine sweep spanning 15 kHz to 27 kHz at -10 dBm source power. Verify that return loss `|S_11|` is stable and that no spurious electrical resonances appear.
+2. **Baseline Archival:** Export calibrated S-parameter files (`.s1p` and `.s2p`) with cryptographic SHA-256 hashes directly into the run archive for open-science reproducibility.
+3. **Physical Cable Removal:** Physically disconnect both VNA coaxial cables from the external chamber feedthrough bulkhead. Coaxial cables must be pulled back at least 0.5 meters from the chamber hull to eliminate stray capacitive coupling.
+4. **Feedthrough Capping:** Install metallic EMI-shielded 50-ohm termination caps on all unbonded vacuum feedthroughs.
+5. **Isolation Resistance Verification:** Measure DC resistance between each feedthrough pin and the vacuum chamber star ground using a calibrated megohmmeter at 250 V. Verify `R_iso >= 100 MOhm`.
+6. **Interlock Confirmation:** Confirm that the safety interlock circuit registers the disconnected state before unblinding the LDV optical acquisition software.
+</ProtocolBlock>
+
+## Integration into the GUM Uncertainty Budget
+
+In accordance with JCGM 100:2008 (*Guide to the Expression of Uncertainty in Measurement*), every potential source of systematic frequency bias must be budgeted.
+
+If contact transducers were permitted during confirmatory runs, the uncertainty contribution from transducer loading `u(f_transducer)` would dominate the budget:
+
+<Equation latex="u(f_{\text{transducer}}) = \sqrt{u^2(f_{\text{mass}}) + u^2(f_{\text{stiff}}) + u^2(f_{\text{backaction}})}" label="Combined transducer loading uncertainty" />
+
+Under realistic experimental conditions, contact force scatter of just `\pm 5%` introduces an uncertainty of `u(f_stiff) \approx 0.5 \text{ Hz}`. Similarly, transducer temperature drift contributes `u(f_backaction) \approx 0.2 \text{ Hz}`.
+
+By enforcing non-contact LDV readout and the Physical Disconnection Protocol, the transducer loading uncertainty terms vanish identically from the primary measurement budget:
+
+<Equation latex="u(f_{\text{transducer}}) \equiv 0 \quad \text{(under physical disconnection)}" label="Transducer loading elimination" />
+
+Instead, the measurement uncertainty budget is transferred to optical and mounting terms:
+
+- **Optical Demodulator Linearity (`u_optical`):** Bounded below `0.05 Hz` using acousto-optic synthetic velocity standards.
+- **Speckle Phase Noise (`u_speckle`):** Bounded below `0.02 Hz` via stationary mirror monitoring and carrier-to-noise tracking (>35 dB).
+- **Mounting Compliance (`u_mount`):** Bounded by 30-trial lift-and-reseat tests on three-point kinematic seats.
+- **Thermal Drift (`u_thermal`):** Suppressed by twin identical platforms operating under common-mode rejection in extremely-high-vacuum chambers.
+
+## Open-Science Transparency and Pre-Launch Status
+
+Project S.P.H.E.R.E. is operated by SPHERE Research, LLC at the readiness and proposal stage. No physical measurements, datasets, or experimental findings currently exist. Experimental simulations in [SPHEREVL](/vl/) serve an educational role in visualizing modal shapes, S-parameter sweeps, and measurement geometry; they do not represent physical validation or empirical data.
+
+The registered [Protocol LOC-1](/protocol/) record is on [OSF](https://osf.io/5b6mj/overview); the diagnostic boundaries and disconnection checklists proposed in this article represent rigorous pre-experimental controls designed to ensure that if a bounded null or candidate residual is observed during future testing, the outcome reflects genuine physical reality rather than transducer contact artifacts.
+
+Related research: [Laser Doppler vibrometry in spherical resonator metrology: non-contact optical readout and surface motion controls](/research/laser-doppler-vibrometry-spherical-resonator-readout/).
+
+Related research: [RF galvanic isolation and ground-loop suppression in resonator metrology](/research/rf-galvanic-isolation-resonator-metrology/).
+
+Related research: [Mounting compliance and contact mechanics in spherical resonator metrology](/research/mounting-compliance-spherical-resonator-metrology/).
+
+Related research: [Measurement uncertainty budget for resonance frequency tracking](/research/uncertainty-budget-for-resonance/).

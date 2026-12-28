@@ -1,0 +1,32 @@
+---
+title: Transducer loading
+description: "The perturbation of a mechanical resonator's natural frequency and quality factor caused by the physical mass, contact stiffness, and electrical impedance of an attached transducer."
+slug: transducer-loading
+category: Metrology
+tags: [transducer loading, contact mechanics, resonance, metrology, acoustic sensors]
+author: Project S.P.H.E.R.E.
+published: 2026-12-25
+updated: 2026-12-25
+related: [contact-stiffness, mounting-compliance, ldv, vna, quality-factor]
+keywords:
+  - transducer loading
+  - mass loading
+  - contact compliance
+  - electromechanical backaction
+  - resonant ultrasound spectroscopy
+  - non-contact readout
+---
+
+**Transducer loading** refers to the systemic alteration of a mechanical resonator's intrinsic vibrational properties caused by attaching or contacting an excitation or detection transducer. When a physical sensor—such as a piezoelectric ceramic disc, accelerometer, or contact pin—couples to a resonating structure, it imposes additional boundary conditions that distort the unperturbed mechanical system.
+
+Transducer loading affects acoustic resonators through three distinct physical mechanisms:
+
+1. **Mass Loading:** The physical mass of the transducer `m_t` adds to the effective modal mass of the resonator, pulling the eigenfrequency downward according to `\Delta f / f_0 \approx -m_t / (2 M_eff)`.
+2. **Contact Stiffness:** The contact interface introduces normal and shear contact stiffness `k_t`, creating a localized constraint that acts as an additional elastic spring and shifts mode frequencies upward.
+3. **Electromechanical Backaction and Damping:** Mechanical energy converted into electrical current in the transducer dissipates across external source or receiver impedances, degrading the intrinsic mechanical [quality factor](/glossary/quality-factor/) ($Q$).
+
+In resonant ultrasound spectroscopy (RUS), as documented by Akira Yoneda (2002) and Migliori et al. (2019), transducer loading routinely shifts sample resonance frequencies by tens to hundreds of hertz. These contact perturbations can split degenerate modes and mask subtle material phenomena unless corrected by zero-force extrapolation.
+
+In Project S.P.H.E.R.E. and [Protocol LOC-1](/protocol/), transducer loading represents an intolerable systematic confounder. Because the project tests whether moving a 4 in (101.6 mm) copper sphere induces an eigenfrequency shift at the sub-hertz level, physical contact from diagnostic transducers would completely swamp the target measurement uncertainty. Consequently, Protocol LOC-1 mandates non-contact [laser Doppler vibrometry](/glossary/ldv/) as the primary readout, restricting contact transducers and [Vector Network Analyzer (VNA)](/glossary/vna/) instruments strictly to offline diagnostic sweeps.
+
+Related: [Contact stiffness](/glossary/contact-stiffness/), [Mounting compliance](/glossary/mounting-compliance/), [Laser Doppler vibrometry](/glossary/ldv/), [Vector Network Analyzer](/glossary/vna/), [VNA diagnostics research article](/research/vna-diagnostics-resonator-metrology/).

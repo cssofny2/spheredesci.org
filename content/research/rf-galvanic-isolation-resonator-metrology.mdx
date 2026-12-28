@@ -28,10 +28,11 @@ seoKeywords:
   - precision metrology shielding
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-20
-updatedDate: 2026-12-24
+updatedDate: 2026-12-25
 status: proposed
 canonicalUrl: https://spheredesci.org/research/rf-galvanic-isolation-resonator-metrology/
 relatedArticles:
+  - vna-diagnostics-resonator-metrology
   - double-faraday-magnetic-shielding-resonator-metrology
   - laser-doppler-vibrometry-spherical-resonator-readout
   - common-mode-rejection-dual-resonator-metrology
@@ -168,7 +169,7 @@ To maximize isolation during critical metrological acquisitions, excitation sign
 
 ## Diagnostic Vector Network Analysis vs. primary metrological runs
 
-A [Vector Network Analyzer (VNA)](/glossary/vna/) is a standard diagnostic instrument in RF and ultrasonic engineering. By measuring complex scattering parameters (`S_11` reflection and `S_21` transmission) across a frequency sweep, a VNA provides comprehensive characterization of electrical impedance, transducer matching, cable resonances, and return loss.
+A [Vector Network Analyzer (VNA)](/glossary/vna/) is a standard diagnostic instrument in RF and ultrasonic engineering. By measuring complex scattering parameters (`S_11` reflection and `S_21` transmission) across a frequency sweep, a VNA provides comprehensive characterization of electrical impedance, transducer matching, cable resonances, and return loss. For a detailed breakdown of electromechanical modeling, BVD circuits, and transducer mass loading, see the dedicated analysis on [Vector Network Analyzer diagnostics and transducer loading](/research/vna-diagnostics-resonator-metrology/).
 
 However, in precision spherical resonator metrology, a VNA cannot serve as the primary measurement instrument.
 
@@ -221,3 +222,5 @@ Before commencing confirmatory metrological acquisitions, the proposed design wo
 Project S.P.H.E.R.E. is operated by SPHERE Research, LLC at the readiness and proposal stage. No physical measurements, datasets, or experimental findings currently exist. Experimental simulations in SPHEREVL serve an educational role in visualizing modal shapes and measurement geometry; they do not represent physical validation or empirical data.
 
 The registered [Protocol LOC-1](/protocol/) record is on [OSF](https://osf.io/5b6mj/overview); the isolation criteria proposed in this article are not part of that registration unless adopted by a formal amendment. Defining and verifying electrical isolation before data collection is intended to keep future observations from being confounded by laboratory ground loops or electromagnetic artifacts; it cannot by itself guarantee that an observed shift is a genuine physical phenomenon.
+
+Related research: [Vector Network Analyzer diagnostics and transducer loading in acoustic resonator metrology](/research/vna-diagnostics-resonator-metrology/).
