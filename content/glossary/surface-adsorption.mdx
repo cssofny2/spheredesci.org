@@ -1,0 +1,27 @@
+---
+title: "Surface adsorption"
+description: "The adhesion of gas or vapor molecules to a solid surface, forming molecular monolayers that alter effective mass and surface properties in vacuum metrology."
+slug: surface-adsorption
+category: Metrology
+tags: [surface adsorption, mass loading, vacuum metrology, physisorption, outgassing]
+author: Project S.P.H.E.R.E.
+published: 2026-12-27
+updated: 2026-12-27
+related: [mass-loading, vacuum-chamber, gas-loading, quality-factor, uncertainty-budget]
+keywords:
+  - surface adsorption
+  - physisorption
+  - monolayer adsorption
+  - water adsorption copper
+  - vacuum surface contamination
+---
+
+**Surface adsorption** is the process by which atoms, ions, or molecules from a gas or liquid adhere to the surface of a solid substrate. Unlike absorption, which involves fluid permeation into the bulk volume of a material, adsorption is strictly a surface phenomenon creating a thin interfacial film.
+
+In precision vacuum metrology, physical adsorption (physisorption) is primarily driven by weak van der Waals forces and dipole-dipole attractions. When metallic surfaces such as high-purity copper are exposed to ambient room air, they rapidly bond atmospheric gas species—predominantly water vapor (H2O), carbon dioxide (CO2), and airborne hydrocarbons. Under normal laboratory humidity (40% to 60% relative humidity), metallic surfaces adsorb between 1 and 5 molecular monolayers of water within milliseconds. A single complete monolayer of water possesses an areal mass density of approximately `30 ng/cm^2` (`3.0 × 10^-7 kg/m^2`).
+
+When an artifact is placed into an evacuated chamber, these surface-adsorbed layers do not vanish immediately. In high vacuum (`10^-4 Pa` to `10^-7 Pa`), adsorbed water slowly desorbs from the surface into the chamber volume at rates governed by the Polanyi-Wigner desorption equation. Because the bound molecules possess non-zero activation energies (`80 to 105 kJ/mol` on cuprous oxide), desorption of the final monolayer can take several days at room temperature.
+
+In Protocol LOC-1 readiness planning, surface adsorption represents a systematic confounder. As surface mass desorbs over time, the resonant frequency of the hollow copper sphere drifts monotonically upward via [mass loading](/glossary/mass-loading/). Differential desorption between twin chambers or re-adsorption during sphere relocation can mimic anomalous physical contrasts. Proposed controls include pre-registered 72-hour pump-down durations, load-lock vacuum transfers, and residual gas analysis (RGA).
+
+Related: [Surface adsorption and vacuum desorption in resonator metrology](/research/surface-adsorption-vacuum-desorption-resonator-metrology/), [Mass loading](/glossary/mass-loading/), [Vacuum chamber](/glossary/vacuum-chamber/), and [Gas loading](/glossary/gas-loading/).

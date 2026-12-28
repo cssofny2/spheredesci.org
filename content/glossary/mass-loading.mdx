@@ -1,0 +1,31 @@
+---
+title: "Mass loading"
+description: "The perturbation of a resonator's natural frequency caused by added inertial mass adhering to its vibrating boundaries, modeled by the Sauerbrey relation."
+slug: mass-loading
+category: Metrology
+tags: [mass loading, Sauerbrey relation, resonance frequency, metrology, thin films]
+author: Project S.P.H.E.R.E.
+published: 2026-12-27
+updated: 2026-12-27
+related: [surface-adsorption, gas-loading, resonance, quality-factor, uncertainty-budget]
+keywords:
+  - mass loading
+  - Sauerbrey equation
+  - frequency perturbation
+  - added mass resonator
+  - inertial loading
+---
+
+**Mass loading** is the change in the natural vibration frequency of an elastic structure caused by the addition of non-structural inertial mass onto its vibrating boundaries. When added mass moves synchronously with the oscillating substrate without adding structural stiffness, it increases the total modal kinetic energy, lowering the resonant frequency.
+
+In acoustic metrology and quartz crystal microbalance (QCM) sensing, the fractional frequency shift caused by a thin, uniform surface layer is governed by the Sauerbrey relation:
+
+<Equation latex="\frac{\Delta f}{f_0} \approx -\frac{1}{2} \frac{\Delta m_{\text{modal}}}{m_{\text{modal}}}" label="General Sauerbrey mass-loading relation" />
+
+Here `Delta m_modal` is the modal added mass and `m_modal` is the effective modal mass of the vibration mode. For the radial breathing mode of a thin hollow spherical shell, displacement is purely normal and spatially homogeneous across both inner and outer surfaces. Consequently, the modal mass equals the total physical mass `m_0` of the shell, yielding the exact relationship `Delta f / f_0 ≈ -(1/2) (Delta m / m_0)`.
+
+Mass loading can arise from external fluid entrainment ([gas loading](/glossary/gas-loading/)) or from thin adhering surface films ([surface adsorption](/glossary/surface-adsorption/)). On a 4-inch (101.6 mm) hollow copper sphere with a 1.5875 mm wall (`m_0 ≈ 0.448 kg`), a single molecular monolayer of adsorbed water (`Delta m ≈ 18.9 micrograms`) produces a fractional frequency shift of `Delta f / f_0 ≈ -2.1 × 10^-8`. At an estimated breathing mode near 21 kHz, this corresponds to an absolute shift of `-0.44 mHz`.
+
+In Protocol LOC-1 readiness planning, mass loading from outgassing and re-adsorption represents an environmental confounder that must be modeled and bounded before interpreting spatial comparisons. Proposed controls include pre-registered vacuum settling times, drift-rate stop rules, and in situ QCM witness sensors.
+
+Related: [Surface adsorption and vacuum desorption in resonator metrology](/research/surface-adsorption-vacuum-desorption-resonator-metrology/), [Surface adsorption](/glossary/surface-adsorption/), [Gas loading](/glossary/gas-loading/), and [Resonance](/glossary/resonance/).
