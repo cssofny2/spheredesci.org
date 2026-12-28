@@ -1,0 +1,27 @@
+---
+title: Duffing nonlinearity
+description: "A cubic non-linear restoring force in mechanical oscillators that shifts resonant frequency quadratically with vibration amplitude."
+slug: duffing-nonlinearity
+category: Metrology
+tags: [duffing-nonlinearity, nonlinear-dynamics, amplitude-frequency-effect, resonance, metrology]
+author: Project S.P.H.E.R.E.
+published: 2026-12-28
+updated: 2026-12-28
+related: [drive-level-dependence-resonator-metrology, drive-level-dependence, quality-factor, modal-survey, ldv, uncertainty-budget]
+keywords:
+  - Duffing nonlinearity
+  - Duffing oscillator
+  - amplitude-frequency pulling
+  - cubic stiffness
+  - nonlinear resonance
+---
+
+**Duffing nonlinearity** refers to a cubic deviation from linear elasticity in an oscillating dynamical system, described by the classic Duffing equation where the restoring force includes a term proportional to displacement cubed (`\alpha x^3`).
+
+When the cubic stiffness coefficient `\alpha` is non-zero, the natural resonance frequency of the system ceases to be constant and instead depends quadratically on the vibration displacement amplitude `A`. If `\alpha > 0`, the effective spring constant stiffens as amplitude expands, shifting the resonance peak toward higher frequencies in a process termed spring hardening. Conversely, if `\alpha < 0`, the effective spring constant softens at larger displacements, pulling the resonance frequency downward in spring softening.
+
+In precision resonance metrology, Duffing nonlinearity governs the amplitude-frequency (A-f) effect. As excitation drive increases, the symmetric Lorentzian response curve tilts toward the direction of frequency pulling. Beyond a critical threshold known as the Duffing bifurcation point, the frequency response exhibits multivalued solutions, leading to jump discontinuities and hysteresis between upward and downward frequency sweeps. In closed-loop or tracking oscillators, Duffing non-linearity causes amplitude noise (AM) to be transduced directly into phase and frequency noise (FM), degrading short-term frequency stability.
+
+For Project S.P.H.E.R.E., which operates at the proposal stage ($0 raised, no physical measurement apparatus constructed), Duffing non-linearity is a key confounder in the planned [Protocol LOC-1](/protocol/) relocation tests. If the drive excitation delivered to a hollow copper sphere varies slightly across twin measurement chambers, the Duffing A-f effect produces an apparent frequency disparity that can mimic a location-dependent signal. Qualification protocols mandate mapping the Duffing coefficient and operating in the linear regime where amplitude-dependent frequency shifts are bounded below the Allan deviation floor.
+
+Related: [Drive-level dependence](/glossary/drive-level-dependence/), [Quality factor](/glossary/quality-factor/), [Modal survey](/glossary/modal-survey/), [Laser Doppler vibrometer](/glossary/ldv/), and [Uncertainty budget](/glossary/uncertainty-budget/).

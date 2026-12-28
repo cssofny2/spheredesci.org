@@ -27,10 +27,11 @@ seoKeywords:
   - vibrometer calibration ISO 16063-41
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-16
-updatedDate: 2026-12-27
+updatedDate: 2026-12-28
 status: proposed
 canonicalUrl: https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/
 relatedArticles:
+  - drive-level-dependence-resonator-metrology
   - vna-diagnostics-resonator-metrology
   - spherical-shell-modal-survey-breathing-mode
   - seismic-vibration-isolation-resonator-metrology
@@ -192,7 +193,7 @@ Protocol LOC-1 evaluates two distinct measurement strategies for determining res
 | **Continuous-Wave (CW) Swept-Sine** | Sinusoidal chirp or stepped-sine drive | Steady-state velocity amplitude and phase vs. frequency | High signal-to-noise ratio; narrow tracking filter rejection | Transducer self-heating; drive-to-readout acoustic leakage |
 | **Transient Ring-Down Decay** | Gated tone-burst pulse excitation | Free unforced ring-down velocity decay `v(t) = v_0 e^(-t/τ) \cos(2\pi f_d t + \phi)` at damped frequency `f_d` | Zero electrical drive during readout; estimates the damped pole frequency | Lower SNR during tail; vulnerable to speckle dropouts <Citation id="gibson2016" /> |
 
-Transient ring-down is particularly valuable for bounding electromagnetic feedthrough: once the excitation burst ends, electrical drive is switched off completely, ensuring that detected oscillations represent genuine mechanical inertia of the copper shell. <Citation id="gibson2016" />
+Transient ring-down is particularly valuable for bounding electromagnetic feedthrough: once the excitation burst ends, electrical drive is switched off completely, ensuring that detected oscillations represent genuine mechanical inertia of the copper shell. <Citation id="gibson2016" /> Furthermore, non-contact optical velocity measurement provides an independent diagnostic for [drive-level dependence and Duffing amplitude-frequency pulling](/research/drive-level-dependence-resonator-metrology/): by tracking physical surface displacement amplitudes, the LDV verifies that excitation levels remain strictly inside the linear dynamic range and that instantaneous decay frequencies are free from amplitude pulling.
 
 ## Vector Network Analysis diagnostic boundaries versus LDV confirmation
 

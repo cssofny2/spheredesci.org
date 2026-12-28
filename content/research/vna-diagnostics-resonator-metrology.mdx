@@ -26,10 +26,11 @@ seoKeywords:
   - resonant ultrasound spectroscopy transducer loading
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-25
-updatedDate: 2026-12-27
+updatedDate: 2026-12-28
 status: proposed
 canonicalUrl: https://spheredesci.org/research/vna-diagnostics-resonator-metrology/
 relatedArticles:
+  - drive-level-dependence-resonator-metrology
   - laser-doppler-vibrometry-spherical-resonator-readout
   - rf-galvanic-isolation-resonator-metrology
   - mounting-compliance-spherical-resonator-metrology
@@ -223,7 +224,7 @@ As demonstrated by Wulfmeier et al. (2026) <Citation id="wulfmeier2026" /> in co
 Although a Vector Network Analyzer is prohibited from serving as the confirmatory readout, it remains an indispensable diagnostic tool during pre-experimental qualification and apparatus setup. In Protocol LOC-1, the VNA is restricted to four specific engineering diagnostic tasks:
 
 ### 1. Drive Coil and Auxiliary Transducer Impedance Verification
-When auxiliary drive coils or non-contact electrostatic drive plates are installed in the vacuum chamber, their electrical impedance must match the drive electronics to prevent excessive power dissipation and thermal drift. The VNA measures `S_11` across a frequency sweep from 1 kHz to 100 kHz, verifying that drive coil inductance and parasitic winding capacitance match theoretical design models.
+When auxiliary drive coils or non-contact electrostatic drive plates are installed in the vacuum chamber, their electrical impedance must match the drive electronics to prevent excessive power dissipation and thermal drift. The VNA measures `S_11` across a frequency sweep from 1 kHz to 100 kHz, verifying that drive coil inductance and parasitic winding capacitance match theoretical design models. This pre-test characterization is essential for establishing [drive-level dependence and Duffing linearity bounds](/research/drive-level-dependence-resonator-metrology/), ensuring that drive power delivered to acoustic actuators remains stable and symmetric across platforms.
 
 ### 2. Coaxial Transmission Line and Feedthrough Integrity
 Long coaxial lines running from laboratory signal generators to the vacuum chamber vessel can develop standing waves or shield degradation. Prior to chamber evacuation, the VNA performs time-domain reflectometry (TDR) and return-loss sweeps on all hermetic SMA and BNC feedthroughs. A return loss exceeding 20 dB across the excitation bandwidth confirms that cables are properly terminated without impedance discontinuities.
