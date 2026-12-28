@@ -1,0 +1,33 @@
+---
+title: "Sun-centered celestial equatorial frame"
+description: "The standard inertial reference frame (T, X, Y, Z) used in precision metrology and symmetry tests to parametrize Lorentz invariance and sidereal variation."
+slug: sun-centered-frame
+category: Reference frames
+tags: [reference frames, SCCEF, celestial coordinates, metrology, Lorentz invariance]
+author: Project S.P.H.E.R.E.
+published: 2026-12-26
+updated: 2026-12-26
+related: [sidereal-modulation, common-mode-rejection, metrology]
+keywords:
+  - sun-centered frame
+  - SCCEF
+  - celestial equatorial frame
+  - standard model extension
+  - inertial reference frame
+---
+
+The **Sun-centered celestial equatorial frame (SCCEF)** is the standard approximate inertial coordinate system `(T, X, Y, Z)` adopted in precision metrology, clock-comparison experiments, and tests of Lorentz and CPT symmetry under the Standard Model Extension (SME).
+
+By international convention in precision metrology:
+
+- **Origin:** The solar system barycentre, minimizing non-inertial translational accelerations over terrestrial experiment time scales.
+- **Time coordinate (`T`):** Defined with its origin `T = 0` at the vernal equinox of the year 2000 (epoch J2000.0).
+- **Z-axis:** Oriented parallel to Earth's rotational axis pointing toward the celestial North Pole.
+- **X-axis:** Directed from the Sun toward the vernal equinox (the intersection of the celestial equator and the ecliptic).
+- **Y-axis:** Completes a right-handed Cartesian orthogonal frame (`Y = Z \times X`).
+
+Because a terrestrial laboratory rotates and revolves around the Sun, local laboratory coordinates `(x, y, z)` rotate relative to the SCCEF. Any spatial vector fixed in the laboratory—such as the orientation of an optical cavity, the relocation baseline between two measurement platforms, or the displacement vector of an acoustic mode—decomposes into constant, annual, and sidereal components (`omega_oplus \approx 7.292 \times 10^-5 rad/s`).
+
+In Project S.P.H.E.R.E., prospective extensions to Protocol LOC-1 utilize the SCCEF to parametrize hypothesized directional couplings and evaluate whether observed frequency fluctuations correlate with celestial coordinates or reflect terrestrial laboratory solar-diurnal noise. The project operates at proposal stage and reports no experimental results.
+
+Related: [Sidereal modulation and reference frames in precision resonator metrology](/research/sidereal-modulation-resonator-metrology/), [Sidereal modulation](/glossary/sidereal-modulation/), [Common-mode rejection](/glossary/common-mode-rejection/), and [Metrology](/glossary/metrology/).

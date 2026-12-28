@@ -1,0 +1,275 @@
+---
+title: "Sidereal Modulation and Reference Frames in Precision Resonator Metrology"
+seoTitle: "Sidereal Modulation & Reference Frames | Project S.P.H.E.R.E."
+description: "How Earth rotation maps laboratory coordinates into celestial frames, why diurnal cycles mimic sidereal signals, and how twin platforms reject frame confounders."
+seoDescription: "How Earth rotation maps laboratory coordinates into celestial frames, why diurnal cycles mimic sidereal signals, and how twin platforms reject frame confounders."
+slug: sidereal-modulation-resonator-metrology
+category: Reference frames
+subCategory: Coordinate transformations and diurnal systematic errors
+tags:
+  - reference frames
+  - sidereal modulation
+  - metrology
+  - Lorentz invariance
+  - Earth rotation
+  - systematic error
+keywords:
+  - sidereal modulation resonator metrology
+  - sidereal variation precision resonator
+  - reference frames precision metrology
+  - diurnal confounders resonator frequency
+  - Sun-centered celestial equatorial frame
+seoKeywords:
+  - sidereal modulation resonator metrology
+  - sidereal variation precision resonator
+  - reference frames precision metrology
+  - diurnal confounders resonator frequency
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-26
+updatedDate: 2026-12-26
+status: proposed
+canonicalUrl: https://spheredesci.org/research/sidereal-modulation-resonator-metrology/
+relatedArticles:
+  - lorentz-violation-loop-corrections-resonance-sensitivity
+  - common-mode-rejection-dual-resonator-metrology
+  - allan-deviation-resonance-frequency-stability
+  - double-faraday-magnetic-shielding-resonator-metrology
+knowledge:
+  - metrology
+  - resonance
+citations:
+  - id: herrmann2009
+    type: doi
+    doi: 10.1103/PhysRevD.80.105011
+    title: "Rotating optical cavity experiment testing Lorentz invariance at the 10^-17 level"
+    authors: S. Herrmann, A. Senger, K. Möhle, M. Nagel, E. V. Kovalchuk, A. Peters
+    year: 2009
+    url: https://doi.org/10.1103/PhysRevD.80.105011
+  - id: muller2003
+    type: doi
+    doi: 10.1103/PhysRevLett.91.020401
+    title: "Modern Michelson-Morley Experiment using Cryogenic Optical Resonators"
+    authors: H. Müller, S. Herrmann, C. Braxmaier, S. Schiller, A. Peters
+    year: 2003
+    url: https://doi.org/10.1103/PhysRevLett.91.020401
+  - id: nagel2015
+    type: doi
+    doi: 10.1038/ncomms9174
+    title: "Direct terrestrial test of Lorentz symmetry in electrodynamics to 10^-18"
+    authors: M. Nagel, S. R. Parker, E. V. Kovalchuk, P. L. Stanwix, J. G. Hartnett, M. E. Tobar, A. Peters
+    year: 2015
+    url: https://doi.org/10.1038/ncomms9174
+  - id: kostelecky2011
+    type: doi
+    doi: 10.1103/RevModPhys.83.11
+    title: "Data Tables for Lorentz and CPT Violation"
+    authors: V. Alan Kostelecký, Neil Russell
+    year: 2011
+    url: https://doi.org/10.1103/RevModPhys.83.11
+  - id: whitepaper-v231
+    type: doi
+    doi: 10.5281/zenodo.25469288
+    title: "SPHERE-WP-001 v2.3.1 — LOC-1: A Pre-Results Test for a Position-Associated Resonance Residual in a Thin Hollow Copper Sphere"
+    authors: Michael P. Goodman
+    year: 2026
+    url: https://doi.org/10.5281/zenodo.25469288
+faqs:
+  - question: "Does Earth's motion or rotation alter the resonant frequency of a copper sphere under established physics?"
+    answer: "No. Standard physical models (General Relativity and the Standard Model) predict that local physical laws and the eigenfrequencies of an isolated mechanical resonator are strictly Lorentz invariant and independent of the laboratory's velocity or orientation relative to celestial coordinates."
+  - question: "Why do diurnal laboratory variations mimic hypothesized sidereal signals?"
+    answer: "A solar day (24.000 hours) and a sidereal day (23.934 hours) differ in period by only 3.9 minutes, corresponding to a frequency separation of 3.17 x 10^-8 Hz. For observation runs shorter than one year, Fourier spectral resolution is insufficient to resolve the two peaks, causing ordinary 24-hour thermal, barometric, and building cycles to project directly into sidereal analysis bins."
+  - question: "How does Project S.P.H.E.R.E. plan to isolate reference-frame confounders from genuine signals?"
+    answer: "The proposed architecture deploys twin identical controlled platforms operating simultaneously in double-Faraday extremely-high-vacuum chambers. Differential common-mode subtraction (CMRR) cancels shared environmental diurnal drift, while sham relocation cycles and multi-season stationary baselines distinguish solar day noise from sidereal signals."
+  - question: "Has SPHERE Research, LLC collected measurements or observed any sidereal resonance shift?"
+    answer: "No. The project operates strictly at readiness and proposal stage: $0 has been raised as of 2026-12-20, no laboratory or twin platforms have been built, and no physical measurements exist. All frameworks discussed here are experimental designs and error-budget models for public scrutiny."
+---
+
+<ResearchNote title="Status: pre-results">
+SPHERE Research, LLC operates strictly at readiness and proposal stage: no laboratory, platform, chamber, sphere, or instrument has been built, $0 has been raised as of 2026-12-20, and no physical measurements exist. The registered [Protocol LOC-1](https://osf.io/pd3st) on OSF ([osf.io/5b6mj](https://osf.io/5b6mj/overview)) describes an earlier sequential baseline. The confirmatory geometry was frozen on 2026-12-19 at 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, tested in twin identical planned controlled platforms. The breathing mode frequency is estimated near ~21 kHz for planning, but its exact value and isolation thresholds remain strictly qualification-gated. A formal LOC-1A amendment must be filed before confirmatory data collection under the current geometry.
+</ResearchNote>
+
+In precision mechanical and electromagnetic metrology, any experiment investigating location-associated or orientation-associated properties must rigorously define the coordinate frame of observation. When an experimental program asks whether an acoustic resonator exhibits a measurable eigenfrequency shift—such as the differential spatial displacement tested under [Protocol LOC-1](/protocol/)—the terrestrial laboratory is not an inertial reference frame. The laboratory accelerates and rotates with Earth, traversing an orbit around the Sun and orienting periodically with respect to the distant celestial sphere.
+
+Under established physics—encompassing special relativity, general relativity, and the standard model of particle physics—the resonant frequency of an isolated mechanical copper sphere is strictly invariant under changes of inertial velocity or orientation. Standard physics predicts that Earth's orbital and rotational motion produces zero intrinsic mechanical frequency contrast.
+
+However, coordinate bookkeeping and frame transformations remain essential metrological requirements for three critical reasons:
+
+1. **Hypothesis formalization:** If an experiment tests whether moving a resonator relative to local coordinates reveals a spatial contrast or a coupling to Earth or solar motion, that hypothesis must be parametrized in a standardized inertial frame to be falsifiable and comparable with other precision experiments <Citation id="kostelecky2011" />.
+2. **Environmental diurnal confounders:** The terrestrial laboratory undergoes intense 24.000-hour (solar day) environmental oscillations in ambient temperature, barometric pressure, building tilt, power-grid load, and human activity. A sidereal day lasts 23.934 hours. Over finite measurement runs, these two cycles are nearly indistinguishable in frequency, allowing mundane building variations to masquerade as celestial or orientation-dependent modulations.
+3. **Rigorous null bounding:** Proving an experimental null result requires proving that environmental modulations at both solar and sidereal frequencies did not mask, cancel, or generate an artifactual frequency residual.
+
+This article examines the mathematical framework connecting local laboratory coordinates to the celestial equatorial frame, analyzes the Fourier resolution challenge that separates solar diurnal cycles from sidereal signals, reviews how classical rotating cavity experiments solved this ambiguity, and details the twin-platform differential strategy planned for Project S.P.H.E.R.E.
+
+## Coordinate Frames: From Terrestrial Lab to Celestial Inertial Coordinates
+
+Precision tests of fundamental symmetries and spatial isotropy employ a standardized hierarchy of coordinate frames established across decades of clock-comparison and cavity metrology <Citation id="kostelecky2011" />:
+
+### 1. The Laboratory Frame
+The laboratory frame uses local Cartesian coordinates `(x, y, z)` attached to the experimental apparatus floor. Conventionally, the `x`-axis points East, the `y`-axis points North, and the `z`-axis points upward along the local zenith (opposing local gravitational acceleration `g`). In the planned SPHERE apparatus, the twin controlled platforms are aligned along a fixed laboratory azimuth within the double-Faraday environmental chamber.
+
+### 2. The Earth-Centered Earth-Fixed Frame (ECEF)
+The ECEF frame rotates with Earth at angular frequency `omega_oplus` around Earth's geographic polar axis:
+
+<Equation latex="\omega_\oplus = \frac{2\pi}{T_{\text{sidereal}}} \approx 7.292115 \times 10^{-5} \text{ rad/s}" label="Earth sidereal angular rotation rate" />
+
+A laboratory at geographic latitude `chi` (corresponding to colatitude `theta = 90^\circ - chi`) maintains a constant position vector in the ECEF frame, but its local coordinate axes `(x, y, z)` rotate continuously with respect to non-rotating coordinates.
+
+### 3. The Sun-Centered Celestial Equatorial Frame (SCCEF)
+To compare limits across independent laboratories worldwide and across different seasons, precision metrology standardizes on the Sun-Centered Celestial Equatorial Frame, denoted by capital coordinates `(T, X, Y, Z)` <Citation id="kostelecky2011" />:
+
+- The origin is set at the solar system barycentre.
+- The time coordinate `T` has its origin `T = 0` at the vernal equinox of the year 2000 (J2000.0).
+- The `Z`-axis lies parallel to Earth's rotational axis (pointing toward celestial North).
+- The `X`-axis points from the Sun toward the vernal equinox (the first point of Aries).
+- The `Y`-axis completes a right-handed Cartesian coordinate system (`Y = Z \times X`).
+
+Because the solar system barycentre accelerates negligibly over typical experimental durations, the SCCEF serves as an approximate inertial frame.
+
+### Frame Transformation and Harmonic Projections
+
+As Earth rotates, a laboratory vector `\hat{n}` (such as the displacement vector between measurement Station 1 and Station 2 in Protocol LOC-1, or the normal vector of a resonant vibration mode) projects onto the celestial axes with periodic time dependence. The local sidereal time `T_oplus` advances as `T_oplus = omega_oplus T + phi_0`, where `phi_0` is the initial laboratory phase relative to the celestial meridian at `T = 0`.
+
+The transformation of a laboratory orientation unit vector into the celestial equatorial frame decomposes into stationary components, fundamental sidereal harmonics (`omega_oplus`), and second sidereal harmonics (`2 omega_oplus`):
+
+<Equation latex="n_X(T) = -\cos\chi \sin(\omega_\oplus T) n_x + (\sin\chi \cos\chi \cos(\omega_\oplus T)) n_y + \cos\chi \cos(\omega_\oplus T) n_z" label="Laboratory to celestial projection on X" />
+
+For an experiment evaluating orientation sensitivity or spatial translation, any hypothetical coupling between a mechanical mode and an external spatial vector manifests as a periodic modulation of the observed frequency:
+
+<Equation latex="\frac{\Delta f(T)}{f_0} = A_0 + A_1 \cos(\omega_\oplus T) + B_1 \sin(\omega_\oplus T) + A_2 \cos(2\omega_\oplus T) + B_2 \sin(2\omega_\oplus T)" label="Sidereal harmonic frequency decomposition" />
+
+Where `A_1, B_1` represent diurnal sidereal modulations (period ~23.934 hours) and `A_2, B_2` represent semi-diurnal sidereal modulations (period ~11.967 hours).
+
+<WarningBox title="Theoretical boundary: standard physics expectation">
+Under general relativity and the standard model, the coefficients `A_1, B_1, A_2, B_2` for a stationary or relocated mechanical resonator are identically zero. Project S.P.H.E.R.E. treats sidereal modulation analysis strictly as an objective diagnostic tool: determining whether an observed frequency fluctuation originates from terrestrial laboratory artifacts or follows celestial coordinates.
+</WarningBox>
+
+## The Diurnal Fourier Ambiguity: Solar vs. Sidereal Periods
+
+The central experimental hurdle in terrestrial sidereal metrology is distinguishing a true celestial modulation from ambient laboratory cycles.
+
+A solar day (the period of Earth's rotation relative to the Sun) is defined as:
+
+<Equation latex="T_{\text{solar}} = 86400.00 \text{ s} = 24.0000 \text{ hours}" label="Solar day duration" />
+
+A sidereal day (the period of Earth's rotation relative to the fixed stars) is:
+
+<Equation latex="T_{\text{sidereal}} \approx 86164.09 \text{ s} = 23.93447 \text{ hours}" label="Sidereal day duration" />
+
+The difference between a solar day and a sidereal day is approximately 235.91 seconds, or about 3 minutes and 56 seconds per day.
+
+In frequency space, the two fundamental diurnal frequencies are:
+
+<Equation latex="f_{\text{solar}} = \frac{1}{T_{\text{solar}}} \approx 1.157407 \times 10^{-5} \text{ Hz} \quad (1.000000 \text{ cycles/day})" label="Solar diurnal frequency" />
+
+<Equation latex="f_{\text{sidereal}} = \frac{1}{T_{\text{sidereal}}} \approx 1.160576 \times 10^{-5} \text{ Hz} \quad (1.002738 \text{ cycles/day})" label="Sidereal diurnal frequency" />
+
+The frequency separation between the two peaks is exactly the orbital frequency of Earth around the Sun (one cycle per tropical year):
+
+<Equation latex="\Delta f_{\text{split}} = f_{\text{sidereal}} - f_{\text{solar}} = \frac{1}{T_{\text{year}}} \approx \frac{1}{365.2422 \text{ days}} \approx 3.1688 \times 10^{-8} \text{ Hz}" label="Solar-sidereal frequency splitting" />
+
+### The Rayleigh Spectral Resolution Criterion
+
+According to the Rayleigh criterion of Fourier analysis, two distinct spectral components separated by `\Delta f_split` can only be resolved into separate spectral peaks if the total observation time `T_obs` satisfies:
+
+<Equation latex="T_{\text{obs}} \ge \frac{1}{\Delta f_{\text{split}}} \approx 365.24 \text{ days} = 1.0 \text{ year}" label="Rayleigh criterion for sidereal resolution" />
+
+If an experimental run lasts less than one full year, the Fourier bin width `1 / T_obs` is wider than the splitting between the solar and sidereal frequencies:
+
+- For a **7-day test run**, the Fourier bin width is `1.65 \times 10^-6 Hz` (roughly 52 times larger than `\Delta f_split`).
+- For a **30-day test run**, the Fourier bin width is `3.86 \times 10^-7 Hz` (roughly 12 times larger than `\Delta f_split`).
+- For a **90-day test run**, the Fourier bin width is `1.29 \times 10^-7 Hz` (roughly 4 times larger than `\Delta f_split`).
+
+When `T_obs < 1 year`, any laboratory effect that oscillates with a 24-hour solar period leaks directly into the sidereal frequency bin. An experimenter observing a 23.9-hour periodic residual during a two-week run cannot determine whether the signal reflects celestial orientation or a solar thermal cycle with a slight phase slip.
+
+| Measurement Duration (`T_obs`) | Fourier Bin Width (`\Delta \nu_bin`) | Ratio to Splitting (`\Delta \nu_bin / \Delta f_split`) | Sidereal vs. Solar Resolvability |
+| :--- | :--- | :--- | :--- |
+| 1 day (24 h) | `1.16 \times 10^-5 Hz` | 365.2 | Completely unresolved |
+| 7 days | `1.65 \times 10^-6 Hz` | 52.2 | Unresolved (leakage > 95%) |
+| 14 days | `8.27 \times 10^-7 Hz` | 26.1 | Unresolved (leakage > 90%) |
+| 30 days | `3.86 \times 10^-7 Hz` | 12.2 | Severely unresolved |
+| 90 days | `1.29 \times 10^-7 Hz` | 4.1 | Partially separated |
+| 365.25 days | `3.17 \times 10^-8 Hz` | 1.0 | Rayleigh limit resolved |
+| 730 days (2 yr) | `1.58 \times 10^-8 Hz` | 0.5 | Fully resolved (> 6 dB isolation) |
+
+## Laboratory Confounders with Solar-Diurnal Periodicity
+
+In precision acoustic metrology, numerous environmental parameters exhibit strong diurnal periodicity tied to the solar day:
+
+### 1. Ambient Thermal Drift and Modulus Softening
+The dominant physical confounder for copper resonators is temperature. For C10100 oxygen-free copper, the temperature coefficient of Young's modulus is:
+
+<Equation latex="\frac{1}{E}\frac{dE}{dT} \approx -3.8 \times 10^{-4} \text{ K}^{-1}" label="Copper elastic modulus temperature coefficient" />
+
+Combined with volumetric thermal expansion (`\alpha \approx +1.65 \times 10^-5 K^-1`), the mechanical resonant frequency of the breathing mode shifts with temperature according to:
+
+<Equation latex="\frac{1}{f_0}\frac{df_0}{dT} \approx \frac{1}{2}\left(\frac{1}{E}\frac{dE}{dT} - \alpha\right) \approx -1.0 \times 10^{-4} \text{ K}^{-1}" label="Copper resonance frequency temperature sensitivity" />
+
+At an estimated breathing mode frequency of ~21 kHz for the 4 in (101.6 mm) OD shell, a thermal shift of just `1 mK` (0.001 K) shifts the resonant frequency by:
+
+<Equation latex="\Delta f_{\text{thermal}} \approx -21 \times 10^3 \text{ Hz} \times 1.0 \times 10^{-4} \text{ K}^{-1} \times 10^{-3} \text{ K} \approx -2.1 \text{ mHz}" label="Thermal frequency pull at 1 mK" />
+
+Because building heating, ventilation, and air-conditioning (HVAC) systems cycle with solar-diurnal schedules and outside ambient air temperatures peak in the afternoon, laboratory temperature inevitably exhibits a strong 24.000-hour harmonic.
+
+### 2. Atmospheric Barometric Pressure and Chamber Deformation
+Diurnal solar heating of the upper atmosphere creates global barometric tides (the solar atmospheric tide `S_1` and `S_2`), producing daily cyclic atmospheric pressure fluctuations on the order of 50 to 200 Pa. While the planned double-Faraday vacuum chamber operates at extremely high vacuum (target `< 0.1 Pa`), external barometric swings exert cyclic mechanical forces on chamber walls, causing micro-tilts and strain on internal vibration-isolation mountings.
+
+### 3. Human and Industrial Anthropogenic Noise
+Electrical grid load, vehicular traffic, and elevator operations follow human business hours (a strictly solar-diurnal pattern). Anthropogenic seismic vibrations increase broadband floor acceleration during daytime hours, modulating contact stiffness and mount compliance.
+
+## Lessons from Historical Cavity and Resonator Metrology
+
+The challenge of separating sidereal signals from diurnal laboratory noise has a rich history in precision experimental physics. Key milestones provide vital design guidance:
+
+### Active Rotation on Turntables (Herrmann et al., Nagel et al.)
+In rotating optical cavity tests of Lorentz invariance, researchers recognized that waiting for Earth's slow rotation (`T_sidereal = 23.93 h`) exposed their apparatus to debilitating `1/f` drift and diurnal thermal systematics <Citation id="muller2003" />.
+
+To overcome this, Herrmann et al. (2009) placed two orthogonal high-finesse optical resonators inside a vacuum chamber on an air-bearing turntable continuously rotating with period `T_rot = 45 s` <Citation id="herrmann2009" />:
+
+<Equation latex="\omega_{\text{rot}} = \frac{2\pi}{45 \text{ s}} \approx 0.14 \text{ rad/s} \gg \omega_\oplus" label="Active turntable modulation frequency" />
+
+Active rotation up-converted any spatial anisotropy signal from the nearly DC sidereal frequency (`~1.16 x 10^-5 Hz`) to sidebands surrounding twice the turntable rotation rate:
+
+<Equation latex="f_{\text{signal}} = 2 f_{\text{rot}} \pm f_{\text{sidereal}} \approx 0.0444 \text{ Hz} \pm 1.16 \times 10^{-5} \text{ Hz}" label="Modulation sideband frequency" />
+
+At `0.044 Hz`, seismic and thermal noise are orders of magnitude lower than at `1.16 x 10^-5 Hz`. Furthermore, constant rotation artifacts appeared at exactly `2 f_rot`, while true sidereal anisotropy modulated the amplitude of that carrier over the course of 23.93 hours, providing clear discrimination against stationary turntable wobbles <Citation id="herrmann2009" />.
+
+Nagel et al. (2015) applied an analogous approach using cryogenic sapphire microwave whispering-gallery resonators rotated with a 100 s period over a full year, bounding Lorentz violation parameters in electrodynamics to the `10^-18` level <Citation id="nagel2015" />.
+
+### Acoustic Resonator Tests (Lo et al.)
+Acoustic bulk wave quartz resonators have also been tested on precision turntables to measure anisotropic elastic properties in celestial frames. Using stress-compensated (SC-cut) quartz plates operating at their turnover temperature, researchers bounded SME coefficients in the matter and acoustic sectors, demonstrating that mechanical acoustic modes can probe frame-dependent physics when environmental drift is held below the parts-per-billion threshold.
+
+## The Twin-Platform Common-Mode Rejection Strategy
+
+In Project S.P.H.E.R.E., continuous mechanical turntable rotation of the entire apparatus is not feasible during primary non-contact Laser Doppler Vibrometry (LDV) tracking. Instead, the project proposes a **twin identical controlled platform architecture** operating with differential common-mode rejection.
+
+<ProtocolBlock title="Proposed twin-platform frame-discrimination sequence">
+1. **Simultaneous differential acquisition:** Resonator 1 (target sphere) and Resonator 2 (reference sphere) operate in twin identical double-Faraday EHV chambers separated by a short baseline within the same laboratory shell.
+2. **Synchronized continuous sampling:** Resonant frequencies `f_1(t)` and `f_2(t)` are acquired simultaneously at identical time stamps locked to a GPS-disciplined rubidium atomic clock standard.
+3. **Common-mode subtraction:** The differential observable `\Delta f(t) = f_1(t) - f_2(t)` is computed in real time. Shared solar-diurnal thermal and barometric disturbances cancel according to the common-mode rejection ratio (CMRR).
+4. **Sham control transposition:** Periodically, sham cycles execute identical motor motions and position swaps on Resonator 2 without spatial relocation of Resonator 1, verifying that mechanical transit artifacts do not correlate with local sidereal time.
+5. **Seasonal modulation tracking:** If an apparent diurnal residual persists after differential cancellation, the phase of the residual is tracked over multi-month observation windows. A true solar artifact remains fixed in local solar time (24.000 h), whereas a sidereal signal advances by ~3.94 minutes per day, completing a 360-degree phase precession over 365.25 days.
+</ProtocolBlock>
+
+### Common-Mode Rejection Ratio (CMRR) Requirements
+
+The effectiveness of the twin-platform design depends on the common-mode rejection ratio achieved across the platforms:
+
+<Equation latex="\text{CMRR} = 20 \log_{10}\left(\frac{|\Delta f_{\text{common}}|}{|\Delta f_{\text{residual}}|}\right) \text{ dB}" label="Common-mode rejection ratio definition" />
+
+If laboratory HVAC produces an unmitigated diurnal temperature swing of `\Delta T_lab \approx 0.1 K` within the laboratory room, multi-layer passive thermal shielding within each EHV chamber attenuates the internal temperature oscillation to `\Delta T_internal \approx 1 mK`.
+
+If the two platforms exhibit a thermal matching discrepancy of `\delta(\Delta T) \le 50 \mu K`, the differential thermal frequency drift is bounded by:
+
+<Equation latex="\Delta f_{\text{diff, diurnal}} \le 21 \times 10^3 \text{ Hz} \times 1.0 \times 10^{-4} \text{ K}^{-1} \times 50 \times 10^{-6} \text{ K} \approx 0.105 \text{ mHz}" label="Differential thermal frequency drift" />
+
+Yielding an environmental common-mode suppression exceeding 60 dB relative to raw laboratory ambient swings.
+
+## Demarcation: Pre-Results Status and Protocol LOC-1 Boundaries
+
+To preserve research integrity and prevent misinterpretation, Project S.P.H.E.R.E. enforces strict demarcation boundaries:
+
+1. **Protocol LOC-1 remains live and unamended:** Protocol LOC-1 as registered on OSF (`https://osf.io/pd3st`) defines a sequential single-artifact displacement test. The twin-platform synchronized architecture, sidereal coordinate transformations, and multi-season phase tracking described here represent prospective extensions under preparation for a formal LOC-1A amendment. They do not alter the registered LOC-1 baseline.
+2. **No measurement claims:** SPHERE Research, LLC has built no physical platforms, vacuum chambers, or copper spheres, has raised $0 as of 2026-12-20, and reports zero experimental data. All formulas, coordinate models, and CMRR budgets represent pre-experimental error-budget planning.
+3. **Falsification criteria:** Any observed periodic frequency modulation that fails to maintain coherence with local sidereal time `T_oplus` over seasonal time scales is pre-registered as an environmental laboratory artifact and automatically rejected.
+
+By formalizing reference-frame transformations and quantifying the Rayleigh resolution limit between solar and sidereal diurnal cycles, Project S.P.H.E.R.E. ensures that prospective resonance metrology remains grounded in rigorous error analysis and immune to diurnal environmental illusions.
