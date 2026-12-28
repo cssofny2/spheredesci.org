@@ -100,6 +100,10 @@ def live_url_for(path: str) -> tuple[int, str] | None:
     """Map a changed file to (priority, live URL); higher priority wins."""
     if path == "index.html":
         return (70, "/")
+    if path == "vote/index.html" or path.startswith("vote/"):
+        # Community voting is closed; the Worker returns 410 for /vote/*.
+        # Never link history entries to it (fall back to the commit URL).
+        return None
     match = re.fullmatch(r"content/(research|glossary|knowledge)/([^/]+)\.mdx", path)
     if match:
         section, slug = match.groups()
@@ -252,7 +256,13 @@ def committed_entries() -> list[dict]:
         data = json.loads(DATA.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
-    return [e for e in data.get("entries", []) if e.get("type") != "release"]
+    entries = [e for e in data.get("entries", []) if e.get("type") != "release"]
+    for entry in entries:
+        # Entries recorded while /vote/ was live must not keep linking to
+        # the now-closed (410) voting pages.
+        if str(entry.get("url", "")).startswith("/vote"):
+            entry["url"] = entry.get("commit_url") or f"{REPO_URL}/commits/main/"
+    return entries
 
 
 def collect() -> list[dict]:

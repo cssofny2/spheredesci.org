@@ -225,7 +225,7 @@
    "authors": "IEEE",
    "date": "1999",
    "venue": "IEEE Std 1139-1999",
-   "doi_or_url": "http://rfc.nop.hu/ieee2/IEEE Std 1139-1999.pdf",
+   "doi_or_url": "https://doi.org/10.1109/IEEESTD.1999.90575",
    "type": "standard",
    "license": "unknown",
    "summary": "Defines frequency/phase/amplitude instabilities, spectral densities and time-domain variances including two-sample (Allan) deviation assuming no dead time. Approved 26 March 1999, revising 1988 standard.",
