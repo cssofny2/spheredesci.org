@@ -1,0 +1,263 @@
+---
+title: "Drive-Level Dependence and Duffing Nonlinearity in Resonator Metrology: Controlling Amplitude-Frequency Pulling in Protocol LOC-1"
+seoTitle: "Drive-Level Dependence in Resonator Metrology | Project S.P.H.E.R.E."
+description: "Analysis of drive-level dependence, Duffing amplitude-frequency pulling, and non-contact optical amplitude verification for Protocol LOC-1 resonator metrology."
+seoDescription: "Examines drive-level dependence, Duffing amplitude-frequency pulling, and linear range verification in precision copper resonator metrology for Project S.P.H.E.R.E."
+slug: drive-level-dependence-resonator-metrology
+category: Measurement methods
+subCategory: Nonlinear dynamics
+tags:
+  - metrology
+  - resonance
+  - nonlinear-dynamics
+  - drive-level-dependence
+  - duffing-nonlinearity
+  - measurement-methods
+keywords:
+  - drive-level dependence
+  - amplitude-frequency effect
+  - Duffing nonlinearity
+  - resonator nonlinear dynamics
+  - copper sphere resonance
+seoKeywords:
+  - drive-level dependence
+  - amplitude-frequency effect
+  - Duffing nonlinearity
+  - resonator nonlinear dynamics
+  - copper sphere resonance
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-28
+updatedDate: 2026-12-28
+status: proposed
+canonicalUrl: https://spheredesci.org/research/drive-level-dependence-resonator-metrology/
+relatedArticles:
+  - laser-doppler-vibrometry-spherical-resonator-readout
+  - vna-diagnostics-resonator-metrology
+  - spherical-shell-modal-survey-breathing-mode
+  - common-mode-rejection-dual-resonator-metrology
+knowledge:
+  - resonance
+  - metrology
+  - interferometry
+citations:
+  - id: iec60444-6
+    type: external
+    title: "Measurement of quartz crystal unit parameters — Part 6: Measurement of drive level dependence (DLD)"
+    authors: International Electrotechnical Commission
+    year: 2021
+    url: https://webstore.iec.ch/en/publication/66067
+  - id: salzenstein2024
+    type: doi
+    title: "Drive level dependence and origin of noise in ultrastable piezoelectric crystal resonators"
+    authors: P. Salzenstein, F. Lefebvre, and M. Addouche
+    year: 2024
+    doi: 10.1117/12.3036701
+    url: https://doi.org/10.1117/12.3036701
+  - id: gufflet2009
+    type: arxiv
+    title: "About Quartz Crystal Resonator Noise: Recent Study"
+    authors: N. Gufflet, S. Galliou, J. Imbaud, X. Vacheret, P. Salzenstein, and E. Rubiola
+    year: 2009
+    arxiv: "0904.0137"
+    url: https://arxiv.org/abs/0904.0137
+  - id: nayfeh1995
+    type: book
+    title: "Nonlinear Oscillations"
+    authors: A. H. Nayfeh and D. T. Mook
+    year: 1995
+    url: https://doi.org/10.1002/9783527617586
+  - id: jcgm100
+    type: external
+    title: "Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)"
+    authors: Joint Committee for Guides in Metrology
+    year: 2008
+    url: https://www.bipm.org/en/committees/jc/jcgm/publications
+faqs:
+  - question: "Does drive-level dependence imply an anomalous location effect?"
+    answer: "No. Drive-level dependence is a well-established classical nonlinear effect where finite vibration amplitudes produce quadratic frequency pulling through higher-order elastic constants and geometric deformation. If drive amplitudes differ slightly between experimental locations, the resulting frequency offset mimics a location-dependent shift unless drive levels are actively bounded and calibrated."
+  - question: "How does Protocol LOC-1 prevent Duffing nonlinearity from confounding measurements?"
+    answer: "Protocol LOC-1 plans a multistep qualification protocol: stepping excitation power across multiple orders of magnitude to map the linear dynamic range, establishing an operating drive power at least 20 dB below the Duffing bifurcation threshold, using non-contact Laser Doppler Vibrometry to actively verify modal displacement amplitudes, and verifying instantaneous frequency stability during free ring-down decays."
+  - question: "Have drive-level shifts or Duffing coefficients been measured for Project S.P.H.E.R.E.?"
+    answer: "No. Project S.P.H.E.R.E. is currently at the readiness and proposal stage ($0 raised, no physical measurement platforms or vacuum chambers constructed, and no physical measurements collected). All numerical values presented in this article represent order-of-magnitude scaling models derived from standard nonlinear dynamics and resonator metrology literature."
+---
+
+<ResearchNote title="Pre-launch research scope">
+Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article presents a mechanical and metrological analysis of drive-level dependence, Duffing amplitude-frequency pulling, and linear range verification for precision acoustic resonator metrology. It reports no physical measurements, datasets, or experimental findings, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) (preregistration [osf.io/pd3st](https://osf.io/pd3st)) or the project [Whitepaper v2.3.1](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288).
+</ResearchNote>
+
+**Geometry status (updated 2026-12-20):** The confirmatory geometry was frozen on 2026-12-19 as a thin hollow copper sphere of 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, expected breathing mode near ~21 kHz with the exact frequency and target mode open pending modelling and an empirical modal survey. The apparatus is planned, not built: twin identical controlled measurement platforms (seismic and vibration damping, double-Faraday-shielded, extremely-high-vacuum chambers, servo positioning) with synchronized measurement, not a table. Earlier compact-shell figures (9.2 mm, ~218–229 kHz, >230 kHz) are superseded and retained in project records only as historical baselines. Numerical examples below use the frozen geometry and represent order-of-magnitude physical models with stated assumptions, not physical measurements. No lab, apparatus, measurements, or findings exist yet; a null result is a valid experimental outcome and will be published either way.
+
+## Linear Assumptions Versus Real Resonator Dynamics
+
+In classical linear acoustics, an elastic resonator is modeled as an ideal harmonic system where restoring forces scale strictly linearly with displacement according to Hooke's law. Under this idealization, the natural frequency `f_0` is a constant material property determined solely by geometry, density, and second-order elastic moduli. The frequency response function (FRF) is perfectly symmetric, and the eigenfrequency is invariant under changes in excitation amplitude.
+
+In physical precision metrology, this linear assumption holds only in the limit of vanishingly small oscillation amplitudes. At finite strain levels, all real solid-state and acoustic resonators exhibit **drive-level dependence** (DLD) <Citation id="iec60444-6" />: the resonant frequency, motional impedance, and mechanical quality factor `Q` shift systematically as a function of the delivered excitation power or drive current.
+
+In precision timekeeping and frequency standards, drive-level sensitivity has long been documented as a primary noise and drift mechanism. In piezoelectric quartz resonators, drive-level dependence can induce frequency shifts exceeding parts per million if drive currents vary <Citation id="salzenstein2024" />. In precision relocation experiments such as Protocol LOC-1, unaccounted drive-level dependence represents an acute systematic hazard. If the mechanical or acoustic excitation delivered to a hollow copper sphere varies by even a fraction of a percent between twin experimental chambers, amplitude-frequency pulling produces an apparent frequency shift that directly mimics a location-dependent physical contrast.
+
+<WarningBox title="The Drive-Mismatch Hazard">
+A fractional change in drive efficiency between two test stations shifts the vibration amplitude. Through the amplitude-frequency effect, this amplitude mismatch pulls the resonant frequency, producing a false positive that masquerades as an external spatial anomaly.
+</WarningBox>
+
+## Classical Duffing Nonlinearity and the Amplitude-Frequency Effect
+
+At moderate vibration amplitudes, the primary physical mechanism governing drive-level frequency shifts is the cubic non-linear restoring stiffness, classically described by the Duffing oscillator equation <Citation id="nayfeh1995" />:
+
+<Equation latex="m \\ddot{x} + c \\dot{x} + k x + \\alpha x^3 = F_0 \\cos(\\omega t)" label="Duffing oscillator equation of motion" />
+
+Here, `m` is the modal effective mass, `c` is the linear viscous damping coefficient (`c = m \omega_0 / Q`), `k` is the linear modal stiffness (`k = m \omega_0^2`), `\alpha` is the cubic non-linear stiffness coefficient, and `F_0 \cos(\omega t)` represents the harmonic drive force.
+
+When the non-linear stiffness coefficient `\alpha` is non-zero, the effective resonant frequency shifts as a function of the vibration amplitude `A`. Using the method of harmonic balance or first-order perturbation theory, the amplitude-dependent resonance frequency `f(A)` is approximated by:
+
+<Equation latex="f(A) \\approx f_0 \\left( 1 + \\frac{3 \\alpha}{8 k} A^2 \\right) = f_0 ( 1 + \\kappa A^2 )" label="Duffing amplitude-frequency relation" />
+
+The dimensionless coefficient `\kappa = 3 \alpha / (8 k)` is the Duffing amplitude-frequency pulling coefficient:
+
+- **Spring Hardening (`\alpha > 0`, `\kappa > 0`):** The effective stiffness increases with displacement, pulling the resonant frequency toward higher values as drive amplitude rises.
+- **Spring Softening (`\alpha < 0`, `\kappa < 0`):** The effective stiffness decreases at larger displacements, pulling the resonant frequency downward with increasing drive level.
+
+As the drive force `F_0` increases, the frequency response curve tilts in the direction of the frequency shift. Beyond a critical threshold known as the **Duffing bifurcation point** (or critical jump amplitude `A_c`), the response curve bends over itself, resulting in three mathematical solutions for a given excitation frequency, two of which are stable. In swept-frequency measurements, this leads to jump discontinuities and pronounced hysteresis between upward and downward sweeps.
+
+<Equation latex="A_c = \\sqrt{\\frac{8 \\omega_0^2}{3 \\sqrt{3} |\\alpha| Q}} = \\sqrt{\\frac{1}{\\sqrt{3} |\\kappa| Q}}" label="Critical bifurcation displacement amplitude" />
+
+Even well below the bifurcation threshold, the quadratic amplitude-frequency relationship means that amplitude noise is transduced directly into frequency noise. In self-oscillating or phase-locked loop architectures, amplitude fluctuations (AM noise) from the excitation electronics or laser drive convert directly into phase and frequency fluctuations (FM noise), degrading short-term frequency stability and elevating the [Allan deviation](/glossary/allan-deviation/) floor <Citation id="gufflet2009" />.
+
+## Mechanical Origins in Thin Hollow Spherical Shells
+
+For a thin hollow spherical copper shell—such as the 4 in (101.6 mm) outer diameter, 1.5875 mm (1/16 in) wall confirmatory geometry of Project S.P.H.E.R.E.—non-linear restoring forces originate from three distinct physical sources:
+
+### 1. Geometric Non-Linearity (Mid-Surface Stretching)
+In thin spherical shells, radial expansion during the fundamental breathing mode ($n=0$) involves pure membrane stretching. For higher-order spheroidal ($n \ge 2$) or torsional modes, large deflections induce non-linear membrane strains coupled to flexural bending. In general shell theory, the strain-displacement relations contain quadratic displacement gradients:
+
+<Equation latex="\\varepsilon_{\\theta\\theta} = \\frac{1}{R} \\left( \\frac{\\partial v}{\\partial \\theta} + w \\right) + \\frac{1}{2 R^2} \\left( \\frac{\\partial w}{\\partial \\theta} - v \\right)^2" label="Non-linear membrane strain in spherical coordinates" />
+
+Integrating these non-linear strain terms across the shell volume yields a positive cubic restoring force (`alpha_geom > 0`), promoting spring-hardening behavior.
+
+### 2. Material Elastic Non-Linearity (Higher-Order Elastic Moduli)
+Real polycrystalline metals depart from linear stress-strain behavior at finite strains. The elastic strain energy includes third-order elastic constants (Murnaghan constants `l`, `m`, `n` or Landau-Lifshitz constants). In high-purity oxygen-free electronic (OFE) copper, lattice anharmonicity typically produces a negative contribution to volumetric compression, favoring spring-softening (`alpha_mat < 0`). The net Duffing parameter `\alpha = alpha_geom + alpha_mat` represents a competition between geometric hardening and material softening.
+
+### 3. Boundary Support Compliance Non-Linearity
+The resonator cannot float entirely unconstrained in a vacuum chamber; it rests on a kinematic support structure, such as a three-point ceramic or sapphire spherical-cup tripod mount. As detailed in our analysis of [mounting compliance and contact mechanics](/research/mounting-compliance-spherical-resonator-metrology/), Hertzian contact between the spherical shell and rigid support spheres follows a non-linear load-deflection law (`F_N \propto \delta^{3/2}`). Dynamic variation in contact force during modal vibration creates localized contact stiffness non-linearities, which can dominate the global non-linear coefficient if vibration amplitudes approach contact micro-slip regimes.
+
+## How Drive-Level Mismatch Mimics Location-Dependent Shifts in Protocol LOC-1
+
+Protocol LOC-1 is designed as a differential relocation test: an acoustic resonator is measured at Position 1, transported to Position 2, and evaluated for an anomalous position-associated frequency contrast:
+
+<Equation latex="\\Delta f_{\\text{loc}} = \\bar{f}_{\\text{Pos 2}} - \\bar{f}_{\\text{Pos 1}}" label="Differential relocation contrast" />
+
+Consider the impact of drive-level dependence. Suppose the non-linear pulling coefficient for the target breathing mode near ~21 kHz is `\kappa = 10^8 m^-2`. At a nominal operating vibration displacement amplitude of `A_0 = 10 nm = 10^-8 m`, the fractional frequency pulling is:
+
+<Equation latex="\\frac{\\Delta f}{f_0} = \\kappa A_0^2 = (10^8 \\text{ m}^{-2}) (10^{-8} \\text{ m})^2 = 10^{-8}" label="Nominal fractional Duffing shift" />
+
+For a ~21 kHz mode, this corresponds to an absolute frequency shift of `\Delta f \approx 0.21 mHz`.
+
+Now suppose that due to minor mechanical tolerances between the twin measurement platforms, the excitation transducer coupling efficiency differs by 5%:
+- Platform 1 displacement: `A_1 = 10.0 nm`
+- Platform 2 displacement: `A_2 = 10.5 nm`
+
+The resulting frequency offset between the two locations is:
+
+<Equation latex="\\Delta f_{\\text{DLD}} = f_0 \\kappa (A_2^2 - A_1^2) = f_0 \\kappa (2 A_0 \\Delta A) \\approx (21{,}000 \\text{ Hz}) (10^8 \\text{ m}^{-2}) (2 \\cdot 10^{-8} \\text{ m} \\cdot 5 \\cdot 10^{-10} \\text{ m}) \\approx 2.1 \\cdot 10^{-5} \\text{ Hz}" label="Differential drive-level frequency offset" />
+
+While `21 μHz` is modest, if drive power is increased by 20 dB (a factor of 10 in displacement amplitude, `A_0 = 100 nm`), the Duffing shift scales by `100\times`. Under those conditions, a 5% amplitude mismatch produces a differential frequency error of `\Delta f_DLD \approx 2.1 mHz`. In precision acoustic metrology, a 2.1 mHz systematic error easily exceeds the random uncertainty floor of a high-Q resonator, generating a statistically significant but entirely spurious "location-dependent" signal.
+
+Furthermore, if the excitation source is an acoustic transducer or piezoelectric actuator, transducer heating at higher drive levels causes local thermal expansion and modulus softening, compounding Duffing shifts with [temperature-induced frequency drift](/research/temperature-coefficient-copper-sphere-resonance/).
+
+## Free Ring-Down Versus Swept-Sine Diagnostics
+
+To distinguish linear resonance behavior from non-linear Duffing pulling, experimental protocols must compare continuous-wave (CW) frequency response sweeps against transient free ring-down decays.
+
+| Diagnostic Method | Drive State | Observable Non-Linear Signatures | Metrological Strength |
+| :--- | :--- | :--- | :--- |
+| **Swept-Sine FRF** | Continuous harmonic drive | Peak skewness, jump discontinuities, upward vs. downward sweep hysteresis | High signal-to-noise ratio across broad frequency bands |
+| **Dual-Tone Intermodulation** | Twin carrier excitation | Third-order intermodulation sidebands (`2\omega_1 - \omega_2`, `2\omega_2 - \omega_1`) | Direct measurement of cubic non-linearity without driving to bifurcation |
+| **Transient Free Ring-Down** | Drive switched off (`F_0 = 0`) | Time-dependent instantaneous frequency `f(t)` decaying toward `f_0` | Completely isolates mechanical inertia from electrical feedthrough and continuous drive distortion |
+
+In a free ring-down decay, the resonator is excited to an initial displacement amplitude `A_0`, after which the excitation is abruptly disconnected. The oscillation decays exponentially according to:
+
+<Equation latex="x(t) = A_0 e^{-t / \\tau} \\cos(\\phi(t)), \\quad \\tau = \\frac{2 Q}{\\omega_0}" label="Free ring-down decay envelope" />
+
+If Duffing non-linearity is present, the instantaneous frequency `\omega(t) = d\phi / dt` is not constant. Instead, it evolves dynamically as the vibration amplitude decays:
+
+<Equation latex="f(t) = f_0 \\left( 1 + \\kappa A_0^2 e^{-2t / \\tau} \\right)" label="Instantaneous frequency during non-linear ring-down" />
+
+At the start of the decay (`t = 0`), the frequency is pulled by `\kappa A_0^2`. As `t \to \infty`, the amplitude approaches zero, and the frequency asymptotically approaches the true linear eigenfrequency `f_0`.
+
+<ProtocolBlock title="Non-Linearity Detection via Ring-Down Hilbert Analysis">
+By applying the analytic signal transform (Hilbert transform) or sliding-window fast Fourier transforms (STFT) to the ring-down signal captured by a [Laser Doppler Vibrometer](/research/laser-doppler-vibrometry-spherical-resonator-readout/), the instantaneous frequency `f(t)` is plotted against instantaneous amplitude `A(t)`. A non-zero slope in the `f(t)` versus `A^2(t)` trajectory provides an unequivocal, calibration-independent signature of Duffing non-linearity.
+</ProtocolBlock>
+
+## Proposed Qualification Protocol: Power-Step Linearity Mapping
+
+To ensure that Protocol LOC-1 operates strictly within the linear dynamic range, the experimental qualification campaign must execute a standardized drive-level characterization before any confirmatory relocation trials commence.
+
+```
+       Excitation Power Sweep Protocol
+       --------------------------------
+  [Signal Generator / VNA]
+            |
+            v  (Step drive: -40 dBm to +10 dBm in 2 dB steps)
+  [Acoustic / Piezo Transducer]
+            |
+            v  (Acoustic / mechanical excitation)
+  [Hollow Copper Sphere (4 in OD)]
+            |
+            v  (Non-contact optical readout)
+  [Laser Doppler Vibrometer (LDV)]
+            |
+            +--> A. Measure vibration displacement amplitude A(V_drive)
+            +--> B. Extract resonant frequency f_res(V_drive)
+            +--> C. Extract mechanical quality factor Q(V_drive)
+            +--> D. Check up-sweep vs. down-sweep peak overlap
+            |
+            v
+  [Linear Range Verification]: |f(A) - f_0| / f_0 < 10^-8
+```
+
+The qualification sequence comprises four operational stages:
+
+### Step 1: Drive-Level Power Stepping
+Using a calibrated [vector network analyzer](/research/vna-diagnostics-resonator-metrology/) or precision synthesised signal generator, drive power is stepped across a 50 dB range (from `-40 dBm` to `+10 dBm` in 2 dB increments). At each power step, the frequency response function is recorded for both upward and downward frequency sweeps across a narrow span (`\pm 5 Hz`) centered on the ~21 kHz breathing mode.
+
+### Step 2: Hysteresis and Skewness Inspection
+The response curves are evaluated for:
+1. **Sweep Direction Disparity:** Discrepancy between upward and downward resonance peak frequencies (`\Delta f_sweep = |f_up - f_down|`). Any difference exceeding the frequency bin resolution indicates Duffing hysteresis.
+2. **Lorentzian Asymmetry:** Deviation of the resonance curve from a symmetric Breit-Wigner / Lorentzian profile, quantified by the skewness of the half-power bandwidth points.
+
+### Step 3: Non-Contact Optical Amplitude Calibration
+Simultaneously, the [Laser Doppler Vibrometer (LDV)](/research/laser-doppler-vibrometry-spherical-resonator-readout/) measures the surface velocity and displacement amplitude at the sphere's apex. Plotting resonant frequency `f_res` against measured displacement squared `A^2` extracts the empirical Duffing coefficient `\kappa`.
+
+### Step 4: Operating Point Selection and Margin Definition
+The operating drive level for Protocol LOC-1 confirmatory testing is established at least 20 dB below the onset of measurable frequency pulling:
+
+<Equation latex="P_{\\text{op}} \\le P_{\\text{pull}} - 20 \\text{ dB}" label="Linear operating drive power rule" />
+
+Here, `P_pull` is the drive level where amplitude-frequency pulling produces `|\Delta f| / f_0 \ge 10^-8`. By restricting the operating drive power to `P_op`, the maximum residual frequency error attributable to a 5% drive efficiency mismatch is bounded below `10^-9` (sub-microhertz for a ~21 kHz resonator), safely below the thermal and seismic noise floors.
+
+## Uncertainty Budget Contribution
+
+In accordance with the ISO/IEC Guide to the Expression of Uncertainty in Measurement (GUM) <Citation id="jcgm100" />, systematic effects from drive-level dependence must be explicitly tabulated in the project's [uncertainty budget](/research/uncertainty-budget-for-resonance/).
+
+| Uncertainty Component | Source of Variation | Evaluation Type | Standard Uncertainty `u_i` (Relative) | Metrological Control |
+| :--- | :--- | :--- | :--- | :--- |
+| **Residual Duffing Pulling** | Amplitude mismatch `\Delta A / A \le 2%` at `P_op` | Type B | `5 \times 10^-10` | Restrict drive power 20 dB below non-linear onset |
+| **Transducer Thermal Heating** | Resistive power dissipation in drive transducer | Type B | `8 \times 10^-10` | Continuous drive power `< 1 mW`; thermal sensor monitoring |
+| **Drive Voltage Regulation** | Synthesizer amplitude instability (`\pm 0.1%`) | Type B | `1 \times 10^-10` | Closed-loop leveled RF source; power meter monitoring |
+| **Contact Micro-Slip** | Non-linear Hertzian contact damping at support points | Type B | `1.2 \times 10^-9` | Polished sapphire contact points; low-amplitude excitation |
+| **Combined DLD Uncertainty** | Root sum of squares (RSS) | Combined | `1.5 \times 10^-9` | Pre-registered qualification stop rules |
+
+As shown in the budget, operating in the deep linear regime keeps the combined relative uncertainty from drive-level non-linearities below `2 \times 10^-9`. For a ~21 kHz breathing mode, this corresponds to an absolute uncertainty contribution of `u_DLD \approx 0.04 mHz`, ensuring that amplitude-frequency pulling does not compromise the differential measurement.
+
+## Summary and Pre-Registration Controls
+
+Drive-level dependence and Duffing amplitude-frequency pulling represent significant systematic confounders in precision mechanical resonator metrology. In Protocol LOC-1, where a hollow copper sphere is relocated between twin experimental chambers, minor disparities in transducer coupling or drive power can generate apparent frequency shifts that mimic a location effect.
+
+To prevent false positives, SPHERE Research, LLC incorporates the following pre-registered controls into the planned experimental protocol:
+
+1. **Drive-Level Linearity Qualification:** Resonators must undergo a multi-level power sweep to map the linear dynamic range and quantify the Duffing coefficient `\kappa`.
+2. **Deep Linear Operation:** Operating drive power must remain at least 20 dB below the threshold of detectable frequency pulling (`\Delta f / f_0 < 10^-8`).
+3. **Independent Optical Verification:** Non-contact Laser Doppler Vibrometry must continuously monitor physical surface displacement amplitudes to confirm that vibration levels remain matched across measurement stations.
+4. **Ring-Down Instantaneous Frequency Audit:** Transient ring-down decays must be analyzed via Hilbert transforms to verify that instantaneous frequency remains invariant as amplitude decays to zero.
+5. **Stop Rules:** Any test run exhibiting sweep hysteresis, resonance curve skewness exceeding pre-registered symmetry limits, or drive amplitude mismatches greater than 5% must be flagged and aborted prior to unblinding.
+
+Through these rigorous metrological controls, Protocol LOC-1 ensures that non-linear mechanical artifacts are comprehensively identified, bounded, and eliminated from precision resonance evaluations.

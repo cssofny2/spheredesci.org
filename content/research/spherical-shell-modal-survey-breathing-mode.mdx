@@ -25,10 +25,11 @@ seoKeywords:
   - spherical resonator modal survey
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-21
-updatedDate: 2026-12-22
+updatedDate: 2026-12-28
 status: proposed
 canonicalUrl: https://spheredesci.org/research/spherical-shell-modal-survey-breathing-mode/
 relatedArticles:
+  - drive-level-dependence-resonator-metrology
   - seismic-vibration-isolation-resonator-metrology
   - laser-doppler-vibrometry-spherical-resonator-readout
   - mounting-compliance-spherical-resonator-metrology
@@ -196,7 +197,7 @@ The verification of mode identity is organized under the staged qualification ar
 
 <ProtocolBlock title="Qualification Gate Sequence: Mode Verification">
 1. **Gate 3 (3D Finite-Element Modeling):** Construct a 3D elastodynamic model of the 101.6 mm OD, 1.5875 mm wall copper sphere, incorporating measured wall-thickness variations, equatorial seam thickness, and three-point kinematic mount boundaries. Compute eigenfrequencies, spatial mode shapes, and temperature derivatives.
-2. **Gate 6 (Experimental Modal Survey):** Mount the qualified copper spheres in the vacuum test chamber (10⁻⁷ mbar design target). Perform a multi-point FRF sweep across the 10 kHz to 35 kHz spectrum using electrostatic excitation and laser Doppler vibrometry.
+2. **Gate 6 (Experimental Modal Survey):** Mount the qualified copper spheres in the vacuum test chamber (10⁻⁷ mbar design target). Perform a multi-point FRF sweep across the 10 kHz to 35 kHz spectrum using electrostatic excitation and laser Doppler vibrometry. Simultaneously execute power-stepped drive sweeps to bound [drive-level dependence and Duffing amplitude-frequency pulling](/research/drive-level-dependence-resonator-metrology/), confirming operation inside the linear dynamic range.
 3. **Doublet Resolution:** Identify all resonance peaks within ±20% of the ~21 kHz planning band. Measure full width at half maximum (FWHM) and Q factor for each peak. Confirm that the candidate breathing mode peak is separated from adjacent flexural doublets by at least five linewidths (Δ*f* ≥ 5 × FWHM).
 4. **MAC Verification:** Compute the MAC matrix between experimental grid velocities and Gate 3 eigenvectors. Confirm MAC ≥ 0.95 for the breathing mode and off-diagonal cross-orthogonality below 0.10.
 5. **Freeze Acceptance Band:** Lock the verified breathing mode center frequency, acceptance bandwidth, and quadratic temperature coefficients into the formal LOC-1A preregistration filing on OSF before initiating confirmatory data runs.

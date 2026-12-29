@@ -1,0 +1,27 @@
+---
+title: Drive-level dependence
+description: "The variation of a resonator's resonant frequency, equivalent resistance, or quality factor as a function of the applied excitation amplitude or power."
+slug: drive-level-dependence
+category: Metrology
+tags: [drive-level-dependence, nonlinearity, metrology, resonance, amplitude-frequency-effect]
+author: Project S.P.H.E.R.E.
+published: 2026-12-28
+updated: 2026-12-28
+related: [drive-level-dependence-resonator-metrology, duffing-nonlinearity, quality-factor, ldv, vna, uncertainty-budget]
+keywords:
+  - drive-level dependence
+  - drive level sensitivity
+  - DLD
+  - amplitude-frequency effect
+  - resonator nonlinearity
+---
+
+**Drive-level dependence** (DLD), sometimes termed drive-level sensitivity, describes the change in an acoustic or mechanical resonator's key operational parameters—predominantly its natural resonance frequency, motional resistance, and quality factor—as a function of excitation amplitude or input power.
+
+In an idealized harmonic oscillator, the restoring force is strictly linear according to Hooke's law, meaning the eigenfrequency is completely independent of the oscillation amplitude. In physical resonators, however, finite vibration strains engage higher-order elastic constants and geometric non-linearities. As excitation drive increases, the restoring stiffness deviates from linearity, inducing the amplitude-frequency effect where resonance frequency pulls upward (hardening behavior) or downward (softening behavior). At sufficiently high drive amplitudes, this non-linearity causes asymmetric resonance curve tilting, jump phenomena, and bifurcation hysteresis.
+
+Drive-level dependence is standardized in electronic and precision timekeeping components under international specifications such as IEC 60444-6. In precision mechanical and acoustic metrology, unaccounted drive variations represent a dangerous systematic confounder. If the excitation delivered to a test resonator changes between measurement intervals—or between twin experimental platforms—the resulting amplitude shift produces an apparent frequency change that can be mistaken for an external environmental or spatial anomaly.
+
+In [Protocol LOC-1](/protocol/), operated by SPHERE Research, LLC at the pre-results proposal stage, drive-level dependence is controlled by operating well within the linear dynamic range. Drive amplitudes are actively monitored using non-contact [Laser Doppler Vibrometry](/glossary/ldv/) to confirm that amplitude-frequency pulling remains below the measurement uncertainty floor. See the technical research paper on [drive-level dependence and Duffing nonlinearity](/research/drive-level-dependence-resonator-metrology/), the [Duffing nonlinearity overview](/glossary/duffing-nonlinearity/), and the [VNA diagnostics guide](/research/vna-diagnostics-resonator-metrology/).
+
+Related: [Duffing nonlinearity](/glossary/duffing-nonlinearity/), [Quality factor](/glossary/quality-factor/), [Laser Doppler vibrometer](/glossary/ldv/), [Vector network analyzer](/glossary/vna/), and [Uncertainty budget](/glossary/uncertainty-budget/).
