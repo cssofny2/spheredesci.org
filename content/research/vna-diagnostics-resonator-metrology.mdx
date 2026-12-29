@@ -26,10 +26,11 @@ seoKeywords:
   - resonant ultrasound spectroscopy transducer loading
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-25
-updatedDate: 2026-12-28
+updatedDate: 2026-12-29
 status: proposed
 canonicalUrl: https://spheredesci.org/research/vna-diagnostics-resonator-metrology/
 relatedArticles:
+  - ring-down-decay-spherical-resonator-metrology
   - drive-level-dependence-resonator-metrology
   - laser-doppler-vibrometry-spherical-resonator-readout
   - rf-galvanic-isolation-resonator-metrology
@@ -261,7 +262,7 @@ To ensure that diagnostic VNA connections cannot contaminate primary LDV acquisi
 ```
 
 <ProtocolBlock title="Proposed VNA Diagnostic and Disconnection Sequence">
-Before initiating confirmatory data acquisition blocks under Protocol LOC-1, the laboratory apparatus must satisfy the following sequence:
+Before initiating confirmatory data acquisition blocks under Protocol LOC-1—including transient [ring-down decay metrology](/research/ring-down-decay-spherical-resonator-metrology/) and optical velocity tracking—the laboratory apparatus must satisfy the following sequence:
 1. **Diagnostic Sweep Execution:** Connect the calibrated VNA to Port 1 (excitation feedthrough) and Port 2 (diagnostic pickup). Perform an 801-point stepped-sine sweep spanning 15 kHz to 27 kHz at -10 dBm source power. Verify that return loss `|S_11|` is stable and that no spurious electrical resonances appear.
 2. **Baseline Archival:** Export calibrated S-parameter files (`.s1p` and `.s2p`) with cryptographic SHA-256 hashes directly into the run archive for open-science reproducibility.
 3. **Physical Cable Removal:** Physically disconnect both VNA coaxial cables from the external chamber feedthrough bulkhead. Coaxial cables must be pulled back at least 0.5 meters from the chamber hull to eliminate stray capacitive coupling.

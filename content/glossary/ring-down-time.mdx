@@ -1,0 +1,25 @@
+---
+title: Ring-down time
+description: "The characteristic exponential time constant required for an oscillating resonator's vibration amplitude to decay by a factor of 1/e after excitation ceases."
+slug: ring-down-time
+category: Metrology
+tags: [ring-down, quality-factor, metrology, resonance, dissipation]
+author: Project S.P.H.E.R.E.
+published: 2026-12-29
+updated: 2026-12-29
+related: [ring-down-decay-spherical-resonator-metrology, quality-factor, free-decay, ldv, drive-level-dependence, uncertainty-budget]
+keywords:
+  - ring-down time
+  - decay time constant
+  - tau
+  - free decay time
+  - quality factor ring-down
+---
+
+**Ring-down time**, commonly denoted by the time constant `tau`, is the duration required for the vibration amplitude of a freely oscillating acoustic or mechanical resonator to attenuate to `1/e` (approximately 36.8%) of its initial value following the sudden removal of external drive excitation.
+
+In an underdamped harmonic oscillator, energy dissipation causes the displacement amplitude to decay exponentially according to `A(t) = A_0 e^(-t/tau)`. The ring-down time constant is directly proportional to the resonator's [quality factor (Q)](/glossary/quality-factor/) and inversely proportional to its natural frequency `f_0`: `tau = Q / (pi f_0)`, or inversely `Q = pi f_0 tau`. Because `tau` depends strictly on the total energy loss rate per cycle—including intrinsic material thermoelastic damping, support compliance losses, and surrounding gas dissipation—measuring the ring-down time provides an absolute, calibration-independent determination of system damping.
+
+In [Protocol LOC-1](/protocol/), operated by SPHERE Research, LLC at the pre-results proposal stage, measuring the ring-down time of thin hollow copper spheres using non-contact [laser Doppler vibrometry](/glossary/ldv/) provides an essential physical diagnostic. By observing the unforced ring-down decay after drive shutoff, researchers can extract the unperturbed natural frequency in the limit of zero vibration amplitude, ruling out non-linear amplitude-frequency pulling from drive power mismatches. Furthermore, tracking `tau` across twin measurement platforms verifies whether environmental coupling (such as vacuum gas loading or magnetic eddy damping) differs between test positions. See the research paper on [ring-down decay metrology](/research/ring-down-decay-spherical-resonator-metrology/) and the [free decay](/glossary/free-decay/) overview.
+
+Related: [Quality factor](/glossary/quality-factor/), [Free decay](/glossary/free-decay/), [Laser Doppler vibrometer](/glossary/ldv/), [Drive-level dependence](/glossary/drive-level-dependence/), and [Uncertainty budget](/glossary/uncertainty-budget/).
