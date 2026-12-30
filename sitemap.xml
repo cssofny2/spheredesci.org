@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/atomic-clocks/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/decentralized-science/</loc>
@@ -302,7 +302,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/metrology/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/quantum-field-theory/</loc>
@@ -426,7 +426,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/archive/</loc>
@@ -454,7 +454,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/metrology/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/open-science-governance/</loc>
@@ -510,7 +510,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/laser-doppler-vibrometry-spherical-resonator-readout/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/library/</loc>
@@ -586,7 +586,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/uncertainty-budget-for-resonance/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/resources/</loc>
@@ -698,7 +698,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/updates/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/video/locational-variable/</loc>
@@ -803,5 +803,17 @@
   <url>
     <loc>https://spheredesci.org/glossary/duffing-nonlinearity/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/frequency-counter-gate-time-resonator-metrology/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/reciprocal-counter/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/gate-time/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>
