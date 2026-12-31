@@ -16,6 +16,7 @@
         {"name": "GitHub Website Repository", "url": "https://github.com/cssofny2/spheredesci.org", "desc": "Public source repository, build verification scripts, and change history for spheredesci.org."},
         {"name": "GitHub Control Room Repository", "url": "https://github.com/cssofny2/sphere-control-room-v2", "desc": "Source repository for the SPHEREVL educational simulator."},
         {"name": "Email & Corrections", "url": "mailto:contact@spheredesci.org", "label": "contact@spheredesci.org", "desc": "General inquiries, independent technical review offers, corrections, and privacy requests."},
+        {"name": "Phone", "url": "tel:+15858880010", "label": "585-888-0010", "desc": "Call SPHERE Research, LLC about Project S.P.H.E.R.E. inquiries, independent technical review offers, and corrections."},
         {"name": "Newsletter", "url": "/newsletter/", "desc": "Subscribe, opt out, and read every periodic dispatch.", "internal": true},
         {"name": "Calendar", "url": "/calendar/", "desc": "Upcoming project and open-science events.", "internal": true}
       ]
