@@ -28,10 +28,11 @@ seoKeywords:
   - dead time allan variance
 author: Project S.P.H.E.R.E.
 publishedDate: 2026-12-14
-updatedDate: 2026-12-26
+updatedDate: 2026-12-30
 status: proposed
 canonicalUrl: https://spheredesci.org/research/allan-deviation-resonance-frequency-stability/
 relatedArticles:
+  - frequency-counter-gate-time-resonator-metrology
   - sidereal-modulation-resonator-metrology
   - common-mode-rejection-dual-resonator-metrology
   - temperature-coefficient-copper-sphere-resonance
@@ -165,7 +166,7 @@ As David Howe and Noah Schlossberger demonstrated in 2022, multiple data gaps bi
 The steps below outline a readiness workflow for characterizing apparatus stability before collecting confirmatory data. They complement our [resonance uncertainty budget guide](/research/uncertainty-budget-for-resonance/) and [frequency error budget](/research/frequency-measurement-error-budget/) without modifying the registered study plan.
 
 <ProtocolBlock title="Proposed qualification sequence (not a protocol amendment)">
-1. **Verify timebase and counter floor:** Log the shared frequency reference against an independent reference or loopback test signal over the planned campaign duration to bound acquisition and counter dead-time contributions before measuring a sphere.
+1. **Verify timebase and counter floor:** Log the shared frequency reference against an independent reference or loopback test signal over the planned campaign duration, optimizing [frequency counter gate time and reciprocal counting](/research/frequency-counter-gate-time-resonator-metrology/) to eliminate quantization noise and dead-time bias before measuring a sphere.
 2. **Acquire a continuous stationary sphere record:** Hold the test and reference spheres stationary and undisturbed across several hours while logging temperature, pressure, humidity, vibration, and magnetic field; compute overlapping `σ_y(τ)` and `95%` confidence bounds for each sphere and for the ratio `f_test / f_ref`.
 3. **Measure sham-move and settling transients:** Perform sham lifts and placements at one position to determine how quickly post-handling frequency transients decay into the stationary `σ_y(τ)` envelope, establishing objective stability gates for post-move settling.
 4. **Freeze block duration and gap handling:** Choose the confirmatory sweep cadence, averaging block window `τ`, dropout exclusion rule, and sequence randomization (`ABBA` or randomized balanced order) before opening blinded confirmatory trials.
