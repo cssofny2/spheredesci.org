@@ -19,6 +19,7 @@
       ],
       "contact": [
         {"label": "Email", "value": "contact@spheredesci.org", "url": "mailto:contact@spheredesci.org"},
+        {"label": "Phone", "value": "585-888-0010", "url": "tel:+15858880010"},
         {"label": "Personal website (separate)", "value": "michaelpgoodman.com", "url": "https://michaelpgoodman.com/"}
       ]
     }
