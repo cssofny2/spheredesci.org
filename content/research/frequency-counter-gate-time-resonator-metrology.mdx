@@ -1,0 +1,256 @@
+---
+title: "Frequency Counter Gate Time and Reciprocal Counting in Spherical Resonator Metrology"
+seoTitle: "Frequency Counter Gate Time in Metrology | Project S.P.H.E.R.E."
+description: "How gate time, reciprocal counting, trigger error, and dead time govern frequency resolution and Allan deviation in spherical acoustic resonator metrology."
+seoDescription: "Explore frequency counter gate time optimization, reciprocal counting resolution, trigger jitter, and dead time in spherical resonator metrology for LOC-1."
+slug: frequency-counter-gate-time-resonator-metrology
+category: Metrology
+subCategory: Frequency metrology
+tags:
+  - metrology
+  - frequency counter
+  - gate time
+  - reciprocal counting
+  - allan deviation
+  - resonance metrology
+keywords:
+  - frequency counter gate time
+  - reciprocal frequency counter
+  - frequency counter resolution
+  - trigger error frequency counter
+  - continuous timestamping counter
+  - counter dead time Allan deviation
+seoKeywords:
+  - frequency counter gate time
+  - reciprocal frequency counter
+  - frequency counter resolution
+  - trigger error frequency counter
+  - precision frequency metrology
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-30
+updatedDate: 2026-12-30
+status: proposed
+canonicalUrl: https://spheredesci.org/research/frequency-counter-gate-time-resonator-metrology/
+relatedArticles:
+  - allan-deviation-resonance-frequency-stability
+  - laser-doppler-vibrometry-spherical-resonator-readout
+  - uncertainty-budget-for-resonance
+  - vna-diagnostics-resonator-metrology
+knowledge:
+  - metrology
+  - atomic-clocks
+  - resonance
+citations:
+  - id: sullivan1990
+    type: book
+    title: "Characterization of Clocks and Oscillators (NIST Technical Note 1337)"
+    authors: "D. B. Sullivan, D. W. Allan, D. A. Howe, F. L. Walls (eds.)"
+    year: 1990
+    url: https://nvlpubs.nist.gov/nistpubs/Legacy/TN/nbstechnicalnote1337.pdf
+  - id: lombardi2005
+    type: book
+    title: "Calibrations and Standards in Time Measurement"
+    authors: Michael A. Lombardi
+    bookTitle: "Handbook of Measuring System Design"
+    year: 2005
+    url: https://tf.nist.gov/general/pdf/1844.pdf
+  - id: riley2008
+    type: external
+    title: "Handbook of Frequency Stability Analysis (NIST Special Publication 1065)"
+    authors: "William J. Riley, David A. Howe"
+    year: 2008
+    url: https://doi.org/10.6028/NIST.SP.1065
+  - id: rothberg2017
+    type: doi
+    doi: 10.1016/j.optlaseng.2016.10.023
+    title: "An international review of laser Doppler vibrometry: Making light work of vibration measurement"
+    authors: "S. J. Rothberg, M. S. Allen, P. Castellini, D. Di Maio, J. J. J. Dirckx, D. J. Ewins, B. J. Halkon, P. Muyshondt, N. Paone, T. Ryan, H. Steger, E. P. Tomasini, S. Vanlanduit, J. F. Vignola"
+    journal: "Optics and Lasers in Engineering 99:11-22"
+    year: 2017
+    url: https://doi.org/10.1016/j.optlaseng.2016.10.023
+  - id: jcgm2008
+    type: book
+    title: "Evaluation of measurement data — Guide to the expression of uncertainty in measurement (JCGM 100:2008)"
+    authors: Joint Committee for Guides in Metrology
+    year: 2008
+    url: https://www.bipm.org/en/committees/jc/jcgm/publications
+faqs:
+  - question: "Does optimizing frequency counter gate time yield experimental results for Project S.P.H.E.R.E.?"
+    answer: "No. Project S.P.H.E.R.E. is in a pre-launch proposal phase. Gate-time models and counter architecture selections are metrological designs for Protocol LOC-1, not empirical measurements."
+  - question: "Why is a conventional direct frequency counter inadequate for acoustic resonator metrology at 21 kHz?"
+    answer: "Direct counters incur a plus-or-minus one cycle quantization ambiguity, yielding an unacceptably coarse fractional uncertainty near 4.8 x 10^-5 at 1 second gate time. Reciprocal counting with sub-nanosecond interpolation resolves fractional frequency changes below 10^-8."
+  - question: "How does thermal drift limit the maximum useful gate time?"
+    answer: "Because copper undergoes elastic modulus softening of approximately -3.3 x 10^-4 K^-1 (shifting breathing-mode resonance by about -1.65 x 10^-4 K^-1 or -3.5 Hz/K), gate intervals longer than the thermal decorrelation time are dominated by drift rather than white frequency noise."
+  - question: "Why is counter dead time problematic in Allan deviation stability evaluations?"
+    answer: "Standard two-sample Allan variance assumes zero dead time between consecutive samples. Unrecorded dead time aliases broadband phase noise into lower frequencies and introduces systematic bias into the measured stability curve."
+---
+
+<ResearchNote title="Scope and Pre-Launch Metrology">
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is a pre-launch research initiative ($0 raised, no physical measurements taken, and apparatus planned, not built). This article describes metrological instrument models and gate-time selection protocols for [Protocol LOC-1](/protocol/); it reports no empirical findings and does not amend the registered LOC-1 protocol on OSF ([osf.io/pd3st](https://osf.io/pd3st), project overview at [osf.io/5b6mj](https://osf.io/5b6mj/overview); see also [Project Whitepaper](/whitepaper/) and Zenodo archive DOI [10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288)).
+</ResearchNote>
+
+## The Digital Readout Challenge in Precision Resonance
+
+In precision acoustic metrology, detecting subtle shifts in eigenmode frequency demands readout instruments that do not inject quantization noise or timebase drift into the measurement chain. In [Protocol LOC-1](/protocol/), the experimental objective is to test whether relocating a thin hollow copper sphere between two spatial positions (or comparing twin controlled platforms aligned with Earth and solar motion) produces a repeatable differential contrast in mechanical resonance.
+
+Under the frozen confirmatory geometry established on December 19, 2026, the primary test artifact is a 4-inch (101.6 mm outer diameter) hollow copper sphere with a 1.5875 mm (1/16-inch) wall thickness. Its fundamental radial breathing mode is estimated in preliminary analytical models near 21 kHz, with the exact baseline frequency open pending an experimental modal survey (superseding earlier compact 9.2 mm shell designs and the historical >230 kHz criterion). Non-contact optical readout is performed using a [laser Doppler vibrometer](/glossary/ldv/) (LDV) focused on the shell surface, converting mechanical surface velocity into a frequency-modulated photodetector signal <Citation id="rothberg2017" />.
+
+Once the LDV demodulates or downconverts this vibration into a sinusoidal voltage, the signal frequency must be digitized. Resolving fractional frequency shifts at or below 10^-7 (sub-millihertz shifts at 21 kHz) requires careful selection of the frequency counter architecture, the reference clock standard, and the measurement [gate time](/glossary/gate-time/). A poorly configured frequency counter can easily mask real physical dynamics with trigger jitter, dead-time aliasing, or quantization truncation.
+
+<WarningBox title="Direct Counter Quantization Trap">
+A conventional direct frequency counter opens a fixed time gate and counts input waveform cycles. For acoustic frequencies in the kilohertz range, direct counting produces an unacceptably coarse quantization floor that obscures sub-ppm physical effects.
+</WarningBox>
+
+## Direct Counting vs. Reciprocal Frequency Counting
+
+The fundamental distinction between frequency counter architectures lies in whether the internal reference clock or the input signal controls the gating logic.
+
+### Direct Frequency Counting Limitations
+
+In a conventional direct frequency counter, an internal clock sets a fixed gate window tau_gate (for example, exactly 1.000 s). An input gate opens and closes according to this internal window, and an internal counter tallies the number of input pulses N_in that cross a preset voltage threshold. Because the input signal zero-crossings are not synchronized with the start and end of the internal gate, the counted number of pulses has an unavoidable quantization ambiguity:
+
+<Equation latex="\\Delta N_{\\text{in}} = \\pm 1\\;\\text{cycle}" label="Direct counting quantization error" />
+
+This yields an absolute frequency resolution of:
+
+<Equation latex="\\Delta f_{\\text{direct}} = \\pm \\frac{1}{\\tau_{\\text{gate}}}" label="Direct counter frequency resolution" />
+
+Expressing this as a fractional frequency uncertainty relative to the carrier frequency f_0:
+
+<Equation latex="\\frac{\\Delta f_{\\text{direct}}}{f_0} = \\frac{1}{f_0 \\cdot \\tau_{\\text{gate}}}" label="Direct counter fractional resolution" />
+
+For the 21 kHz radial breathing mode of the 4-inch copper sphere, a 1.0-second direct gate yields a fractional resolution of:
+
+<Equation latex="\\frac{\\Delta f_{\\text{direct}}}{f_0} = \\frac{1}{21{,}000 \\times 1.0} \\approx 4.76 \\times 10^{-5}" label="Fractional resolution at 21 kHz" />
+
+A fractional resolution of approximately 48 parts per million (plus-or-minus 1.0 Hz) is four orders of magnitude too coarse for Protocol LOC-1, where the target equivalence margin requires resolving fractional shifts below 10^-7 (0.0021 Hz). Increasing the gate time to 100 seconds would only improve direct resolution to 0.48 ppm, while exposing the measurement to severe thermal drift.
+
+### The Reciprocal Counting Principle
+
+A [reciprocal counter](/glossary/reciprocal-counter/) overcomes this limitation by inverting the gating synchronization <Citation id="lombardi2005" />. Instead of gating with an internal clock, the measurement gate is synchronized directly to the zero-crossings of the incoming LDV signal.
+
+The counter begins accumulating high-frequency reference clock pulses (at frequency f_clk, typically 100 MHz or higher) at the first input zero-crossing following the gate trigger. The gate remains open for an integer number of input cycles N_in until an input transition occurs after the nominal gate duration has elapsed. Over this interval Delta T, the instrument counts N_clk clock pulses:
+
+<Equation latex="f_{\\text{meas}} = \\frac{N_{\\text{in}}}{\\Delta T} = \\frac{N_{\\text{in}} \\cdot f_{\\text{clk}}}{N_{\\text{clk}}}" label="Reciprocal frequency measurement relation" />
+
+Because N_in is an exact integer, the plus-or-minus one cycle ambiguity on the input waveform is eliminated. The quantization uncertainty shifts entirely to the reference clock:
+
+<Equation latex="\\Delta T = \\frac{N_{\\text{clk}}}{f_{\\text{clk}}} \\pm \\frac{1}{f_{\\text{clk}}}" label="Clock period quantization" />
+
+Modern reciprocal counters incorporate sub-nanosecond interpolators, such as analog dual-slope integrators or digital time-to-digital converters (TDCs), that resolve fractional clock cycles down to an effective single-shot time resolution Delta t_res (typically 20 ps to 50 ps) <Citation id="lombardi2005" />. The resulting fractional quantization resolution is:
+
+<Equation latex="\\frac{\\Delta f_{\\text{reciprocal}}}{f_0} = \\frac{\\Delta t_{\\text{res}}}{\\tau_{\\text{gate}}}" label="Reciprocal counter fractional resolution" />
+
+Crucially, this resolution is independent of the input signal frequency f_0. For Delta t_res = 20 ps and tau_gate = 1.0 s:
+
+<Equation latex="\\frac{\\Delta f_{\\text{reciprocal}}}{f_0} = \\frac{20 \\times 10^{-12}}{1.0} = 2.0 \\times 10^{-11}" label="Theoretical interpolator resolution" />
+
+This theoretical resolution (0.42 microhertz at 21 kHz) easily surpasses the LOC-1 metrological threshold. However, in practice, instrumental trigger noise and physical environmental drift prevent the system from operating at this ideal quantization limit.
+
+## Trigger Error and Signal-to-Noise Ratio
+
+In real experimental conditions, the LDV photodetector signal is accompanied by broadband electronic noise, laser shot noise, and optical speckle fluctuations <Citation id="rothberg2017" />. When an analog waveform passes through the counter input comparator, voltage noise on the signal causes the threshold crossing to occur earlier or later than the true mathematical zero-crossing.
+
+For an input sinusoid v(t) = V_peak * sin(2 * pi * f_0 * t) with root-mean-square (RMS) broadband voltage noise sigma_v, the signal slew rate at the zero-crossing is:
+
+<Equation latex="\\left.\\frac{dv}{dt}\\right|_{v=0} = 2\\pi f_0 V_{\\text{peak}}" label="Input signal slew rate" />
+
+The resulting single-shot trigger timing jitter sigma_trig is:
+
+<Equation latex="\\sigma_{\\text{trig}} = \\frac{\\sigma_v}{|dv/dt|} = \\frac{\\sigma_v}{2\\pi f_0 V_{\\text{peak}}} = \\frac{1}{2\\pi f_0 \\cdot \\text{SNR}_v}" label="Trigger timing jitter" />
+
+Here SNR_v = V_peak / sigma_v represents the linear voltage signal-to-noise ratio at the counter input. For a representative LDV signal at 21 kHz with a 60 dB voltage SNR (SNR_v = 1000):
+
+<Equation latex="\\sigma_{\\text{trig}} = \\frac{1}{2\\pi \\times 21{,}000 \\times 1000} \\approx 7.58\\;\\text{ns}" label="Calculated trigger jitter" />
+
+Because trigger jitter affects both the opening and closing transitions of the gate window, the combined standard uncertainty due to trigger error is:
+
+<Equation latex="u_{\\text{trig}}(\\Delta T) = \\sqrt{\\sigma_{\\text{trig,start}}^2 + \\sigma_{\\text{trig,stop}}^2} = \\sqrt{2}\\,\\sigma_{\\text{trig}}" label="Combined trigger timing uncertainty" />
+
+This 10.7 ns timing jitter is hundreds of times larger than the 20 ps interpolator quantization limit. The fractional frequency uncertainty contributed by trigger noise is:
+
+<Equation latex="\\frac{u_{\\text{trig}}(f)}{f_0} = \\frac{\\sqrt{2}\\,\\sigma_{\\text{trig}}}{\\tau_{\\text{gate}}} = \\frac{\\sqrt{2}}{2\\pi f_0 \\cdot \\text{SNR}_v \\cdot \\tau_{\\text{gate}}}" label="Fractional frequency trigger uncertainty" />
+
+For tau_gate = 1.0 s, this yields a fractional uncertainty of approximately 1.07 x 10^-8 (0.22 mHz). To maintain this precision, the counter input channel must be configured with a narrow hysteresis band that prevents spurious double-triggering without attenuating the carrier amplitude.
+
+## Gate Time Optimization: Allan Floor vs. Thermal Drift
+
+Equation 12 demonstrates that increasing the counter gate time tau_gate reduces fractional trigger uncertainty inversely with gate duration. However, in physical acoustic metrology, arbitrarily extending tau_gate is strictly bounded by environmental instability, primarily thermal drift <Citation id="riley2008" />.
+
+### Modulus Softening in Polycrystalline Copper
+
+The acoustic eigenfrequencies of a thin spherical shell depend directly on material density rho, Poisson ratio nu, and Young modulus E. In polycrystalline copper, thermal expansion introduces a dimensional expansion coefficient alpha_L of approximately +16.5 x 10^-6 K^-1. However, the temperature dependence of the elastic modulus (modulus softening) exerts a far stronger negative influence:
+
+<Equation latex="\\frac{1}{E}\\frac{dE}{dT} \\approx -3.3 \\times 10^{-4}\\;\\text{K}^{-1}" label="Copper elastic modulus temperature coefficient" />
+
+Because acoustic breathing-mode frequency scales approximately as sqrt(E / rho), the net temperature coefficient of frequency (TCF) for the copper shell is:
+
+<Equation latex="\\frac{1}{f_0}\\frac{df_0}{dT} \\approx \\frac{1}{2}\\left(\\frac{1}{E}\\frac{dE}{dT} + \\alpha_L\\right) \\approx -1.65 \\times 10^{-4}\\;\\text{K}^{-1}" label="Net temperature coefficient of frequency" />
+
+At f_0 = 21 kHz, this corresponds to an absolute thermal sensitivity of:
+
+<Equation latex="\\frac{df_0}{dT} \\approx -3.47\\;\\text{Hz/K} \\quad (-3.47\\;\\text{mHz/mK})" label="Absolute thermal drift rate at 21 kHz" />
+
+Even within an advanced vacuum chamber providing active thermal stabilization at the 100-microkelvin level, low-frequency temperature fluctuations and gradient redistributions produce a slow drift in physical resonance frequency.
+
+### The Allan Deviation Trade-Off
+
+The conflicting influences of high-frequency noise averaging and low-frequency thermal drift are quantified using two-sample [Allan deviation](/glossary/allan-deviation/) sigma_y(tau) <Citation id="sullivan1990" />, <Citation id="riley2008" />:
+
+1. **Short Gate Times (tau_gate < 0.5 s):** The measurement is dominated by white phase noise and input trigger jitter. In this regime, Allan deviation decreases with averaging time as sigma_y(tau) proportional to tau^-1.
+2. **Intermediate Gate Times (0.5 s &lt;= tau_gate &lt;= 5 s):** The instrument enters the white frequency noise and flicker phase floor, where sigma_y(tau) flattens to its minimum value (the "Allan floor" or optimal stability region).
+3. **Long Gate Times (tau_gate > 10 s):** Systematic temperature drift and ambient gradient variations dominate. The stability curve reverses slope, rising as sigma_y(tau) proportional to tau^+1/2 (random walk frequency noise) and tau^+1 (linear drift).
+
+In Protocol LOC-1, setting tau_gate between 1.0 s and 3.0 s targets the minimum of the Allan deviation curve. Choosing a gate time of 2.0 s provides adequate trigger-noise suppression (reaching fractional stability near 5 x 10^-9) while remaining brief enough that linear thermal drift over the interval remains negligible compared to the target equivalence boundary.
+
+## Counter Dead Time and Timestamping Architectures
+
+A critical consideration in multi-sample time-series acquisition is the instrument's [dead time](/glossary/dead-time/) <Citation id="sullivan1990" />.
+
+### Dead-Time Aliasing in Conventional Counters
+
+Traditional reciprocal counters require a processing period (dead time tau_d, typically 1 ms to 100 ms) after closing a gate to read internal registers, execute microprocessor division, and re-arm the trigger comparator. During this interval, input cycles are ignored.
+
+In frequency stability analysis, non-zero dead time causes two major artifacts:
+- **Phase Noise Aliasing:** High-frequency phase fluctuations occurring during dead intervals alias into the lower frequency domain, artificially inflating the calculated Allan variance.
+- **Allan Variance Bias:** Standard two-sample Allan variance assumes strictly contiguous, gapless sampling. When dead time is present, the standard estimator becomes biased, requiring Barnes-Allan bias function corrections that introduce additional systematic uncertainty <Citation id="riley2008" />.
+
+### Continuous Timestamping (Gapless Counting)
+
+To avoid dead-time systematic errors, Protocol LOC-1 specifies a continuous timestamping architecture (also known as a zero-dead-time or gapless counter) <Citation id="lombardi2005" />. In a continuous timestamping counter, the input event register and reference clock register increment continuously without resetting between measurements.
+
+At regular pacing intervals (tau_0), internal hardware latches the cumulative event count N_k and cumulative reference timestamp t_k on the fly, synchronized to input transitions. Because every input transition is accounted for:
+- Dead time is identically zero (tau_d = 0).
+- Overlapping Allan deviation sigma_y(tau) can be computed across arbitrary integer multiples of tau_0 without data re-acquisition.
+- Advanced post-processing algorithms (such as weighted least-squares regression or Omega-frequency estimation) can be applied to extract frequency with a resolution that scales as tau^-3/2 rather than tau^-1.
+
+## Traceability to Primary Frequency Standards
+
+To ensure that observed frequency differences between positions A and B reflect physical resonator behavior rather than counter timebase fluctuations, the counter reference clock must be rigorously stabilized and traceable <Citation id="lombardi2005" />, <Citation id="jcgm2008" />.
+
+The internal timebase of a commercial counter is typically an oven-controlled crystal oscillator (OCXO), which exhibits aging drift of 10^-10 per day and temperature sensitivity around 10^-9. For differential metrology targeting 10^-8 stability over multi-day acquisition runs, the internal OCXO is insufficient.
+
+In Protocol LOC-1, all frequency counters, signal generators, and data acquisition digitizers are externally locked to a shared 10 MHz reference signal derived from a GPS-disciplined oscillator (GPSDO) or a rubidium atomic frequency standard. The GPSDO provides:
+- Traceability to UTC(NIST) via GPS carrier-phase tracking.
+- Short-term fractional frequency stability sigma_y(tau) < 5 x 10^-12 at 1 s.
+- Elimination of long-term frequency drift across extended observation windows.
+
+Furthermore, in twin-chamber experiments, routing the identical 10 MHz reference distribution bus to both platforms enforces [common-mode rejection](/glossary/common-mode-rejection/) of timebase fluctuations: any residual reference jitter shifts both platform measurements synchronously, leaving the differential contrast Delta f = f_A - f_B unperturbed.
+
+<ProtocolBlock title="Proposed Counter Acquisition Protocol for Protocol LOC-1">
+1. **Instrument Initialization:** Warm up the continuous timestamping frequency counter and external GPSDO reference for a minimum of 24 hours prior to acquisition.
+2. **Timebase Verification:** Confirm external 10 MHz reference lock and verify that the counter timebase phase noise satisfies L(10 Hz) < -120 dBc/Hz.
+3. **Input Signal Conditioning:** Route the demodulated LDV velocity signal through an isolated 50-ohm coaxial line with RF galvanic isolation. Verify that the peak-to-peak amplitude at the counter input provides a voltage SNR exceeding 50 dB.
+4. **Hysteresis and Trigger Adjustment:** Set the counter trigger threshold to the true waveform DC midpoint (0.0 V) with minimum hysteresis sufficient to suppress double-triggering on ambient broadband noise.
+5. **Gate Time Allocation:** Configure the counter for continuous, gapless timestamping with a fundamental pacing interval tau_0 = 0.5 s and a nominal reporting gate time tau_gate = 2.0 s.
+6. **Stationary Stability Baseline:** Record a continuous 1,000-second stationary time series. Calculate the overlapping Allan deviation curve to confirm that tau_gate = 2.0 s operates within the Allan deviation floor before commencing relocation sequences.
+7. **Pre-Registered Stop Rules:** Automatically flag and exclude any measurement record where the input trigger slew rate drops below 1.0 V/microsecond, or where LDV optical signal dropout exceeds 50 microseconds during a gate window.
+</ProtocolBlock>
+
+## Summary and Metrological Context
+
+Digital frequency determination in spherical resonator metrology requires balancing quantization limits, trigger noise, and environmental drift. While conventional direct counters are fundamentally inadequate for kilohertz acoustic resonance due to their plus-or-minus one cycle ambiguity, reciprocal counting with sub-nanosecond interpolation lowers quantization uncertainty to negligible levels.
+
+In practical implementations of [Protocol LOC-1](/protocol/), the optimal counter gate time is governed by the physical intersection of input trigger jitter (which dominates at short gate times) and copper modulus thermal drift (which dominates at extended gate times). By employing continuous zero-dead-time timestamping, locking to an external GPSDO standard, and pre-registering a 2.0-second gate duration within the Allan deviation floor, the measurement chain achieves sub-millihertz frequency resolution without biasing statistical stability estimators.
+
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, remains entirely pre-results ($0 raised, no physical measurements taken, and apparatus planned, not built). This analysis provides the metrological foundation for instrumentation selection and error budget allocation in future peer-reviewed protocols.

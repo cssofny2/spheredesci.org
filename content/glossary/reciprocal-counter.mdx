@@ -1,0 +1,30 @@
+---
+title: Reciprocal counter
+description: "A frequency counter architecture that synchronizes the measurement gate to input signal zero-crossings and counts high-speed reference clock cycles."
+slug: reciprocal-counter
+category: Instrumentation
+tags: [frequency counter, metrology, timing, instrumentation]
+author: Project S.P.H.E.R.E.
+published: 2026-12-30
+updated: 2026-12-30
+related: [frequency-counter-gate-time-resonator-metrology, gate-time, dead-time, allan-deviation]
+keywords:
+  - reciprocal counter
+  - reciprocal frequency counter
+  - period counting
+  - frequency counter resolution
+  - time interval interpolator
+  - zero crossing trigger
+---
+
+A **reciprocal counter** (or reciprocal frequency counter) is a digital measurement instrument that determines signal frequency by measuring the time interval of an integer number of input signal periods using a high-frequency internal or external reference clock.
+
+In a conventional direct frequency counter, an internal clock sets a fixed gate duration (such as exactly 1.0 second), and the instrument counts the number of input pulses that occur within that window. For low or intermediate frequencies, this approach suffers from a fundamental plus-or-minus one input cycle quantization error. For example, measuring a 21 kHz acoustic vibration mode with a 1.0 second direct gate yields an uncertainty of plus-or-minus 1 Hz, which represents a coarse fractional uncertainty near 4.8 x 10^-5.
+
+A reciprocal counter reverses this relationship. The measurement gate is synchronized to the actual zero-crossings or threshold transitions of the input waveform. The instrument counts an exact integer number of input cycles while simultaneously counting high-frequency reference clock pulses (often 100 MHz or higher) over that span. Advanced reciprocal counters incorporate sub-nanosecond interpolators (such as time-to-digital converters or vernier delay lines) that resolve fractional clock cycles down to tens of picoseconds. As a result, the measurement resolution depends primarily on the reference clock timebase and the total gate duration, rather than the input signal frequency.
+
+In precision resonance metrology, reciprocal counting is essential for reading out high-Q acoustic vibrations without being limited by direct quantization noise. In proposals such as [Protocol LOC-1](/glossary/loc-1/), where laser Doppler vibrometer signals from a 4-inch thin hollow copper sphere require fractional resolution below 10^-7, reciprocal counting with continuous timestamping allows sub-millihertz frequency estimation. Systematic limits in reciprocal counting arise from trigger jitter caused by input voltage noise across the signal slew rate, as well as timebase drift in the external reference standard.
+
+Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is in a pre-launch research and readiness stage. Counter specifications, trigger error budgets, and gate synchronization schemes are metrological proposals, not reports of completed laboratory measurements.
+
+Related: [Frequency counter gate time in resonator metrology](/research/frequency-counter-gate-time-resonator-metrology/), [Gate time](/glossary/gate-time/), [Dead time](/glossary/dead-time/), and [Allan deviation](/glossary/allan-deviation/).

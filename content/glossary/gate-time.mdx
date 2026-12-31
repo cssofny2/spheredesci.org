@@ -1,0 +1,30 @@
+---
+title: Gate time
+description: "The time interval over which a frequency counter or digital acquisition system samples input cycles or timestamps to estimate frequency and stability."
+slug: gate-time
+category: Metrology
+tags: [gate time, frequency counter, allan deviation, metrology, timing]
+author: Project S.P.H.E.R.E.
+published: 2026-12-30
+updated: 2026-12-30
+related: [frequency-counter-gate-time-resonator-metrology, reciprocal-counter, dead-time, allan-deviation]
+keywords:
+  - gate time
+  - frequency counter gate time
+  - measurement aperture
+  - averaging interval
+  - allan deviation floor
+  - thermal drift trade-off
+---
+
+**Gate time** (also referred to as measurement time or aperture time) is the continuous duration over which a frequency counter, time-interval counter, or digital signal processor accumulates input cycles or time-stamped events to compute a frequency reading.
+
+In digital frequency measurement, gate time establishes the trade-off between statistical noise reduction and sensitivity to low-frequency physical drift. For white phase noise and input trigger jitter, increasing the gate time averages out stochastic fluctuations: in reciprocal counters with high-resolution interpolators, statistical measurement resolution improves proportionally to the reciprocal of gate time (1 / tau_gate), or as tau_gate^-3/2 in continuous timestamping counters utilizing linear regression.
+
+However, extended gate times increase exposure to non-stationary systematic processes. In mechanical resonator metrology, physical resonators are subject to ambient temperature variations, mounting stress relaxation, and pressure fluctuations. Polycrystalline copper, for instance, has an elastic modulus temperature coefficient near -3.3 x 10^-4 K^-1, which imparts a substantial temperature coefficient of frequency to spherical acoustic eigenmodes (approximately -1.65 x 10^-4 K^-1 or -3.5 Hz/K at 21 kHz). If the gate time exceeds the timescale of thermal control or environmental correlation, systematic drift overwhelms the statistical averaging benefit, driving the two-sample [Allan deviation](/glossary/allan-deviation/) upward.
+
+Selecting an optimal gate time requires surveying the stationary Allan deviation of the complete measurement chain. The inflection point, known as the Allan deviation floor or flicker floor, defines the gate duration where white noise averaging is maximized before random walk and systematic thermal drift dominate.
+
+In [Protocol LOC-1](/glossary/loc-1/), pre-registering the counter gate time alongside explicit stop rules and settling intervals ensures that differential comparisons between spatial positions remain robust against both high-frequency trigger jitter and low-frequency drift. Project S.P.H.E.R.E., operated by SPHERE Research, LLC, is pre-results and pre-launch; all gate-time allocations are design parameters within open metrology proposals rather than empirical findings.
+
+Related: [Frequency counter gate time in resonator metrology](/research/frequency-counter-gate-time-resonator-metrology/), [Reciprocal counter](/glossary/reciprocal-counter/), [Dead time](/glossary/dead-time/), and [Allan deviation in resonance metrology](/research/allan-deviation-resonance-frequency-stability/).
