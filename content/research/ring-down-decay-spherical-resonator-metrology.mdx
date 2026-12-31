@@ -1,0 +1,235 @@
+---
+title: "Ring-Down Decay Metrology in Spherical Resonators: Free-Decay Quality Factor and Natural Frequency Extraction in Protocol LOC-1"
+seoTitle: "Ring-Down Decay Metrology in Resonators | Project S.P.H.E.R.E."
+description: "Analysis of transient ring-down decay metrology, free-decay quality factor extraction, and zero-drive natural frequency tracking for Protocol LOC-1 copper resonators."
+seoDescription: "Examines ring-down decay metrology, decay time constants, and zero-drive natural frequency extraction in precision spherical resonator testing for Project S.P.H.E.R.E."
+slug: ring-down-decay-spherical-resonator-metrology
+category: Measurement methods
+subCategory: Dissipation metrology
+tags:
+  - metrology
+  - resonance
+  - ring-down
+  - quality-factor
+  - measurement-methods
+  - free-decay
+keywords:
+  - ring-down method
+  - ring-down decay metrology
+  - quality factor measurement
+  - free vibration decay
+  - resonant frequency tracking
+  - copper sphere resonance
+seoKeywords:
+  - ring-down method
+  - ring-down decay metrology
+  - quality factor measurement
+  - free vibration decay
+  - resonant frequency tracking
+  - copper sphere resonance
+author: Project S.P.H.E.R.E.
+publishedDate: 2026-12-29
+updatedDate: 2026-12-29
+status: proposed
+canonicalUrl: https://spheredesci.org/research/ring-down-decay-spherical-resonator-metrology/
+relatedArticles:
+  - drive-level-dependence-resonator-metrology
+  - laser-doppler-vibrometry-spherical-resonator-readout
+  - vna-diagnostics-resonator-metrology
+  - spherical-shell-modal-survey-breathing-mode
+knowledge:
+  - resonance
+  - metrology
+  - interferometry
+citations:
+  - id: zhinst2021
+    type: website
+    title: "Ring-Down Method for Rapid Determination of High Q-Factor Resonators"
+    authors: Zurich Instruments
+    year: 2021
+    url: https://www.zhinst.com/europe/en/blogs/ring-down-method-rapid-determination-high-q-factor-resonators/
+  - id: alsumaidae2024
+    type: arxiv
+    title: "Fast and accurate extraction of ultra-high quality factor from cavity ring-down measurement"
+    authors: S. A. Al-Sumaidae, M. R. A. Hassan, and V. Van
+    year: 2024
+    arxiv: "2406.15423"
+    url: https://arxiv.org/abs/2406.15423
+  - id: sharma2016
+    type: conference
+    title: "A novel method for measuring ring-down in a high noise and high frequency system using laser Doppler vibrometry"
+    authors: H. Sharma, T. S. Biswas, K. B. Lee, and S. Bhave
+    year: 2016
+    url: https://engineering.purdue.edu/oxidemems/conferences/hh2016/PDFs/Papers/037_0057.pdf
+  - id: rothberg2017
+    type: doi
+    title: "An international review of laser Doppler vibrometry: Making light work of vibration measurement"
+    authors: S. J. Rothberg, M. S. Allen, P. Castellini, D. Di Maio, J. J. J. Dirckx, D. J. Ewins, B. J. Halkon, P. Muyshondt, N. Paone, T. Ryan, H. Steger, E. P. Tomasini, S. Vanlanduit, and J. F. Vignola
+    year: 2017
+    doi: 10.1016/j.optlaseng.2016.10.023
+    url: https://doi.org/10.1016/j.optlaseng.2016.10.023
+  - id: iso16063-41
+    type: external
+    title: "Methods for the calibration of vibration and shock transducers — Part 41: Calibration of laser vibrometers"
+    authors: International Organization for Standardization
+    year: 2014
+    url: https://www.iso.org/standard/40381.html
+faqs:
+  - question: "Why does Protocol LOC-1 plan ring-down decay measurements alongside steady-state sweeps?"
+    answer: "In high-Q acoustic resonators, continuous driven sweeps can distort resonance curves through sweep-rate lag, transducer loading, and amplitude-frequency pulling. Measuring the unforced ring-down decay after abruptly extinguishing the drive allows researchers to extract the natural decay time constant and extrapolate the true unperturbed natural frequency as vibration amplitude asymptotes to zero."
+  - question: "Can ring-down decay distinguish an intrinsic dissipation change from a systematic drive artifact?"
+    answer: "Yes. In free decay, the envelope attenuation rate directly yields the loaded dissipation rate (1/tau), which depends strictly on material damping, gas loading, and support losses. If an apparent frequency shift between test positions is caused by a drive level or transducer mismatch, the decay rate remains invariant. If an environmental confounder such as residual pressure or magnetic eddy damping is responsible, the decay rate shifts measurably."
+  - question: "What instrumentation bandwidth constraints apply to high-Q ring-down detection?"
+    answer: "Demodulation filters in lock-in amplifiers and laser Doppler vibrometer decimation stages must have a detection bandwidth substantially wider than the natural decay rate (B >> 1/tau = pi * f_0 / Q). If the filter bandwidth is too narrow, the instrument's own settling time convolves with the resonator signal, artificially inflating the apparent ring-down time and overestimating the quality factor."
+  - question: "Have ring-down decay times or quality factors been measured on SPHERE test shells?"
+    answer: "No. Project S.P.H.E.R.E. is currently at the readiness and proposal stage ($0 raised, no physical measurement platforms or vacuum chambers constructed, and no physical measurements collected). All numerical values presented in this article represent order-of-magnitude physical models derived from standard acoustics and metrology literature."
+---
+
+<ResearchNote title="Pre-launch research scope">
+Project S.P.H.E.R.E. (Spatial Positioning Harmonic Empirical Resonance Experiment), operated by SPHERE Research, LLC, is at the readiness and proposal stage. This research article presents a metrological and dynamic analysis of transient ring-down decay, free-decay quality factor determination, and zero-drive natural frequency tracking for precision acoustic resonator metrology. It reports no physical measurements, datasets, or experimental findings, and does not amend the registered [Protocol LOC-1](/protocol/) plan on [OSF](https://osf.io/5b6mj/overview) (preregistration [osf.io/pd3st](https://osf.io/pd3st)) or the project [Whitepaper v2.3.1](/whitepaper/) archived at [Zenodo DOI 10.5281/zenodo.25469288](https://doi.org/10.5281/zenodo.25469288).
+</ResearchNote>
+
+**Geometry status (updated 2026-12-20):** The confirmatory geometry was frozen on 2026-12-19 as a thin hollow copper sphere of 4 in (101.6 mm) outer diameter with a 1.5875 mm (1/16 in) wall, expected breathing mode near ~21 kHz with the exact frequency and target mode open pending modelling and an empirical modal survey. The apparatus is planned, not built: twin identical controlled measurement platforms (seismic and vibration damping, double-Faraday-shielded, extremely-high-vacuum chambers, servo positioning) with synchronized measurement, not a table. Earlier compact-shell figures (9.2 mm, ~218–229 kHz, >230 kHz) are superseded and retained in project records only as historical baselines. Numerical examples below use the frozen geometry and represent order-of-magnitude physical models with stated assumptions, not physical measurements. No lab, apparatus, measurements, or findings exist yet; a null result is a valid experimental outcome and will be published either way.
+
+## The Limits of Continuous-Wave Frequency Sweeps
+
+In precision acoustic metrology, the most common method for evaluating an elastic resonator is the frequency-domain sweep: driving the structure with a stepped or swept sinusoidal excitation, recording the steady-state vibration response, and fitting a Lorentzian curve to determine the resonance center frequency `f_0` and the full width at half maximum `\Delta f`. The [quality factor](/glossary/quality-factor/) is then calculated via the standard frequency-domain definition:
+
+<Equation latex="Q = \\frac{f_0}{\\Delta f}" label="Frequency-domain quality factor" />
+
+While mathematically straightforward, continuous-wave (CW) frequency sweeping encounters severe systematic limitations when applied to high-Q resonators. As the quality factor increases, the response time of the resonator elongates proportionally. The transient settling time required for the oscillator to reach steady state at each discrete frequency step is governed by the time constant `\tau`:
+
+<Equation latex="T_{\\text{settle}} \\approx 3 \\tau = \\frac{3 Q}{\\pi f_0}" label="Acoustic settling time requirement" />
+
+For an acoustic breathing mode of a 4 in copper sphere at `f_0 \approx 21\text{ kHz}` with an expected quality factor of `Q \approx 10^4`, the characteristic decay time constant is `\tau \approx 0.15\text{ s}`, requiring settling times exceeding 0.45 s per frequency point. Sweeping across a narrow 10 Hz band with 0.05 Hz resolution demands minutes per sweep. If the excitation sweep rate exceeds the system's relaxation rate, dynamic distortion occurs: the observed peak shifts in the direction of the sweep, the apparent maximum amplitude is suppressed, and asymmetric ringing fringes distort the Lorentzian profile.
+
+Furthermore, continuous drive can introduce non-linear amplitude-frequency pulling. As analyzed in the study on [drive-level dependence and Duffing nonlinearity](/research/drive-level-dependence-resonator-metrology/), finite mechanical strain alters the effective elastic modulus, shifting the resonance frequency as a function of excitation power. In addition, when electromechanical transducers remain coupled to the resonator during continuous sweeps, [transducer loading and S-parameter interactions](/research/vna-diagnostics-resonator-metrology/) pull the observed resonance away from its intrinsic value.
+
+To eliminate these continuous-drive systematic biases in [Protocol LOC-1](/protocol/), the experimental design incorporates the **ring-down method** (<Citation id="zhinst2021" />): driving the resonator into steady oscillation at resonance, abruptly cutting off excitation, and observing the unforced, free-decay transient using non-contact optical detection.
+
+## Dynamic Physics of Free Ring-Down Decay
+
+When external excitation is removed, the resonator evolves as an autonomous, unforced, dissipative dynamic system. For a single mechanical mode possessing generalized mass `m`, viscous damping coefficient `c`, and modal stiffness `k`, the equation of motion is:
+
+<Equation latex="m \\ddot{x}(t) + c \\dot{x}(t) + k x(t) = 0" label="Unforced damped equation of motion" />
+
+Dividing by the modal mass `m` and defining the undamped angular natural frequency `\omega_0 = \sqrt{k/m}` and damping ratio `\zeta = c / (2 \sqrt{k m}) = 1 / (2 Q)`, the differential equation becomes:
+
+<Equation latex="\\ddot{x}(t) + \\frac{\\omega_0}{Q} \\dot{x}(t) + \\omega_0^2 x(t) = 0" label="Standard modal damping equation" />
+
+For an underdamped system (`Q > 0.5`), the general solution for displacement `x(t)` following excitation cutoff at `t = 0` is an exponentially damped sinusoid:
+
+<Equation latex="x(t) = A_0 e^{-t / \\tau} \\cos(\\omega_d t + \\phi)" label="Free-decay ring-down displacement" />
+
+Here `A_0` represents the initial displacement amplitude at the moment of shutoff, `\phi` is the initial phase angle, and `\omega_d` is the damped natural angular frequency:
+
+<Equation latex="\\omega_d = \\omega_0 \\sqrt{1 - \\frac{1}{4 Q^2}}" label="Damped natural angular frequency" />
+
+For high-Q acoustic resonators where `Q \ge 10^3`, the difference between the damped frequency `\omega_d` and the undamped natural frequency `\omega_0` is extraordinarily small:
+
+<Equation latex="\\frac{\\omega_0 - \\omega_d}{\\omega_0} \\approx \\frac{1}{8 Q^2} \\le 1.25 \\times 10^{-7}" label="Relative damped frequency offset" />
+
+At `Q \approx 10^4`, the fractional shift is approximately `1.25 \times 10^{-9}`, which is well below typical thermal drift floors in acoustic metrology. Consequently, observing the oscillation frequency during [free decay](/glossary/free-decay/) yields direct access to the intrinsic natural frequency `f_0 = \omega_0 / (2 \pi)`.
+
+The envelope of the oscillation decays according to the characteristic [ring-down time](/glossary/ring-down-time/) constant `\tau`:
+
+<Equation latex="A(t) = A_0 e^{-t / \\tau}" label="Decay envelope equation" />
+
+The fundamental mathematical relationship linking the decay time constant `\tau`, resonant frequency `f_0`, and quality factor `Q` is:
+
+<Equation latex="\\tau = \\frac{2 Q}{\\omega_0} = \\frac{Q}{\\pi f_0}" label="Ring-down decay time constant" />
+
+Rearranging this expression yields the operational formula for calculating the quality factor from transient ring-down observations:
+
+<Equation latex="Q = \\pi f_0 \\tau" label="Quality factor from ring-down decay" />
+
+Unlike frequency-domain bandwidth fitting, which requires stable excitation amplitude across multiple discrete points and can be compromised by sweep-rate artifacts, ring-down determination requires only tracking the decay rate of a single transient waveform (<Citation id="alsumaidae2024" />).
+
+## Extracting Instantaneous Frequency in the Zero-Drive Limit
+
+A critical challenge in precision resonance metrology is proving that an observed resonance frequency is not perturbed by excitation amplitude. In physical metallic shells, geometric deformation and third-order elastic moduli give rise to Duffing non-linearities, resulting in an amplitude-dependent frequency shift:
+
+<Equation latex="f(A) = f_0 + \\beta A^2" label="Amplitude-dependent frequency pulling" />
+
+where `\beta` is the non-linear pulling coefficient and `A` is the vibration amplitude. Under continuous drive, measuring at a finite amplitude `A_drive` permanently shifts the observed peak by `\Delta f = \beta A_drive^2`.
+
+Transient ring-down decay provides a decisive method to eliminate this confound. Because the amplitude `A(t)` decays toward zero over time, the instantaneous frequency `f(t)` relaxes toward the unperturbed linear natural frequency `f_0` (<Citation id="zhinst2021" />).
+
+To extract `f(t)` from the decaying signal `x(t)`, the raw waveform is acquired using digital demodulation or the Hilbert transform:
+
+<Equation latex="z(t) = x(t) + i \\mathcal{H}[x(t)] = A(t) e^{i \\theta(t)}" label="Analytic signal representation" />
+
+The instantaneous phase `\theta(t)` yields the instantaneous frequency through differentiation:
+
+<Equation latex="f(t) = \\frac{1}{2\\pi} \\frac{d\\theta(t)}{dt}" label="Instantaneous frequency from phase derivative" />
+
+By mapping `f(t)` against the instantaneous amplitude `A(t)` as the resonator rings down across multiple orders of magnitude, researchers can perform a regression against `A^2`. Taking the mathematical limit as amplitude approaches zero yields the true, unforced natural frequency:
+
+<Equation latex="\\lim_{A \\to 0} f(A) = f_0" label="Zero-amplitude asymptotic frequency" />
+
+In [Protocol LOC-1](/protocol/), this zero-drive extrapolation serves as an essential gate: any hypothesized frequency difference between spatial locations A and B must be demonstrated to persist in the `A \to 0` limit. If the apparent frequency difference diminishes as amplitude decreases, the contrast was an artifact of drive-power mismatch or non-linear coupling between platforms, rather than a genuine physical residual.
+
+## Optical Detection and Demodulation Bandwidth Constraints
+
+To measure the ring-down decay of a hollow copper sphere without introducing mechanical damping or mass loading, Protocol LOC-1 specifies non-contact [laser Doppler vibrometry (LDV)](/glossary/ldv/) (<Citation id="rothberg2017" />). The LDV directs a single-frequency laser beam onto the spherical shell's outer surface and measures the Doppler frequency shift of backscattered light, generating an output voltage strictly proportional to surface velocity:
+
+<Equation latex="v(t) = \\dot{x}(t) = - \\frac{A_0}{\\tau} e^{-t/\\tau} \\cos(\\omega_d t + \\phi) - \\omega_d A_0 e^{-t/\\tau} \\sin(\\omega_d t + \\phi)" label="Surface velocity during free ring-down" />
+
+For `\omega_d \tau \approx 2 Q \gg 1`, the velocity amplitude simplifies to `v_0(t) \approx \omega_0 A_0 e^{-t/\tau}`. Optical calibration of the vibrometer transfer function is maintained against primary standards per ISO 16063-41 (<Citation id="iso16063-41" />).
+
+However, acquiring high-fidelity ring-down transients imposes strict constraints on the detection signal chain, particularly the demodulation and decimation low-pass filters in lock-in amplifiers or digital acquisition systems (<Citation id="zhinst2021" />). A low-pass filter possesses its own internal response time `tau_filter \approx 1 / (2 \pi B)`, where `B` is the -3 dB filter bandwidth.
+
+If the instrument filter bandwidth `B` is configured too narrow in an attempt to suppress broadband noise, the filter's impulse response convolves with the physical decay of the resonator:
+
+<Equation latex="y_{\\text{meas}}(t) = x(t) * h_{\\text{filter}}(t)" label="Convolution of resonator decay with filter response" />
+
+When `tau_filter` is comparable to or larger than `\tau`, the measured decay rate is artificially slowed, causing a severe positive bias in the estimated quality factor `Q_meas > Q_true`. To prevent instrument-induced distortion, the demodulation bandwidth must satisfy the criterion:
+
+<Equation latex="B \\gg \\frac{1}{\\tau} = \\frac{\\pi f_0}{Q}" label="Demodulation filter bandwidth requirement" />
+
+For the confirmatory 4 in copper sphere at `f_0 \approx 21\text{ kHz}` with `Q \approx 10^4`, the physical decay rate is `1/\tau \approx 6.6\text{ s}^{-1}` (~1 Hz). Selecting an optical demodulation filter bandwidth `B = 100\text{ Hz}` to `500\text{ Hz}` ensures that `B \tau \ge 60`, keeping filter-induced time-constant error below 0.1% while maintaining robust suppression of high-frequency optical speckle and digitizer noise (<Citation id="sharma2016" />).
+
+## Decoupling Dissipation from Potential Location Effects
+
+In the proposed differential relocation experiment of Protocol LOC-1, a hollow copper sphere is evaluated across twin identical platforms (stations A and B) to test for an anomalous position-dependent frequency shift:
+
+<Equation latex="\\Delta f = f_B - f_A" label="Differential frequency contrast" />
+
+A primary experimental risk is that subtle environmental differences between station A and station B—such as a small variance in residual chamber pressure, ground vibration levels, or stray magnetic fields—could shift the resonant frequency through environmental coupling.
+
+Ring-down decay metrology provides a direct, independent physical diagnostic to unmask these confounders. Environmental mechanisms that shift frequency almost invariably alter the dissipation rate:
+
+1. **Residual Gas Damping:** As detailed in the [gas loading analysis](/research/gas-loading-spherical-resonator-damping/), acoustic radiation and viscous drag introduce virtual mass and energy dissipation. If pressure differs between chambers (`P_B \ne P_A`), the dissipation rate shifts by `\Delta(1/\tau) \propto \Delta P / \sqrt{M T}`.
+2. **Magnetic Eddy Currents:** As analyzed in the [double-Faraday shielding study](/research/double-faraday-magnetic-shielding-resonator-metrology/), motion of a conductive copper shell through a magnetic field gradient `\nabla B` induces eddy currents, producing a Lorentz drag force that increases the dissipation rate `1/\tau`.
+3. **Mounting Support Loss:** If the support contact force differs between platforms, contact stiffness perturbations are accompanied by interfacial friction losses, altering `\tau` (<Citation id="alsumaidae2024" />).
+
+By measuring both the natural frequency `f_0` and the decay time constant `\tau` at each station, the differential dissipation rate is evaluated:
+
+<Equation latex="\\Delta \\left(\\frac{1}{\\tau}\\right) = \\frac{1}{\\tau_B} - \\frac{1}{\\tau_A}" label="Differential dissipation rate" />
+
+If a non-zero frequency shift `\Delta f \ne 0` is accompanied by a statistically significant shift in dissipation `\Delta(1/\tau) \ne 0`, the observation is classified as an environmental or mounting artifact. Conversely, demonstrating equivalence in dissipation (`\Delta(1/\tau) = 0` within pre-registered bounds) provides robust evidence that dissipative environmental couplings are tightly controlled between stations.
+
+<ProtocolBlock title="Proposed ring-down qualification sequence">
+To establish rigour and prevent observer bias in Protocol LOC-1, the following six-step qualification sequence is proposed for all ring-down measurements:
+
+1. **Resonant Drive Engagement:** Excite the target breathing mode near ~21 kHz using low-drive piezoelectric actuation, monitoring surface velocity with the calibrated LDV until steady-state amplitude is established.
+2. **Fast Drive Extinction:** Abruptly extinguish the excitation signal using a high-speed solid-state RF switch (< 10 µs switching time) to prevent inductive kick or residual driving transients.
+3. **Transient Acquisition:** Record the unforced velocity decay using dual-channel lock-in demodulation (in-phase `I(t)` and quadrature `Q(t)`) configured with filter bandwidth `B \ge 100\text{ Hz}`.
+4. **Logarithmic Envelope Fit:** Compute `A(t) = \sqrt{I^2(t) + Q^2(t)}` and perform linear regression on `\ln A(t)` across a pre-registered 20 dB dynamic window to extract `\tau` and calculate `Q = \pi f_0 \tau`.
+5. **Instantaneous Frequency Tracking:** Differentiate the unwrapped phase `\theta(t) = \arctan(Q/I)` to extract `f(t)` as a function of `A^2(t)`, extrapolating to `A \to 0` to determine the unperturbed natural frequency `f_0`.
+6. **Equivalence Verification:** Compare `f_0` and `\tau` between stations A and B using two one-sided equivalence testing (TOST) against pre-registered metrological margins.
+</ProtocolBlock>
+
+<WarningBox title="Methodological and modal caveats">
+Ring-down decay metrology requires strict attention to modal purity. If the sphere possesses closely spaced modes (such as flexural or ellipsoidal doublet modes split by slight geometric eccentricity), simultaneous excitation of both modes produces beating in the decay envelope. This amplitude modulation can distort the logarithmic fit and produce apparent oscillations in instantaneous frequency. A comprehensive [modal survey](/research/spherical-shell-modal-survey-breathing-mode/) must verify that the isolated breathing mode is free from spectral interference before executing ring-down protocols.
+</WarningBox>
+
+## Pre-Results Status and Next Steps
+
+The metrological frameworks, decay equations, and bandwidth criteria outlined in this paper are proposals designed to enforce analytical rigor in future experimental campaigns. SPHERE Research, LLC operates at the readiness and proposal stage ($0 raised, no physical measurement platforms or vacuum chambers constructed, and no physical measurements collected).
+
+Prior to taking physical measurements, the ring-down methodology will undergo simulated validation in the [SPHEREVL](/vl/) educational simulation environment, followed by empirical modal testing on copper test shells once funding and laboratory infrastructure are secured. All measurement routines, stop rules, and equivalence bounds will be formally preregistered on [OSF](https://osf.io/5b6mj/overview) before initiating confirmatory data acquisition.
+
+## References
+
+<CitationList />
