@@ -198,7 +198,7 @@ Even within an advanced vacuum chamber providing active thermal stabilization at
 The conflicting influences of high-frequency noise averaging and low-frequency thermal drift are quantified using two-sample [Allan deviation](/glossary/allan-deviation/) sigma_y(tau) <Citation id="sullivan1990" />, <Citation id="riley2008" />:
 
 1. **Short Gate Times (tau_gate < 0.5 s):** The measurement is dominated by white phase noise and input trigger jitter. In this regime, Allan deviation decreases with averaging time as sigma_y(tau) proportional to tau^-1.
-2. **Intermediate Gate Times (0.5 s <= tau_gate <= 5 s):** The instrument enters the white frequency noise and flicker phase floor, where sigma_y(tau) flattens to its minimum value (the "Allan floor" or optimal stability region).
+2. **Intermediate Gate Times (0.5 s &lt;= tau_gate &lt;= 5 s):** The instrument enters the white frequency noise and flicker phase floor, where sigma_y(tau) flattens to its minimum value (the "Allan floor" or optimal stability region).
 3. **Long Gate Times (tau_gate > 10 s):** Systematic temperature drift and ambient gradient variations dominate. The stability curve reverses slope, rising as sigma_y(tau) proportional to tau^+1/2 (random walk frequency noise) and tau^+1 (linear drift).
 
 In Protocol LOC-1, setting tau_gate between 1.0 s and 3.0 s targets the minimum of the Allan deviation curve. Choosing a gate time of 2.0 s provides adequate trigger-noise suppression (reaching fractional stability near 5 x 10^-9) while remaining brief enough that linear thermal drift over the interval remains negligible compared to the target equivalence boundary.
