@@ -238,7 +238,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quality-factor/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/quantum-field-theory/</loc>
@@ -310,7 +310,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/resonance/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/knowledge/vacuum-chambers/</loc>
@@ -450,7 +450,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/measurement-methods/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/research/category/metrology/</loc>
@@ -782,7 +782,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/vna-diagnostics-resonator-metrology/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/s-parameters/</loc>
@@ -794,7 +794,7 @@
   </url>
   <url>
     <loc>https://spheredesci.org/research/drive-level-dependence-resonator-metrology/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://spheredesci.org/glossary/drive-level-dependence/</loc>
@@ -815,5 +815,17 @@
   <url>
     <loc>https://spheredesci.org/glossary/gate-time/</loc>
     <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/research/ring-down-decay-spherical-resonator-metrology/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/ring-down-time/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://spheredesci.org/glossary/free-decay/</loc>
+    <lastmod>2026-12-29</lastmod>
   </url>
 </urlset>
