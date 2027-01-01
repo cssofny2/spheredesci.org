@@ -64,6 +64,18 @@ export function applyFeedLink(html) {
   return html.replace(re, () => (seen ? "" : ((seen = true), FEED_LINK)));
 }
 
+// Google Analytics 4 (measurement ID G-TXWT8JMRC1). The gtag.js loader tag is
+// injected here; its configuration lives in /assets/ga4.js, an external
+// same-origin script, so the homepage's strict Content-Security-Policy
+// (script-src without 'unsafe-inline') keeps working. Idempotent.
+export const GA4_ID = "G-TXWT8JMRC1";
+const GA4_TAGS = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script><script src="/assets/ga4.js" defer></script>`;
+
+export function applyGa4(html) {
+  if (html.includes(GA4_ID)) return html;
+  return html.replace(/<\/head>/i, `${GA4_TAGS}</head>`);
+}
+
 function enrichNode(node, sameAs) {
   if (Array.isArray(node)) return node.forEach((n) => enrichNode(n, sameAs));
   if (!node || typeof node !== "object") return;
@@ -119,7 +131,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   for await (const file of walk(ROOT)) {
     const before = await readFile(file, "utf8");
     if (!/<\/head>/i.test(before)) continue;
-    const after = applyThemeColor(applySameAs(applyHreflang(applyFeedLink(applyRobots(before))), sameAs));
+    const after = applyGa4(applyThemeColor(applySameAs(applyHreflang(applyFeedLink(applyRobots(before))), sameAs)));
     if (after !== before) { await writeFile(file, after); changed++; }
   }
   for (const extra of ["admin", "temp", "temp2", "test", "research/loc-1-audit"]) {
