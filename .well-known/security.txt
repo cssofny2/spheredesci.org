@@ -1,0 +1,4 @@
+Contact: mailto:contact@spheredesci.org
+Expires: 2028-01-01T05:00:00.000Z
+Preferred-Languages: en
+Canonical: https://spheredesci.org/.well-known/security.txt
