@@ -447,6 +447,39 @@ async function formSubmit(req, env) {
   return json({ ok: true, id }, 201);
 }
 
+// Legacy URLs that still circulate in search results and external links.
+// /blog/<slug>/ was the pre-/learn/ home of the explainer articles; the other
+// paths are dead ends left by earlier site reorganizations. Each maps to the
+// nearest live page. Unknown /blog/ slugs fall through to the normal 404.
+const LEGACY_REDIRECTS = {
+  "/contact": "/collaborate/",
+  "/contact/": "/collaborate/",
+  "/feedback": "/collaborate/",
+  "/feedback/": "/collaborate/",
+  "/apply": "/careers/apply/",
+  "/apply/": "/careers/apply/",
+  "/rss": "/rss.xml",
+  "/rss/": "/rss.xml",
+  "/support": "/faq/",
+  "/support/": "/faq/",
+  "/img/logo_512.png": "/assets/brand/sphere-icon-512.png",
+};
+const BLOG_MOVED = {
+  "digital-twin-simulation": "/learn/digital-twin-simulation-in-physics/",
+  "earth-rotation-and-the-cosmic-microwave-background": "/research/sidereal-modulation-resonator-metrology/",
+  "hollow-copper-sphere": "/learn/vibration-modes-of-a-sphere/",
+};
+const LEARN_SLUGS = new Set([
+  "blinding-in-physics-experiments", "can-sound-change-resonant-frequency",
+  "digital-twin-simulation-in-physics", "how-to-fund-independent-research",
+  "how-to-measure-resonant-frequency-of-a-sphere", "impulse-response-sine-sweep-deconvolution",
+  "laser-doppler-vibrometry-basics", "measurement-uncertainty-and-metrology",
+  "modal-analysis-glossary", "open-science-explained", "preregistration-explained",
+  "publishing-null-results", "q-factor-quality-factor-explained",
+  "replication-crisis-reproducibility", "vibration-modes-of-a-sphere",
+  "ways-to-shift-resonant-frequency", "what-is-desci", "what-is-resonant-frequency",
+]);
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -460,6 +493,17 @@ export default {
     // slashless URL; make it a permanent 301 to the canonical trailing slash.
     if (url.pathname === "/resources/equipment") {
       return Response.redirect(new URL("/resources/equipment/", url.origin), 301);
+    }
+    if (LEGACY_REDIRECTS[url.pathname]) {
+      return Response.redirect(new URL(LEGACY_REDIRECTS[url.pathname], url.origin), 301);
+    }
+    if (url.pathname === "/blog" || url.pathname === "/blog/") {
+      return Response.redirect(new URL("/learn/", url.origin), 301);
+    }
+    const blogMatch = url.pathname.match(/^\/blog\/([a-z0-9-]+)\/?$/);
+    if (blogMatch) {
+      const target = BLOG_MOVED[blogMatch[1]] || (LEARN_SLUGS.has(blogMatch[1]) ? `/learn/${blogMatch[1]}/` : null);
+      if (target) return Response.redirect(new URL(target, url.origin), 301);
     }
     if (url.pathname.startsWith(MEDIA_PREFIX)) return serveMedia(req, env);
     // Logo voting closed 2026-12-21: concept archive is not served.
@@ -509,6 +553,18 @@ export default {
     }
     if (url.pathname.startsWith("/api/")) return fail(404, "Not found.");
     if (env?.ASSETS) {
+      // The assets binding answers slashless directory URLs with a temporary
+      // 307 (the /resources/equipment case above was the first instance).
+      // Upgrade any slashless URL whose trailing-slash page exists to a
+      // permanent 301, so canonical redirects are single, cacheable hops.
+      if ((req.method === "GET" || req.method === "HEAD") && !url.pathname.endsWith("/")) {
+        const lastSegment = url.pathname.split("/").pop();
+        if (!lastSegment.includes(".")) {
+          const slashedUrl = new URL(url.pathname + "/" + url.search, url.origin);
+          const probe = await env.ASSETS.fetch(new Request(slashedUrl));
+          if (probe.ok) return Response.redirect(slashedUrl, 301);
+        }
+      }
       const res = await env.ASSETS.fetch(req);
       if (res.ok && url.pathname.startsWith("/assets/whitepaper/") && url.pathname.endsWith(".md")) {
         const headers = new Headers(res.headers);

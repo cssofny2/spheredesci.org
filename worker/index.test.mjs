@@ -131,3 +131,29 @@ test("validateForm accepts review and rejects honeypot/bad email/no consent", ()
   assert.throws(()=>validateForm({type:"newsletter-subscribe",email:"a@b.edu"}),/Consent/);
   assert.throws(()=>validateForm({type:"newsletter-optout",email:"a@b.edu",_honey:"spam"}),/rejected/);
 });
+
+test("worker.fetch 301-redirects legacy /blog/ article URLs to /learn/", async () => {
+  const cases = {
+    "/blog/": "https://spheredesci.org/learn/",
+    "/blog/q-factor-quality-factor-explained/": "https://spheredesci.org/learn/q-factor-quality-factor-explained/",
+    "/blog/digital-twin-simulation": "https://spheredesci.org/learn/digital-twin-simulation-in-physics/",
+  };
+  for (const [path, location] of Object.entries(cases)) {
+    const res = await worker.fetch(new Request("https://spheredesci.org" + path), {});
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), location);
+  }
+});
+
+test("worker.fetch 301-redirects renamed legacy paths to their live pages", async () => {
+  const cases = {
+    "/contact/": "https://spheredesci.org/collaborate/",
+    "/apply/": "https://spheredesci.org/careers/apply/",
+    "/rss/": "https://spheredesci.org/rss.xml",
+  };
+  for (const [path, location] of Object.entries(cases)) {
+    const res = await worker.fetch(new Request("https://spheredesci.org" + path), {});
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), location);
+  }
+});
